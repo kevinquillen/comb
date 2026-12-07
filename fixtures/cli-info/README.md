@@ -15,3 +15,7 @@ captures on Windows. The live Docker suite remains Linux-only.
 
 The upstream BSD-3-Clause notice and translated-source attribution are preserved
 in `compatibility/oracle/PHPCS-LICENSE.txt` and `THIRD_PARTY_NOTICES.md`.
+
+Full live-run captures go to ignored `.artifacts/` and CI artifacts. Keep only
+the selected snapshots, case definitions, and reviewed result summaries in Git.
+Snapshot provenance points to the compact historical summary.

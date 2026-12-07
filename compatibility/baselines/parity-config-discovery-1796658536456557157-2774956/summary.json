@@ -1,8 +1,0 @@
-{
-  "failures": 0,
-  "native_comparisons": 0,
-  "oracle_cases": 22,
-  "oracle_only": true,
-  "results": [],
-  "suite": "config-discovery"
-}

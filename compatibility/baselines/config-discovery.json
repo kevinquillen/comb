@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "oracle_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "runtime": {
+    "php_version": "8.5.12",
+    "composer_version": "2.11.2"
+  },
+  "storage": "Reviewed historical summaries. Full captures are local/CI artifacts under ignored .artifacts/<run_id>; they are not test inputs or included in a fresh checkout.",
+  "runs": {
+    "parity-config-discovery-1796658536456557157-2774956": {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1796658536456557157-2774956",
+      "capture_entries": 38,
+      "capture_bytes": 9640,
+      "capture_tree_sha256": "9b5c715452c0385342f3c462e9d81e217f1cf2258cd6d50c86e55e9ea241c853",
+      "context": {
+        "adapter_sha256": "c697e027ff851d20f0284fb456954eb354fc2eb0f24b589bb39d1fd5cd868483",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": true,
+        "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+        "stdin": "closed",
+        "suite_sha256": "f54c1f47604e4175afe0fec2f56f8d6c1313bc9e59eba31d5e7b7f36d8f3b98c",
+        "xtask_sha256": "5add05f6c79d52eaed6e98d8362927618fb3056b635e588912e4cd53b0e03411"
+      },
+      "original_context_sha256": "b0196d2b11b02ab62356003a64ad1e46a4fb651d969a14cab66e0030692c5f1f",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 22,
+        "oracle_only": true,
+        "suite": "config-discovery"
+      },
+      "original_summary_sha256": "5939a8d98ae4635407d91b18e2aebb1159791ee9b2d1b9d5858ed96a6b38dc29",
+      "mismatches_by_kind": {},
+      "process_count": 1,
+      "exit_code_counts": {
+        "0": 1
+      },
+      "timeouts": 0
+    },
+    "parity-config-discovery-1796658560868279841-2775397": {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1796658560868279841-2775397",
+      "capture_entries": 38,
+      "capture_bytes": 14294,
+      "capture_tree_sha256": "8478a939a8f11965458a35e532f1a53e6e10b058ed528327a9b44e551f00aa26",
+      "context": {
+        "adapter_sha256": "c697e027ff851d20f0284fb456954eb354fc2eb0f24b589bb39d1fd5cd868483",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+        "stdin": "closed",
+        "suite_sha256": "f54c1f47604e4175afe0fec2f56f8d6c1313bc9e59eba31d5e7b7f36d8f3b98c",
+        "xtask_sha256": "5add05f6c79d52eaed6e98d8362927618fb3056b635e588912e4cd53b0e03411"
+      },
+      "original_context_sha256": "0ce43a5386d34fc04d9e3c49cdedd6c035b045e21eb31a3f5323e7b4a2021240",
+      "result": {
+        "failures": 22,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "original_summary_sha256": "d2b4c3e254e24a7f4a0bb1bc04e9dcb1d644558b6b44f2d6d348acecf2158a59",
+      "mismatches_by_kind": {
+        "Selection": 22
+      },
+      "process_count": 1,
+      "exit_code_counts": {
+        "0": 1
+      },
+      "timeouts": 0
+    },
+    "parity-config-discovery-1796658619627654064-2777681": {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1796658619627654064-2777681",
+      "capture_entries": 38,
+      "capture_bytes": 15141,
+      "capture_tree_sha256": "44ad9f05fd840d5e09d76674330e3d07b2a9427ee10f234ce994467898bb0d16",
+      "context": {
+        "adapter_sha256": "c697e027ff851d20f0284fb456954eb354fc2eb0f24b589bb39d1fd5cd868483",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+        "stdin": "closed",
+        "suite_sha256": "f54c1f47604e4175afe0fec2f56f8d6c1313bc9e59eba31d5e7b7f36d8f3b98c",
+        "xtask_sha256": "875735678cb20757b71526c22472624952bb70e70dcfd5a6a39b7bc19ab797e4"
+      },
+      "original_context_sha256": "041a0ddf40c3c56e7a1f31edc8981017f8d5992f8f4d015bd968ac67c4261ade",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "original_summary_sha256": "2809cb85b1d17902310359683bb6081c5d87ad2200c48bb2c58e574182b576e7",
+      "mismatches_by_kind": {},
+      "process_count": 1,
+      "exit_code_counts": {
+        "0": 1
+      },
+      "timeouts": 0
+    },
+    "parity-config-discovery-1796658723689824020-2779275": {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1796658723689824020-2779275",
+      "capture_entries": 39,
+      "capture_bytes": 25421,
+      "capture_tree_sha256": "728fa0416c5349b1bae7a0b61fce208b2f03b90acb45ead86b63755263a6a8d2",
+      "context": {
+        "adapter_sha256": "c697e027ff851d20f0284fb456954eb354fc2eb0f24b589bb39d1fd5cd868483",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+        "stdin": "closed",
+        "suite_sha256": "f54c1f47604e4175afe0fec2f56f8d6c1313bc9e59eba31d5e7b7f36d8f3b98c",
+        "xtask_sha256": "793ded9e43322e482fb9167cfd18a98df4158d608e7a9377a37049c25994defb"
+      },
+      "original_context_sha256": "e768e22ef3f1ae86f13b50421dbb135d7325fb1b3d32102821d2fbb3cf0c7a82",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "original_summary_sha256": "2809cb85b1d17902310359683bb6081c5d87ad2200c48bb2c58e574182b576e7",
+      "mismatches_by_kind": {},
+      "process_count": 1,
+      "exit_code_counts": {
+        "0": 1
+      },
+      "timeouts": 0
+    }
+  },
+  "capture_tree_hash_contract": "SHA-256 of compact UTF-8 JSON: sorted [relative_path, file|symlink, content_sha256] entries; symlink content is its target text; directories omitted."
+}

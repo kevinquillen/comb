@@ -1,2 +1,0 @@
-Could not open input file: ./vendor/phpunit/phpunit/phpunit
-Script @php ./vendor/phpunit/phpunit/phpunit --no-coverage handling the test event returned with error code 1

@@ -1,5 +1,0 @@
-
-Fatal error: Uncaught RuntimeException: Oracle output changed between benchmark samples in /work/compatibility/oracle/bench.php:58
-Stack trace:
-#0 {main}
-  thrown in /work/compatibility/oracle/bench.php on line 58

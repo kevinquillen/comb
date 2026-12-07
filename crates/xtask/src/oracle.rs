@@ -381,14 +381,17 @@ pub fn setup(root: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Name capture directories with timestamp and process ID to retain prior runs.
+/// Keep full raw runs in ignored local storage, named by timestamp and process ID.
+///
+/// Reviewed summaries belong in compatibility/baselines; capture generation must
+/// not populate that tracked directory. CI archives this raw tree separately.
 pub(crate) fn artifacts(root: &Path, category: &str) -> Result<PathBuf> {
     let id = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|error| Error::Invalid(error.to_string()))?
         .as_nanos();
     let path = root
-        .join("compatibility/baselines")
+        .join(".artifacts")
         .join(format!("{category}-{id}-{}", std::process::id()));
     fs::create_dir_all(&path)?;
     Ok(path)

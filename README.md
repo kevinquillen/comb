@@ -64,7 +64,10 @@ Setup downloads the pinned upstream release and Bashunit, builds the oracle
 container, and installs locked PHPUnit dependencies with Composer plugins and
 scripts disabled. It does not install host PHP or change system configuration.
 The ignored `.upstream/` directory holds local source, dependencies, and tools.
-The lockfile, upstream license, inventory, and raw results remain tracked.
+The lockfile, upstream license, inventory, compact fixtures, and reviewed result
+summaries remain tracked. Generated captures, copied workspaces, and benchmark
+reports go to ignored `.artifacts/`. CI archives full captures for debugging;
+they are not needed to run the native unit and snapshot tests.
 
 The focused `cli-info` suite compares both native commands with fresh PHP oracle
 runs on disposable copies of the same fixture. It checks stdout/stderr bytes,

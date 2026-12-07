@@ -84,14 +84,17 @@ jobs:
         run: cargo xtask parity --suite cli-info
       - name: Compare ruleset discovery
         run: cargo xtask parity --suite config-discovery
-      - name: Retain parity evidence
+      - name: Archive raw oracle evidence
+        if: always()
+        run: |
+          if [ -d .artifacts ]; then
+            tar -czf "$RUNNER_TEMP/comb-oracle-evidence.tar.gz" .artifacts
+          fi
+      - name: Retain oracle evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cli-info-parity
-          path: |
-            compatibility/baselines/parity-cli-info-*/
-            compatibility/baselines/cli-data-*/
-            compatibility/baselines/parity-config-discovery-*/*.json
-            compatibility/baselines/parity-config-discovery-*/oracle/
+          name: oracle-evidence
+          path: ${{ runner.temp }}/comb-oracle-evidence.tar.gz
+          if-no-files-found: ignore
           retention-days: 14

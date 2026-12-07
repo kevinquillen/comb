@@ -24603,7 +24603,7 @@
   "oracle_baseline": {
     "native_parity": "full native parity remains blocked; focused M1 informational CLI and structural configuration discovery results are recorded separately",
     "upstream_tests": {
-      "artifacts": "compatibility/baselines/upstream-tests-1796650243107246963-2666181",
+      "summary": "compatibility/baselines/phase-zero.json#/runs/upstream-tests-1796650243107246963-2666181",
       "phpunit_cs": {
         "exit_code": 0,
         "total": 4184,
@@ -24638,13 +24638,14 @@
         "The bundled SubversionProperties sniff test unconditionally skips because no SVN metadata is available."
       ],
       "earlier_failed_attempt": {
-        "artifacts": "compatibility/baselines/upstream-tests-1796648367778955981-2648740",
+        "summary": "compatibility/baselines/phase-zero.json#/runs/upstream-tests-1796648367778955981-2648740",
         "reason": "Host ownership was preserved in the disposable container copy, so Git refused the repository and four Git-dependent assertions failed. Fixed by copying without preserving ownership; upstream source and assertions were unchanged."
-      }
+      },
+      "run_id": "upstream-tests-1796650243107246963-2666181"
     },
-    "cli_capture": "compatibility/baselines/cli-1796648675171078579-2655856",
+    "cli_capture": "compatibility/baselines/phase-zero.json#/runs/cli-1796648675171078579-2655856",
     "oracle_benchmark": {
-      "artifacts": "compatibility/baselines/oracle-benchmark-1796650608805290163-2670729",
+      "summary": "compatibility/baselines/oracle-benchmark.json#/runs/oracle-benchmark-1796650608805290163-2670729",
       "corpus": "phpcs-source",
       "workers": 1,
       "application_cache": "disabled",
@@ -24668,19 +24669,19 @@
     "branch": "feat/cli-config-parity",
     "suite": "fixtures/cli-info/cases.json",
     "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-    "oracle_only_baseline": "compatibility/baselines/parity-cli-info-1796655833437963202-2713595",
+    "oracle_only_baseline": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796655833437963202-2713595",
     "failing_native_baseline": {
-      "artifacts": "compatibility/baselines/parity-cli-info-1796655831184544861-2713212",
+      "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796655831184544861-2713212",
       "comparisons": 76,
       "mismatches": 76
     },
     "initial_native_pass": {
-      "artifacts": "compatibility/baselines/parity-cli-info-1796656164303889132-2730363",
+      "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796656164303889132-2730363",
       "comparisons": 76,
       "mismatches": 0
     },
     "expanded_native_result": {
-      "artifacts": "compatibility/baselines/parity-cli-info-1796656837356664879-2752667",
+      "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796656837356664879-2752667",
       "comparisons": 86,
       "mismatches": 0,
       "scope": "closed-stdin Linux; informational subset only"
@@ -24697,7 +24698,7 @@
     "full_parity_gate": "blocked; focused cli-info and config-discovery exist, complete configuration and engine suites remain pending",
     "native_benchmark": null,
     "regression_result": {
-      "artifacts": "compatibility/baselines/parity-cli-info-1796658747246438090-2780710",
+      "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796658747246438090-2780710",
       "comparisons": 86,
       "mismatches": 0,
       "scope": "Rerun after adding the standalone configuration selection library."
@@ -24709,19 +24710,19 @@
     "implementation_path": "crates/config/src/discovery.rs",
     "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
     "scope": "Structural library selection from resolved defaults/explicit standards; ordered names and fixture-relative project paths. Not CLI output or XML interpretation parity.",
-    "oracle_only_baseline": "compatibility/baselines/parity-config-discovery-1796658536456557157-2774956",
+    "oracle_only_baseline": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796658536456557157-2774956",
     "failing_native_baseline": {
-      "artifacts": "compatibility/baselines/parity-config-discovery-1796658560868279841-2775397",
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796658560868279841-2775397",
       "comparisons": 22,
       "mismatches": 22
     },
     "initial_native_result": {
-      "artifacts": "compatibility/baselines/parity-config-discovery-1796658619627654064-2777681",
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796658619627654064-2777681",
       "comparisons": 22,
       "mismatches": 0
     },
     "verified_native_result": {
-      "artifacts": "compatibility/baselines/parity-config-discovery-1796658723689824020-2779275",
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796658723689824020-2779275",
       "comparisons": 22,
       "mismatches": 0
     },
@@ -24738,5 +24739,10 @@
       "native sniff/extension execution"
     ],
     "native_benchmark": null
+  },
+  "evidence_storage": {
+    "tracked": "compact fixtures under fixtures/ and reviewed summaries under compatibility/baselines/",
+    "raw": ".artifacts/ (ignored local runs and CI artifact archives; unavailable in a fresh checkout)",
+    "historical_raw_capture_paths": "Original paths in captured commands are historical provenance, not current checkout paths."
   }
 }
