@@ -36,9 +36,10 @@ bases. A library resolver now traverses explicit local XML includes and collects
 raw config assignments with depth precedence. Whole named standards can be looked
 up using resolved roots or an explicit installation context. The latter applies
 installed_paths preprocessing and XML assignment precedence in isolated state.
-A separate filesystem selector now locates category/sniff references and
-enumerates sniff paths without loading code. Ordered ruleset integration, CLI
-config loading, argument precedence, property coercion and execution remain pending.
+A filesystem selector locates category/sniff references without loading code.
+The library can now build an ordered plan for plain rule references, including
+own sniffs, nested standards and lookup history. CLI config loading, arguments,
+property coercion, overrides and native execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -74,6 +75,7 @@ cargo xtask parity --suite config-discovery
 cargo xtask parity --suite xml-model
 cargo xtask parity --suite xml-includes
 cargo xtask parity --suite reference-lookup
+cargo xtask parity --suite ruleset-plan
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -116,6 +118,10 @@ The focused `reference-lookup` suite compares 96 filesystem selections, history
 updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
+
+The `ruleset-plan` suite adds 40 observations of actual XML processing and final
+sniff ordering without registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
+for the supported plain-rule subset and remaining limits.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
