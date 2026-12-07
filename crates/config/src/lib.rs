@@ -1,6 +1,8 @@
 use std::ops::Range;
 use std::path::PathBuf;
 
+pub mod discovery;
+
 /// Location and relative-path base of an ordered configuration argument.
 ///
 /// Command-line indexes exclude the executable; byte ranges refer to the original

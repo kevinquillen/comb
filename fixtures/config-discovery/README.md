@@ -1,0 +1,31 @@
+# Configuration discovery fixtures
+
+These are original selection fixtures for the pinned PHPCS 4.0.4 Config
+constructor. They contain unavailable rules and deliberately malformed XML:
+selection checks file identity, not XML validity or rule execution.
+
+`cases.json` supplies resolved default and explicit standard lists, file bytes,
+directories, relative symlinks, working directories, and expected ordered
+selections. Explicit values are canonical names or relative paths; CLI splitting,
+trimming, repeated options, installed-name capitalization, and persistent PHP
+configuration are outside this suite. The native CLI still rejects analysis.
+
+Run `cargo xtask parity --suite config-discovery [--oracle-only]` on Linux with
+the pinned Docker oracle installed. The runner validates fixture paths and pins,
+creates independent case trees, and compares the Rust library with upstream
+Config. No XML adapter or sniff executes. Oracle-only mode reports zero native
+comparisons. Unexpected oracle output, stderr, status, or native selection fails.
+
+The structural contract consists of ordered names and fixture-relative selected
+paths. Raw oracle output and process metadata remain unchanged. Expressing paths
+relative to each fixture is part of the oracle adapter's observation contract,
+not a transformation of native CLI output. File bytes and symlink text are
+checked for mutations; snapshots do not follow symlinks. CI retains the original
+suite JSON and capture files without relying on ZIP symlink behavior.
+
+The 22 cases cover filename and directory precedence, defaults, explicit
+overrides and duplicates, empty/malformed files, ignored directories and TOML,
+spaces, Unicode, file and working-directory symlinks, and broken symlinks.
+Unprivileged permission failures, network filesystems, and actual Windows/macOS
+PHP execution remain unverified. Portable library unit tests separately cover
+invalid starting paths and Unix paths/standards containing invalid UTF-8.

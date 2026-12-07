@@ -621,6 +621,27 @@ pub(crate) fn cli_case(
     )
 }
 
+/// Observe resolved standard selection without parsing XML or running any sniff.
+#[cfg(unix)]
+pub(crate) fn config_discovery(
+    root: &Path,
+    workspace: &Path,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    let lock = load(root)?;
+    let relative = workspace
+        .strip_prefix(root)
+        .map_err(|error| Error::Invalid(error.to_string()))?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/config-discovery.php")
+            .arg("/work/fixtures/config-discovery/cases.json")
+            .arg(format!("/work/{}", relative.display())),
+        artifacts,
+        Duration::from_secs(15),
+    )
+}
+
 /// Export the pinned inventory and create or validate its manifest and coverage.
 ///
 /// Creation refuses to overwrite an existing manifest, preserving native feature

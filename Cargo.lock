@@ -42,11 +42,15 @@ dependencies = [
 [[package]]
 name = "comb-config"
 version = "0.1.0"
+dependencies = [
+ "tempfile",
+]
 
 [[package]]
 name = "comb-xtask"
 version = "0.1.0"
 dependencies = [
+ "comb-config",
  "serde",
  "serde_json",
  "sha2",
