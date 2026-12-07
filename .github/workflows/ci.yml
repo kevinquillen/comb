@@ -86,6 +86,8 @@ jobs:
         run: cargo xtask parity --suite config-discovery
       - name: Compare unresolved XML model
         run: cargo xtask parity --suite xml-model
+      - name: Compare local XML includes and config precedence
+        run: cargo xtask parity --suite xml-includes
       - name: Archive raw oracle evidence
         if: always()
         run: |
