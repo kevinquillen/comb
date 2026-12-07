@@ -1,0 +1,45 @@
+{
+    "files": [],
+    "standards": [
+        "PSR12"
+    ],
+    "verbosity": 0,
+    "interactive": false,
+    "parallel": 1,
+    "cache": false,
+    "cacheFile": null,
+    "colors": false,
+    "explain": false,
+    "local": false,
+    "showSources": false,
+    "showProgress": false,
+    "quiet": false,
+    "annotations": true,
+    "tabWidth": 0,
+    "encoding": "utf-8",
+    "extensions": {
+        "php": "PHP",
+        "inc": "PHP"
+    },
+    "sniffs": [],
+    "exclude": [],
+    "ignored": [],
+    "reportFile": null,
+    "generator": null,
+    "filter": null,
+    "bootstrap": [],
+    "reports": {
+        "full": null
+    },
+    "basepath": null,
+    "reportWidth": "auto",
+    "errorSeverity": 5,
+    "warningSeverity": 5,
+    "recordErrors": true,
+    "suffix": "",
+    "stdin": false,
+    "stdinContent": null,
+    "stdinPath": null,
+    "trackTime": false,
+    "unknown": []
+}

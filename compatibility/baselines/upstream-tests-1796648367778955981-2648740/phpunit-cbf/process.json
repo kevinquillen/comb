@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--name",
+    "comb-oracle-2648740-1796648391035221615",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--security-opt",
+    "label=disable",
+    "--volume",
+    "/home/kevinquillen/Projects/comb:/work:ro",
+    "--workdir",
+    "/tmp",
+    "--entrypoint",
+    "sh",
+    "comb-oracle:php8.5.12",
+    "-c",
+    "cp -a /work/.upstream/PHP_CodeSniffer /tmp/oracle && cd /tmp/oracle && PHP_CODESNIFFER_CBF=1 php vendor/bin/phpunit --group CBF --exclude-group nothing --no-coverage"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ns": 2587909243
+}

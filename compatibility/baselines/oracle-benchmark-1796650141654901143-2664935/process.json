@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--name",
+    "comb-oracle-2664935-1796650141655043659",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--security-opt",
+    "label=disable",
+    "--volume",
+    "/home/kevinquillen/Projects/comb:/work:ro",
+    "--workdir",
+    "/tmp",
+    "--entrypoint",
+    "php",
+    "comb-oracle:php8.5.12",
+    "/work/compatibility/oracle/bench.php",
+    "1",
+    "15"
+  ],
+  "cwd": null,
+  "exit_code": 255,
+  "timed_out": false,
+  "wall_ns": 8558914816
+}
