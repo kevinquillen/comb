@@ -19,6 +19,51 @@ impl std::fmt::Display for RelativeRoot {
 }
 impl std::error::Error for RelativeRoot {}
 
+/// Build the ordered filesystem roots from an installed_paths setting.
+///
+/// The bundled src/Standards directory is always first. Commas split the raw
+/// setting without trimming, deduplication or dropping empty entries. Only
+/// dot-prefixed entries are canonicalized, relative to the installation rather
+/// than cwd or the including XML file. Unresolvable dot entries are omitted;
+/// other entries remain lexical paths, including missing, relative and empty
+/// paths. This does not load XML/PHP, expand home directories, or handle archives.
+/// Callers must separately supply cwd when using relative roots for lookup.
+///
+/// ```
+/// use comb_config::ruleset::standards;
+/// let installation = tempfile::tempdir()?;
+/// let roots = standards::installed_paths(installation.path(), Some("vendor,,vendor"))?;
+/// assert_eq!(roots.len(), 4);
+/// assert!(roots[2].as_os_str().is_empty());
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+///
+/// Returns a context error when the installation directory is relative.
+/// Canonicalization failures omit dot-prefixed entries as upstream does.
+pub fn installed_paths(
+    installation: &Path,
+    config: Option<&str>,
+) -> Result<Vec<PathBuf>, RelativeRoot> {
+    if !installation.is_absolute() {
+        return Err(RelativeRoot(installation.to_path_buf()));
+    }
+    let mut roots = vec![installation.join("src/Standards")];
+    if let Some(config) = config {
+        for entry in config.split(',') {
+            if entry.starts_with('.') {
+                if let Ok(path) = installation.join(entry).canonicalize() {
+                    roots.push(path);
+                }
+            } else {
+                roots.push(PathBuf::from(entry));
+            }
+        }
+    }
+    Ok(roots)
+}
+
 /// Locate a whole standard using ordered, already resolved filesystem roots.
 ///
 /// This is the getInstalledStandardPath boundary, not installed_paths parsing,

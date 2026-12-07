@@ -2,7 +2,7 @@
 use super::{Document, Mode};
 use std::path::{Path, PathBuf};
 
-/// Ordered visits and effective raw config assignments, without applying settings.
+/// Ordered visits and raw assignments, without changing process configuration.
 #[derive(Debug)]
 pub struct Resolution {
     pub documents: Vec<Document>,
@@ -36,6 +36,50 @@ pub fn resolve(path: &Path, mode: Mode) -> Result<Resolution, Error> {
     resolve_with_standards(path, mode, &[])
 }
 
+/// Resolve local/named XML with an installation and a temporary path setting.
+///
+/// Bundled standards precede configured paths. XML installed_paths assignments
+/// affect subsequent references using the usual shallower/last-at-equal-depth
+/// precedence. The initial setting is temporary config data, not a protected
+/// --runtime-set override. Dot paths use the installation; bare paths use cwd.
+/// Empty root entries follow upstream separator concatenation (filesystem root).
+/// The context is explicit; no process cwd, registry or config file is changed.
+/// Autoloader registration, archives, home expansion, sniff/category references
+/// and CLI config loading remain unsupported. Lookup does not execute sniffs.
+///
+/// # Errors
+///
+/// Returns the bounded traversal errors documented by resolve, invalid absolute
+/// context errors, or unsupported path/setting errors. No partial result returns.
+pub fn resolve_with_installation(
+    path: &Path,
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    installed_paths: Option<&str>,
+) -> Result<Resolution, Error> {
+    if !cwd.is_absolute() {
+        return Err(Error::Lookup(super::standards::RelativeRoot(
+            cwd.to_path_buf(),
+        )));
+    }
+    let roots =
+        super::standards::installed_paths(installation, installed_paths).map_err(Error::Lookup)?;
+    let mut state = State::new(mode, roots);
+    state.registry = Some(Registry {
+        installation: installation.to_path_buf(),
+        cwd: cwd.to_path_buf(),
+        setting: installed_paths.map(str::to_owned),
+    });
+    let path = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        cwd.join(path)
+    };
+    state.visit(&path, 0)?;
+    Ok(state.result)
+}
+
 /// Resolve local XML and whole named standards using fixed, ordered roots.
 ///
 /// Supply the bundled root first when appropriate. Roots must already be
@@ -57,16 +101,7 @@ pub fn resolve_with_standards(
             return Err(Error::Lookup(super::standards::RelativeRoot(root.clone())));
         }
     }
-    let mut state = State {
-        result: Resolution {
-            documents: Vec::new(),
-            configs: Vec::new(),
-        },
-        active: Vec::new(),
-        bytes: 0,
-        mode,
-        standards: roots.to_vec(),
-    };
+    let mut state = State::new(mode, roots.to_vec());
     state.visit(path, 0)?;
     Ok(state.result)
 }
@@ -78,8 +113,87 @@ struct State {
     bytes: u64,
     mode: Mode,
     standards: Vec<PathBuf>,
+    registry: Option<Registry>,
+}
+/// Explicit per-resolution installation context; never shared across calls.
+struct Registry {
+    installation: PathBuf,
+    cwd: PathBuf,
+    setting: Option<String>,
 }
 impl State {
+    /// Initialize an isolated traversal with fixed roots unless a registry is supplied.
+    fn new(mode: Mode, standards: Vec<PathBuf>) -> Self {
+        Self {
+            result: Resolution {
+                documents: Vec::new(),
+                configs: Vec::new(),
+            },
+            active: Vec::new(),
+            bytes: 0,
+            mode,
+            standards,
+            registry: None,
+        }
+    }
+
+    /// Resolve each reference at visit time so child config changes affect siblings.
+    fn reference(&self, value: &str, parent: &Path, source: &Path) -> Result<PathBuf, Error> {
+        let target = Path::new(value);
+        if value.starts_with('.') {
+            return Ok(parent.join(target));
+        }
+        if target.is_absolute() {
+            return Ok(target.to_path_buf());
+        }
+        if value.starts_with("~/") || value.eq_ignore_ascii_case("internal") {
+            return Err(Error::Unsupported(source.to_path_buf()));
+        }
+        let mut roots = self.standards.clone();
+        if let Some(registry) = &self.registry {
+            if registry.cwd.join(target).is_file() {
+                return Err(Error::Unsupported(source.to_path_buf()));
+            }
+            roots = super::standards::installed_paths(
+                &registry.installation,
+                registry.setting.as_deref(),
+            )
+            .map_err(Error::Lookup)?;
+            for root in &mut roots {
+                let raw = root.as_os_str().as_encoded_bytes();
+                if raw.starts_with(b"~/") || raw.windows(3).any(|w| w == b"://") || raw.contains(&0)
+                {
+                    return Err(Error::Unsupported(root.clone()));
+                }
+                if raw.is_empty() {
+                    *root = registry
+                        .cwd
+                        .ancestors()
+                        .last()
+                        .unwrap_or(&registry.cwd)
+                        .to_path_buf();
+                } else if !root.is_absolute() {
+                    *root = registry.cwd.join(&*root);
+                }
+            }
+        } else if target.is_file() {
+            return Err(Error::Unsupported(source.to_path_buf()));
+        }
+        super::standards::locate(target.as_os_str(), &roots)
+            .map_err(Error::Lookup)?
+            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))
+    }
+
+    /// Apply only accepted path settings; callers have already checked depth precedence.
+    fn apply_paths(&mut self, value: &[u8], source: &Path) -> Result<(), Error> {
+        let value =
+            std::str::from_utf8(value).map_err(|_| Error::Unsupported(source.to_path_buf()))?;
+        if let Some(registry) = &mut self.registry {
+            registry.setting = Some(value.to_owned());
+        }
+        Ok(())
+    }
+
     /// Read bounded immutable source and process the same config/include passes.
     fn visit(&mut self, path: &Path, depth: usize) -> Result<(), Error> {
         use super::{Kind, SettingName};
@@ -137,7 +251,7 @@ impl State {
                         .setting(SettingName::Value)
                         .map(|v| v.decoded.clone())
                         .unwrap_or_default();
-                    if name == b"installed_paths" {
+                    if name == b"installed_paths" && self.registry.is_none() {
                         return Err(Error::Unsupported(path.clone()));
                     }
                     let assignment = Assignment {
@@ -153,9 +267,15 @@ impl State {
                         .position(|old| old.name == assignment.name)
                     {
                         if self.result.configs[index].depth >= depth {
+                            if assignment.name == b"installed_paths" {
+                                self.apply_paths(&assignment.value, &path)?;
+                            }
                             self.result.configs[index] = assignment;
                         }
                     } else {
+                        if assignment.name == b"installed_paths" {
+                            self.apply_paths(&assignment.value, &path)?;
+                        }
                         self.result.configs.push(assignment);
                     }
                 }
@@ -168,31 +288,16 @@ impl State {
                     }
                     let value = std::str::from_utf8(&reference.decoded)
                         .map_err(|_| Error::Unsupported(path.clone()))?;
-                    let target = Path::new(value);
-                    if value.starts_with('.') {
-                        references.push(parent.join(target));
-                    } else if target.is_absolute() {
-                        references.push(target.to_path_buf());
-                    } else {
-                        if value.starts_with("~/")
-                            || value.eq_ignore_ascii_case("internal")
-                            || target.is_file()
-                        {
-                            return Err(Error::Unsupported(path.clone()));
-                        }
-                        let selected =
-                            super::standards::locate(target.as_os_str(), &self.standards)
-                                .map_err(Error::Lookup)?;
-                        references.push(selected.ok_or_else(|| Error::Unsupported(path.clone()))?);
-                    }
+                    references.push(value.to_owned());
                 }
                 Kind::Description => (),
                 _ => return Err(Error::Unsupported(path.clone())),
             }
         }
         self.result.documents.push(document);
-        self.active.push(path);
-        for target in references {
+        self.active.push(path.clone());
+        for reference in references {
+            let target = self.reference(&reference, parent, &path)?;
             self.visit(&target, depth + 2)?;
         }
         self.active.pop();
