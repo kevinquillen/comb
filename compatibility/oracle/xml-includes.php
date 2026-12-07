@@ -4,6 +4,7 @@ declare(strict_types=1);
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Util\MessageCollector;
+use PHP_CodeSniffer\Util\Standards;
 
 /**
  * Refuse executable directives and references outside the disposable case.
@@ -26,11 +27,14 @@ function validateIncludeFixture(string $base, array $files): void
             if ($node->getName() === 'config' && (string) $node['name'] === 'fixture_value' && count($node->children()) === 0) {
                 continue;
             }
-            if ($node->getName() !== 'rule' || count($node->children()) !== 0 || !str_starts_with((string) $node['ref'], '.')) {
+            if ($node->getName() !== 'rule' || count($node->children()) !== 0) {
                 throw new RuntimeException('Unsupported or executable oracle fixture directive');
             }
-            $target = realpath(dirname($base . '/' . $name) . '/' . (string) $node['ref']);
-            if ($target === false || !str_starts_with($target, $base . '/')) {
+            $ref = (string) $node['ref'];
+            $target = str_starts_with($ref, '.')
+                ? realpath(dirname($base . '/' . $name) . '/' . $ref)
+                : Standards::getInstalledStandardPath($ref);
+            if ($target === false || $target === null || !str_starts_with($target, $base . '/')) {
                 throw new RuntimeException('Reference leaves the disposable fixture');
             }
         }
@@ -51,8 +55,10 @@ function observeIncludes(string $workspace, string $mode): void
     $results = [];
     foreach ($cases['cases'] as $case) {
         $base = $workspace . '/' . $case['id'];
-        validateIncludeFixture($base, $case['files']);
         $config = new Config(['--standard=PSR12']);
+        $paths = array_map(static fn($path) => $base . '/' . $path, $case['installed_paths'] ?? []);
+        $config->setConfigData('installed_paths', $paths === [] ? null : implode(',', $paths), true);
+        validateIncludeFixture($base, $case['files']);
         $config->setConfigData('fixture_value', null, true);
         $class = new ReflectionClass(Ruleset::class);
         $ruleset = $class->newInstanceWithoutConstructor();
