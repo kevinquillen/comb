@@ -2,12 +2,13 @@ use std::ops::Range;
 use std::path::PathBuf;
 
 pub mod discovery;
+pub mod ruleset;
 
 /// Location and relative-path base of an ordered configuration argument.
 ///
 /// Command-line indexes exclude the executable; byte ranges refer to the original
-/// argument. Ruleset ranges refer to source bytes. A future XML adapter must
-/// supply these origins without executing configuration PHP or flattening order.
+/// argument. Ruleset ranges refer to original source bytes. The XML adapter
+/// supplies these origins without executing configuration PHP or flattening order.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Origin {
     CommandLine {
@@ -35,8 +36,8 @@ pub struct Argument {
 
 /// Ordered argument layer of the format-independent configuration model.
 ///
-/// Duplicate directives remain distinct. Rule/include/property directives and
-/// XML parsing are not implemented by this initial CLI slice.
+/// Duplicate directives remain distinct. The separate [`ruleset`] module holds
+/// ordered XML inputs; resolution between the two input layers is not implemented.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Configuration {
     pub arguments: Vec<Argument>,
