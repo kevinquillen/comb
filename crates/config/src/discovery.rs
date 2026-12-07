@@ -158,20 +158,45 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn source_path_and_explicit_standard_preserve_invalid_utf8() {
+    /// APFS rejects invalid UTF-8 names with EILSEQ (92); Linux fixtures permit
+    /// them. Check discovery's error on rejection and raw paths when representable.
+    fn invalid_utf8_paths_follow_filesystem_limits_and_standards_preserve_bytes() {
         use std::os::unix::ffi::OsStringExt;
         let directory = tempfile::tempdir().unwrap();
         let cwd = directory.path().join(OsString::from_vec(vec![0xff]));
-        fs::create_dir(&cwd).unwrap();
-        fs::write(cwd.join("phpcs.xml"), b"").unwrap();
-        assert_eq!(
-            select(&cwd, &[], None).unwrap().standards,
-            [cwd.canonicalize().unwrap().join("phpcs.xml")]
-        );
+        match fs::create_dir(&cwd) {
+            Ok(()) => {
+                fs::write(cwd.join("phpcs.xml"), b"").unwrap();
+                assert_eq!(
+                    select(&cwd, &[], None).unwrap().standards,
+                    [cwd.canonicalize().unwrap().join("phpcs.xml")]
+                );
+            }
+            Err(error) => {
+                if cfg!(target_os = "macos") {
+                    assert_eq!(error.raw_os_error(), Some(92));
+                    assert!(select(&cwd, &[], None).is_err());
+                } else {
+                    panic!("could not create raw-byte path fixture: {error}");
+                }
+            }
+        }
         let explicit = [OsString::from_vec(vec![0xfe])];
         assert_eq!(
             select(&cwd, &[], Some(&explicit)).unwrap().standards,
             explicit
+        );
+    }
+
+    #[test]
+    fn source_paths_preserve_unicode_on_all_platforms() {
+        let directory = tempfile::tempdir().unwrap();
+        let cwd = directory.path().join("project space").join("café");
+        fs::create_dir_all(&cwd).unwrap();
+        fs::write(cwd.join("phpcs.xml"), b"").unwrap();
+        assert_eq!(
+            select(&cwd, &[], None).unwrap().standards,
+            [cwd.canonicalize().unwrap().join("phpcs.xml")]
         );
     }
 }
