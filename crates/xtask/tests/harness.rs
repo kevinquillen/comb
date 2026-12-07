@@ -1,0 +1,184 @@
+use std::collections::BTreeMap;
+use std::process::Command;
+use std::time::Duration;
+
+use comb_xtask::compare::{Mismatch, Observation, compare};
+use comb_xtask::process::capture;
+
+/// Keep a diagnostic ID and CRLF bytes available to normalization regressions.
+fn observation() -> Observation {
+    Observation {
+        exit_code: Some(1),
+        timed_out: false,
+        stdout: br#"{"messages":[{"message":"Expected 1 space","source":"Generic.WhiteSpace.ScopeIndent.Incorrect"}]}"#.to_vec(),
+        stderr: vec![],
+        files: BTreeMap::from([("example.php".into(), b"<?php\r\n".to_vec())]),
+    }
+}
+
+#[test]
+fn identical_observations_pass() {
+    assert!(compare(&observation(), &observation()).is_empty());
+}
+
+#[test]
+fn altered_diagnostic_is_a_failure() {
+    let expected = observation();
+    let mut actual = expected.clone();
+    actual.stdout = br#"{"messages":[]}"#.to_vec();
+    assert_eq!(compare(&expected, &actual), vec![Mismatch::Stdout]);
+}
+
+#[test]
+fn altered_exit_status_is_a_failure() {
+    let expected = observation();
+    let mut actual = expected.clone();
+    actual.exit_code = Some(0);
+    assert_eq!(compare(&expected, &actual), vec![Mismatch::ExitCode]);
+}
+
+#[test]
+fn altered_fixed_byte_is_a_failure() {
+    let expected = observation();
+    let mut actual = expected.clone();
+    actual
+        .files
+        .insert("example.php".into(), b"<?php\n".to_vec());
+    assert_eq!(compare(&expected, &actual), vec![Mismatch::Files]);
+}
+
+#[test]
+fn stderr_and_created_or_missing_files_are_failures() {
+    let expected = observation();
+    let mut actual = expected.clone();
+    actual.stderr.push(0xff);
+    actual.files.clear();
+    assert_eq!(
+        compare(&expected, &actual),
+        vec![Mismatch::Stderr, Mismatch::Files]
+    );
+}
+
+#[test]
+fn identical_timeouts_and_crashes_never_pass() {
+    let mut expected = observation();
+    expected.timed_out = true;
+    assert!(compare(&expected, &expected).contains(&Mismatch::Timeout));
+    expected.timed_out = false;
+    expected.exit_code = None;
+    assert!(compare(&expected, &expected).contains(&Mismatch::AbnormalExit));
+}
+
+#[test]
+fn raw_invalid_utf8_is_not_normalized() {
+    let mut expected = observation();
+    expected.stdout = vec![0xff, 0x00];
+    let mut actual = expected.clone();
+    actual.stdout[0] = 0xfe;
+    assert_eq!(compare(&expected, &actual), vec![Mismatch::Stdout]);
+}
+
+#[test]
+fn child_output_is_captured_with_status_and_provenance() {
+    let output = tempfile::tempdir().unwrap();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_comb-xtask"));
+    command.arg("not-a-command");
+    let result = capture(&mut command, output.path(), Duration::from_secs(10)).unwrap();
+    assert_eq!(result.exit_code, Some(1));
+    assert!(!result.timed_out);
+    assert!(
+        std::fs::read(output.path().join("stdout.bin"))
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        !std::fs::read(output.path().join("stderr.bin"))
+            .unwrap()
+            .is_empty()
+    );
+    assert!(output.path().join("process.json").is_file());
+}
+
+#[test]
+fn missing_executable_returns_error_without_passing() {
+    let output = tempfile::tempdir().unwrap();
+    let mut command = Command::new(output.path().join("missing-program"));
+    assert!(capture(&mut command, output.path(), Duration::from_secs(1)).is_err());
+}
+
+#[test]
+fn zero_timeout_kills_and_reaps_child() {
+    let output = tempfile::tempdir().unwrap();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_comb-xtask"));
+    command.arg("not-a-command");
+    let result = capture(&mut command, output.path(), Duration::ZERO).unwrap();
+    assert!(result.timed_out);
+}
+
+#[test]
+fn parity_is_blocked_until_a_native_case_runner_exists() {
+    let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+        .args(["parity", "--suite", "all"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stdout.is_empty());
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("BLOCKED:")
+    );
+}
+
+#[test]
+fn malformed_benchmark_arguments_fail_before_starting_the_oracle() {
+    for (workers, runs) in [("0", "15"), ("1", "0"), ("NaN", "15"), ("1", "1001")] {
+        let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+            .args([
+                "bench",
+                "--oracle",
+                "--corpus",
+                "phpcs-source",
+                "--workers",
+                workers,
+                "--runs",
+                runs,
+            ])
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(1));
+        assert!(output.stdout.is_empty());
+        assert!(!String::from_utf8(output.stderr).unwrap().contains("docker"));
+    }
+}
+
+#[test]
+fn raw_captures_cannot_be_overwritten() {
+    let output = tempfile::tempdir().unwrap();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_comb-xtask"));
+    command.arg("not-a-command");
+    capture(&mut command, output.path(), Duration::from_secs(10)).unwrap();
+    let original = std::fs::read(output.path().join("stderr.bin")).unwrap();
+    assert!(capture(&mut command, output.path(), Duration::from_secs(10)).is_err());
+    assert_eq!(
+        std::fs::read(output.path().join("stderr.bin")).unwrap(),
+        original
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn invalid_utf8_arguments_return_an_error_without_panicking() {
+    use std::os::unix::ffi::OsStringExt;
+
+    let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+        .arg(std::ffi::OsString::from_vec(vec![0xff]))
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(
+        String::from_utf8(output.stderr)
+            .unwrap()
+            .contains("must be valid UTF-8")
+    );
+}

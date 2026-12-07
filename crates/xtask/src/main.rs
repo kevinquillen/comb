@@ -1,0 +1,126 @@
+mod oracle;
+
+use std::env;
+use std::fmt;
+use std::io;
+use std::path::Path;
+use std::process::ExitCode;
+
+/// Distinguish invalid requests and missing gates from I/O and decoding errors.
+#[derive(Debug)]
+enum Error {
+    Io(io::Error),
+    Json(serde_json::Error),
+    Invalid(String),
+    Blocked(String),
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(error) => write!(formatter, "{error}"),
+            Self::Json(error) => write!(formatter, "{error}"),
+            Self::Invalid(message) => write!(formatter, "{message}"),
+            Self::Blocked(message) => write!(formatter, "BLOCKED: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for Error {}
+
+impl From<io::Error> for Error {
+    fn from(error: io::Error) -> Self {
+        Self::Io(error)
+    }
+}
+
+impl From<serde_json::Error> for Error {
+    fn from(error: serde_json::Error) -> Self {
+        Self::Json(error)
+    }
+}
+
+type Result<T> = std::result::Result<T, Error>;
+
+/// Dispatch implemented development commands and explicitly block absent gates.
+///
+/// These commands operate on the workspace, independently of the caller's
+/// working directory. None provides a native analyzer or an implicit PHP fallback.
+fn run(arguments: &[String]) -> Result<()> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()?;
+    match arguments
+        .iter()
+        .map(String::as_str)
+        .collect::<Vec<_>>()
+        .as_slice()
+    {
+        ["upstream", "setup"] => oracle::setup(&root),
+        ["upstream", "verify"] => {
+            oracle::verify(&root).map(|_| println!("Pinned oracle verified."))
+        }
+        ["upstream", "test"] => oracle::test(&root),
+        ["upstream", "capture"] => oracle::capture_cli(&root),
+        ["inventory"] => oracle::inventory(&root, false),
+        ["inventory", "--check"] => oracle::inventory(&root, true),
+        ["coverage"] => oracle::coverage(&root, false),
+        ["coverage", "--check"] => oracle::coverage(&root, true),
+        [
+            "bench",
+            "--oracle",
+            "--corpus",
+            "phpcs-source",
+            "--workers",
+            workers,
+            "--runs",
+            runs,
+        ] => {
+            let workers = workers
+                .parse::<u32>()
+                .map_err(|_| Error::Invalid("workers must be an integer in 1..=64".into()))?;
+            let runs = runs
+                .parse::<u32>()
+                .map_err(|_| Error::Invalid("runs must be an integer in 15..=1000".into()))?;
+            if !(1..=64).contains(&workers) || !(15..=1000).contains(&runs) {
+                return Err(Error::Invalid(
+                    "workers must be in 1..=64 and runs in 15..=1000".into(),
+                ));
+            }
+            oracle::bench(&root, workers, runs)
+        }
+        ["parity", "--suite", suite] => Err(Error::Blocked(format!(
+            "parity suite '{suite}' is not implemented; the native engine and differential case runner do not exist. Harness regression tests are available via cargo test --workspace --locked."
+        ))),
+        ["bench", ..] | ["package-test", ..] => Err(Error::Blocked(
+            "this xtask command is not implemented; no benchmark or packaging gate has passed"
+                .into(),
+        )),
+        [] | ["--help"] | ["-h"] => {
+            println!(
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  inventory [--check]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nNative parity, comparative benchmarks, and packaging commands currently fail with explicit blockers."
+            );
+            Ok(())
+        }
+        _ => Err(Error::Invalid("unknown xtask command; use --help".into())),
+    }
+}
+
+/// Reject non-UTF-8 arguments without panicking and report failures on stderr.
+fn main() -> ExitCode {
+    let arguments = env::args_os()
+        .skip(1)
+        .map(|argument| {
+            argument
+                .into_string()
+                .map_err(|_| Error::Invalid("xtask arguments must be valid UTF-8".into()))
+        })
+        .collect::<Result<Vec<_>>>();
+    match arguments.and_then(|arguments| run(&arguments)) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("xtask: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
