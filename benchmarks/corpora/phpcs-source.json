@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "phpcs-source",
+  "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer",
+  "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "selection": "autoload.php and all src/**/*.php files outside src/**/Tests/",
+  "standard": "PSR12",
+  "report": "json",
+  "quiet": true,
+  "application_cache": "disabled",
+  "os_page_cache": "uncontrolled, warmed by three unmeasured runs",
+  "mode": "oracle-only",
+  "representativeness": "Initial self-source baseline. Framework corpora and paired native measurements are pending."
+}
