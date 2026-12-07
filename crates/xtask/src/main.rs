@@ -1,4 +1,5 @@
 mod oracle;
+mod parity;
 
 use std::env;
 use std::fmt;
@@ -45,7 +46,8 @@ type Result<T> = std::result::Result<T, Error>;
 /// Dispatch implemented development commands and explicitly block absent gates.
 ///
 /// These commands operate on the workspace, independently of the caller's
-/// working directory. None provides a native analyzer or an implicit PHP fallback.
+/// working directory. Oracle execution is explicit; no command supplies an
+/// implicit PHP fallback to the native entry points.
 fn run(arguments: &[String]) -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
@@ -62,6 +64,8 @@ fn run(arguments: &[String]) -> Result<()> {
         }
         ["upstream", "test"] => oracle::test(&root),
         ["upstream", "capture"] => oracle::capture_cli(&root),
+        ["upstream", "cli-data"] => oracle::cli_data(&root, false),
+        ["upstream", "cli-data", "--check"] => oracle::cli_data(&root, true),
         ["inventory"] => oracle::inventory(&root, false),
         ["inventory", "--check"] => oracle::inventory(&root, true),
         ["coverage"] => oracle::coverage(&root, false),
@@ -89,8 +93,13 @@ fn run(arguments: &[String]) -> Result<()> {
             }
             oracle::bench(&root, workers, runs)
         }
+        ["parity", "--suite", "cli-info"] => parity::cli_info(&root, false),
+        ["parity", "--suite", "cli-info", "--oracle-only"] => parity::cli_info(&root, true),
+        ["parity", "--suite", "all"] => Err(Error::Blocked(
+            "full parity is not implemented: only the focused cli-info suite is available; configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
+        )),
         ["parity", "--suite", suite] => Err(Error::Blocked(format!(
-            "parity suite '{suite}' is not implemented; the native engine and differential case runner do not exist. Harness regression tests are available via cargo test --workspace --locked."
+            "parity suite '{suite}' is not implemented; available focused suite: cli-info"
         ))),
         ["bench", ..] | ["package-test", ..] => Err(Error::Blocked(
             "this xtask command is not implemented; no benchmark or packaging gate has passed"
@@ -98,7 +107,7 @@ fn run(arguments: &[String]) -> Result<()> {
         )),
         [] | ["--help"] | ["-h"] => {
             println!(
-                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  inventory [--check]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nNative parity, comparative benchmarks, and packaging commands currently fail with explicit blockers."
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  inventory [--check]\n  coverage [--check]\n  parity --suite cli-info [--oracle-only]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
             );
             Ok(())
         }

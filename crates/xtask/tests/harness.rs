@@ -116,18 +116,16 @@ fn zero_timeout_kills_and_reaps_child() {
 }
 
 #[test]
-fn parity_is_blocked_until_a_native_case_runner_exists() {
+fn full_parity_cannot_pass_from_the_cli_subset() {
     let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
         .args(["parity", "--suite", "all"])
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(1));
     assert!(output.stdout.is_empty());
-    assert!(
-        String::from_utf8(output.stderr)
-            .unwrap()
-            .contains("BLOCKED:")
-    );
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(stderr.contains("BLOCKED:"));
+    assert!(stderr.contains("cli-info"));
 }
 
 #[test]

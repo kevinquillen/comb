@@ -1,0 +1,3 @@
+<ruleset name="Early informational exits must not resolve this ruleset">
+  <rule ref="IntentionallyUnavailable.Standard"/>
+</ruleset>

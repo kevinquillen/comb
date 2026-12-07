@@ -1,0 +1,581 @@
+{
+  "failures": 76,
+  "native_comparisons": 76,
+  "oracle_cases": 76,
+  "oracle_only": false,
+  "results": [
+    {
+      "id": "cli-info/phpcs/version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/version-before-help",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/version-before-unknown",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/help-before-version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/help-long",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/help-short",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/help-question",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/empty-and-separator",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/short-hyphens",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/colors",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/colors-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/no-colors-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-12",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-13",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-14",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-15",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-16",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-17",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-18",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-19",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-20",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-21",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-22",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-23",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-24",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-25",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/width-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/colored-narrow",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unknown-long",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unknown-before-version",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unknown-short",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unknown-bundle",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unknown-after-hyphen",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/version-value",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/help-value",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unicode-long-option",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/unicode-short-option",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcs/empty-only-before-version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/version-before-help",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/version-before-unknown",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/help-before-version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/help-long",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/help-short",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/help-question",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/empty-and-separator",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/short-hyphens",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/colors",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/colors-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/no-colors-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-12",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-13",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-14",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-15",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-16",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-17",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-18",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-19",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-20",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-21",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-22",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-23",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-24",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-25",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/width-first-wins",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/colored-narrow",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unknown-long",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unknown-before-version",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unknown-short",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unknown-bundle",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unknown-after-hyphen",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/version-value",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/help-value",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unicode-long-option",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/unicode-short-option",
+      "mismatches": [
+        "Stderr"
+      ]
+    },
+    {
+      "id": "cli-info/phpcbf/empty-only-before-version",
+      "mismatches": [
+        "ExitCode",
+        "Stdout",
+        "Stderr"
+      ]
+    }
+  ],
+  "suite": "cli-info"
+}

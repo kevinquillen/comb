@@ -2,8 +2,34 @@
 
 All results use PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96` with PHP 8.5.12.
-The upstream checkout and fixtures remain unchanged. These are upstream results,
-not evidence of native parity.
+The upstream checkout and fixtures remain unchanged. Phase Zero results below
+are upstream-only; the separately scoped M1 comparisons are described first.
+
+## First M1 CLI slice
+
+The following captures are separate from the Phase Zero baselines below and
+compare only early informational CLI requests. Other features remain pending.
+
+- `parity-cli-info-1796655833437963202-2713595/`: initial oracle-only validation,
+  76 cases verified before native implementation; no native comparison.
+- `parity-cli-info-1796655831184544861-2713212/`: fail-closed native stubs differed
+  from the oracle in all 76 comparisons. This is the recorded failing baseline.
+- `parity-cli-info-1796656164303889132-2730363/`: implementation matched all
+  original 76 comparisons with no output, exit-status, or file differences.
+- `parity-cli-info-1796656549247277443-2741528/`: expanded suite matched all 86
+  comparisons, adding final LF/CRLF, repeated LF, zero, and overflow width cases.
+- `parity-cli-info-1796656837356664879-2752667/`: final verification against the
+  current native binaries, all 86 comparisons passed with no mismatches.
+
+Each live comparison keeps raw stdout/stderr, process metadata, the isolated XML
+fixture, binary hashes, and per-case results. No paths, output bytes, diagnostics,
+or timing fields are normalized by this suite. It uses closed stdin and Linux
+Docker with fixed locale/terminal settings. Selected portable snapshots are copied
+from the oracle-only run; only those screen-output tests adapt PHP_EOL for the
+target operating system. No full CLI, analysis, fixer, or speedup claim follows.
+
+`cli-data-*` captures retain help metadata exports from the same oracle. The
+embedded asset is checked with `cargo xtask upstream cli-data --check`.
 
 ## Recorded results
 

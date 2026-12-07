@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--name",
+    "comb-oracle-2730363-1796656184015724959",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--security-opt",
+    "label=disable",
+    "--volume",
+    "/home/kevinquillen/Projects/comb:/work:ro",
+    "--workdir",
+    "/work/compatibility/baselines/parity-cli-info-1796656164303889132-2730363/phpcbf/help-question/workspace",
+    "--env",
+    "LC_ALL=C",
+    "--env",
+    "LANG=C",
+    "--env",
+    "TERM=dumb",
+    "--entrypoint",
+    "php",
+    "comb-oracle:php8.5.12",
+    "/work/.upstream/PHP_CodeSniffer/bin/phpcbf",
+    "-?"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ns": 427576338
+}

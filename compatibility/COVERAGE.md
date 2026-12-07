@@ -7,12 +7,12 @@ Counts include abstract declarations and interfaces where present.
 
 | Kind | Unstarted | Partial | Passing | Blocked |
 | --- | ---: | ---: | ---: | ---: |
-| cli-option | 49 | 0 | 0 | 0 |
+| cli-option | 44 | 5 | 0 | 0 |
 | filter | 4 | 0 | 0 | 0 |
 | generator | 4 | 0 | 0 | 0 |
 | report | 20 | 0 | 0 | 0 |
 | sniff | 204 | 0 | 0 | 0 |
-| source | 30 | 0 | 0 | 0 |
+| source | 28 | 2 | 0 | 0 |
 | standard | 7 | 0 | 0 | 0 |
 | tokenizer | 3 | 0 | 0 | 0 |
 

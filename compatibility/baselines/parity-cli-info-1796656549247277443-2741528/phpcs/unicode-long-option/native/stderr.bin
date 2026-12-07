@@ -1,0 +1,4 @@
+ERROR: option "--unknown-é" not known
+
+Run "phpcs --help" for usage information
+
