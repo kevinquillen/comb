@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+  "cases": [
+    {
+      "id": "empty",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"Empty\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "ordered-duplicates",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"Order\"><arg name=\"report-width\" value=\"060\"/><rule ref=\"PSR12\"/><arg name=\"report-width\" value=\"120\"/><rule ref=\"PSR12\"><properties><property name=\"indent\" value=\"2\"/><property name=\"indent\" value=\"4\"/></properties></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "array-elements",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule ref=\"./other/ruleset.xml\"><properties><property name=\"a\" type=\"array\" extend=\"true\"><element key=\"10\" value=\" true \"/><element value=\"10\"/><element key=\"\" value=\"\"/><element key=\"10\" value=\"false\"/></property><property name=\"a\" type=\"array\"/><property name=\"b\" type=\"Array\" value=\"a,b\"/></properties></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "missing-and-empty",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule/><rule ref=\"\"><exclude/><exclude name=\"\"/><properties><property/><property name=\"\" value=\"\"/><property name=\"array\" type=\"array\"><element/><element key=\"\" value=\"\"/></property></properties></rule><arg/><arg name=\"\" value=\"\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "attribute-normalization",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"a\tb\r\nc&#xA;&#xD;&#9;&amp;&quot;\"><rule ref=\"café\"><properties><property name=\" p \" value=\" \ttrue\rfalse&#10; \"/></properties></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "text-and-cdata",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><description>first\r\nline<!--ignored--> &amp; &#xE9; <![CDATA[<raw>&]]></description><rule ref=\"PSR12\"><message>a<![CDATA[b]]><!--ignored-->c &lt;&gt;&apos;</message></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "conditional-modes",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule ref=\"a\" phpcs-only=\"true\"><properties phpcbf-only=\"true\"><property name=\"a\" value=\"1\" phpcs-only=\"TRUE\"/><property type=\"array\" phpcs-only=\"true\" phpcbf-only=\"true\"><element value=\"x\" phpcbf-only=\"false\"/></property></properties><severity phpcs-only=\"1\">0</severity><message phpcbf-only=\"true\">fix</message></rule><rule ref=\"b\" phpcs-only=\"false\"/><arg name=\"colors\" phpcs-only=\" true \"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "relative-references",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"Includes\"><rule ref=\"./standards/café/ruleset.xml\"/><rule ref=\"../shared.xml\"/><rule ref=\"Generic.Files.LineLength\"/><rule ref=\"Generic.Files.LineLength.TooLong\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "patterns",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><exclude-pattern>*/vendor/*</exclude-pattern><exclude-pattern type=\"relative\">./x/</exclude-pattern><rule ref=\"PSR12\"><include-pattern type=\"absolute\">a\\b</include-pattern><include-pattern type=\"relative\">./src/</include-pattern><exclude-pattern type=\"other\"> ./tests/ </exclude-pattern><exclude name=\"Generic.Files.LineLength\"/><severity> 05 </severity><type>Warning</type><message>value %s</message></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "no-php-execution",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><autoload>must-not-execute.php</autoload><config name=\"installed_paths\" value=\"./standards\"/><ini name=\"user_agent\"/><file>./src/example.php</file><arg value=\"ps\"/><config name=\"bootstrap\" value=\"./must-not-execute.php\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "schema-metadata",
+      "path": "config/café/phpcs.xml",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ruleset xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" name=\"Schema\" namespace=\"Vendor\\Standard\" xsi:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\"><rule ref=\"PSR12\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "bom",
+      "path": "config/café/phpcs.xml",
+      "xml": "﻿<?xml version=\"1.0\"?><ruleset><description>Unicode café</description></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "legacy-array-retained",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule ref=\"x\"><properties><property type=\"array\" name=\"a\" value=\"a,b\" extend=\"TRUE\"><element value=\"extra\"/></property></properties></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "empty-input",
+      "path": "config/café/phpcs.xml",
+      "xml": "",
+      "expected_valid": false
+    },
+    {
+      "id": "unclosed",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule ref=\"x\">",
+      "expected_valid": false
+    },
+    {
+      "id": "duplicate-attribute",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"a\" name=\"b\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "undefined-entity",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset>&unknown;</ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "mismatched-close",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "multiple-roots",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset/><ruleset/>",
+      "expected_valid": false
+    },
+    {
+      "id": "illegal-character",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset>\u0000</ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "unquoted-attribute",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=a/>",
+      "expected_valid": false
+    },
+    {
+      "id": "invalid-comment",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><!--a--b--></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "upstream-propertytypehandling",
+      "path": "PropertyTypeHandlingTest.xml",
+      "upstream_fixture": "tests/Core/Ruleset/PropertyTypeHandlingTest.xml",
+      "expected_valid": true
+    },
+    {
+      "id": "upstream-processruleshouldprocesselement",
+      "path": "ProcessRuleShouldProcessElementTest.xml",
+      "upstream_fixture": "tests/Core/Ruleset/ProcessRuleShouldProcessElementTest.xml",
+      "expected_valid": true
+    },
+    {
+      "id": "upstream-processrulesetshouldprocesselement",
+      "path": "ProcessRulesetShouldProcessElementTest.xml",
+      "upstream_fixture": "tests/Core/Ruleset/ProcessRulesetShouldProcessElementTest.xml",
+      "expected_valid": true
+    },
+    {
+      "id": "upstream-ruleinclusion",
+      "path": "RuleInclusionTest.xml",
+      "upstream_fixture": "tests/Core/Ruleset/RuleInclusionTest.xml",
+      "expected_valid": true
+    },
+    {
+      "id": "declaration-standalone-valid",
+      "path": "phpcs.xml",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ruleset/>",
+      "expected_valid": true
+    },
+    {
+      "id": "declaration-standalone-invalid",
+      "path": "phpcs.xml",
+      "xml": "<?xml version=\"1.0\" standalone=\"maybe\"?><ruleset/>",
+      "expected_valid": false
+    },
+    {
+      "id": "declaration-extra-setting",
+      "path": "phpcs.xml",
+      "xml": "<?xml version=\"1.0\" extra=\"x\"?><ruleset/>",
+      "expected_valid": false
+    },
+    {
+      "id": "declaration-order-invalid",
+      "path": "phpcs.xml",
+      "xml": "<?xml version=\"1.0\" standalone=\"yes\" encoding=\"UTF-8\"?><ruleset/>",
+      "expected_valid": false
+    },
+    {
+      "id": "invalid-numeric-reference",
+      "path": "phpcs.xml",
+      "xml": "<ruleset><description>&#0;</description></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "invalid-attribute-numeric-reference",
+      "path": "phpcs.xml",
+      "xml": "<ruleset name=\"&#0;\"/>",
+      "expected_valid": false
+    }
+  ]
+}

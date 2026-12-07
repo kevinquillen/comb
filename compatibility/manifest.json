@@ -11431,7 +11431,7 @@
       "class": "PHP_CodeSniffer\\Ruleset",
       "declaration": "class",
       "id": "source:PHP_CodeSniffer\\Ruleset",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/mod.rs",
       "imports": [
         "InvalidArgumentException",
         "PHP_CodeSniffer\\Exceptions\\RuntimeException",
@@ -11547,9 +11547,74 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Unresolved ordered XML input model, exact mode predicate, and declared array/scalar classification only. Includes, precedence, property coercion/merge, diagnostics, sniff registration, and execution remain unimplemented.",
+      "status": "partial",
+      "test_ids": [
+        "xml-model/phpcs/empty",
+        "xml-model/phpcs/ordered-duplicates",
+        "xml-model/phpcs/array-elements",
+        "xml-model/phpcs/missing-and-empty",
+        "xml-model/phpcs/attribute-normalization",
+        "xml-model/phpcs/text-and-cdata",
+        "xml-model/phpcs/conditional-modes",
+        "xml-model/phpcs/relative-references",
+        "xml-model/phpcs/patterns",
+        "xml-model/phpcs/no-php-execution",
+        "xml-model/phpcs/schema-metadata",
+        "xml-model/phpcs/bom",
+        "xml-model/phpcs/legacy-array-retained",
+        "xml-model/phpcs/empty-input",
+        "xml-model/phpcs/unclosed",
+        "xml-model/phpcs/duplicate-attribute",
+        "xml-model/phpcs/undefined-entity",
+        "xml-model/phpcs/mismatched-close",
+        "xml-model/phpcs/multiple-roots",
+        "xml-model/phpcs/illegal-character",
+        "xml-model/phpcs/unquoted-attribute",
+        "xml-model/phpcs/invalid-comment",
+        "xml-model/phpcs/upstream-propertytypehandling",
+        "xml-model/phpcs/upstream-processruleshouldprocesselement",
+        "xml-model/phpcs/upstream-processrulesetshouldprocesselement",
+        "xml-model/phpcs/upstream-ruleinclusion",
+        "xml-model/phpcs/declaration-standalone-valid",
+        "xml-model/phpcs/declaration-standalone-invalid",
+        "xml-model/phpcs/declaration-extra-setting",
+        "xml-model/phpcs/declaration-order-invalid",
+        "xml-model/phpcs/invalid-numeric-reference",
+        "xml-model/phpcs/invalid-attribute-numeric-reference",
+        "xml-model/phpcbf/empty",
+        "xml-model/phpcbf/ordered-duplicates",
+        "xml-model/phpcbf/array-elements",
+        "xml-model/phpcbf/missing-and-empty",
+        "xml-model/phpcbf/attribute-normalization",
+        "xml-model/phpcbf/text-and-cdata",
+        "xml-model/phpcbf/conditional-modes",
+        "xml-model/phpcbf/relative-references",
+        "xml-model/phpcbf/patterns",
+        "xml-model/phpcbf/no-php-execution",
+        "xml-model/phpcbf/schema-metadata",
+        "xml-model/phpcbf/bom",
+        "xml-model/phpcbf/legacy-array-retained",
+        "xml-model/phpcbf/empty-input",
+        "xml-model/phpcbf/unclosed",
+        "xml-model/phpcbf/duplicate-attribute",
+        "xml-model/phpcbf/undefined-entity",
+        "xml-model/phpcbf/mismatched-close",
+        "xml-model/phpcbf/multiple-roots",
+        "xml-model/phpcbf/illegal-character",
+        "xml-model/phpcbf/unquoted-attribute",
+        "xml-model/phpcbf/invalid-comment",
+        "xml-model/phpcbf/upstream-propertytypehandling",
+        "xml-model/phpcbf/upstream-processruleshouldprocesselement",
+        "xml-model/phpcbf/upstream-processrulesetshouldprocesselement",
+        "xml-model/phpcbf/upstream-ruleinclusion",
+        "xml-model/phpcbf/declaration-standalone-valid",
+        "xml-model/phpcbf/declaration-standalone-invalid",
+        "xml-model/phpcbf/declaration-extra-setting",
+        "xml-model/phpcbf/declaration-order-invalid",
+        "xml-model/phpcbf/invalid-numeric-reference",
+        "xml-model/phpcbf/invalid-attribute-numeric-reference"
+      ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
     },
@@ -24658,12 +24723,32 @@
     "remaining_gaps": [
       "Individual diagnostic suffixes and dynamic message codes are not inventoried.",
       "The resolved sniff dependency graph and per-API core fixture mapping are pending.",
-      "Native informational CLI and structural ruleset discovery have focused suites. Complete CLI/configuration, engine, sniffs, and full differential suites are pending.",
+      "Native informational CLI, structural discovery, and unresolved XML inputs have focused suites. Complete CLI/configuration, engine, sniffs, and full differential suites are pending.",
       "Framework corpus definitions, paired release benchmarks, PHPCBF, and latency workloads are pending.",
       "Windows/macOS runtime execution and the wider PHP matrix have not been validated locally."
     ]
   },
-  "compatibility_deviations": [],
+  "compatibility_deviations": [
+    {
+      "id": "xml-input-subset",
+      "status": "partial",
+      "scope": "Unresolved library XML input adapter; not exposed as native analysis.",
+      "unsupported": [
+        "DTD declarations (including internal entities)",
+        "Non-UTF-8 encodings and XML 1.1",
+        "Custom namespaces, unknown settings/directives, and unmodeled nesting",
+        "Non-declaration processing instructions (no handler is modeled or executed)"
+      ],
+      "behavior": "Typed Unsupported errors; no implicit PHP fallback, external entity loading, or configuration execution.",
+      "limits": {
+        "source_bytes": 8388608,
+        "element_depth": 128,
+        "directive_nodes": 100000,
+        "behavior": "Explicit ResourceLimit error rather than skipped work."
+      },
+      "diagnostics": "Library parser errors expose categories and byte offsets; PHPCS CLI XML messages/line-column/exit status are not implemented or claimed."
+    }
+  ],
   "m1_cli": {
     "status": "partial",
     "branch": "feat/cli-config-parity",
@@ -24690,12 +24775,12 @@
     "unimplemented": [
       "native analysis and fixing",
       "remaining option semantics and file/stdin handling",
-      "XML/rule/include/property model and resolver",
+      "complete XML/rule/include/property resolution and execution",
       "persistent and runtime configuration",
       "arbitrary PHP extension/bootstrap execution",
       "interactive terminal and native Windows/macOS PHP differential validation"
     ],
-    "full_parity_gate": "blocked; focused cli-info and config-discovery exist, complete configuration and engine suites remain pending",
+    "full_parity_gate": "blocked; focused cli-info, config-discovery, and xml-model exist; complete configuration and engine suites remain pending",
     "native_benchmark": null,
     "regression_result": {
       "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796658747246438090-2780710",
@@ -24733,7 +24818,7 @@
     ],
     "unimplemented": [
       "CLI standard-option preprocessing and integration",
-      "ordered XML/rule/include/property model",
+      "XML configuration resolution and semantic integration",
       "XML interpretation and ruleset resolution",
       "persistent PHP configuration",
       "native sniff/extension execution"
@@ -24744,5 +24829,48 @@
     "tracked": "compact fixtures under fixtures/ and reviewed summaries under compatibility/baselines/",
     "raw": ".artifacts/ (ignored local runs and CI artifact archives; unavailable in a fresh checkout)",
     "historical_raw_capture_paths": "Original paths in captured commands are historical provenance, not current checkout paths."
+  },
+  "m1_xml_model": {
+    "status": "partial",
+    "branch": "feat/xml-ruleset-model",
+    "suite": "fixtures/xml-model/cases.json",
+    "implementation_path": "crates/config/src/ruleset/mod.rs",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+    "oracle_only_baseline": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1796661422056358175-2822171",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1796661471835920240-2822817",
+      "comparisons": 52,
+      "mismatches": 52
+    },
+    "initial_native_result": {
+      "summary": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1796661659300516479-2826385",
+      "comparisons": 52,
+      "mismatches": 0
+    },
+    "expanded_boundary_baseline": {
+      "summary": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1796661756902872265-2827339",
+      "comparisons": 64,
+      "mismatches": 6
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1796662331877946350-2845684",
+      "comparisons": 64,
+      "mismatches": 0
+    },
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/PropertyTypeHandlingTest.xml",
+      "tests/Core/Ruleset/ProcessRuleShouldProcessElementTest.xml",
+      "tests/Core/Ruleset/ProcessRulesetShouldProcessElementTest.xml",
+      "tests/Core/Ruleset/RuleInclusionTest.xml"
+    ],
+    "unimplemented": [
+      "Include/reference resolution and cycle/missing-rule detection",
+      "Configuration precedence and CLI integration",
+      "Property coercion, PHP array-key behavior, extension and merging",
+      "Exact XML CLI diagnostics and full platform/PHP matrix",
+      "Execution of native sniffs and explicit compatibility mode"
+    ],
+    "native_benchmark": null
   }
 }

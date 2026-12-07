@@ -645,6 +645,30 @@ pub(crate) fn config_discovery(
     )
 }
 
+/// Observe XML input structure and mode gating without constructing a Ruleset.
+pub(crate) fn xml_model(
+    root: &Path,
+    input: &Path,
+    mode: &str,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    if !matches!(mode, "phpcs" | "phpcbf") {
+        return Err(Error::Invalid("invalid XML oracle mode".into()));
+    }
+    let lock = load(root)?;
+    let relative = input
+        .strip_prefix(root)
+        .map_err(|error| Error::Invalid(error.to_string()))?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/xml-model.php")
+            .arg(format!("/work/{}", relative.display()))
+            .arg(mode),
+        artifacts,
+        Duration::from_secs(15),
+    )
+}
+
 /// Export the pinned inventory and create or validate its manifest and coverage.
 ///
 /// Creation refuses to overwrite an existing manifest, preserving native feature

@@ -127,6 +127,7 @@ fn full_parity_cannot_pass_from_focused_suites() {
     assert!(stderr.contains("BLOCKED:"));
     assert!(stderr.contains("cli-info"));
     assert!(stderr.contains("config-discovery"));
+    assert!(stderr.contains("xml-model"));
 }
 
 #[test]
