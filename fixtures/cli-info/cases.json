@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+  "cases": [
+    {
+      "id": "version",
+      "arguments": [
+        "--version"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "version-before-help",
+      "arguments": [
+        "--version",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "version-before-unknown",
+      "arguments": [
+        "--version",
+        "--comb-unknown"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "help-before-version",
+      "arguments": [
+        "--help",
+        "--version"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "help-long",
+      "arguments": [
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "help-short",
+      "arguments": [
+        "-h"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "help-question",
+      "arguments": [
+        "-?"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "empty-and-separator",
+      "arguments": [
+        "",
+        "--",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "short-hyphens",
+      "arguments": [
+        "-h-x"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "colors",
+      "arguments": [
+        "--colors",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "colors-first-wins",
+      "arguments": [
+        "--colors",
+        "--no-colors",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "no-colors-first-wins",
+      "arguments": [
+        "--no-colors",
+        "--colors",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-12",
+      "arguments": [
+        "--report-width=0",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-13",
+      "arguments": [
+        "--report-width=1",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-14",
+      "arguments": [
+        "--report-width=59",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-15",
+      "arguments": [
+        "--report-width=60",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-16",
+      "arguments": [
+        "--report-width=80",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-17",
+      "arguments": [
+        "--report-width=100",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-18",
+      "arguments": [
+        "--report-width=120",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-19",
+      "arguments": [
+        "--report-width=auto",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-20",
+      "arguments": [
+        "--report-width=-80",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-21",
+      "arguments": [
+        "--report-width=junk",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-22",
+      "arguments": [
+        "--report-width=",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-23",
+      "arguments": [
+        "--report-width=08",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-24",
+      "arguments": [
+        "--report-width=1.5",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-25",
+      "arguments": [
+        "--report-width= 80",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-first-wins",
+      "arguments": [
+        "--report-width=60",
+        "--report-width=120",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "colored-narrow",
+      "arguments": [
+        "--colors",
+        "--report-width=60",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "unknown-long",
+      "arguments": [
+        "--comb-unknown"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unknown-before-version",
+      "arguments": [
+        "--comb-unknown",
+        "--version"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unknown-short",
+      "arguments": [
+        "-x"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unknown-bundle",
+      "arguments": [
+        "-xh"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unknown-after-hyphen",
+      "arguments": [
+        "-x-h"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "version-value",
+      "arguments": [
+        "--version=anything"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "help-value",
+      "arguments": [
+        "--help=anything"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unicode-long-option",
+      "arguments": [
+        "--unknown-é"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "unicode-short-option",
+      "arguments": [
+        "-é"
+      ],
+      "expected_exit": 16
+    },
+    {
+      "id": "empty-only-before-version",
+      "arguments": [
+        "",
+        "--version"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-final-lf",
+      "arguments": [
+        "--report-width=60\n",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-final-crlf",
+      "arguments": [
+        "--report-width=60\r\n",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-multiple-lf",
+      "arguments": [
+        "--report-width=60\n\n",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-huge",
+      "arguments": [
+        "--report-width=999999999999999999999999999999",
+        "--help"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "width-zero-final-lf",
+      "arguments": [
+        "--report-width=0\n",
+        "--help"
+      ],
+      "expected_exit": 0
+    }
+  ]
+}
