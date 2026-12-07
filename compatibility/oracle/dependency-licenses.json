@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Locked third-party Rust workspace dependencies for native CLI metadata and development tooling; Composer packages are oracle-only. No native analysis is implemented.",
+  "scope": "Locked third-party Rust workspace dependencies for native CLI metadata, XML input parsing, and development tooling; Composer packages are oracle-only. No native analysis is implemented.",
   "rust": [
     {
       "name": "anyhow",
@@ -324,6 +324,17 @@
         "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       },
       "review_source": "checksum-verified cached crate archive"
+    },
+    {
+      "name": "quick-xml",
+      "version": "0.41.0",
+      "license": "MIT",
+      "license_file": null,
+      "crate_sha256": "e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f3473ec1",
+      "license_file_sha256": {
+        "LICENSE-MIT.md": "5b2c207dcf571267ebe0bbdd5bf321f561ddc22ff597e7b363e96f4539507a29"
+      },
+      "review_source": "checksum-verified cached crate archive; default features disabled; only memchr dependency (already locked)"
     },
     {
       "name": "quote",

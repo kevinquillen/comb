@@ -1,0 +1,199 @@
+use std::path::Path;
+
+use comb_config::{
+    Origin,
+    ruleset::{self, ErrorKind, Kind, Mode, PropertyForm, SettingName},
+};
+
+#[test]
+fn ordered_directives_preserve_duplicates_source_and_relative_base() {
+    let source = br#"<ruleset name='A &amp; B'><rule ref='./one.xml'/><arg name='colors'/><rule ref='./one.xml'/></ruleset>"#;
+    let document = ruleset::parse(Path::new("config/phpcs.xml"), source).unwrap();
+    assert_eq!(document.source, source);
+    assert_eq!(
+        document
+            .root
+            .children
+            .iter()
+            .map(|node| node.kind)
+            .collect::<Vec<_>>(),
+        [Kind::Rule, Kind::Argument, Kind::Rule]
+    );
+    let name = document.root.setting(SettingName::Name).unwrap();
+    assert_eq!(name.decoded, b"A & B");
+    assert_eq!(document.lexical(name), Some(b"A &amp; B".as_slice()));
+    let reference = document.root.children[0]
+        .setting(SettingName::Reference)
+        .unwrap();
+    assert_eq!(reference.decoded, b"./one.xml");
+    let Origin::Ruleset {
+        path,
+        relative_base,
+        bytes,
+    } = &reference.origin
+    else {
+        panic!("missing ruleset origin")
+    };
+    assert_eq!(path, Path::new("config/phpcs.xml"));
+    assert_eq!(relative_base, Path::new("config"));
+    assert_eq!(&source[bytes.clone()], b"./one.xml");
+}
+
+#[test]
+fn property_shapes_retain_missing_empty_legacy_and_duplicate_array_keys() {
+    let document=ruleset::parse(Path::new("rules.xml"),br#"<ruleset><rule><properties><property/><property value=''/><property type='array' value='a,b' extend='true'><element key='10' value='x'/><element value='y'/><element key='10' value='z'/></property><property type='Array'/></properties></rule></ruleset>"#).unwrap();
+    let properties = &document.root.children[0].children[0].children;
+    assert!(properties[0].setting(SettingName::Value).is_none());
+    assert_eq!(
+        properties[1].setting(SettingName::Value).unwrap().decoded,
+        b""
+    );
+    assert_eq!(properties[2].property_form(), Some(PropertyForm::Array));
+    assert_eq!(
+        properties[2].setting(SettingName::Value).unwrap().decoded,
+        b"a,b"
+    );
+    assert_eq!(properties[2].children.len(), 3);
+    assert!(
+        properties[2].children[1]
+            .setting(SettingName::Key)
+            .is_none()
+    );
+    assert_eq!(
+        properties[2].children[2]
+            .setting(SettingName::Key)
+            .unwrap()
+            .decoded,
+        b"10"
+    );
+    assert_eq!(properties[3].property_form(), Some(PropertyForm::Scalar));
+}
+
+#[test]
+fn mode_flags_are_exact_and_do_not_inherit_from_parents() {
+    for (flags, check, fix) in [
+        ("", true, true),
+        ("phpcs-only='true'", true, false),
+        ("phpcbf-only='true'", false, true),
+        ("phpcs-only='TRUE'", false, false),
+        ("phpcs-only='1'", false, false),
+        ("phpcs-only='true' phpcbf-only='true'", true, true),
+    ] {
+        let source = format!("<ruleset><rule {flags}><severity>0</severity></rule></ruleset>");
+        let document = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap();
+        let rule = &document.root.children[0];
+        assert_eq!(rule.applies_to(Mode::Check), check);
+        assert_eq!(rule.applies_to(Mode::Fix), fix);
+        assert!(rule.children[0].applies_to(Mode::Check));
+        assert!(rule.children[0].applies_to(Mode::Fix));
+    }
+}
+
+#[test]
+fn decoded_values_follow_xml_rules_without_losing_original_bytes() {
+    let source=b"<ruleset name='a\r\nb\tc&#10;d'><description>a\r\nb<!--x--><![CDATA[<&>]]>&amp;&#xE9;</description></ruleset>";
+    let document = ruleset::parse(Path::new("rules.xml"), source).unwrap();
+    assert_eq!(
+        document.root.setting(SettingName::Name).unwrap().decoded,
+        b"a b c\nd"
+    );
+    let text = &document.root.children[0].text;
+    assert_eq!(text.decoded, "a\nb<&>&é".as_bytes());
+    assert_eq!(
+        document.lexical(text),
+        Some(b"a\r\nb<!--x--><![CDATA[<&>]]>&amp;&#xE9;".as_slice())
+    );
+    assert_eq!(document.source, source);
+}
+
+#[test]
+fn malformed_and_unsupported_features_fail_explicitly() {
+    for source in [
+        b"".as_slice(),
+        b"<ruleset>",
+        b"<ruleset/><ruleset/>",
+        b"<ruleset a=bad/>",
+        b"<ruleset>&undefined;</ruleset>",
+        b"<ruleset>\0</ruleset>",
+        b"<ruleset>\xff</ruleset>",
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Malformed
+        );
+    }
+    for source in [
+        b"<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>".as_slice(),
+        b"<!DOCTYPE ruleset [<!ENTITY x 'internal'>]><ruleset>&x;</ruleset>",
+        b"<ruleset><unknown/></ruleset>",
+        b"<ruleset unexpected='x'/>",
+        b"<?xml version='1.0' encoding='ISO-8859-1'?><ruleset/>",
+        b"<ruleset xmlns='https://example.invalid/custom'/>",
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Unsupported
+        );
+    }
+}
+
+#[test]
+fn declarations_reject_unknown_settings_invalid_order_and_standalone_values() {
+    for source in [
+        "<?xml version='1.0' standalone='maybe'?><ruleset/>",
+        "<?xml version='1.0' extra='x'?><ruleset/>",
+        "<?xml version='1.0' standalone='yes' encoding='UTF-8'?><ruleset/>",
+        "<?xml version='1.0' version='1.0'?><ruleset/>",
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source.as_bytes())
+                .unwrap_err()
+                .kind,
+            ErrorKind::Malformed
+        );
+    }
+}
+
+#[test]
+fn unmodeled_processing_instructions_fail_closed() {
+    for source in [
+        "<?xml-stylesheet href='must-not-load.xsl'?><ruleset/>",
+        "<ruleset><?php must_not_execute(); ?></ruleset>",
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source.as_bytes())
+                .unwrap_err()
+                .kind,
+            ErrorKind::Unsupported
+        );
+    }
+}
+
+#[test]
+fn truncated_utf8_and_markup_return_errors_with_bounded_offsets() {
+    let source="<?xml version='1.0'?><ruleset name='café'><description><![CDATA[<&>]]>&amp;</description></ruleset>".as_bytes();
+    for end in 0..source.len() {
+        let error = ruleset::parse(Path::new("rules.xml"), &source[..end]).unwrap_err();
+        assert!(error.offset <= end, "prefix {end}: {error}");
+    }
+}
+
+#[test]
+fn oversized_deep_and_many_node_inputs_fail_with_explicit_resource_limits() {
+    for source in [
+        vec![b' '; 8 * 1024 * 1024 + 1],
+        format!("{}{}", "<ruleset>".repeat(129), "</ruleset>".repeat(129)).into_bytes(),
+        format!("<ruleset>{}</ruleset>", "<arg/>".repeat(100_000)).into_bytes(),
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), &source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::ResourceLimit
+        );
+    }
+}

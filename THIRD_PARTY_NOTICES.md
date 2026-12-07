@@ -6,7 +6,9 @@ copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 is preserved in [PHPCS-LICENSE.txt](compatibility/oracle/PHPCS-LICENSE.txt).
 Generated inventory metadata and captured oracle output derive from this source.
 The initial native argument handling and help renderer port portions of
-`src/Config.php` and `src/Util/Help.php`. Embedded help definitions and CLI output
+`src/Config.php` and `src/Util/Help.php`. The XML directive/mode model follows
+`src/Ruleset.php`, including its mode predicate and array declaration test.
+Embedded help definitions and CLI output
 snapshots are exported from that same pinned release. The source copyright
 notices for these portions are retained here:
 
@@ -20,5 +22,6 @@ The pinned Composer container includes its own PHP and operating system packages
 
 Rust tooling dependencies and their license expressions are recorded in
 [dependency-licenses.json](compatibility/oracle/dependency-licenses.json).
-These cover native CLI metadata handling and development tooling. Packaging,
+These cover native CLI metadata, XML input parsing (quick-xml under MIT), and
+development tooling. Packaging,
 complete distribution notices, and an SBOM remain future release work.
