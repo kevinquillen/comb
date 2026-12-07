@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+  "cases": [
+    {
+      "id": "default-psr12",
+      "files": {},
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ]
+    },
+    {
+      "id": "configured-default",
+      "files": {},
+      "cwd": ".",
+      "defaults": [
+        "PSR2",
+        "Custom.Default",
+        "PSR2"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": "Custom.Default"
+        },
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "filename-priority-0",
+      "files": {
+        ".phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        ".phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": ".phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "filename-priority-1",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        ".phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "filename-priority-2",
+      "files": {
+        ".phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": ".phpcs.xml.dist"
+        }
+      ]
+    },
+    {
+      "id": "filename-priority-3",
+      "files": {
+        "phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml.dist"
+        }
+      ]
+    },
+    {
+      "id": "nearest-before-filename",
+      "files": {
+        ".phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "child/phpcs.xml.dist": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": "child/deeper",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "child/phpcs.xml.dist"
+        }
+      ]
+    },
+    {
+      "id": "ancestor-through-empty-directories",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": "one/two/three",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "project-over-configured-default",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR2"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "explicit-name-over-project",
+      "files": {
+        ".phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": [
+        "PSR2"
+      ],
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "explicit-missing-path-is-not-resolved",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": [
+        "./missing.xml"
+      ],
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "./missing.xml"
+        }
+      ]
+    },
+    {
+      "id": "explicit-order-and-duplicates",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": [
+        "PSR2",
+        "./one.xml",
+        "PSR2"
+      ],
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": "./one.xml"
+        },
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "explicit-equal-to-default-skips-discovery",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": [
+        "PSR12"
+      ],
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ]
+    },
+    {
+      "id": "directory-is-not-a-ruleset",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [
+        ".phpcs.xml"
+      ],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "empty-file-is-selected",
+      "files": {
+        ".phpcs.xml": ""
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": ".phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "malformed-xml-is-selected",
+      "files": {
+        "phpcs.xml": "<not XML\u0000"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-xml-is-ignored",
+      "files": {
+        "ruleset.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        "phpcs.toml": "[rules]"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ]
+    },
+    {
+      "id": "spaces-and-unicode",
+      "files": {
+        "project space/café/phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": "project space/café/src",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "project space/café/phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "file-symlink-retains-name",
+      "files": {
+        "actual.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {
+        ".phpcs.xml": "actual.xml"
+      },
+      "expected": [
+        {
+          "path": ".phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "broken-symlink-is-ignored",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [],
+      "symlinks": {
+        ".phpcs.xml": "missing.xml"
+      },
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "directory-symlink-is-not-a-ruleset",
+      "files": {
+        "phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [
+        "directory"
+      ],
+      "symlinks": {
+        ".phpcs.xml": "directory"
+      },
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "working-directory-symlink-is-physical",
+      "files": {
+        "physical/phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n",
+        ".phpcs.xml": "<ruleset name=\"Discovery only\"><rule ref=\"Unavailable.Standard\"/></ruleset>\n"
+      },
+      "cwd": "alias",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "directories": [
+        "physical/src"
+      ],
+      "symlinks": {
+        "alias": "physical/src"
+      },
+      "expected": [
+        {
+          "path": "physical/phpcs.xml"
+        }
+      ]
+    }
+  ]
+}

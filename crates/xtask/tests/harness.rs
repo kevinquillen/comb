@@ -116,7 +116,7 @@ fn zero_timeout_kills_and_reaps_child() {
 }
 
 #[test]
-fn full_parity_cannot_pass_from_the_cli_subset() {
+fn full_parity_cannot_pass_from_focused_suites() {
     let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
         .args(["parity", "--suite", "all"])
         .output()
@@ -126,6 +126,7 @@ fn full_parity_cannot_pass_from_the_cli_subset() {
     let stderr = String::from_utf8(output.stderr).unwrap();
     assert!(stderr.contains("BLOCKED:"));
     assert!(stderr.contains("cli-info"));
+    assert!(stderr.contains("config-discovery"));
 }
 
 #[test]
