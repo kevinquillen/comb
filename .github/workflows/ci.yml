@@ -61,3 +61,33 @@ jobs:
         run: cargo build --workspace --locked --verbose
       - name: Test
         run: cargo test --workspace --locked --verbose
+
+  cli-parity:
+    name: CLI informational parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - uses: Swatinem/rust-cache@v2
+      - name: Build native commands and tooling
+        run: cargo build --workspace --locked
+      - name: Set up pinned oracle
+        run: cargo xtask upstream setup
+      - name: Verify embedded help definitions
+        run: cargo xtask upstream cli-data --check
+      - name: Compare informational CLI behavior
+        run: cargo xtask parity --suite cli-info
+      - name: Retain CLI parity evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cli-info-parity
+          path: |
+            compatibility/baselines/parity-cli-info-*/
+            compatibility/baselines/cli-data-*/
+          retention-days: 14
