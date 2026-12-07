@@ -9,6 +9,7 @@ The initial native argument handling and help renderer port portions of
 `src/Config.php` and `src/Util/Help.php`. The XML directive/mode model follows
 `src/Ruleset.php`, including its mode predicate and array declaration test.
 Whole-standard filesystem lookup follows `src/Util/Standards.php`.
+Reference selection and sniff-directory enumeration port portions of `src/Ruleset.php`.
 Embedded help definitions and CLI output
 snapshots are exported from that same pinned release. The source copyright
 notices for these portions are retained here:
