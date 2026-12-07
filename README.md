@@ -27,6 +27,11 @@ features are still unimplemented and return explicit errors. Analysis, fixing,
 standard resolution, XML/persistent settings, and bootstrap scripts are pending.
 Package-level PHP configuration is rejected without execution.
 
+The configuration library also implements project XML selection from already
+processed standard options. It preserves upstream filename/ancestor precedence,
+explicit overrides, and symlink behavior in the tested Linux cases. Selection
+does not parse XML or enable analysis in the CLI.
+
 ## Development
 
 Rust 1.96.0 is pinned in `rust-toolchain.toml` and CI. Use rustup so the pinned
@@ -52,6 +57,7 @@ cargo xtask upstream cli-data --check
 cargo xtask inventory --check
 cargo xtask coverage --check
 cargo xtask parity --suite cli-info
+cargo xtask parity --suite config-discovery
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -68,6 +74,13 @@ snapshot tests are configured on Linux, macOS, and Windows; they adapt only
 PHP_EOL in the stored Linux screen output. Real Windows/macOS PHP differential
 runs and interactive terminal probes remain pending. CI retains parity evidence
 on success and failure. This initial suite is not the complete CLI/config suite.
+
+The separate `config-discovery` suite compares 22 structural library selections
+with upstream Config on disposable trees. It observes ordered standard names
+and fixture-relative project paths, retaining raw oracle captures. Resolved
+option inputs, file bytes, directories, and symlinks are specified in the
+[discovery fixtures](fixtures/config-discovery/README.md). XML interpretation,
+persistent config, unprivileged permissions, and platform parity remain pending.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
