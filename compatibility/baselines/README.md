@@ -9,6 +9,7 @@ with PHP 8.5.12. Fixtures and selected unmodified oracle snapshots live under
 | --- | --- |
 | [cli-info.json](cli-info.json) | Historical informational CLI counts, failures, suite and binary hashes |
 | [config-discovery.json](config-discovery.json) | Structural selection results, failing baseline, runner and adapter hashes |
+| [xml-model.json](xml-model.json) | Ordered unresolved XML input, mode predicates, malformed rejection, and failing baselines |
 | [phase-zero.json](phase-zero.json) | Upstream tests, exact recorded skip details, inventory/CLI captures, earlier failures |
 | [oracle-benchmark.json](oracle-benchmark.json) | Original timing samples, summaries, environment and controller provenance |
 | [oracle-benchmark-samples.csv](oracle-benchmark-samples.csv) | Unmodified final benchmark timing CSV, including warmups and output hashes |
