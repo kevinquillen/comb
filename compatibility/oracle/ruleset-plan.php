@@ -1,0 +1,138 @@
+<?php
+declare(strict_types=1);
+
+use PHP_CodeSniffer\Config;
+use PHP_CodeSniffer\Ruleset;
+use PHP_CodeSniffer\Util\MessageCollector;
+use PHP_CodeSniffer\Util\Standards;
+use PHP_CodeSniffer\Util\Writers\StatusWriter;
+
+/** Validate all XML before processing any document, including inactive branches. */
+function validatePlanFixture(string $base, array $files, Config $config, ?string $initial): void
+{
+    $settings = [$initial];
+    $standards = [];
+    foreach ($files as $name => $_source) {
+        $source = file_get_contents($base . '/' . $name);
+        if (stripos($source, '<!DOCTYPE') !== false) {
+            throw new RuntimeException('DTD is outside this plan probe');
+        }
+        $xml = simplexml_load_string($source, SimpleXMLElement::class, LIBXML_NONET);
+        if ($xml === false || $xml->getName() !== 'ruleset') {
+            throw new RuntimeException('Invalid plan fixture XML');
+        }
+        foreach ($xml->children() as $node) {
+            $kind = $node->getName();
+            if ($kind === 'description' && count($node->children()) === 0) {
+                continue;
+            }
+            if ($kind === 'config' && count($node->children()) === 0) {
+                if ((string) $node['name'] === 'fixture_value') {
+                    continue;
+                }
+                if ((string) $node['name'] === 'installed_paths') {
+                    $settings[] = (string) $node['value'];
+                    continue;
+                }
+            }
+            if ($kind !== 'rule') {
+                throw new RuntimeException('Unsupported or executable plan directive');
+            }
+            if (!isset($node['ref'])) {
+                continue;
+            }
+            $ref = (string) $node['ref'];
+            $parts = explode('.', $ref);
+            if (count($node->children()) !== 0 || str_starts_with($ref, 'Internal.') || (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[2] !== '')) {
+                throw new RuntimeException('Rule operations are outside this plan probe');
+            }
+            if (str_contains($ref, ':') || str_contains($ref, '\\') || str_contains($ref, "\0") || str_starts_with($ref, '~/')) {
+                throw new RuntimeException('Unsafe plan reference');
+            }
+            if (str_starts_with($ref, '.') || str_starts_with($ref, '/')) {
+                $target = realpath(str_starts_with($ref, '.') ? dirname($base . '/' . $name) . '/' . $ref : $ref);
+                if ($target === false || !str_starts_with($target, $base . '/')) {
+                    throw new RuntimeException('Reference leaves plan fixture');
+                }
+            } else {
+                if (in_array('..', explode('/', $ref), true)) {
+                    throw new RuntimeException('Named reference leaves plan fixture');
+                }
+                $standard = explode('.', explode('/', $ref)[0])[0];
+                $standards[$standard] = true;
+            }
+        }
+    }
+    foreach ($settings as $setting) {
+        foreach ($setting === null ? [] : explode(',', $setting) as $entry) {
+            if (str_contains($entry, ':') || str_contains($entry, '\\') || str_contains($entry, "\0")) {
+                throw new RuntimeException('Unsafe installed path');
+            }
+            if ($entry === '') {
+                continue;
+            }
+            $target = realpath(str_starts_with($entry, '.') ? '/work/.upstream/PHP_CodeSniffer/' . $entry : $entry);
+            if ($target !== false && $target !== $base && !str_starts_with($target, $base . '/')) {
+                throw new RuntimeException('Installed path leaves plan fixture');
+            }
+            if (str_starts_with($entry, '/') && !str_starts_with($entry, $base . '/')) {
+                throw new RuntimeException('Absolute installed path leaves plan fixture');
+            }
+        }
+        $config->setConfigData('installed_paths', $setting, true);
+        foreach ($standards as $standard => $_) {
+            $path = Standards::getInstalledStandardPath($standard);
+            if ($path !== null && !str_starts_with($path, $base . '/')) {
+                throw new RuntimeException('Named standard resolves outside plan fixture');
+            }
+        }
+    }
+    $config->setConfigData('installed_paths', $initial, true);
+}
+
+/** Observe actual processing and debug rule order without sniff registration. */
+function observePlan(string $workspace, string $mode): void
+{
+    define('PHP_CODESNIFFER_CBF', $mode === 'phpcbf');
+    define('PHP_CODESNIFFER_VERBOSITY', 2);
+    require '/work/.upstream/PHP_CodeSniffer/autoload.php';
+    $stream = fopen('php://memory', 'w+');
+    (new ReflectionProperty(StatusWriter::class, 'stream'))->setValue(null, $stream);
+    $suite = json_decode(file_get_contents('/work/fixtures/ruleset-plan/cases.json'), true, flags: JSON_THROW_ON_ERROR);
+    $results = [];
+    foreach ($suite['cases'] as $case) {
+        $base = $workspace . '/' . $case['id'];
+        chdir($base);
+        $config = new Config(['--standard=PSR12']);
+        $roots = array_map(static fn($p) => $base . '/' . $p, $case['installed_paths']);
+        $initial = $case['initial_paths'] ?? ($roots === [] ? null : implode(',', $roots));
+        validatePlanFixture($base, $case['files'], $config, $initial);
+        $config->setConfigData('fixture_value', null, true);
+        $class = new ReflectionClass(Ruleset::class);
+        $ruleset = $class->newInstanceWithoutConstructor();
+        $class->getProperty('config')->setValue($ruleset, $config);
+        $messages = new MessageCollector();
+        $class->getProperty('msgCache')->setValue($ruleset, $messages);
+        ftruncate($stream, 0);
+        rewind($stream);
+        $files = $ruleset->processRuleset($base . '/root.xml');
+        if ($messages->containsBlockingErrors()) {
+            $errors = (new ReflectionProperty(MessageCollector::class, 'cache'))->getValue($messages);
+            throw new RuntimeException('Unexpected plan oracle error: ' . json_encode($errors));
+        }
+        rewind($stream);
+        $trace = stream_get_contents($stream);
+        preg_match_all('/^(\t*)Processing rule "(.*)"\r?$/m', $trace, $matches, PREG_SET_ORDER);
+        $rules = array_map(static fn($match) => ['reference' => $match[2], 'depth' => strlen($match[1]) - 1], $matches);
+        if ($case['id'] === 'category-and-repeat' && count($rules) !== 2) {
+            throw new RuntimeException('Plan trace adapter did not observe both known rules');
+        }
+        $normalize = static fn($p) => str_replace([$base, $workspace], ['@CASE@', '@WORKSPACE@'], $p);
+        $paths = array_map(static fn($p) => substr($p, strlen($base) + 1), $ruleset->paths);
+        $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
+        $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
+        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules];
+    }
+    echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
+}
+observePlan($argv[1], $argv[2]);

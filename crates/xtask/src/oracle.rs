@@ -717,6 +717,30 @@ pub(crate) fn reference_lookup(
     )
 }
 
+/// Observe actual ruleset processing without constructor registration or PHP fixtures.
+pub(crate) fn ruleset_plan(
+    root: &Path,
+    workspace: &Path,
+    mode: &str,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    if !matches!(mode, "phpcs" | "phpcbf") {
+        return Err(Error::Invalid("invalid mode".into()));
+    }
+    let lock = load(root)?;
+    let path = workspace
+        .strip_prefix(root)
+        .map_err(|e| Error::Invalid(e.to_string()))?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/ruleset-plan.php")
+            .arg(format!("/work/{}", path.display()))
+            .arg(mode),
+        artifacts,
+        Duration::from_secs(30),
+    )
+}
+
 /// Export the pinned inventory and create or validate its manifest and coverage.
 ///
 /// Creation refuses to overwrite an existing manifest, preserving native feature
