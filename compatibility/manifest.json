@@ -11547,7 +11547,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML input, local/named whole-standard traversal, mode predicates, raw config precedence and isolated installed_paths updates. Sniff/category expansion, autoloaders, CLI runtime overrides, arguments, properties, diagnostics and execution remain pending.",
+      "reason": "Partial XML/include/config behavior plus a separate filesystem category/sniff selector with ordered history. Selection is not integrated into XML rule processing or native registration; autoloaders, arguments, properties, overrides, diagnostics and execution remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11687,7 +11687,103 @@
         "xml-includes/phpcbf/paths-dot-file-and-order",
         "xml-includes/phpcbf/paths-initial-empty",
         "xml-includes/phpcbf/paths-bare-cwd-root",
-        "xml-includes/phpcbf/paths-shallower-after-deeper"
+        "xml-includes/phpcbf/paths-shallower-after-deeper",
+        "reference-lookup/phpcs/sniff-id/0",
+        "reference-lookup/phpcs/message-id/0",
+        "reference-lookup/phpcs/long-message-id/0",
+        "reference-lookup/phpcs/category-id/0",
+        "reference-lookup/phpcs/whole-standard/0",
+        "reference-lookup/phpcs/slash-sniff/0",
+        "reference-lookup/phpcs/slash-category/0",
+        "reference-lookup/phpcs/direct-standard-root/0",
+        "reference-lookup/phpcs/absolute-sniff/0",
+        "reference-lookup/phpcs/dot-sniff/0",
+        "reference-lookup/phpcs/bare-sniff/0",
+        "reference-lookup/phpcs/bare-sniff-history/0",
+        "reference-lookup/phpcs/bare-sniff-history/1",
+        "reference-lookup/phpcs/cwd-file-before-installed/0",
+        "reference-lookup/phpcs/cwd-directory/0",
+        "reference-lookup/phpcs/cwd-directory-ruleset/0",
+        "reference-lookup/phpcs/dot-ruleset/0",
+        "reference-lookup/phpcs/dot-directory/0",
+        "reference-lookup/phpcs/history-last-existing/0",
+        "reference-lookup/phpcs/history-case-insensitive-standard/0",
+        "reference-lookup/phpcs/installed-before-history/0",
+        "reference-lookup/phpcs/missing-installed-tail-uses-history/0",
+        "reference-lookup/phpcs/history-whole-standard/0",
+        "reference-lookup/phpcs/category-filtering/0",
+        "reference-lookup/phpcs/hidden-ancestor/0",
+        "reference-lookup/phpcs/empty-category/0",
+        "reference-lookup/phpcs/directory-named-like-sniff/0",
+        "reference-lookup/phpcs/unknown-standard/0",
+        "reference-lookup/phpcs/unknown-category/0",
+        "reference-lookup/phpcs/unknown-sniff/0",
+        "reference-lookup/phpcs/missing-dot-ref/0",
+        "reference-lookup/phpcs/reserved-internal/0",
+        "reference-lookup/phpcs/reserved-internal/1",
+        "reference-lookup/phpcs/reserved-internal/2",
+        "reference-lookup/phpcs/internal-message-retained/0",
+        "reference-lookup/phpcs/internal-message-retained/1",
+        "reference-lookup/phpcs/repeated-direct-sniff/0",
+        "reference-lookup/phpcs/repeated-direct-sniff/1",
+        "reference-lookup/phpcs/unicode-and-spaces/0",
+        "reference-lookup/phpcs/cwd-and-rule-dir-differ/0",
+        "reference-lookup/phpcs/cwd-and-rule-dir-differ/1",
+        "reference-lookup/phpcs/hidden-selected-directory/0",
+        "reference-lookup/phpcs/first-standard-controls-tail/0",
+        "reference-lookup/phpcs/cwd-dotted-file-shadows-sniff/0",
+        "reference-lookup/phpcs/missing-category-component/0",
+        "reference-lookup/phpcs/case-sensitive-sniff-name/0",
+        "reference-lookup/phpcs/history-trailing-dot/0",
+        "reference-lookup/phpcs/direct-root-trailing-dot/0",
+        "reference-lookup/phpcbf/sniff-id/0",
+        "reference-lookup/phpcbf/message-id/0",
+        "reference-lookup/phpcbf/long-message-id/0",
+        "reference-lookup/phpcbf/category-id/0",
+        "reference-lookup/phpcbf/whole-standard/0",
+        "reference-lookup/phpcbf/slash-sniff/0",
+        "reference-lookup/phpcbf/slash-category/0",
+        "reference-lookup/phpcbf/direct-standard-root/0",
+        "reference-lookup/phpcbf/absolute-sniff/0",
+        "reference-lookup/phpcbf/dot-sniff/0",
+        "reference-lookup/phpcbf/bare-sniff/0",
+        "reference-lookup/phpcbf/bare-sniff-history/0",
+        "reference-lookup/phpcbf/bare-sniff-history/1",
+        "reference-lookup/phpcbf/cwd-file-before-installed/0",
+        "reference-lookup/phpcbf/cwd-directory/0",
+        "reference-lookup/phpcbf/cwd-directory-ruleset/0",
+        "reference-lookup/phpcbf/dot-ruleset/0",
+        "reference-lookup/phpcbf/dot-directory/0",
+        "reference-lookup/phpcbf/history-last-existing/0",
+        "reference-lookup/phpcbf/history-case-insensitive-standard/0",
+        "reference-lookup/phpcbf/installed-before-history/0",
+        "reference-lookup/phpcbf/missing-installed-tail-uses-history/0",
+        "reference-lookup/phpcbf/history-whole-standard/0",
+        "reference-lookup/phpcbf/category-filtering/0",
+        "reference-lookup/phpcbf/hidden-ancestor/0",
+        "reference-lookup/phpcbf/empty-category/0",
+        "reference-lookup/phpcbf/directory-named-like-sniff/0",
+        "reference-lookup/phpcbf/unknown-standard/0",
+        "reference-lookup/phpcbf/unknown-category/0",
+        "reference-lookup/phpcbf/unknown-sniff/0",
+        "reference-lookup/phpcbf/missing-dot-ref/0",
+        "reference-lookup/phpcbf/reserved-internal/0",
+        "reference-lookup/phpcbf/reserved-internal/1",
+        "reference-lookup/phpcbf/reserved-internal/2",
+        "reference-lookup/phpcbf/internal-message-retained/0",
+        "reference-lookup/phpcbf/internal-message-retained/1",
+        "reference-lookup/phpcbf/repeated-direct-sniff/0",
+        "reference-lookup/phpcbf/repeated-direct-sniff/1",
+        "reference-lookup/phpcbf/unicode-and-spaces/0",
+        "reference-lookup/phpcbf/cwd-and-rule-dir-differ/0",
+        "reference-lookup/phpcbf/cwd-and-rule-dir-differ/1",
+        "reference-lookup/phpcbf/hidden-selected-directory/0",
+        "reference-lookup/phpcbf/first-standard-controls-tail/0",
+        "reference-lookup/phpcbf/cwd-dotted-file-shadows-sniff/0",
+        "reference-lookup/phpcbf/missing-category-component/0",
+        "reference-lookup/phpcbf/case-sensitive-sniff-name/0",
+        "reference-lookup/phpcbf/history-trailing-dot/0",
+        "reference-lookup/phpcbf/direct-root-trailing-dot/0"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -12656,7 +12752,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial filesystem whole-standard lookup and installed_paths preprocessing with bundled-first ordering, raw comma entries and installation-relative dot paths. Standard listing/details, autoloaders, CLI normalization, sniff/category expansion and archives remain pending.",
+      "reason": "Partial whole-standard filesystem lookup and installed_paths preprocessing, including lexical basename fallback. Category/sniff selection is a separate Ruleset helper; standard listing/details, autoloaders, CLI normalization and archives remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-includes/phpcs/named-collection",
@@ -12716,7 +12812,9 @@
         "xml-includes/phpcbf/paths-dot-file-and-order",
         "xml-includes/phpcbf/paths-initial-empty",
         "xml-includes/phpcbf/paths-bare-cwd-root",
-        "xml-includes/phpcbf/paths-shallower-after-deeper"
+        "xml-includes/phpcbf/paths-shallower-after-deeper",
+        "reference-lookup/phpcs/direct-root-trailing-dot/0",
+        "reference-lookup/phpcbf/direct-root-trailing-dot/0"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/Standards.php"
@@ -24880,6 +24978,19 @@
         "behavior": "Explicit ResourceLimit error rather than skipped work."
       },
       "diagnostics": "Library parser errors expose categories and byte offsets; PHPCS CLI XML messages/line-column/exit status are not implemented or claimed."
+    },
+    {
+      "id": "bounded-sniff-directory-selection",
+      "status": "partial",
+      "scope": "Library filesystem reference selector; not exposed as executable analysis.",
+      "upstream_behavior": "RecursiveDirectoryIterator follows symlinks and RecursiveIteratorIterator uses CATCH_GET_CHILD, with no equivalent explicit cycle/depth/entry bounds.",
+      "behavior": "Native traversal returns Error::Io for directory read failures and Error::Limit for cycles or exhausted limits. No partial selection or silent omission of inaccessible work.",
+      "limits": {
+        "active_directories": 64,
+        "visited_entries": 10000
+      },
+      "coverage": "Native depth and Unix symlink/cycle tests; no differential permission-error, cycle or exhaustion claim.",
+      "diagnostics": "Raw missing/reserved-name collector text is compared in the focused suite. Full CLI error rendering, exit status and platform parity remain pending."
     }
   ],
   "m1_cli": {
@@ -25023,7 +25134,7 @@
       "mismatches": 0
     },
     "unsupported": [
-      "Sniff/category lookup; named lookup requires explicit roots or an installation context",
+      "Executable sniff/category processing and integration of the separate filesystem selector",
       "Home expansion and bare cwd-relative references",
       "Active arguments, runtime executable operations, rule overrides, patterns and file directives",
       "Property coercion and array merging",
@@ -25057,7 +25168,7 @@
     "unsupported": [
       "CLI config loading and protected runtime overrides",
       "Standard listing/details and PHP autoloader registration",
-      "Sniff/category expansion and archives",
+      "Integration of sniff/category selection and archive paths",
       "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
       "Reserved Internal references and executable/rule overrides"
     ],
@@ -25087,7 +25198,7 @@
     "unsupported": [
       "CLI config loading and protected runtime overrides",
       "Standard listing/details and PHP autoloader registration",
-      "Sniff/category expansion and archives",
+      "Integration of sniff/category selection and archive paths",
       "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
       "Reserved Internal references and executable/rule overrides"
     ],
@@ -25095,6 +25206,42 @@
       "xml-model": ".artifacts/parity-xml-model-1796678441043827262-2978452",
       "config-discovery": ".artifacts/parity-config-discovery-1796678440943439097-2978453",
       "cli-info": ".artifacts/parity-cli-info-1796678440856123998-2978451"
+    },
+    "native_benchmark": null
+  },
+  "m1_reference_lookup": {
+    "status": "partial",
+    "branch": "feat/sniff-reference-lookup",
+    "implementation_path": "crates/config/src/ruleset/references.rs",
+    "suite": "fixtures/reference-lookup/cases.json",
+    "scope": "Filesystem reference selection, directory expansion, raw lookup errors and history updates only; recursive XML processing intercepted, no PHP loaded",
+    "oracle_only_baseline": "compatibility/baselines/reference-lookup.json#/runs/parity-reference-lookup-1796679262761751294-2998746",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/reference-lookup.json#/runs/parity-reference-lookup-1796679268010892275-2999128",
+      "comparisons": 82,
+      "mismatches": 82
+    },
+    "lexical_boundary_baseline": {
+      "summary": "compatibility/baselines/reference-lookup.json#/runs/parity-reference-lookup-1796679850559621637-3005072",
+      "comparisons": 96,
+      "mismatches": 4
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/reference-lookup.json#/runs/parity-reference-lookup-1796679957344663852-3008149",
+      "comparisons": 96,
+      "mismatches": 0
+    },
+    "unsupported": [
+      "Home expansion and archive paths",
+      "Integration into XML ruleset processing, own-Sniffs expansion, overrides and exclusion semantics",
+      "Native rule registration, property validation, dispatch and sniff execution",
+      "Full CLI diagnostics and cross-platform filesystem parity"
+    ],
+    "regression_artifacts": {
+      "xml-includes": ".artifacts/parity-xml-includes-1796679957236259162-3008147",
+      "xml-model": ".artifacts/parity-xml-model-1796679957318060710-3008146",
+      "config-discovery": ".artifacts/parity-config-discovery-1796679957395896337-3008145",
+      "cli-info": ".artifacts/parity-cli-info-1796679957258419526-3008148"
     },
     "native_benchmark": null
   }

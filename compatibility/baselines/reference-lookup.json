@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Filesystem reference selection, directory expansion, raw lookup errors and history updates only; recursive XML processing intercepted, no PHP loaded",
+  "runs": {
+    "parity-reference-lookup-1796679262761751294-2998746": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679262761751294-2998746",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 82,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "8a72adc095bfc75e484e5188569bca99f72940fbf8c0ebb0853b7db116064fa9",
+      "adapter_sha256": "fcf3f60ee6504be0ff8a8653572525c9e23f3475b195122edc17c1fff0ccc42d",
+      "xtask_sha256": "50321ca652b1a51e76b8c2fb38bef9c7ca2d6bdb907d583023139e5c2f8d280a",
+      "original_summary_sha256": "bfb86adbcb9feebd0e1767bf059cb466c97b64601f54811b468ec5a0d0145b89",
+      "original_context_sha256": "386185b6be065803e3eeb799d0da95c80fb754738e9ab1c38bcefd3a6281a1ee",
+      "oracle_stdout_sha256": {
+        "phpcs": "5535513b7bd51548a2303a3d941be69639ddb41456e645dac757f37e7628da7f",
+        "phpcbf": "5535513b7bd51548a2303a3d941be69639ddb41456e645dac757f37e7628da7f"
+      }
+    },
+    "parity-reference-lookup-1796679268010892275-2999128": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679268010892275-2999128",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 82,
+        "native_comparisons": 82,
+        "oracle_cases": 82,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "reference-lookup/phpcs/sniff-id/0",
+        "reference-lookup/phpcs/message-id/0",
+        "reference-lookup/phpcs/long-message-id/0",
+        "reference-lookup/phpcs/category-id/0",
+        "reference-lookup/phpcs/whole-standard/0",
+        "reference-lookup/phpcs/slash-sniff/0",
+        "reference-lookup/phpcs/slash-category/0",
+        "reference-lookup/phpcs/direct-standard-root/0",
+        "reference-lookup/phpcs/absolute-sniff/0",
+        "reference-lookup/phpcs/dot-sniff/0",
+        "reference-lookup/phpcs/bare-sniff/0",
+        "reference-lookup/phpcs/bare-sniff-history/0",
+        "reference-lookup/phpcs/bare-sniff-history/1",
+        "reference-lookup/phpcs/cwd-file-before-installed/0",
+        "reference-lookup/phpcs/cwd-directory/0",
+        "reference-lookup/phpcs/cwd-directory-ruleset/0",
+        "reference-lookup/phpcs/dot-ruleset/0",
+        "reference-lookup/phpcs/dot-directory/0",
+        "reference-lookup/phpcs/history-last-existing/0",
+        "reference-lookup/phpcs/history-case-insensitive-standard/0",
+        "reference-lookup/phpcs/installed-before-history/0",
+        "reference-lookup/phpcs/missing-installed-tail-uses-history/0",
+        "reference-lookup/phpcs/history-whole-standard/0",
+        "reference-lookup/phpcs/category-filtering/0",
+        "reference-lookup/phpcs/hidden-ancestor/0",
+        "reference-lookup/phpcs/empty-category/0",
+        "reference-lookup/phpcs/directory-named-like-sniff/0",
+        "reference-lookup/phpcs/unknown-standard/0",
+        "reference-lookup/phpcs/unknown-category/0",
+        "reference-lookup/phpcs/unknown-sniff/0",
+        "reference-lookup/phpcs/missing-dot-ref/0",
+        "reference-lookup/phpcs/reserved-internal/0",
+        "reference-lookup/phpcs/reserved-internal/1",
+        "reference-lookup/phpcs/reserved-internal/2",
+        "reference-lookup/phpcs/internal-message-retained/0",
+        "reference-lookup/phpcs/internal-message-retained/1",
+        "reference-lookup/phpcs/repeated-direct-sniff/0",
+        "reference-lookup/phpcs/repeated-direct-sniff/1",
+        "reference-lookup/phpcs/unicode-and-spaces/0",
+        "reference-lookup/phpcs/cwd-and-rule-dir-differ/0",
+        "reference-lookup/phpcs/cwd-and-rule-dir-differ/1",
+        "reference-lookup/phpcbf/sniff-id/0",
+        "reference-lookup/phpcbf/message-id/0",
+        "reference-lookup/phpcbf/long-message-id/0",
+        "reference-lookup/phpcbf/category-id/0",
+        "reference-lookup/phpcbf/whole-standard/0",
+        "reference-lookup/phpcbf/slash-sniff/0",
+        "reference-lookup/phpcbf/slash-category/0",
+        "reference-lookup/phpcbf/direct-standard-root/0",
+        "reference-lookup/phpcbf/absolute-sniff/0",
+        "reference-lookup/phpcbf/dot-sniff/0",
+        "reference-lookup/phpcbf/bare-sniff/0",
+        "reference-lookup/phpcbf/bare-sniff-history/0",
+        "reference-lookup/phpcbf/bare-sniff-history/1",
+        "reference-lookup/phpcbf/cwd-file-before-installed/0",
+        "reference-lookup/phpcbf/cwd-directory/0",
+        "reference-lookup/phpcbf/cwd-directory-ruleset/0",
+        "reference-lookup/phpcbf/dot-ruleset/0",
+        "reference-lookup/phpcbf/dot-directory/0",
+        "reference-lookup/phpcbf/history-last-existing/0",
+        "reference-lookup/phpcbf/history-case-insensitive-standard/0",
+        "reference-lookup/phpcbf/installed-before-history/0",
+        "reference-lookup/phpcbf/missing-installed-tail-uses-history/0",
+        "reference-lookup/phpcbf/history-whole-standard/0",
+        "reference-lookup/phpcbf/category-filtering/0",
+        "reference-lookup/phpcbf/hidden-ancestor/0",
+        "reference-lookup/phpcbf/empty-category/0",
+        "reference-lookup/phpcbf/directory-named-like-sniff/0",
+        "reference-lookup/phpcbf/unknown-standard/0",
+        "reference-lookup/phpcbf/unknown-category/0",
+        "reference-lookup/phpcbf/unknown-sniff/0",
+        "reference-lookup/phpcbf/missing-dot-ref/0",
+        "reference-lookup/phpcbf/reserved-internal/0",
+        "reference-lookup/phpcbf/reserved-internal/1",
+        "reference-lookup/phpcbf/reserved-internal/2",
+        "reference-lookup/phpcbf/internal-message-retained/0",
+        "reference-lookup/phpcbf/internal-message-retained/1",
+        "reference-lookup/phpcbf/repeated-direct-sniff/0",
+        "reference-lookup/phpcbf/repeated-direct-sniff/1",
+        "reference-lookup/phpcbf/unicode-and-spaces/0",
+        "reference-lookup/phpcbf/cwd-and-rule-dir-differ/0",
+        "reference-lookup/phpcbf/cwd-and-rule-dir-differ/1"
+      ],
+      "suite_sha256": "8a72adc095bfc75e484e5188569bca99f72940fbf8c0ebb0853b7db116064fa9",
+      "adapter_sha256": "fcf3f60ee6504be0ff8a8653572525c9e23f3475b195122edc17c1fff0ccc42d",
+      "xtask_sha256": "50321ca652b1a51e76b8c2fb38bef9c7ca2d6bdb907d583023139e5c2f8d280a",
+      "original_summary_sha256": "d1e76707e156888386d9a28349d0d470f62c6fb62ce081a98f4a05e5ff5ab7e1",
+      "original_context_sha256": "652445e949c14338b7b61b77845d41181061d346bcf528dfe527f62d92a751e8",
+      "oracle_stdout_sha256": {
+        "phpcs": "ed4b0583fd5aebbb86ca3e9eb87ac575cff4d32966ba237c00c8ebba80b6cc19",
+        "phpcbf": "ed4b0583fd5aebbb86ca3e9eb87ac575cff4d32966ba237c00c8ebba80b6cc19"
+      }
+    },
+    "parity-reference-lookup-1796679355910056679-3000701": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679355910056679-3000701",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 2,
+        "native_comparisons": 82,
+        "oracle_cases": 82,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "reference-lookup/phpcs/cwd-and-rule-dir-differ/1",
+        "reference-lookup/phpcbf/cwd-and-rule-dir-differ/1"
+      ],
+      "suite_sha256": "8a72adc095bfc75e484e5188569bca99f72940fbf8c0ebb0853b7db116064fa9",
+      "adapter_sha256": "fcf3f60ee6504be0ff8a8653572525c9e23f3475b195122edc17c1fff0ccc42d",
+      "xtask_sha256": "d28429091912456994f660b04707c331f6d5e2df888405e7597a8f52e5eb3c97",
+      "original_summary_sha256": "09bfe3235302efee3221a4878323a8db2b6cb41a683db10d42ebd1a3ba8f4978",
+      "original_context_sha256": "068bb07cebc0980c2144f318b565a9e5b9592b30f954075dfc922d5d4a2c73ff",
+      "oracle_stdout_sha256": {
+        "phpcs": "ef15d2395d5d310ce46cddc651cfebabffe863ed92feb90158170e35b02ce92e",
+        "phpcbf": "ef15d2395d5d310ce46cddc651cfebabffe863ed92feb90158170e35b02ce92e"
+      }
+    },
+    "parity-reference-lookup-1796679441259997887-3002400": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679441259997887-3002400",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 92,
+        "oracle_cases": 92,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "beff1196bcf4ea7e4b71c4f0edaca1f963b8ea86430e546d176f802f532b0b77",
+      "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+      "xtask_sha256": "bd7fdca5bab750b7859ef961745dadaa9f1caa1519b1ec46e5b00c22b44b6417",
+      "original_summary_sha256": "86d198f6b078850a07212b7b0c29046921f7a6c5cb34e46edde3a711d1daa7bd",
+      "original_context_sha256": "0aa7d58b54457f30648c27c0412ba8d757b075921021a1fabde55d4c0ff595f5",
+      "oracle_stdout_sha256": {
+        "phpcs": "f50a88694e000142bf9d6f5c79bf8c972eea35d9b245862ae27efa187e126f00",
+        "phpcbf": "f50a88694e000142bf9d6f5c79bf8c972eea35d9b245862ae27efa187e126f00"
+      }
+    },
+    "parity-reference-lookup-1796679850559621637-3005072": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679850559621637-3005072",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 4,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "reference-lookup/phpcs/history-trailing-dot/0",
+        "reference-lookup/phpcs/direct-root-trailing-dot/0",
+        "reference-lookup/phpcbf/history-trailing-dot/0",
+        "reference-lookup/phpcbf/direct-root-trailing-dot/0"
+      ],
+      "suite_sha256": "be01bda2b2eff5151f83fd2bc8f482e4d78d252f4819343cf514f1ada818976c",
+      "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+      "xtask_sha256": "bd7fdca5bab750b7859ef961745dadaa9f1caa1519b1ec46e5b00c22b44b6417",
+      "original_summary_sha256": "6d6f5c6b69d82b8d5ca16b302a9817ece9c3da913677f1ae3e3cc2436c394265",
+      "original_context_sha256": "d6c08c715b454b266889a2075dc694296c0e1f6ebccee799aa1f76b2a227c955",
+      "oracle_stdout_sha256": {
+        "phpcs": "cf71f3406d20e35d064305ec82a3fad38b673b37ab5e9d3b22aaca505c1a1f73",
+        "phpcbf": "cf71f3406d20e35d064305ec82a3fad38b673b37ab5e9d3b22aaca505c1a1f73"
+      }
+    },
+    "parity-reference-lookup-1796679957344663852-3008149": {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1796679957344663852-3008149",
+      "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "be01bda2b2eff5151f83fd2bc8f482e4d78d252f4819343cf514f1ada818976c",
+      "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+      "xtask_sha256": "b4a6d2257a30f607a26b60d57654a019660fa1ef359e56c6d09d561a9eea01d4",
+      "original_summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1",
+      "original_context_sha256": "5123daa8fec25d0d383d85cd7000f30d8f6948bff907f0d24546e27e8c074142",
+      "oracle_stdout_sha256": {
+        "phpcs": "cf71f3406d20e35d064305ec82a3fad38b673b37ab5e9d3b22aaca505c1a1f73",
+        "phpcbf": "cf71f3406d20e35d064305ec82a3fad38b673b37ab5e9d3b22aaca505c1a1f73"
+      }
+    }
+  }
+}
