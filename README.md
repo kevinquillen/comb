@@ -8,7 +8,7 @@ implemented.
 
 Existing XML rulesets and upstream CLI behavior are the compatibility contract.
 Optional TOML configuration follows core parity. No compatibility or speedup is
-claimed beyond the explicitly tested CLI subset.
+claimed beyond the explicitly tested scopes.
 
 ## Native CLI preview
 
@@ -30,7 +30,14 @@ Package-level PHP configuration is rejected without execution.
 The configuration library also implements project XML selection from already
 processed standard options. It preserves upstream filename/ancestor precedence,
 explicit overrides, and symlink behavior in the tested Linux cases. Selection
-does not parse XML or enable analysis in the CLI.
+is separate from parsing. The library now also parses an ordered, unresolved
+XML model, retaining duplicate directives, raw source values, and relative-path
+bases. Includes, precedence, property coercion, and CLI integration remain pending.
+
+A future `comb` command will expose `lint` and `fix` alongside the compatibility
+binaries. `comb scan` is reserved for separate future PHPStan compatibility;
+PHPStan and NEON remain outside the current PHPCS/PHPCBF milestones. These Comb
+subcommands are not implemented yet.
 
 ## Development
 
@@ -58,6 +65,7 @@ cargo xtask inventory --check
 cargo xtask coverage --check
 cargo xtask parity --suite cli-info
 cargo xtask parity --suite config-discovery
+cargo xtask parity --suite xml-model
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -84,6 +92,12 @@ and fixture-relative project paths, retaining raw oracle captures. Resolved
 option inputs, file bytes, directories, and symlinks are specified in the
 [discovery fixtures](fixtures/config-discovery/README.md). XML interpretation,
 persistent config, unprivileged permissions, and platform parity remain pending.
+
+The `xml-model` suite compares 64 ordered-input observations with SimpleXML and
+the pinned mode predicate, including four unchanged upstream fixtures. It checks
+unresolved values and malformed-input rejection, not include resolution, property
+coercion, execution, or XML CLI diagnostics. See the
+[XML input fixtures](fixtures/xml-model/README.md) for scope and explicit limits.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
