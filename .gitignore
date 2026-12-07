@@ -1,0 +1,24 @@
+# Rust build output.
+/target/
+
+# Composer dependencies.
+/vendor/
+/composer/vendor/
+
+# Local upstream oracle checkout.
+/.upstream/
+
+# Local environment files.
+/.env
+/.env.*
+!/.env.example
+
+# Editor and operating system files.
+.idea/
+.DS_Store
+Thumbs.db
+
+AGENTS.md
+PLAN.md
+START.md
+STATUS.md
