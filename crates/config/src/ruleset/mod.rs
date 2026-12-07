@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use crate::Origin;
 
 pub mod includes;
+pub mod standards;
 mod xml;
 
 /// Roles recognized by the pinned ruleset reader, before resolution or execution.
