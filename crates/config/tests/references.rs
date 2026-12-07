@@ -136,22 +136,32 @@ fn traversal_depth_is_bounded_without_a_partial_selection() {
 
 #[cfg(unix)]
 #[test]
+/// Preserve the nested alias after dot-reference resolution canonicalizes its base.
 fn directory_symlinks_follow_lexical_paths_and_cycles_fail_closed() {
     use std::os::unix::fs::symlink;
     let d = tempfile::tempdir().unwrap();
-    fs::create_dir_all(d.path().join("category")).unwrap();
-    fs::create_dir_all(d.path().join("target")).unwrap();
-    fs::write(d.path().join("target/OneSniff.php"), b"inert").unwrap();
-    symlink("../target", d.path().join("category/alias")).unwrap();
-    let selected = query(d.path(), "./category", &[]);
+    fs::create_dir(d.path().join("physical")).unwrap();
+    let entry = d.path().join("entry");
+    symlink("physical", &entry).unwrap();
+    let base = entry.as_path();
+    fs::create_dir_all(base.join("category")).unwrap();
+    fs::create_dir_all(base.join("target")).unwrap();
+    fs::write(base.join("target/OneSniff.php"), b"inert").unwrap();
+    symlink("../target", base.join("category/alias")).unwrap();
+    let selected = query(base, "./category", &[]);
     assert_eq!(
         selected.selection,
-        Selection::Sniffs(vec![d.path().join("category/alias/OneSniff.php")])
+        Selection::Sniffs(vec![
+            base.join("category")
+                .canonicalize()
+                .unwrap()
+                .join("alias/OneSniff.php")
+        ])
     );
-    symlink(".", d.path().join("category/loop")).unwrap();
+    symlink(".", base.join("category/loop")).unwrap();
     let context = Context {
-        cwd: d.path(),
-        ruleset_dir: d.path(),
+        cwd: base,
+        ruleset_dir: base,
         roots: &[],
         history: &[],
     };
