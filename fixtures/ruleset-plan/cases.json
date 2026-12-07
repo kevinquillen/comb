@@ -1,0 +1,237 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {
+      "id": "empty",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "own-sniffs",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php",
+        "Sniffs/Category/Nested/TwoSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "own-before-includes",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Fixture' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OwnSniff.php",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "category-and-repeat",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Fixture.Category' /><rule ref='Fixture.Category.One' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "nested-local-order",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml' /><rule ref='./child.xml' /></ruleset>",
+        "child.xml": "<ruleset><rule ref='Fixture.Category.One' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "directory-standard",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./external/Fixture' /></ruleset>",
+        "external/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "history-from-ruleset",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./external/Fixture/ruleset.xml' /><rule ref='Fixture.Category.One' /></ruleset>",
+        "external/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "history-from-explicit-sniff",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./external/Fixture/Sniffs/Category/OneSniff.php' /><rule ref='Fixture.Category.Two' /></ruleset>"
+      },
+      "sniffs": [
+        "external/Fixture/Sniffs/Category/OneSniff.php",
+        "external/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "child-changes-later-category",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml' /><rule ref='Fixture.Category.One' /></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@REL@/vendor'/></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "mode-filter",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Fixture.Category.One' phpcs-only='true' /><rule ref='Fixture.Category.Two' phpcbf-only='true' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "lexical-before-canonical-dedup",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Sniffs/Category/OneSniff.php' /><rule ref='./Sniffs/Category/OneSniff.php' /></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "repeated-named-standard",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Fixture' /><rule ref='Fixture' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "inactive-rule-operations",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml' phpcs-only='true'/><rule ref='./other.xml' phpcbf-only='true'/></ruleset>",
+        "child.xml": "<ruleset></ruleset>",
+        "other.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "parent-config-precedence",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='parent'/><rule ref='Fixture' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset><config name='fixture_value' value='child'/></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "empty-directory-selection",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./empty' /></ruleset>",
+        "empty/.marker.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "sniffs-ruleset-file-is-not-parsed",
+      "files": {
+        "root.xml": "<ruleset></ruleset>",
+        "Sniffs/ruleset.xml": "<ruleset><rule ref='Missing' /></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "missing-ref-is-skipped",
+      "files": {
+        "root.xml": "<ruleset><rule><severity>0</severity></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "hidden-and-abstract-sniffs",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/.hidden/HiddenSniff.php",
+        "Sniffs/Category/.HiddenSniff.php",
+        "Sniffs/Category/AbstractSniff.php",
+        "Sniffs/Category/VisibleSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "rule-followed-by-path-setting",
+      "files": {
+        "root.xml": "<ruleset><rule ref='Fixture.Category.One' /><config name='installed_paths' value='@REL@/vendor'/></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "nested-explicit-new-sniffs",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml' /><rule ref='Fixture.Category.One' /></ruleset>",
+        "child.xml": "<ruleset><rule ref='Fixture.Category.One' /></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    }
+  ]
+}

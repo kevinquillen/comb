@@ -1,0 +1,304 @@
+use crate::{Error, Result, oracle};
+use comb_config::ruleset::{Mode, includes, standards};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::{Component, Path},
+};
+
+/// Original XML layouts and inert sniff filenames; executable contents are forbidden.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Suite {
+    upstream_commit: String,
+    cases: Vec<Case>,
+}
+
+/// Disposable files rooted at one case; references are read from those XML bytes.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    id: String,
+    files: BTreeMap<String, String>,
+    #[serde(default)]
+    installed_paths: Vec<String>,
+    #[serde(default)]
+    initial_paths: Option<String>,
+    sniffs: Vec<String>,
+}
+
+/// Reject unsafe output names and filesystem paths before starting Docker.
+fn validate(suite: &Suite) -> Result<()> {
+    let mut ids = BTreeSet::new();
+    for case in &suite.cases {
+        if case.id.is_empty()
+            || !case.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+            || !ids.insert(&case.id)
+            || !case.files.contains_key("root.xml")
+        {
+            return Err(Error::Invalid("invalid include case".into()));
+        }
+        for path in &case.installed_paths {
+            if path.is_empty()
+                || path.contains(['\\', ':', '\0', ','])
+                || !Path::new(path)
+                    .components()
+                    .all(|c| matches!(c, Component::Normal(_)))
+            {
+                return Err(Error::Invalid("unsafe installed root".into()));
+            }
+        }
+        for path in &case.sniffs {
+            if !path.ends_with("Sniff.php")
+                || path.contains(['\\', ':', '\0'])
+                || !Path::new(path)
+                    .components()
+                    .all(|c| matches!(c, Component::Normal(_)))
+            {
+                return Err(Error::Invalid("unsafe plan sniff fixture".into()));
+            }
+        }
+        for path in case.files.keys() {
+            if path.is_empty()
+                || path.contains(['\\', ':', '\0'])
+                || !path.ends_with(".xml")
+                || !Path::new(path)
+                    .components()
+                    .all(|c| matches!(c, Component::Normal(_)))
+            {
+                return Err(Error::Invalid("unsafe include fixture path".into()));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Compare actual processRuleset planning with inert sniff files and no registration.
+///
+/// This scoped library suite does not establish sniff or CLI diagnostic parity.
+///
+/// # Errors
+///
+/// Rejects unsafe fixture paths, pin drift, failed oracle runs, and mismatches.
+pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
+    if std::env::consts::OS != "linux" {
+        return Err(Error::Blocked(
+            "include parity requires Linux Docker".into(),
+        ));
+    }
+    let bytes = fs::read(root.join("fixtures/ruleset-plan/cases.json"))?;
+    let suite: Suite = serde_json::from_slice(&bytes)?;
+    let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
+    if suite.upstream_commit != lock["upstream"]["commit"] || suite.cases.is_empty() {
+        return Err(Error::Invalid("invalid include suite pin or cases".into()));
+    }
+    validate(&suite)?;
+    oracle::verify(root)?;
+    let directory = oracle::artifacts(root, "parity-ruleset-plan")?;
+    let workspace = directory.join("workspace");
+    for case in &suite.cases {
+        for (path, source) in &case.files {
+            let file = workspace.join(&case.id).join(path);
+            fs::create_dir_all(
+                file.parent()
+                    .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
+            )?;
+            let base = workspace.join(&case.id);
+            let relative = format!(
+                "../../{}",
+                base.strip_prefix(root)
+                    .map_err(|e| Error::Invalid(e.to_string()))?
+                    .display()
+            );
+            let source = source
+                .replace("@CASE@", &base.to_string_lossy())
+                .replace("@REL@", &relative);
+            fs::write(file, source)?;
+        }
+    }
+    for case in &suite.cases {
+        for path in &case.sniffs {
+            let path = workspace.join(&case.id).join(path);
+            fs::create_dir_all(
+                path.parent()
+                    .ok_or_else(|| Error::Invalid("missing sniff parent".into()))?,
+            )?;
+            fs::write(path, b"INERT_PLAN_FIXTURE\n")?;
+        }
+    }
+    let original_files = crate::parity::files(&workspace)?;
+    fs::write(
+        directory.join("context.json"),
+        serde_json::to_vec_pretty(&json!({
+            "scope":"Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; no registration or PHP loading",
+            "upstream_lock":lock,"oracle_only":oracle_only,
+            "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
+            "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
+            "adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/ruleset-plan.php"))?)),
+        }))?,
+    )?;
+    fs::write(directory.join("suite.json"), &bytes)?;
+    let mut failures = 0;
+    let mut results = Vec::new();
+    for (tool, mode) in [("phpcs", Mode::Check), ("phpcbf", Mode::Fix)] {
+        let path = directory.join(tool);
+        let capture = oracle::ruleset_plan(root, &workspace, tool, &path)?;
+        if capture.exit_code != Some(0)
+            || capture.timed_out
+            || !fs::read(path.join("stderr.bin"))?.is_empty()
+        {
+            return Err(Error::Blocked(format!(
+                "include oracle failed; artifacts: {}",
+                directory.display()
+            )));
+        }
+        let expected: Vec<Value> = serde_json::from_slice(&fs::read(path.join("stdout.bin"))?)?;
+        if expected.len() != suite.cases.len() {
+            return Err(Error::Blocked("oracle include case count differs".into()));
+        }
+        for (case, expected) in suite.cases.iter().zip(expected) {
+            if expected["id"] != case.id {
+                return Err(Error::Blocked("oracle include identity differs".into()));
+            }
+            if oracle_only {
+                continue;
+            }
+            let base = workspace.join(&case.id).canonicalize()?;
+            let relative = format!(
+                "../../{}",
+                base.strip_prefix(root)
+                    .map_err(|e| Error::Invalid(e.to_string()))?
+                    .display()
+            );
+            let initial = case
+                .initial_paths
+                .clone()
+                .or_else(|| {
+                    (!case.installed_paths.is_empty()).then(|| {
+                        case.installed_paths
+                            .iter()
+                            .map(|p| base.join(p).to_string_lossy().into_owned())
+                            .collect::<Vec<_>>()
+                            .join(",")
+                    })
+                })
+                .map(|s| {
+                    s.replace("@CASE@", &base.to_string_lossy())
+                        .replace("@REL@", &relative)
+                });
+            let installation = root.join(".upstream/PHP_CodeSniffer");
+            let actual = match includes::plan(
+                &base.join("root.xml"),
+                mode,
+                &installation,
+                &base,
+                initial.as_deref(),
+            ) {
+                Ok(plan) => {
+                    let normalize = |p: &Path| {
+                        p.to_string_lossy()
+                            .replace(&base.to_string_lossy().to_string(), "@CASE@")
+                            .replace(&workspace.to_string_lossy().to_string(), "@WORKSPACE@")
+                    };
+                    let files = plan.sniffs.iter().map(|p| normalize(p)).collect::<Vec<_>>();
+                    let history = plan
+                        .history
+                        .iter()
+                        .map(|p| normalize(p))
+                        .collect::<Vec<_>>();
+                    let rules = plan.rules.iter().map(|r| json!({"reference":String::from_utf8_lossy(&r.reference),"depth":r.depth})).collect::<Vec<_>>();
+                    let resolution = plan.resolution;
+                    let paths = resolution
+                        .documents
+                        .iter()
+                        .map(|doc| {
+                            doc.path
+                                .strip_prefix(&base)
+                                .map(|p| p.to_string_lossy().into_owned())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .collect::<Result<Vec<_>>>()?;
+                    let value = resolution
+                        .configs
+                        .iter()
+                        .find(|c| c.name == b"fixture_value")
+                        .map(|c| {
+                            String::from_utf8(c.value.clone())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .transpose()?;
+                    let setting = resolution
+                        .configs
+                        .iter()
+                        .find(|c| c.name == b"installed_paths")
+                        .map(|c| {
+                            std::str::from_utf8(&c.value).map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .transpose()?
+                        .or(initial.as_deref());
+                    let roots = standards::installed_paths(&installation, setting)
+                        .map_err(|e| Error::Invalid(e.to_string()))?;
+                    let roots = roots
+                        .iter()
+                        .map(|p| {
+                            p.to_string_lossy()
+                                .replace(&base.to_string_lossy().to_string(), "@CASE@")
+                                .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
+                        })
+                        .collect::<Vec<_>>();
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules})
+                }
+                Err(error) => json!({"id":case.id,"error":error.to_string()}),
+            };
+            let mismatch = actual != expected;
+            failures += usize::from(mismatch);
+            results.push(json!({"id":format!("ruleset-plan/{tool}/{}",case.id),"mismatch":mismatch,"actual":actual}));
+        }
+    }
+    if original_files != crate::parity::files(&workspace)? {
+        return Err(Error::Blocked(
+            "include resolution mutated its fixtures".into(),
+        ));
+    }
+    fs::write(
+        directory.join("summary.json"),
+        serde_json::to_vec_pretty(&json!({
+            "oracle_only":oracle_only,"oracle_cases":suite.cases.len()*2,"native_comparisons":results.len(),"failures":failures,"results":results,
+        }))?,
+    )?;
+    println!(
+        "Ruleset plan: {} oracle cases, {} native comparisons, {failures} mismatches; artifacts: {}",
+        suite.cases.len() * 2,
+        results.len(),
+        directory.display()
+    );
+    if failures != 0 {
+        return Err(Error::Blocked("ruleset plan mismatches".into()));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Suite, validate};
+    #[test]
+    fn unsafe_fixture_paths_and_duplicate_ids_are_rejected() {
+        let mut suite: Suite =
+            serde_json::from_slice(include_bytes!("../../../fixtures/ruleset-plan/cases.json"))
+                .unwrap();
+        assert!(validate(&suite).is_ok());
+        suite.cases[0]
+            .files
+            .insert("../outside.xml".into(), "<ruleset/>".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].files.remove("../outside.xml");
+        suite.cases[0].installed_paths.push("../outside".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].installed_paths.clear();
+        suite.cases[1].id = suite.cases[0].id.clone();
+        assert!(validate(&suite).is_err());
+    }
+}

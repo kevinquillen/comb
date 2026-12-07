@@ -11547,7 +11547,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/include/config behavior plus a separate filesystem category/sniff selector with ordered history. Selection is not integrated into XML rule processing or native registration; autoloaders, arguments, properties, overrides, diagnostics and execution remain pending.",
+      "reason": "Partial ordered XML/config traversal and plain-rule filesystem planning with own-Sniffs discovery, nested references, lexical deduplication and lookup history. No registration/execution; arguments, properties, filters, overrides, exclusions and full diagnostics remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11783,7 +11783,47 @@
         "reference-lookup/phpcbf/missing-category-component/0",
         "reference-lookup/phpcbf/case-sensitive-sniff-name/0",
         "reference-lookup/phpcbf/history-trailing-dot/0",
-        "reference-lookup/phpcbf/direct-root-trailing-dot/0"
+        "reference-lookup/phpcbf/direct-root-trailing-dot/0",
+        "ruleset-plan/phpcs/empty",
+        "ruleset-plan/phpcs/own-sniffs",
+        "ruleset-plan/phpcs/own-before-includes",
+        "ruleset-plan/phpcs/category-and-repeat",
+        "ruleset-plan/phpcs/nested-local-order",
+        "ruleset-plan/phpcs/directory-standard",
+        "ruleset-plan/phpcs/history-from-ruleset",
+        "ruleset-plan/phpcs/history-from-explicit-sniff",
+        "ruleset-plan/phpcs/child-changes-later-category",
+        "ruleset-plan/phpcs/mode-filter",
+        "ruleset-plan/phpcs/lexical-before-canonical-dedup",
+        "ruleset-plan/phpcs/repeated-named-standard",
+        "ruleset-plan/phpcs/inactive-rule-operations",
+        "ruleset-plan/phpcs/parent-config-precedence",
+        "ruleset-plan/phpcs/empty-directory-selection",
+        "ruleset-plan/phpcs/sniffs-ruleset-file-is-not-parsed",
+        "ruleset-plan/phpcs/missing-ref-is-skipped",
+        "ruleset-plan/phpcs/hidden-and-abstract-sniffs",
+        "ruleset-plan/phpcs/rule-followed-by-path-setting",
+        "ruleset-plan/phpcs/nested-explicit-new-sniffs",
+        "ruleset-plan/phpcbf/empty",
+        "ruleset-plan/phpcbf/own-sniffs",
+        "ruleset-plan/phpcbf/own-before-includes",
+        "ruleset-plan/phpcbf/category-and-repeat",
+        "ruleset-plan/phpcbf/nested-local-order",
+        "ruleset-plan/phpcbf/directory-standard",
+        "ruleset-plan/phpcbf/history-from-ruleset",
+        "ruleset-plan/phpcbf/history-from-explicit-sniff",
+        "ruleset-plan/phpcbf/child-changes-later-category",
+        "ruleset-plan/phpcbf/mode-filter",
+        "ruleset-plan/phpcbf/lexical-before-canonical-dedup",
+        "ruleset-plan/phpcbf/repeated-named-standard",
+        "ruleset-plan/phpcbf/inactive-rule-operations",
+        "ruleset-plan/phpcbf/parent-config-precedence",
+        "ruleset-plan/phpcbf/empty-directory-selection",
+        "ruleset-plan/phpcbf/sniffs-ruleset-file-is-not-parsed",
+        "ruleset-plan/phpcbf/missing-ref-is-skipped",
+        "ruleset-plan/phpcbf/hidden-and-abstract-sniffs",
+        "ruleset-plan/phpcbf/rule-followed-by-path-setting",
+        "ruleset-plan/phpcbf/nested-explicit-new-sniffs"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -24991,6 +25031,24 @@
       },
       "coverage": "Native depth and Unix symlink/cycle tests; no differential permission-error, cycle or exhaustion claim.",
       "diagnostics": "Raw missing/reserved-name collector text is compared in the focused suite. Full CLI error rendering, exit status and platform parity remain pending."
+    },
+    {
+      "id": "bounded-ordered-ruleset-plan",
+      "status": "partial",
+      "scope": "Opt-in non-executable plain-rule plan; strict include APIs remain fail-closed.",
+      "behavior": "Any cycle, lookup/read failure, unsupported operation or exhausted bound returns no partial plan. PHP is never loaded.",
+      "limits": {
+        "active_documents": 64,
+        "document_visits": 256,
+        "xml_source_bytes": 16777216,
+        "cumulative_own_and_rule_path_selections": 100000
+      },
+      "unsupported": [
+        "Rule children, properties, exclusions, overrides and executable directives",
+        "Internal.* operations and implicit four-part message filtering",
+        "Native registration/dispatch and complete CLI diagnostics"
+      ],
+      "diagnostics": "Successful planning is differentially checked; unsupported/cycle/source-origin/new-sniff checks are native-unit scope."
     }
   ],
   "m1_cli": {
@@ -25134,7 +25192,7 @@
       "mismatches": 0
     },
     "unsupported": [
-      "Executable sniff/category processing and integration of the separate filesystem selector",
+      "Executable sniff/category processing; opt-in plain planning does not register sniffs",
       "Home expansion and bare cwd-relative references",
       "Active arguments, runtime executable operations, rule overrides, patterns and file directives",
       "Property coercion and array merging",
@@ -25168,7 +25226,7 @@
     "unsupported": [
       "CLI config loading and protected runtime overrides",
       "Standard listing/details and PHP autoloader registration",
-      "Integration of sniff/category selection and archive paths",
+      "Rule overrides/exclusions and archive paths",
       "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
       "Reserved Internal references and executable/rule overrides"
     ],
@@ -25198,7 +25256,7 @@
     "unsupported": [
       "CLI config loading and protected runtime overrides",
       "Standard listing/details and PHP autoloader registration",
-      "Integration of sniff/category selection and archive paths",
+      "Rule overrides/exclusions and archive paths",
       "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
       "Reserved Internal references and executable/rule overrides"
     ],
@@ -25233,7 +25291,7 @@
     },
     "unsupported": [
       "Home expansion and archive paths",
-      "Integration into XML ruleset processing, own-Sniffs expansion, overrides and exclusion semantics",
+      "Non-plain rule processing, overrides and exclusion semantics",
       "Native rule registration, property validation, dispatch and sniff execution",
       "Full CLI diagnostics and cross-platform filesystem parity"
     ],
@@ -25243,6 +25301,31 @@
       "config-discovery": ".artifacts/parity-config-discovery-1796679957395896337-3008145",
       "cli-info": ".artifacts/parity-cli-info-1796679957258419526-3008148"
     },
+    "native_benchmark": null,
+    "extended_by": "m1_ruleset_plan"
+  },
+  "m1_ruleset_plan": {
+    "status": "partial",
+    "branch": "feat/ordered-ruleset-plan",
+    "implementation_path": "crates/config/src/ruleset/includes.rs",
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "scope": "Plain-rule filesystem plan, actual XML processing without constructor registration: own/included sniff ordering, rule visit order/depth, XML visits, roots, config and history; no PHP loaded",
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682159907596970-3031081",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682165767276555-3031491",
+      "comparisons": 40,
+      "mismatches": 40
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682391498074175-3036504",
+      "comparisons": 40,
+      "mismatches": 0
+    },
+    "unsupported": [
+      "Rule children, properties, exclusions, overrides and executable directives",
+      "Internal.* operations and implicit four-part message filtering",
+      "Native registration/dispatch and complete CLI diagnostics"
+    ],
     "native_benchmark": null
   }
 }
