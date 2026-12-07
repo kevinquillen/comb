@@ -23,6 +23,8 @@ struct Suite {
 struct Case {
     id: String,
     files: BTreeMap<String, String>,
+    #[serde(default)]
+    installed_paths: Vec<String>,
 }
 
 /// Reject unsafe output names and filesystem paths before starting Docker.
@@ -35,6 +37,16 @@ fn validate(suite: &Suite) -> Result<()> {
             || !case.files.contains_key("root.xml")
         {
             return Err(Error::Invalid("invalid include case".into()));
+        }
+        for path in &case.installed_paths {
+            if path.is_empty()
+                || path.contains(['\\', ':', '\0', ','])
+                || !Path::new(path)
+                    .components()
+                    .all(|c| matches!(c, Component::Normal(_)))
+            {
+                return Err(Error::Invalid("unsafe installed root".into()));
+            }
         }
         for path in case.files.keys() {
             if path.is_empty()
@@ -88,7 +100,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Local dot-relative XML traversal and temporary fixture_value precedence only",
+            "scope":"Local XML plus fixed-root named-standard traversal and temporary fixture_value precedence only",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -122,31 +134,37 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 continue;
             }
             let base = workspace.join(&case.id).canonicalize()?;
-            let actual = match includes::resolve(&base.join("root.xml"), mode) {
-                Ok(resolution) => {
-                    let paths = resolution
-                        .documents
-                        .iter()
-                        .map(|doc| {
-                            doc.path
-                                .strip_prefix(&base)
-                                .map(|p| p.to_string_lossy().into_owned())
-                                .map_err(|e| Error::Invalid(e.to_string()))
-                        })
-                        .collect::<Result<Vec<_>>>()?;
-                    let value = resolution
-                        .configs
-                        .iter()
-                        .find(|c| c.name == b"fixture_value")
-                        .map(|c| {
-                            String::from_utf8(c.value.clone())
-                                .map_err(|e| Error::Invalid(e.to_string()))
-                        })
-                        .transpose()?;
-                    json!({"id":case.id,"paths":paths,"value":value})
-                }
-                Err(error) => json!({"id":case.id,"error":error.to_string()}),
-            };
+            let roots = case
+                .installed_paths
+                .iter()
+                .map(|path| base.join(path))
+                .collect::<Vec<_>>();
+            let actual =
+                match includes::resolve_with_standards(&base.join("root.xml"), mode, &roots) {
+                    Ok(resolution) => {
+                        let paths = resolution
+                            .documents
+                            .iter()
+                            .map(|doc| {
+                                doc.path
+                                    .strip_prefix(&base)
+                                    .map(|p| p.to_string_lossy().into_owned())
+                                    .map_err(|e| Error::Invalid(e.to_string()))
+                            })
+                            .collect::<Result<Vec<_>>>()?;
+                        let value = resolution
+                            .configs
+                            .iter()
+                            .find(|c| c.name == b"fixture_value")
+                            .map(|c| {
+                                String::from_utf8(c.value.clone())
+                                    .map_err(|e| Error::Invalid(e.to_string()))
+                            })
+                            .transpose()?;
+                        json!({"id":case.id,"paths":paths,"value":value})
+                    }
+                    Err(error) => json!({"id":case.id,"error":error.to_string()}),
+                };
             let mismatch = actual != expected;
             failures += usize::from(mismatch);
             results.push(json!({"id":format!("xml-includes/{tool}/{}",case.id),"mismatch":mismatch,"actual":actual}));
@@ -189,6 +207,9 @@ mod tests {
             .insert("../outside.xml".into(), "<ruleset/>".into());
         assert!(validate(&suite).is_err());
         suite.cases[0].files.remove("../outside.xml");
+        suite.cases[0].installed_paths.push("../outside".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].installed_paths.clear();
         suite.cases[1].id = suite.cases[0].id.clone();
         assert!(validate(&suite).is_err());
     }

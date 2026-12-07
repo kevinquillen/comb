@@ -11547,7 +11547,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial ordered XML input, mode predicate, and explicit local include/raw-config precedence. Named standards/sniffs, arguments, properties, diagnostics, registration, and execution remain pending.",
+      "reason": "Partial XML input, local/fixed-root whole-standard traversal, mode predicates and raw config precedence. Sniff/category expansion, mutable registry, arguments, properties, diagnostics and execution remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11629,7 +11629,31 @@
         "xml-includes/phpcbf/nested-relative",
         "xml-includes/phpcbf/directory-standard",
         "xml-includes/phpcbf/mode-filter",
-        "xml-includes/phpcbf/spaces-unicode"
+        "xml-includes/phpcbf/spaces-unicode",
+        "xml-includes/phpcs/named-collection",
+        "xml-includes/phpcs/named-direct",
+        "xml-includes/phpcs/named-first-root",
+        "xml-includes/phpcs/named-missing-root",
+        "xml-includes/phpcs/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcs/named-invalid-first-candidate",
+        "xml-includes/phpcs/named-nested-include",
+        "xml-includes/phpcs/named-parent-precedence",
+        "xml-includes/phpcs/named-repeated-visits",
+        "xml-includes/phpcs/named-mode-filter",
+        "xml-includes/phpcs/named-unicode-directory",
+        "xml-includes/phpcs/named-slash-reference",
+        "xml-includes/phpcbf/named-collection",
+        "xml-includes/phpcbf/named-direct",
+        "xml-includes/phpcbf/named-first-root",
+        "xml-includes/phpcbf/named-missing-root",
+        "xml-includes/phpcbf/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcbf/named-invalid-first-candidate",
+        "xml-includes/phpcbf/named-nested-include",
+        "xml-includes/phpcbf/named-parent-precedence",
+        "xml-includes/phpcbf/named-repeated-visits",
+        "xml-includes/phpcbf/named-mode-filter",
+        "xml-includes/phpcbf/named-unicode-directory",
+        "xml-includes/phpcbf/named-slash-reference"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -12547,7 +12571,7 @@
       "class": "PHP_CodeSniffer\\Util\\Standards",
       "declaration": "class",
       "id": "source:PHP_CodeSniffer\\Util\\Standards",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/standards.rs",
       "imports": [
         "DirectoryIterator",
         "PHP_CodeSniffer\\Config"
@@ -12598,9 +12622,34 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Whole-standard filesystem lookup with ordered resolved absolute roots only. installed_paths preprocessing, standard listing/details, CLI case normalization, sniff/category expansion and archives remain unimplemented.",
+      "status": "partial",
+      "test_ids": [
+        "xml-includes/phpcs/named-collection",
+        "xml-includes/phpcs/named-direct",
+        "xml-includes/phpcs/named-first-root",
+        "xml-includes/phpcs/named-missing-root",
+        "xml-includes/phpcs/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcs/named-invalid-first-candidate",
+        "xml-includes/phpcs/named-nested-include",
+        "xml-includes/phpcs/named-parent-precedence",
+        "xml-includes/phpcs/named-repeated-visits",
+        "xml-includes/phpcs/named-mode-filter",
+        "xml-includes/phpcs/named-unicode-directory",
+        "xml-includes/phpcs/named-slash-reference",
+        "xml-includes/phpcbf/named-collection",
+        "xml-includes/phpcbf/named-direct",
+        "xml-includes/phpcbf/named-first-root",
+        "xml-includes/phpcbf/named-missing-root",
+        "xml-includes/phpcbf/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcbf/named-invalid-first-candidate",
+        "xml-includes/phpcbf/named-nested-include",
+        "xml-includes/phpcbf/named-parent-precedence",
+        "xml-includes/phpcbf/named-repeated-visits",
+        "xml-includes/phpcbf/named-mode-filter",
+        "xml-includes/phpcbf/named-unicode-directory",
+        "xml-includes/phpcbf/named-slash-reference"
+      ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/Standards.php"
     },
@@ -24901,12 +24950,12 @@
       "mismatches": 16
     },
     "verified_native_result": {
-      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671675534093990-2905213",
-      "comparisons": 16,
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676809336385485-2952895",
+      "comparisons": 40,
       "mismatches": 0
     },
     "unsupported": [
-      "Named standards and sniff lookup",
+      "Sniff/category lookup; whole-standard lookup requires supplied resolved roots",
       "Home expansion and bare cwd-relative references",
       "Active arguments, runtime executable operations, rule overrides, patterns and file directives",
       "Property coercion and array merging",
@@ -24918,6 +24967,32 @@
       "cumulative_source_bytes": 16777216
     },
     "error_parity": "Native cycle/missing-path/unsupported/limit checks are unit-only; exact PHPCS CLI errors are pending.",
+    "native_benchmark": null
+  },
+  "m1_standard_lookup": {
+    "status": "partial",
+    "branch": "feat/standard-reference-lookup",
+    "implementation_path": "crates/config/src/ruleset/standards.rs",
+    "suite": "fixtures/xml-includes/cases.json",
+    "scope": "Local XML and fixed-root whole-standard traversal/config precedence only; no sniff execution, installed_paths preprocessing, or CLI error parity",
+    "oracle_only_baseline": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676161603812648-2941507",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676163881852785-2941505",
+      "comparisons": 40,
+      "mismatches": 23
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676809336385485-2952895",
+      "comparisons": 40,
+      "mismatches": 0
+    },
+    "unsupported": [
+      "installed_paths preprocessing and dynamic registry mutation",
+      "Bundled-root injection and CLI standard case normalization",
+      "Sniff/category expansion and archive paths",
+      "Cwd-file shadowing, home and historical-rule-directory fallback",
+      "Reserved Internal references and executable/rule overrides"
+    ],
     "native_benchmark": null
   }
 }
