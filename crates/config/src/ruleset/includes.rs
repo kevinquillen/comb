@@ -33,6 +33,30 @@ pub struct Assignment {
 /// Limits are 64 active documents, 256 visits, and 16 MiB cumulative input.
 /// No partial resolution is returned after failure.
 pub fn resolve(path: &Path, mode: Mode) -> Result<Resolution, Error> {
+    resolve_with_standards(path, mode, &[])
+}
+
+/// Resolve local XML and whole named standards using fixed, ordered roots.
+///
+/// Supply the bundled root first when appropriate. Roots must already be
+/// resolved absolute paths. No installed_paths parsing, CLI case normalization,
+/// sniff/category expansion, or registry mutation is performed.
+///
+/// # Errors
+///
+/// Returns the errors documented by resolve, or a lookup-context error for
+/// relative roots. Active installed_paths directives and cwd-file shadowing
+/// are rejected rather than silently bypassing lookup semantics.
+pub fn resolve_with_standards(
+    path: &Path,
+    mode: Mode,
+    roots: &[PathBuf],
+) -> Result<Resolution, Error> {
+    for root in roots {
+        if !root.is_absolute() {
+            return Err(Error::Lookup(super::standards::RelativeRoot(root.clone())));
+        }
+    }
     let mut state = State {
         result: Resolution {
             documents: Vec::new(),
@@ -41,6 +65,7 @@ pub fn resolve(path: &Path, mode: Mode) -> Result<Resolution, Error> {
         active: Vec::new(),
         bytes: 0,
         mode,
+        standards: roots.to_vec(),
     };
     state.visit(path, 0)?;
     Ok(state.result)
@@ -52,6 +77,7 @@ struct State {
     active: Vec<PathBuf>,
     bytes: u64,
     mode: Mode,
+    standards: Vec<PathBuf>,
 }
 impl State {
     /// Read bounded immutable source and process the same config/include passes.
@@ -111,6 +137,9 @@ impl State {
                         .setting(SettingName::Value)
                         .map(|v| v.decoded.clone())
                         .unwrap_or_default();
+                    if name == b"installed_paths" {
+                        return Err(Error::Unsupported(path.clone()));
+                    }
                     let assignment = Assignment {
                         name,
                         value,
@@ -145,7 +174,16 @@ impl State {
                     } else if target.is_absolute() {
                         references.push(target.to_path_buf());
                     } else {
-                        return Err(Error::Unsupported(path.clone()));
+                        if value.starts_with("~/")
+                            || value.eq_ignore_ascii_case("internal")
+                            || target.is_file()
+                        {
+                            return Err(Error::Unsupported(path.clone()));
+                        }
+                        let selected =
+                            super::standards::locate(target.as_os_str(), &self.standards)
+                                .map_err(Error::Lookup)?;
+                        references.push(selected.ok_or_else(|| Error::Unsupported(path.clone()))?);
                     }
                 }
                 Kind::Description => (),
@@ -167,6 +205,7 @@ impl State {
 pub enum Error {
     Io(std::io::Error),
     Xml(super::Error),
+    Lookup(super::standards::RelativeRoot),
     Cycle(PathBuf),
     Unsupported(PathBuf),
     Limit,
@@ -176,6 +215,7 @@ impl std::fmt::Display for Error {
         match self {
             Self::Io(error) => write!(f, "cannot read included ruleset: {error}"),
             Self::Xml(error) => write!(f, "{error}"),
+            Self::Lookup(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
                 f,
@@ -191,6 +231,7 @@ impl std::error::Error for Error {
         match self {
             Self::Io(error) => Some(error),
             Self::Xml(error) => Some(error),
+            Self::Lookup(error) => Some(error),
             _ => None,
         }
     }
