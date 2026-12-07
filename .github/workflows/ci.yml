@@ -90,6 +90,8 @@ jobs:
         run: cargo xtask parity --suite xml-includes
       - name: Compare filesystem sniff and category references
         run: cargo xtask parity --suite reference-lookup
+      - name: Compare ordered ruleset planning
+        run: cargo xtask parity --suite ruleset-plan
       - name: Archive raw oracle evidence
         if: always()
         run: |
