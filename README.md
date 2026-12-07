@@ -34,8 +34,9 @@ is separate from parsing. The library now also parses an ordered, unresolved
 XML model, retaining duplicate directives, raw source values, and relative-path
 bases. A library resolver now traverses explicit local XML includes and collects
 raw config assignments with depth precedence. Whole named standards can be looked
-up using an explicit ordered list of resolved filesystem roots. Dynamic
-installed_paths processing, sniff/category expansion, argument precedence,
+up using resolved roots or an explicit installation context. The latter applies
+installed_paths preprocessing and XML assignment precedence in isolated state.
+CLI config loading, sniff/category expansion, argument precedence,
 property coercion, and CLI integration remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
@@ -104,8 +105,9 @@ unresolved values and malformed-input rejection, not include resolution, propert
 coercion, execution, or XML CLI diagnostics. See the
 [XML input fixtures](fixtures/xml-model/README.md) for scope and explicit limits.
 
-The focused `xml-includes` suite compares 40 observations of local/named traversal and
-controlled config precedence using the real upstream ruleset processor. See
+The focused `xml-includes` suite compares 74 observations of local/named
+traversal, installed roots and controlled config precedence using the real
+upstream ruleset processor. See
 [include fixtures](fixtures/xml-includes/README.md) for its explicit boundaries.
 
 Upstream tests run in disposable container copies with networking disabled and
