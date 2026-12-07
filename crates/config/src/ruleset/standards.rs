@@ -99,7 +99,7 @@ pub fn locate(name: &OsStr, roots: &[PathBuf]) -> Result<Option<PathBuf>, Relati
         }
         let mut candidate = append(root, name);
         if !candidate.exists() {
-            if root.file_name() != Some(name) {
+            if basename(root) != name.as_encoded_bytes() {
                 continue;
             }
             candidate = root.clone();
@@ -111,6 +111,19 @@ pub fn locate(name: &OsStr, roots: &[PathBuf]) -> Result<Option<PathBuf>, Relati
         }
     }
     Ok(None)
+}
+
+/// Match PHP's lexical basename, retaining a trailing dot component.
+pub(super) fn basename(path: &Path) -> &[u8] {
+    let separator = |b: &u8| *b == b'/' || (cfg!(windows) && *b == b'\\');
+    let bytes = path.as_os_str().as_encoded_bytes();
+    let end = bytes
+        .iter()
+        .rposition(|b| !separator(b))
+        .map_or(0, |i| i + 1);
+    let bytes = &bytes[..end];
+    let start = bytes.iter().rposition(separator).map_or(0, |i| i + 1);
+    &bytes[start..]
 }
 
 /// Concatenate with a native separator, preserving PHP's string path semantics.
