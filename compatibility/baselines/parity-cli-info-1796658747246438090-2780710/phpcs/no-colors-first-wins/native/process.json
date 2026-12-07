@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/home/kevinquillen/Projects/comb/target/debug/phpcs",
+    "--no-colors",
+    "--colors",
+    "--help"
+  ],
+  "cwd": "/home/kevinquillen/Projects/comb/compatibility/baselines/parity-cli-info-1796658747246438090-2780710/phpcs/no-colors-first-wins/workspace",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ns": 5402633
+}
