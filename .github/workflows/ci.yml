@@ -63,7 +63,7 @@ jobs:
         run: cargo test --workspace --locked --verbose
 
   cli-parity:
-    name: CLI informational parity
+    name: CLI and configuration selection parity
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -82,7 +82,9 @@ jobs:
         run: cargo xtask upstream cli-data --check
       - name: Compare informational CLI behavior
         run: cargo xtask parity --suite cli-info
-      - name: Retain CLI parity evidence
+      - name: Compare ruleset discovery
+        run: cargo xtask parity --suite config-discovery
+      - name: Retain parity evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -90,4 +92,6 @@ jobs:
           path: |
             compatibility/baselines/parity-cli-info-*/
             compatibility/baselines/cli-data-*/
+            compatibility/baselines/parity-config-discovery-*/*.json
+            compatibility/baselines/parity-config-discovery-*/oracle/
           retention-days: 14
