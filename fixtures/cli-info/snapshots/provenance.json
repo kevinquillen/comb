@@ -1,5 +1,24 @@
 {
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "source_artifacts": "compatibility/baselines/parity-cli-info-1796655833437963202-2713595",
-  "format": "unmodified Linux oracle stdout/stderr bytes; portable tests adapt only PHP_EOL"
+  "format": "unmodified Linux oracle stdout/stderr bytes; portable tests adapt only PHP_EOL",
+  "source_summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796655833437963202-2713595",
+  "source_run": "parity-cli-info-1796655833437963202-2713595",
+  "snapshots_sha256": {
+    "phpcbf/colored-narrow/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcbf/colored-narrow/stdout.bin": "2f4db1b39ae6e116580f722abc0076a3376e05848a58cd3d66a21b87aecfabbd",
+    "phpcbf/help-long/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcbf/help-long/stdout.bin": "b93af9c5e9972135b8bc0e5278978c29066adc4514c4d32e1df104d1aa30073b",
+    "phpcbf/unknown-long/stderr.bin": "406a634164c4a633493eb365cc9e8145c996b9c53d99cdf3831c7e9385c4783e",
+    "phpcbf/unknown-long/stdout.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcbf/version/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcbf/version/stdout.bin": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+    "phpcs/colored-narrow/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcs/colored-narrow/stdout.bin": "f0d0225a0ea872b1d21c6ffa499f1c10bfc3cb1cc3b9f3de73385b88848bf097",
+    "phpcs/help-long/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcs/help-long/stdout.bin": "c794067cf0f402ae7232bba980e66c165d126195dce50477d2a9ad6d84edb5b4",
+    "phpcs/unknown-long/stderr.bin": "ea9efa8dcf7a1bf23a1efb65efa1835c3548531baa1784d2307a4f57809bb494",
+    "phpcs/unknown-long/stdout.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcs/version/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phpcs/version/stdout.bin": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688"
+  }
 }

@@ -1,6 +1,10 @@
 # Rust build output.
 /target/
 
+# Generated oracle captures, copied workspaces, and benchmark output.
+/.artifacts/
+/compatibility/baselines/*/
+
 # Composer dependencies.
 /vendor/
 /composer/vendor/

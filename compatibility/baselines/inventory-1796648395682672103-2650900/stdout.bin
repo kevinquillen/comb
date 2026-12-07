@@ -1,5 +1,0 @@
-
-Fatal error: Uncaught RuntimeException: Unrecognized sniff path: src/Sniffs/AbstractArraySniff.php in /work/compatibility/oracle/inventory.php:59
-Stack trace:
-#0 {main}
-  thrown in /work/compatibility/oracle/inventory.php on line 59

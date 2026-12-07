@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "oracle_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "runtime": {
+    "php_version": "8.5.12",
+    "composer_version": "2.11.2"
+  },
+  "storage": "Reviewed historical summaries. Full captures are local/CI artifacts under ignored .artifacts/<run_id>; they are not test inputs or included in a fresh checkout.",
+  "runs": {
+    "parity-cli-info-1796655831184544861-2713212": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796655831184544861-2713212",
+      "capture_entries": 534,
+      "capture_bytes": 470021,
+      "capture_tree_sha256": "073db66081b916fb634e83ed0aa963350afdf7c027a899885bc2bea60973cb7e",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "f28b0a675f369a7bf514a45a4d0007cecdef11df4b265a8341e01ff97a86b3de",
+          "phpcs": "7fde15af10bdc4c8a122b1f64246e253b8ca5b9dcf849192d4e1f4202e0b2234"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "16e58732a90961cc2c624e0eef7e6c0f6907f5b9967923ece40b155fb04b742c"
+      },
+      "original_context_sha256": "f4c300a97c85cc84c339719a2cdd4c95a7a08177570a3601e8ff2c1e4df648be",
+      "result": {
+        "failures": 76,
+        "native_comparisons": 76,
+        "oracle_cases": 76,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "4dbf610be0955d00b3ff8cb597dabe87d6232d3f9ac37f9b5caf2eb0d0e61c9b",
+      "mismatches_by_kind": {
+        "ExitCode": 58,
+        "Stderr": 76,
+        "Stdout": 58
+      },
+      "process_count": 152,
+      "exit_code_counts": {
+        "0": 58,
+        "16": 94
+      },
+      "timeouts": 0
+    },
+    "parity-cli-info-1796655833437963202-2713595": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796655833437963202-2713595",
+      "capture_entries": 306,
+      "capture_bytes": 438300,
+      "capture_tree_sha256": "0a519f122440c8fe097a37a738bf0ee40039d42bdf523da111ccb6a058f418d9",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {},
+        "oracle_only": true,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "16e58732a90961cc2c624e0eef7e6c0f6907f5b9967923ece40b155fb04b742c"
+      },
+      "original_context_sha256": "4a09f959709ecb556b1fd8ae5d745e3527e59ba98166517c53b5b3f85784d410",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 76,
+        "oracle_only": true,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "7ea140ad2abb15ca1489a735d9ffde44f13e876f56bc70a1674a486a772922d7",
+      "mismatches_by_kind": {},
+      "process_count": 76,
+      "exit_code_counts": {
+        "0": 58,
+        "16": 18
+      },
+      "timeouts": 0
+    },
+    "parity-cli-info-1796656164303889132-2730363": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796656164303889132-2730363",
+      "capture_entries": 534,
+      "capture_bytes": 827990,
+      "capture_tree_sha256": "33c9ac2287ccd6327d2fdf5377c74f401d325495cd6f88d85ae0e1302ce5aaef",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "d7ac8ef848e4ee03df1b78e0187c087392dead7137662ee297ca25703729878b",
+          "phpcs": "84ba143f61732229e094dc20462b9f00a9c8e6e27a8d9915e3fe564145471e6b"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "16e58732a90961cc2c624e0eef7e6c0f6907f5b9967923ece40b155fb04b742c"
+      },
+      "original_context_sha256": "9935677e7cd3fa9932f4b0390600889b449e6cc97b7181bab4e73b4ef67bb9f8",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 76,
+        "oracle_cases": 76,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "58ed97b3a0b9cbffee4a0af09443f317b384cdc8c97a59b1e906bd7e367ab326",
+      "mismatches_by_kind": {},
+      "process_count": 152,
+      "exit_code_counts": {
+        "0": 116,
+        "16": 36
+      },
+      "timeouts": 0
+    },
+    "parity-cli-info-1796656549247277443-2741528": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796656549247277443-2741528",
+      "capture_entries": 604,
+      "capture_bytes": 983895,
+      "capture_tree_sha256": "b02d0bdcb5165256ca701d3c79262ee4a9691a2180f894be2309ca8f4faf5190",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "c93f1bfb2e67f06308d36746ecf7a92d0d076d52baf5af62af90d1bd72ae7097",
+          "phpcs": "81109ffd75c6bb0c02e1c3109b0cc31771437e647beb52c35c3426e4954a7869"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      },
+      "original_context_sha256": "b221a9fe1fc462920d4741bc39955b28bc9c9cd8b20df9abf40b282707cbab6d",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914",
+      "mismatches_by_kind": {},
+      "process_count": 172,
+      "exit_code_counts": {
+        "0": 136,
+        "16": 36
+      },
+      "timeouts": 0
+    },
+    "parity-cli-info-1796656837356664879-2752667": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796656837356664879-2752667",
+      "capture_entries": 604,
+      "capture_bytes": 983895,
+      "capture_tree_sha256": "7cf65abf0e17fefc811967753c462d4ff81542b7541645fc1177adce41c0fb16",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "abe3ff268fa6bf9f7c0a674383b0d8d23828ca096bcfd19972be77354305a197",
+          "phpcs": "e5afdc19439444f7512e5abb6931428d1f903ff9221fbfba4119ec177c1df377"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      },
+      "original_context_sha256": "339a36bd2292032ddc675e9b169d1a34b8aac454fe710b66fe0f6f2dd4ef56f7",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914",
+      "mismatches_by_kind": {},
+      "process_count": 172,
+      "exit_code_counts": {
+        "0": 136,
+        "16": 36
+      },
+      "timeouts": 0
+    },
+    "parity-cli-info-1796658747246438090-2780710": {
+      "raw_artifacts": ".artifacts/parity-cli-info-1796658747246438090-2780710",
+      "capture_entries": 604,
+      "capture_bytes": 983895,
+      "capture_tree_sha256": "0a26239c0fc23ab2d2a8aa7e4514b4a630e3057ed761f5b98c992286605b299b",
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "1efdad25076f285ff871b93b149efe84bb9b462487268992f9ce4d8dcddf727d",
+          "phpcs": "a6f382dd1c0ba30af39699109423a2969a941caf172343d9b9b70e00fb51332b"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      },
+      "original_context_sha256": "46eadadc789132c97ae62d72653b920f0d58d8c885dc4f8c269325b563eccb96",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "original_summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914",
+      "mismatches_by_kind": {},
+      "process_count": 172,
+      "exit_code_counts": {
+        "0": 136,
+        "16": 36
+      },
+      "timeouts": 0
+    }
+  },
+  "capture_tree_hash_contract": "SHA-256 of compact UTF-8 JSON: sorted [relative_path, file|symlink, content_sha256] entries; symlink content is its target text; directories omitted."
+}

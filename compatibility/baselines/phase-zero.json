@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "oracle_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "runtime": {
+    "php_version": "8.5.12",
+    "composer_version": "2.11.2"
+  },
+  "storage": "Reviewed historical summaries. Full captures are local/CI artifacts under ignored .artifacts/<run_id>; they are not test inputs or included in a fresh checkout.",
+  "runs": {
+    "cli-1796648367208197728-2648604": {
+      "raw_artifacts": ".artifacts/cli-1796648367208197728-2648604",
+      "capture_entries": 30,
+      "capture_bytes": 21568,
+      "capture_tree_sha256": "f648f8fbdf1efaa1b0991f5b53704fd287880838b9f9df7ab53f858e32ed0df6",
+      "processes": {
+        "default-sniffs/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "9402e91bfc77f500cafa963556a195950fb55a87572b899fef631ecd95b41397",
+          "stdout_sha256": "8404aee2be58756d2204bdecc5625252bd7c5aea17dc67de4209fa432d7d61bf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "defaults/process.json": {
+          "exit_code": 255,
+          "timed_out": false,
+          "process_sha256": "45ec0cd82cc6a9511d6fa55734a0b45e6fe33ea54128025797129ba7c9923408",
+          "stdout_sha256": "29661313a5d668ffe00816cf5fdd52d604c497f0bae13f01eb0b61352e9c771c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-standards/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "9232cf5bad4a4700d9218ba8474816b046ac0e9ae4331eb604667a2f341851f0",
+          "stdout_sha256": "c827f822cbd598da2ea5a2ec861fa763817dd5e3d23274306634f2aefde1e8cd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "persistent-config/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "a41521483a05b921a4d86a39d072eb89222536cfb3f8c14cbac2487ec18cb24a",
+          "stdout_sha256": "a8254db68747a1f2152bb40c21de159ae19764a293349086cc32942263866ec1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "4d1b766a0d420d6501da0c4069dd1739cdadcfa3b369e96d1df60c8b63fd8351",
+          "stdout_sha256": "b93af9c5e9972135b8bc0e5278978c29066adc4514c4d32e1df104d1aa30073b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "91c5098369a21b6a8823b6b98a4a4012a4e7a49ac2e7c20fde6672cbfb505acd",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b52c20e2e3cf63bb43b0076a418c1fa9492439d23c3230045d5b4df2be9dd0c5"
+        },
+        "phpcbf-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "eeb69e646fc17af085f5c11d36264b463fbeb5ba91c99bf316da9592243fae37",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "38e09ecea59d3c1bfdc91c65225686d8a79c94f804aad6bcbafa687586349f85",
+          "stdout_sha256": "c794067cf0f402ae7232bba980e66c165d126195dce50477d2a9ad6d84edb5b4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "3a6f2db3552993182884603a35fd6ab4a5d843e4aa169c1a5ef0234742289094",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "fab20b84463e866c167aa5effa58e44650a1f84b2c44d2dcbef48da032cc123b"
+        },
+        "phpcs-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "60427fbc73de9c50425fc59428ee26952d7c76a505db8ed21aa7fadc40990643",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cli-1796648396813653402-2651165": {
+      "raw_artifacts": ".artifacts/cli-1796648396813653402-2651165",
+      "capture_entries": 30,
+      "capture_bytes": 22351,
+      "capture_tree_sha256": "40ab43c4d94c8cde1851550c7d739bfe07a328cc3e2e2c580974a78b72e14d70",
+      "processes": {
+        "default-sniffs/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "dc3c0f3a59e23f59657149e1ba57aa25bc0182b3e1d54c4e35910df75e0877f1",
+          "stdout_sha256": "8404aee2be58756d2204bdecc5625252bd7c5aea17dc67de4209fa432d7d61bf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "defaults/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "73e43549754725cc4505bdbe787ccd74fdbb016654334d8c6388022793aade17",
+          "stdout_sha256": "2e9c13f355a1d60c0a48cbab83afe64c310b9bc34be3bb522df80b211536bc65",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-standards/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "392f3e645a3e15c55991a7ffcb92bfeef15f834f4586224e185b23f66244ac90",
+          "stdout_sha256": "c827f822cbd598da2ea5a2ec861fa763817dd5e3d23274306634f2aefde1e8cd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "persistent-config/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "a6fc78bcc1ec5273e105820e7c97045ea5e5bf7ee35f49e87372ec5e8ed3f2e3",
+          "stdout_sha256": "a8254db68747a1f2152bb40c21de159ae19764a293349086cc32942263866ec1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "d9a095fb13f5823a9723723c45bc4ea43b17e9294d348c49149514d9671cf47c",
+          "stdout_sha256": "b93af9c5e9972135b8bc0e5278978c29066adc4514c4d32e1df104d1aa30073b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "333ac286e7c436c88c7627efcaa3e197c2c4074a89c31f4d16c51651da391e1b",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b52c20e2e3cf63bb43b0076a418c1fa9492439d23c3230045d5b4df2be9dd0c5"
+        },
+        "phpcbf-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "78854e37f77482ab44ea2480754e64080dc9281ae02a664694e366ef6e05ab81",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "5d4d8f859906ba57710fc7e6d47915c20fcb2499ce2ebaca5775116281f9f589",
+          "stdout_sha256": "c794067cf0f402ae7232bba980e66c165d126195dce50477d2a9ad6d84edb5b4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "4d3908b183f14ed89ac2714d8cd93dfc9e16d9fc2d83a5a295e73e240a87ff95",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "fab20b84463e866c167aa5effa58e44650a1f84b2c44d2dcbef48da032cc123b"
+        },
+        "phpcs-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "bf841fdbf8de5655ab40a223b6a09f50bacfd6d28c3d20650732aa81f49ee5df",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cli-1796648675171078579-2655856": {
+      "raw_artifacts": ".artifacts/cli-1796648675171078579-2655856",
+      "capture_entries": 30,
+      "capture_bytes": 22351,
+      "capture_tree_sha256": "d14c227c7920ebf69a12702e922302bb0b58a10937d5edf2ed435a9918e0f89f",
+      "processes": {
+        "default-sniffs/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "02f013006baa9dcc28d864954af4aa9df793558a157fdd1a2c79a86fe45c9db3",
+          "stdout_sha256": "8404aee2be58756d2204bdecc5625252bd7c5aea17dc67de4209fa432d7d61bf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "defaults/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "7b48ecbc742edb93cc00616b000056b70631cf258bad56f50f435cba4d1e3197",
+          "stdout_sha256": "2e9c13f355a1d60c0a48cbab83afe64c310b9bc34be3bb522df80b211536bc65",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-standards/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "e2abc365ebbbe95cdbc78d101ac8ca7952c65c098ef9fa0890501391533e0f95",
+          "stdout_sha256": "c827f822cbd598da2ea5a2ec861fa763817dd5e3d23274306634f2aefde1e8cd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "persistent-config/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "11d479adde0218142a662f6f2e0160525da48be2ea7f516116be8b25ee774f45",
+          "stdout_sha256": "a8254db68747a1f2152bb40c21de159ae19764a293349086cc32942263866ec1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "3aeed684bbc07eee8c56de59aac9c23dc0a3c34574a1e245d61deb3b9af4b6e9",
+          "stdout_sha256": "b93af9c5e9972135b8bc0e5278978c29066adc4514c4d32e1df104d1aa30073b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcbf-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "b48305132bccb0b7a68ed299b250ada044a9ba9b229a61c38b5069cd1074e91f",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b52c20e2e3cf63bb43b0076a418c1fa9492439d23c3230045d5b4df2be9dd0c5"
+        },
+        "phpcbf-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "e88ae25061003ad2d204389715d93735b80a2f6f60612e15b7b86aba36334e0d",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-help/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "955a3e4ccab6855bc953a72a21a3e71d7dad2efa5502d2967ac5f6abf86c7617",
+          "stdout_sha256": "c794067cf0f402ae7232bba980e66c165d126195dce50477d2a9ad6d84edb5b4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpcs-invalid-option/process.json": {
+          "exit_code": 16,
+          "timed_out": false,
+          "process_sha256": "062ddca874fcce40cfd3a20d3a691200e0fd81bb53645084b4f7d7b108deeeab",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "fab20b84463e866c167aa5effa58e44650a1f84b2c44d2dcbef48da032cc123b"
+        },
+        "phpcs-version/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "a78657920443f7866260657ecc0a9c3840b17fa62834ffebebe0d518ad648ded",
+          "stdout_sha256": "e4027b8c4df4a0075c60571a525e563ee4d73402b93873c0697c835612f61688",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cli-data-1796655827362675027-2712862": {
+      "raw_artifacts": ".artifacts/cli-data-1796655827362675027-2712862",
+      "capture_entries": 3,
+      "capture_bytes": 22208,
+      "capture_tree_sha256": "4df3b8c7ec1984dedfbb24f7cdbe1f451342c40b7f32f1c7f380828032aee255",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "0e93d1683c3aceef7f318718f5ffd26fa626238bdbc6c159e7e86ac2220b6709",
+          "stdout_sha256": "61a6b770c1e44134f31bad93b25178f50f1236bc01a4585481763dc14dc59349",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "cli-data-1796656549239840942-2741536": {
+      "raw_artifacts": ".artifacts/cli-data-1796656549239840942-2741536",
+      "capture_entries": 3,
+      "capture_bytes": 22122,
+      "capture_tree_sha256": "a1a338a8725bf8614fd65d37198755617c75704b9ddf576b1d46575b4826ad91",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "86ac3447531785d01179851a56036e026054e490b8d71ad87ed0721735a021d2",
+          "stdout_sha256": "61a6b770c1e44134f31bad93b25178f50f1236bc01a4585481763dc14dc59349",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796648365884604639-2648297": {
+      "raw_artifacts": ".artifacts/inventory-1796648365884604639-2648297",
+      "capture_entries": 3,
+      "capture_bytes": 589,
+      "capture_tree_sha256": "58531b71c445864fb2cb090d179e8c2ac0212f6c810e59623f3c227b147ed4c9",
+      "processes": {
+        "process.json": {
+          "exit_code": 255,
+          "timed_out": false,
+          "process_sha256": "5c723625d19e5c8ae37469cd229b97eda4eeb9dc9b65ccff7fafcac2670e49ca",
+          "stdout_sha256": "29661313a5d668ffe00816cf5fdd52d604c497f0bae13f01eb0b61352e9c771c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796648395682672103-2650900": {
+      "raw_artifacts": ".artifacts/inventory-1796648395682672103-2650900",
+      "capture_entries": 3,
+      "capture_bytes": 719,
+      "capture_tree_sha256": "0231766e9405096e2b36aa4a717abb6491cb0cc419b22c53131b8a9f9cb89c3a",
+      "processes": {
+        "process.json": {
+          "exit_code": 255,
+          "timed_out": false,
+          "process_sha256": "836aabb62f808765e4e5d9da76646e2d306c8ccde5230b006a7f5476f90164c2",
+          "stdout_sha256": "d4ffb87c4b10f5f59196ff75d0e1953e6ed700e80549c00eec074748bd4522a5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796648482314581442-2652961": {
+      "raw_artifacts": ".artifacts/inventory-1796648482314581442-2652961",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "5ef3878971e64630c8eae835d9ef79801ae1f00a1412afd86619db511d85c124",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "94aa07844ee8ed01157a3a2b3d4ea9d4b60c4bf7fce5ff240e29b4455bed0287",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796648673748136411-2655864": {
+      "raw_artifacts": ".artifacts/inventory-1796648673748136411-2655864",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "f92f071c9f0c7ce83be61b609c8df64dd94b1de433f27686b74c0044241ba43a",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "ce5a0012f2a63917fb8113806d012043088dfa95c9dc44753b86aa9471f3086f",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796650608196852582-2670729": {
+      "raw_artifacts": ".artifacts/inventory-1796650608196852582-2670729",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "2d8f78449c7289ffe0929706d2d0e4df2e8c9202cf260d4781397e537f21e76f",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "966043b30c03ded0cefb7dc39d20c66235cb2cd6debefaf23afdd755dd5bb4ea",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796650772993318417-2672484": {
+      "raw_artifacts": ".artifacts/inventory-1796650772993318417-2672484",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "90cd13b1d8fa88aa63f367fee89bd421997c182a298795eec87b523b52bfc7b7",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "e7e567641113aa314711ec286be3a9b28bc2a3b90a26f13ec11da2399fe32495",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796650973804045364-2674422": {
+      "raw_artifacts": ".artifacts/inventory-1796650973804045364-2674422",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "b613e028b60089fe04e376f36b77a12dd4d75e18c987cb4ba95357e2dcab6d2c",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "7929370fc1d6b22fdb50fe6ab32eb451bdb810e5fec3e8f10bf396d00dfdf623",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796652425007394683-2686366": {
+      "raw_artifacts": ".artifacts/inventory-1796652425007394683-2686366",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "1e07c986698fc9986d417f763270c10f736125b2b01d49a3684ad778f470ec3c",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "dc8e51b23b3613066ffe5235c9a59277140c5008755e3af209e0314298478759",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796656550705127023-2741529": {
+      "raw_artifacts": ".artifacts/inventory-1796656550705127023-2741529",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "87644febf93b5e42ac1e4756abb6b3ebdda8e80697c956bd8252e3212777138a",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "bc8519fe196849408f3c4048e313edd4450b5a190b09d6585db2db0fc8ba7f81",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "inventory-1796658787650772942-2788810": {
+      "raw_artifacts": ".artifacts/inventory-1796658787650772942-2788810",
+      "capture_entries": 3,
+      "capture_bytes": 458936,
+      "capture_tree_sha256": "039c4e537a103fc1f96607644dbc0721bd893563f256458e0c572b754f97f6b3",
+      "processes": {
+        "process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "f43b6febbca07a531a0522919859bb72c6f8955995a13b41c6790e2156a2ee81",
+          "stdout_sha256": "f4c677496b0b7a03ef053185ba8f0a42cf14cd562a62bbf07c86736823827edb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "phase-zero": {
+      "raw_artifacts": ".artifacts/phase-zero",
+      "capture_entries": 6,
+      "capture_bytes": 1264,
+      "capture_tree_sha256": "934cf502bf1a08a46d657e93814d9bc98cac37a6e629361ff7b93977f6630b24",
+      "processes": {}
+    },
+    "upstream-tests-1796648367778955981-2648740": {
+      "raw_artifacts": ".artifacts/upstream-tests-1796648367778955981-2648740",
+      "capture_entries": 9,
+      "capture_bytes": 22615,
+      "capture_tree_sha256": "58201c5b8274835fdcff3e3b161254101e1cf98fc979421b02da12a1953d3384",
+      "processes": {
+        "end-to-end/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "d93ff32000506e08992ded6aca92133d5bbbf2575f157834a3849a45598a0e03",
+          "stdout_sha256": "e87f6a18e9e7785fa118ffd1aaca4c39304b4af826319f5e64640f393e1ebb8f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cbf/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "9abaf747b3a42ef324f071601c492df11c87e2d07779e9e6e17d3f61895a0c34",
+          "stdout_sha256": "f7801ad4e57d1af1f01028ae53ec2b7dd7c34b4f729cf2b692e066fe080054c4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cs/process.json": {
+          "exit_code": 1,
+          "timed_out": false,
+          "process_sha256": "0fdbd78268b6c6f74a05cd1fab4afa3f1078563ba19a622ad8058dfb9c541a3b",
+          "stdout_sha256": "4eed8cc7ed85222854878b1aac8039b0817f5069605db3fd871260babc752a9c",
+          "stderr_sha256": "a5e370af2bae776cd82825f0d8dd0849016c545373b6cc594603e70b165fde12"
+        }
+      }
+    },
+    "upstream-tests-1796648482322047081-2652962": {
+      "raw_artifacts": ".artifacts/upstream-tests-1796648482322047081-2652962",
+      "capture_entries": 9,
+      "capture_bytes": 11316,
+      "capture_tree_sha256": "5083df851233693f7d3ad3cb14591e1f68ee3f894fc4a894ab76c4df630ba597",
+      "processes": {
+        "end-to-end/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "e360df47a1c958e4197215fdf1be8f6f0f16cf0282340db9375f60a00ce138b0",
+          "stdout_sha256": "0e817f8a917245a526985b0a5d41338cae569e9d7a14026cc7b3407b15845dce",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cbf/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "7e7ad7f30cebeb90279091257d4c5aca2db5e50af58e181a175203ba928a13df",
+          "stdout_sha256": "7c6661d1182f9ec450134c3e84d668a33fbfc287e742c9955ecd6b115fbfb714",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cs/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "8919be048c5f0b5a1073a4b5fefe0d0aaac35626b0891fcb91b5080915ec37f5",
+          "stdout_sha256": "a2dbd2bfa4a39d9e9e5011971b75143ceaf2c2db55e495f6764a0ee8aa0f371c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "upstream-tests-1796650243107246963-2666181": {
+      "raw_artifacts": ".artifacts/upstream-tests-1796650243107246963-2666181",
+      "capture_entries": 9,
+      "capture_bytes": 12787,
+      "capture_tree_sha256": "49a070616d251ae50338a98ed90da8c91cdbb3fc0084307baec4b2a7cdfd96ad",
+      "processes": {
+        "end-to-end/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "7aeb0baf4a8d5f320f04f60e913ff72d2c0f0b7116d1f525a28ac4a84f580eb9",
+          "stdout_sha256": "ba50f1b49818cbfdf0630504adeb034faad498da62200cd3ff2edc5d3ee7bcf1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cbf/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "b66f407eb86036c7e3e75069f63cdded050f5154d56390d443ada5b456e40bd4",
+          "stdout_sha256": "c5573823065fe1a4c284a6477477712e9af20e06e176b4b652f7a252afc08be3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phpunit-cs/process.json": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_sha256": "341ec209ad7bd027b80996de5acab377780383dbbb05d5833ae9ee1938fb622d",
+          "stdout_sha256": "6c40c84150e631f9282324f833ded14b548b501f544649cae13f2f58c352b717",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "verified_upstream_tests": {
+    "summary": "compatibility/baselines/phase-zero.json#/runs/upstream-tests-1796650243107246963-2666181",
+    "phpunit_cs": {
+      "exit_code": 0,
+      "total": 4184,
+      "passed": 4176,
+      "failed": 0,
+      "skipped": 8,
+      "assertions": 24174,
+      "phpunit_deprecations": 824
+    },
+    "phpunit_cbf": {
+      "exit_code": 0,
+      "total": 82,
+      "passed": 81,
+      "failed": 0,
+      "skipped": 1,
+      "assertions": 157,
+      "phpunit_deprecations": 802
+    },
+    "end_to_end": {
+      "exit_code": 0,
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "assertions": 40
+    },
+    "skip_reasons": [
+      "Primary CS: two bcmath-dependent tests; CBF: one bcmath-dependent test. The primary image does not contain bcmath.",
+      "Two generator tests require PHP below 8.2.",
+      "One ini test requires short_open_tag to differ from its intended new value.",
+      "Two tests require Windows.",
+      "The bundled SubversionProperties sniff test unconditionally skips because no SVN metadata is available."
+    ],
+    "earlier_failed_attempt": {
+      "summary": "compatibility/baselines/phase-zero.json#/runs/upstream-tests-1796648367778955981-2648740",
+      "reason": "Host ownership was preserved in the disposable container copy, so Git refused the repository and four Git-dependent assertions failed. Fixed by copying without preserving ownership; upstream source and assertions were unchanged."
+    },
+    "run_id": "upstream-tests-1796650243107246963-2666181"
+  },
+  "notes": {
+    "upstream-tests-1796648367778955981-2648740": "Four Git-dependent assertions failed because a disposable copy retained host ownership. The copy procedure was corrected without changing upstream source or assertions.",
+    "inventory-1796648365884604639-2648297": "Exporter development failure, corrected before manifest creation.",
+    "inventory-1796648395682672103-2650900": "Exporter development failure, corrected before manifest creation.",
+    "cli-1796648367208197728-2648604": "Default export failed during exporter development; later captures corrected it.",
+    "oracle-benchmark-1796650141654901143-2664935": "Rejected repeated output because upstream emitted variable timing on stderr. Subsequent invocations explicitly used quiet JSON reports.",
+    "phase-zero": "Initial sandbox denial and container-mount attempts did not run PHPUnit."
+  },
+  "upstream_skip_details": {
+    "phpunit-cs": "1) PHP_CodeSniffer\\Tests\\Core\\Config\\IniSetTest::testIniValueIsUpdatedWhenOptionalBcmathExtensionIsAvailable\nPHP extension bcmath is required.\n\n2) PHP_CodeSniffer\\Tests\\Core\\Generators\\HTMLTest::testFooterDoesntThrowWarningOnMissingTimezone\nPHP < 8.2 is required.\n\n3) PHP_CodeSniffer\\Tests\\Core\\Generators\\MarkdownTest::testFooterDoesntThrowWarningOnMissingTimezone\nPHP < 8.2 is required.\n\n4) PHP_CodeSniffer\\Tests\\Core\\Ruleset\\ProcessRulesetIniSetTest::testIniValueCannotBeUpdatedAtRuntime with data set \"INI_PERDIR option: short_open_tag\" ('/tmp/oracle/tests/Core/Rulese...st.xml', 'short_open_tag', '1')\nSkipping as original ini value on the system on which the test is run, is the same as the intended \"new\" value.\n\n5) PHP_CodeSniffer\\Tests\\Core\\Ruleset\\ProcessRulesetShouldProcessElementTest::testShouldProcessIniCsonly\nPHP extension bcmath is required.\n\n6) PHP_CodeSniffer\\Tests\\Core\\Ruleset\\RuleInclusionAbsoluteWindowsTest::testWindowsStylePathRuleInclusion\nOperating system Windows is required.\n\n7) PHP_CodeSniffer\\Tests\\Core\\Util\\Common\\PrepareForOutputTest::testPrepareForOutputWindows\nOperating system Windows is required.\n\n8) PHP_CodeSniffer\\Standards\\Generic\\Tests\\VersionControl\\SubversionPropertiesUnitTest::testSniff",
+    "phpunit-cbf": "1) PHP_CodeSniffer\\Tests\\Core\\Ruleset\\ProcessRulesetShouldProcessElementTest::testShouldProcessIniCbfonly\nPHP extension bcmath is required."
+  },
+  "capture_tree_hash_contract": "SHA-256 of compact UTF-8 JSON: sorted [relative_path, file|symlink, content_sha256] entries; symlink content is its target text; directories omitted."
+}

@@ -20,12 +20,16 @@ The structural contract consists of ordered names and fixture-relative selected
 paths. Raw oracle output and process metadata remain unchanged. Expressing paths
 relative to each fixture is part of the oracle adapter's observation contract,
 not a transformation of native CLI output. File bytes and symlink text are
-checked for mutations; snapshots do not follow symlinks. CI retains the original
-suite JSON and capture files without relying on ZIP symlink behavior.
+checked for mutations; snapshots do not follow symlinks. Full captures go to
+ignored `.artifacts/`. CI archives the original suite JSON, capture files, and
+symlinks in a tar artifact. Only compact reviewed summaries belong in
+`compatibility/baselines/`.
 
 The 22 cases cover filename and directory precedence, defaults, explicit
 overrides and duplicates, empty/malformed files, ignored directories and TOML,
 spaces, Unicode, file and working-directory symlinks, and broken symlinks.
 Unprivileged permission failures, network filesystems, and actual Windows/macOS
 PHP execution remain unverified. Portable library unit tests separately cover
-invalid starting paths and Unix paths/standards containing invalid UTF-8.
+Unicode paths, invalid starting paths, and raw Unix standard bytes. Invalid
+UTF-8 filenames are tested when the filesystem permits them; macOS APFS rejects
+them with EILSEQ, in which case discovery must return an I/O error.
