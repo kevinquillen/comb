@@ -1,0 +1,24 @@
+[package]
+name = "comb-cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "phpcs"
+path = "src/bin/phpcs.rs"
+
+[[bin]]
+name = "phpcbf"
+path = "src/bin/phpcbf.rs"
+
+[dependencies]
+comb-config = { path = "../config" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

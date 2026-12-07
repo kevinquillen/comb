@@ -5,7 +5,13 @@ copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`. Its complete BSD-3-Clause license
 is preserved in [PHPCS-LICENSE.txt](compatibility/oracle/PHPCS-LICENSE.txt).
 Generated inventory metadata and captured oracle output derive from this source.
-No upstream implementation or fixtures have been translated into native code yet.
+The initial native argument handling and help renderer port portions of
+`src/Config.php` and `src/Util/Help.php`. Embedded help definitions and CLI output
+snapshots are exported from that same pinned release. The source copyright
+notices for these portions are retained here:
+
+Copyright (c) 2006-2023 Squiz Pty Ltd (ABN 77 084 670 600)
+Copyright (c) 2023, PHPCSStandards and contributors
 
 The isolated oracle uses PHPUnit and related development packages under
 BSD-3-Clause or MIT licenses, and Bashunit 0.53.0 under MIT. Dependencies are
@@ -14,5 +20,5 @@ The pinned Composer container includes its own PHP and operating system packages
 
 Rust tooling dependencies and their license expressions are recorded in
 [dependency-licenses.json](compatibility/oracle/dependency-licenses.json).
-These are development tooling dependencies. Packaging, complete distribution
-notices, and an SBOM remain future release work.
+These cover native CLI metadata handling and development tooling. Packaging,
+complete distribution notices, and an SBOM remain future release work.

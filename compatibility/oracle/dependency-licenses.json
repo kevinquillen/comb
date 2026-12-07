@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "development tooling only; no third-party source is linked into a native analyzer yet",
+  "scope": "Locked third-party Rust workspace dependencies for native CLI metadata and development tooling; Composer packages are oracle-only. No native analysis is implemented.",
   "rust": [
     {
       "name": "anyhow",

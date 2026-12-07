@@ -1,3 +1,6 @@
 compatibility/baselines/**/*.bin binary
 compatibility/baselines/**/*.stdout binary
 compatibility/baselines/**/*.stderr binary
+fixtures/cli-info/**/*.bin binary
+fixtures/cli-info/project/** -text
+compatibility/baselines/parity-cli-info-*/**/workspace/** -text

@@ -1,0 +1,440 @@
+{
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "version": "4.0.4",
+    "stability": "stable",
+    "commands": {
+        "phpcs": [
+            {
+                "name": "Scan targets",
+                "options": [
+                    {
+                        "argument": "<file|directory>",
+                        "description": "One or more files and/or directories to check, space separated."
+                    },
+                    {
+                        "argument": "-",
+                        "description": "Check STDIN instead of local files and directories."
+                    },
+                    {
+                        "argument": "--stdin-path=<stdinPath>",
+                        "description": "If processing STDIN, the file path that STDIN will be processed as."
+                    },
+                    {
+                        "argument": "--file-list=<fileList>",
+                        "description": "Check the files and/or directories which are defined in the file to which the path is provided (one per line)."
+                    },
+                    {
+                        "argument": "--filter=<filter>",
+                        "description": "Check based on a predefined file filter. Use either the \"GitModified\" or \"GitStaged\" filter, or specify the path to a custom filter class."
+                    },
+                    {
+                        "argument": "--ignore=<patterns>",
+                        "description": "Ignore files based on a comma-separated list of patterns matching files and/or directories."
+                    },
+                    {
+                        "argument": "--extensions=<extensions>",
+                        "description": "Check files with the specified file extensions (comma-separated list). Defaults to \"php,inc\"."
+                    },
+                    {
+                        "argument": "-l",
+                        "description": "Check local directory only, no recursion."
+                    }
+                ]
+            },
+            {
+                "name": "Rule Selection Options",
+                "options": [
+                    {
+                        "argument": "--standard=<standard>",
+                        "description": "The name of, or the path to, the coding standard to use. Can be a comma-separated list specifying multiple standards. If no standard is specified, PHP_CodeSniffer will look for a [.]phpcs.xml[.dist] custom ruleset file in the current directory and those above it."
+                    },
+                    {
+                        "argument": "--sniffs=<sniffs>",
+                        "description": "A comma-separated list of sniff codes to limit the scan to. All sniffs must be part of the standard in use."
+                    },
+                    {
+                        "argument": "--exclude=<sniffs>",
+                        "description": "A comma-separated list of sniff codes to exclude from the scan. All sniffs must be part of the standard in use."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-i",
+                        "description": "Show a list of installed coding standards."
+                    },
+                    {
+                        "argument": "-e",
+                        "description": "Explain a standard by showing the names of all the sniffs it includes."
+                    },
+                    {
+                        "argument": "--generator=<generator>",
+                        "description": "Show documentation for a standard. Use either the \"HTML\", \"Markdown\" or \"Text\" generator."
+                    }
+                ]
+            },
+            {
+                "name": "Run Options",
+                "options": [
+                    {
+                        "argument": "-a",
+                        "description": "Run in interactive mode, pausing after each file."
+                    },
+                    {
+                        "argument": "--bootstrap=<bootstrap>",
+                        "description": "Run the specified file(s) before processing begins. A list of files can be provided, separated by commas."
+                    },
+                    {
+                        "argument": "--cache[=<cacheFile>]",
+                        "description": "Cache results between runs. Optionally, <cacheFile> can be provided to use a specific file for caching. Otherwise, a temporary file is used."
+                    },
+                    {
+                        "argument": "--no-cache",
+                        "description": "Do not cache results between runs (default)."
+                    },
+                    {
+                        "argument": "--parallel=<processes>",
+                        "description": "The number of files to be checked simultaneously. Defaults to 1 (no parallel processing).\nIf enabled, this option only takes effect if the PHP PCNTL (Process Control) extension is available."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-d <key[=value]>",
+                        "description": "Set the [key] php.ini value to [value] or set to [true] if value is omitted.\nNote: only php.ini settings which can be changed at runtime are supported."
+                    }
+                ]
+            },
+            {
+                "name": "Reporting Options",
+                "options": [
+                    {
+                        "argument": "--report=<report(s)>",
+                        "description": "A comma-separated list of reports to print. Available reports: \"full\", \"xml\", \"checkstyle\", \"csv\", \"json\", \"junit\", \"emacs\", \"source\", \"summary\", \"diff\", \"svnblame\", \"gitblame\", \"hgblame\", \"notifysend\" or \"performance\".\nOr specify the path to a custom report class. By default, the \"full\" report is displayed."
+                    },
+                    {
+                        "argument": "--report-file=<reportFile>",
+                        "description": "Write the report to the specified file path."
+                    },
+                    {
+                        "argument": "--report-<report>=<reportFile>",
+                        "description": "Write the report specified in <report> to the specified file path."
+                    },
+                    {
+                        "argument": "--report-width=<reportWidth>",
+                        "description": "How many columns wide screen reports should be. Set to \"auto\" to use current screen width, where supported."
+                    },
+                    {
+                        "argument": "--basepath=<basepath>",
+                        "description": "Strip a path from the front of file paths inside reports."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-w",
+                        "description": "Include both warnings and errors (default)."
+                    },
+                    {
+                        "argument": "-n",
+                        "description": "Do not include warnings. Shortcut for \"--warning-severity=0\"."
+                    },
+                    {
+                        "argument": "--severity=<severity>",
+                        "description": "The minimum severity required to display an error or warning. Defaults to 5."
+                    },
+                    {
+                        "argument": "--error-severity=<severity>",
+                        "description": "The minimum severity required to display an error. Defaults to 5."
+                    },
+                    {
+                        "argument": "--warning-severity=<severity>",
+                        "description": "The minimum severity required to display a warning. Defaults to 5."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-s",
+                        "description": "Show sniff error codes in all reports."
+                    },
+                    {
+                        "argument": "--ignore-annotations",
+                        "description": "Ignore all \"phpcs:...\" annotations in code comments."
+                    },
+                    {
+                        "argument": "--colors",
+                        "description": "Use colors in screen output."
+                    },
+                    {
+                        "argument": "--no-colors",
+                        "description": "Do not use colors in screen output (default)."
+                    },
+                    {
+                        "argument": "-p",
+                        "description": "Show progress of the run."
+                    },
+                    {
+                        "argument": "-q",
+                        "description": "Quiet mode; disables progress and verbose output."
+                    },
+                    {
+                        "argument": "-m",
+                        "description": "Stop error messages from being recorded. This saves a lot of memory but stops many reports from being used."
+                    }
+                ]
+            },
+            {
+                "name": "Configuration Options",
+                "options": [
+                    {
+                        "argument": "--encoding=<encoding>",
+                        "description": "The encoding of the files being checked. Defaults to \"utf-8\"."
+                    },
+                    {
+                        "argument": "--tab-width=<tabWidth>",
+                        "description": "The number of spaces each tab represents."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "text": "Default values for a selection of options can be stored in a user-specific CodeSniffer.conf configuration file.\nThis applies to the following options: \"default_standard\", \"report_format\", \"tab_width\", \"encoding\", \"severity\", \"error_severity\", \"warning_severity\", \"show_warnings\", \"report_width\", \"show_progress\", \"quiet\", \"colors\", \"cache\", \"parallel\", \"installed_paths\", \"php_version\", \"ignore_errors_on_exit\", \"ignore_warnings_on_exit\", \"ignore_non_auto_fixable_on_exit\"."
+                    },
+                    {
+                        "argument": "--config-show",
+                        "description": "Show the configuration options which are currently stored in the applicable CodeSniffer.conf file."
+                    },
+                    {
+                        "argument": "--config-set <key> <value>",
+                        "description": "Save a configuration option to the CodeSniffer.conf file."
+                    },
+                    {
+                        "argument": "--config-delete <key>",
+                        "description": "Delete a configuration option from the CodeSniffer.conf file."
+                    },
+                    {
+                        "argument": "--runtime-set <key> <value>",
+                        "description": "Set a configuration option to be applied to the current scan run only."
+                    }
+                ]
+            },
+            {
+                "name": "Miscellaneous Options",
+                "options": [
+                    {
+                        "argument": "-h, -?, --help",
+                        "description": "Print this help message."
+                    },
+                    {
+                        "argument": "--version",
+                        "description": "Print version information."
+                    },
+                    {
+                        "argument": "-v",
+                        "description": "Verbose output: Print processed files."
+                    },
+                    {
+                        "argument": "-vv",
+                        "description": "Verbose output: Print ruleset and token output."
+                    },
+                    {
+                        "argument": "-vvv",
+                        "description": "Verbose output: Print sniff processing information."
+                    }
+                ]
+            }
+        ],
+        "phpcbf": [
+            {
+                "name": "Scan targets",
+                "options": [
+                    {
+                        "argument": "<file|directory>",
+                        "description": "One or more files and/or directories to check, space separated."
+                    },
+                    {
+                        "argument": "-",
+                        "description": "Check STDIN instead of local files and directories."
+                    },
+                    {
+                        "argument": "--stdin-path=<stdinPath>",
+                        "description": "If processing STDIN, the file path that STDIN will be processed as."
+                    },
+                    {
+                        "argument": "--file-list=<fileList>",
+                        "description": "Check the files and/or directories which are defined in the file to which the path is provided (one per line)."
+                    },
+                    {
+                        "argument": "--filter=<filter>",
+                        "description": "Check based on a predefined file filter. Use either the \"GitModified\" or \"GitStaged\" filter, or specify the path to a custom filter class."
+                    },
+                    {
+                        "argument": "--ignore=<patterns>",
+                        "description": "Ignore files based on a comma-separated list of patterns matching files and/or directories."
+                    },
+                    {
+                        "argument": "--extensions=<extensions>",
+                        "description": "Check files with the specified file extensions (comma-separated list). Defaults to \"php,inc\"."
+                    },
+                    {
+                        "argument": "-l",
+                        "description": "Check local directory only, no recursion."
+                    }
+                ]
+            },
+            {
+                "name": "Rule Selection Options",
+                "options": [
+                    {
+                        "argument": "--standard=<standard>",
+                        "description": "The name of, or the path to, the coding standard to use. Can be a comma-separated list specifying multiple standards. If no standard is specified, PHP_CodeSniffer will look for a [.]phpcs.xml[.dist] custom ruleset file in the current directory and those above it."
+                    },
+                    {
+                        "argument": "--sniffs=<sniffs>",
+                        "description": "A comma-separated list of sniff codes to limit the scan to. All sniffs must be part of the standard in use."
+                    },
+                    {
+                        "argument": "--exclude=<sniffs>",
+                        "description": "A comma-separated list of sniff codes to exclude from the scan. All sniffs must be part of the standard in use."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-i",
+                        "description": "Show a list of installed coding standards."
+                    }
+                ]
+            },
+            {
+                "name": "Run Options",
+                "options": [
+                    {
+                        "argument": "--bootstrap=<bootstrap>",
+                        "description": "Run the specified file(s) before processing begins. A list of files can be provided, separated by commas."
+                    },
+                    {
+                        "argument": "--parallel=<processes>",
+                        "description": "The number of files to be checked simultaneously. Defaults to 1 (no parallel processing).\nIf enabled, this option only takes effect if the PHP PCNTL (Process Control) extension is available."
+                    },
+                    {
+                        "argument": "--suffix=<suffix>",
+                        "description": "Write modified files to a filename using this suffix (\"diff\" and \"patch\" are not used in this mode)."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-d <key[=value]>",
+                        "description": "Set the [key] php.ini value to [value] or set to [true] if value is omitted.\nNote: only php.ini settings which can be changed at runtime are supported."
+                    }
+                ]
+            },
+            {
+                "name": "Reporting Options",
+                "options": [
+                    {
+                        "argument": "--report-width=<reportWidth>",
+                        "description": "How many columns wide screen reports should be. Set to \"auto\" to use current screen width, where supported."
+                    },
+                    {
+                        "argument": "--basepath=<basepath>",
+                        "description": "Strip a path from the front of file paths inside reports."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "-w",
+                        "description": "Include both warnings and errors (default)."
+                    },
+                    {
+                        "argument": "-n",
+                        "description": "Do not include warnings. Shortcut for \"--warning-severity=0\"."
+                    },
+                    {
+                        "argument": "--severity=<severity>",
+                        "description": "The minimum severity required to display an error or warning. Defaults to 5."
+                    },
+                    {
+                        "argument": "--error-severity=<severity>",
+                        "description": "The minimum severity required to display an error. Defaults to 5."
+                    },
+                    {
+                        "argument": "--warning-severity=<severity>",
+                        "description": "The minimum severity required to display a warning. Defaults to 5."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "--ignore-annotations",
+                        "description": "Ignore all \"phpcs:...\" annotations in code comments."
+                    },
+                    {
+                        "argument": "--colors",
+                        "description": "Use colors in screen output."
+                    },
+                    {
+                        "argument": "--no-colors",
+                        "description": "Do not use colors in screen output (default)."
+                    },
+                    {
+                        "argument": "-p",
+                        "description": "Show progress of the run."
+                    },
+                    {
+                        "argument": "-q",
+                        "description": "Quiet mode; disables progress and verbose output."
+                    }
+                ]
+            },
+            {
+                "name": "Configuration Options",
+                "options": [
+                    {
+                        "argument": "--encoding=<encoding>",
+                        "description": "The encoding of the files being checked. Defaults to \"utf-8\"."
+                    },
+                    {
+                        "argument": "--tab-width=<tabWidth>",
+                        "description": "The number of spaces each tab represents."
+                    },
+                    {
+                        "spacer": ""
+                    },
+                    {
+                        "argument": "--runtime-set <key> <value>",
+                        "description": "Set a configuration option to be applied to the current scan run only."
+                    }
+                ]
+            },
+            {
+                "name": "Miscellaneous Options",
+                "options": [
+                    {
+                        "argument": "-h, -?, --help",
+                        "description": "Print this help message."
+                    },
+                    {
+                        "argument": "--version",
+                        "description": "Print version information."
+                    },
+                    {
+                        "argument": "-v",
+                        "description": "Verbose output: Print processed files."
+                    },
+                    {
+                        "argument": "-vv",
+                        "description": "Verbose output: Print ruleset and token output."
+                    },
+                    {
+                        "argument": "-vvv",
+                        "description": "Verbose output: Print sniff processing information."
+                    }
+                ]
+            }
+        ]
+    }
+}
