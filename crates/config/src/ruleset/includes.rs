@@ -9,6 +9,90 @@ pub struct Resolution {
     pub configs: Vec<Assignment>,
 }
 
+/// Ordered filesystem plan; selected PHP paths are not registered or executed.
+///
+/// Documents retain original XML bytes and directive order. Rules are in
+/// reference-visit order, with an including rule before its nested rules. Final
+/// sniff paths are canonical, with own sniffs before included sniffs. Upstream
+/// deduplicates lexical strings before canonicalization, so aliases can leave
+/// repeated canonical paths. History retains the paths used during lookup.
+#[derive(Debug)]
+pub struct Plan {
+    pub resolution: Resolution,
+    pub sniffs: Vec<PathBuf>,
+    pub rules: Vec<PlannedRule>,
+    pub history: Vec<PathBuf>,
+}
+
+/// One source rule in visit order, populated with its completed expansion.
+///
+/// Expanded paths retain lookup's lexical spelling. new_sniffs is the string
+/// difference against earlier included references in this document, before own
+/// sniffs are merged. Origin and decoded reference bytes remain available for
+/// later rule processing; no properties, filters or overrides are applied here.
+#[derive(Debug)]
+pub struct PlannedRule {
+    pub reference: Vec<u8>,
+    pub origin: crate::Origin,
+    pub depth: usize,
+    pub expanded: Vec<PathBuf>,
+    pub new_sniffs: Vec<PathBuf>,
+}
+
+/// Build an isolated ordered ruleset plan without loading PHP.
+///
+/// The entry point is an XML file or a directory containing ruleset.xml. Relative
+/// entry points use explicit cwd; dot-prefixed installed paths use installation.
+/// Plain references, own-Sniffs discovery, raw config precedence and lookup
+/// history are modeled. Arguments, rule children, Internal.* operations and
+/// four-part message filters fail explicitly. No process cwd, persistent config
+/// or source file changes, and no selected PHP is read or executed.
+///
+/// ```
+/// use comb_config::ruleset::{Mode, includes};
+/// let directory = tempfile::tempdir()?;
+/// std::fs::write(directory.path().join("ruleset.xml"), b"<ruleset/>")?;
+/// let plan = includes::plan(directory.path(), Mode::Check,
+///     directory.path(), directory.path(), None)?;
+/// assert!(plan.sniffs.is_empty());
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+///
+/// Returns the I/O, XML, context, cycle and unsupported errors of strict resolution
+/// or a typed reference-selection error. Bounds are 64 active documents, 256
+/// visits, 16 MiB of XML and 100,000 cumulative own/rule path selections before
+/// deduplication. Directory expansion has its own bounded traversal. Any failure
+/// returns no partial plan. This API does not establish executable rule support.
+pub fn plan(
+    path: &Path,
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    installed_paths: Option<&str>,
+) -> Result<Plan, Error> {
+    let mut state = State::configured(mode, installation, cwd, installed_paths)?;
+    state.planning = Some(Planning {
+        rules: Vec::new(),
+        history: Vec::new(),
+        selections: 0,
+    });
+    let path = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        cwd.join(path)
+    };
+    let sniffs = state.visit(&path, 0)?;
+    let planning = state.planning.ok_or(Error::Unsupported(path))?;
+    Ok(Plan {
+        resolution: state.result,
+        sniffs,
+        rules: planning.rules,
+        history: planning.history,
+    })
+}
+
 /// One effective config value, retaining its source and upstream traversal depth.
 #[derive(Debug)]
 pub struct Assignment {
@@ -58,19 +142,7 @@ pub fn resolve_with_installation(
     cwd: &Path,
     installed_paths: Option<&str>,
 ) -> Result<Resolution, Error> {
-    if !cwd.is_absolute() {
-        return Err(Error::Lookup(super::standards::RelativeRoot(
-            cwd.to_path_buf(),
-        )));
-    }
-    let roots =
-        super::standards::installed_paths(installation, installed_paths).map_err(Error::Lookup)?;
-    let mut state = State::new(mode, roots);
-    state.registry = Some(Registry {
-        installation: installation.to_path_buf(),
-        cwd: cwd.to_path_buf(),
-        setting: installed_paths.map(str::to_owned),
-    });
+    let mut state = State::configured(mode, installation, cwd, installed_paths)?;
     let path = if path.is_absolute() {
         path.to_path_buf()
     } else {
@@ -114,6 +186,7 @@ struct State {
     mode: Mode,
     standards: Vec<PathBuf>,
     registry: Option<Registry>,
+    planning: Option<Planning>,
 }
 /// Explicit per-resolution installation context; never shared across calls.
 struct Registry {
@@ -121,7 +194,47 @@ struct Registry {
     cwd: PathBuf,
     setting: Option<String>,
 }
+/// Planner-only rule visits and history; selection is never executable registration.
+struct Planning {
+    rules: Vec<PlannedRule>,
+    history: Vec<PathBuf>,
+    selections: usize,
+}
 impl State {
+    /// Construct isolated installation context shared by strict resolution and planning.
+    fn configured(
+        mode: Mode,
+        installation: &Path,
+        cwd: &Path,
+        installed_paths: Option<&str>,
+    ) -> Result<Self, Error> {
+        if !cwd.is_absolute() {
+            return Err(Error::Lookup(super::standards::RelativeRoot(
+                cwd.to_path_buf(),
+            )));
+        }
+        let roots = super::standards::installed_paths(installation, installed_paths)
+            .map_err(Error::Lookup)?;
+        let mut state = Self::new(mode, roots);
+        state.registry = Some(Registry {
+            installation: installation.to_path_buf(),
+            cwd: cwd.to_path_buf(),
+            setting: installed_paths.map(str::to_owned),
+        });
+        Ok(state)
+    }
+
+    /// Bound cumulative own/rule selection occurrences, including repeated visits.
+    fn reserve(&mut self, count: usize) -> Result<(), Error> {
+        if let Some(planning) = &mut self.planning {
+            planning.selections = planning.selections.checked_add(count).ok_or(Error::Limit)?;
+            if planning.selections > 100_000 {
+                return Err(Error::Limit);
+            }
+        }
+        Ok(())
+    }
+
     /// Initialize an isolated traversal with fixed roots unless a registry is supplied.
     fn new(mode: Mode, standards: Vec<PathBuf>) -> Self {
         Self {
@@ -134,6 +247,7 @@ impl State {
             mode,
             standards,
             registry: None,
+            planning: None,
         }
     }
 
@@ -149,11 +263,23 @@ impl State {
         if value.starts_with("~/") || value.eq_ignore_ascii_case("internal") {
             return Err(Error::Unsupported(source.to_path_buf()));
         }
+        if self
+            .registry
+            .as_ref()
+            .map_or_else(|| target.is_file(), |r| r.cwd.join(target).is_file())
+        {
+            return Err(Error::Unsupported(source.to_path_buf()));
+        }
+        let roots = self.roots()?;
+        super::standards::locate(target.as_os_str(), &roots)
+            .map_err(Error::Lookup)?
+            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))
+    }
+
+    /// Qualify raw installed roots against explicit cwd, preserving empty-root semantics.
+    fn roots(&self) -> Result<Vec<PathBuf>, Error> {
         let mut roots = self.standards.clone();
         if let Some(registry) = &self.registry {
-            if registry.cwd.join(target).is_file() {
-                return Err(Error::Unsupported(source.to_path_buf()));
-            }
             roots = super::standards::installed_paths(
                 &registry.installation,
                 registry.setting.as_deref(),
@@ -176,12 +302,8 @@ impl State {
                     *root = registry.cwd.join(&*root);
                 }
             }
-        } else if target.is_file() {
-            return Err(Error::Unsupported(source.to_path_buf()));
         }
-        super::standards::locate(target.as_os_str(), &roots)
-            .map_err(Error::Lookup)?
-            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))
+        Ok(roots)
     }
 
     /// Apply only accepted path settings; callers have already checked depth precedence.
@@ -195,7 +317,7 @@ impl State {
     }
 
     /// Read bounded immutable source and process the same config/include passes.
-    fn visit(&mut self, path: &Path, depth: usize) -> Result<(), Error> {
+    fn visit(&mut self, path: &Path, depth: usize) -> Result<Vec<PathBuf>, Error> {
         use super::{Kind, SettingName};
         use std::io::Read;
         if self.active.len() >= 64 || self.result.documents.len() >= 256 {
@@ -221,7 +343,7 @@ impl State {
         let parent = path
             .parent()
             .ok_or_else(|| Error::Unsupported(path.clone()))?;
-        if parent.join("Sniffs").is_dir() {
+        if self.planning.is_none() && parent.join("Sniffs").is_dir() {
             return Err(Error::Unsupported(parent.join("Sniffs")));
         }
         let remaining = 16 * 1024 * 1024 - self.bytes;
@@ -236,6 +358,20 @@ impl State {
             return Err(Error::Limit);
         }
         let document = super::parse(&path, &source).map_err(Error::Xml)?;
+        let mut own_sniffs = Vec::new();
+        if let Some(planning) = &mut self.planning {
+            planning.history.push(parent.to_path_buf());
+            let cwd = &self
+                .registry
+                .as_ref()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?
+                .cwd;
+            if parent.join("Sniffs").is_dir() {
+                own_sniffs = super::references::directory(&parent.join("Sniffs"), cwd)
+                    .map_err(Error::Reference)?;
+            }
+            self.reserve(own_sniffs.len())?;
+        }
         let mut references = Vec::new();
         for directive in &document.root.children {
             if !directive.applies_to(self.mode) {
@@ -288,7 +424,15 @@ impl State {
                     }
                     let value = std::str::from_utf8(&reference.decoded)
                         .map_err(|_| Error::Unsupported(path.clone()))?;
-                    references.push(value.to_owned());
+                    if self.planning.is_some() {
+                        let parts = value.split('.').collect::<Vec<_>>();
+                        if value.starts_with("Internal.")
+                            || (parts.len() == 4 && parts[..3].iter().all(|p| !p.is_empty()))
+                        {
+                            return Err(Error::Unsupported(path.clone()));
+                        }
+                    }
+                    references.push((value.to_owned(), directive.origin.clone()));
                 }
                 Kind::Description => (),
                 _ => return Err(Error::Unsupported(path.clone())),
@@ -296,12 +440,89 @@ impl State {
         }
         self.result.documents.push(document);
         self.active.push(path.clone());
-        for reference in references {
-            let target = self.reference(&reference, parent, &path)?;
-            self.visit(&target, depth + 2)?;
+        let mut included = Vec::<PathBuf>::new();
+        let mut included_seen = std::collections::BTreeSet::new();
+        for (reference, origin) in references {
+            if self.planning.is_none() {
+                let target = self.reference(&reference, parent, &path)?;
+                self.visit(&target, depth + 2)?;
+                continue;
+            }
+            let roots = self.roots()?;
+            let registry = self
+                .registry
+                .as_ref()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            let planning = self
+                .planning
+                .as_mut()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            let lookup = super::references::locate(
+                &reference,
+                &super::references::Context {
+                    cwd: &registry.cwd,
+                    ruleset_dir: parent,
+                    roots: &roots,
+                    history: &planning.history,
+                },
+            )
+            .map_err(Error::Reference)?;
+            if let Some(directory) = lookup.remember {
+                planning.history.push(directory);
+            }
+            let slot = planning.rules.len();
+            planning.rules.push(PlannedRule {
+                reference: reference.as_bytes().to_vec(),
+                origin,
+                depth,
+                expanded: Vec::new(),
+                new_sniffs: Vec::new(),
+            });
+            let expanded = match lookup.selection {
+                super::references::Selection::Ruleset(target) => self.visit(&target, depth + 2)?,
+                super::references::Selection::Sniffs(files) => files,
+                super::references::Selection::InternalMessage(_) => {
+                    return Err(Error::Unsupported(path.clone()));
+                }
+            };
+            self.reserve(expanded.len())?;
+            let new_sniffs = expanded
+                .iter()
+                .filter(|file| !included_seen.contains(file.as_os_str()))
+                .cloned()
+                .collect();
+            included_seen.extend(expanded.iter().map(|file| file.as_os_str().to_os_string()));
+            included.extend(expanded.iter().cloned());
+            let planning = self
+                .planning
+                .as_mut()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            let rule = planning.rules.get_mut(slot).ok_or(Error::Limit)?;
+            rule.expanded = expanded;
+            rule.new_sniffs = new_sniffs;
         }
         self.active.pop();
-        Ok(())
+        if self.planning.is_none() {
+            return Ok(Vec::new());
+        }
+        let cwd = &self
+            .registry
+            .as_ref()
+            .ok_or_else(|| Error::Unsupported(path.clone()))?
+            .cwd;
+        let mut seen = std::collections::BTreeSet::new();
+        let mut files = Vec::new();
+        for file in own_sniffs.into_iter().chain(included) {
+            if seen.insert(file.as_os_str().to_os_string()) {
+                let file = if file.is_absolute() {
+                    file
+                } else {
+                    cwd.join(file)
+                };
+                files.push(file.canonicalize().map_err(Error::Io)?);
+            }
+        }
+        Ok(files)
     }
 }
 
@@ -311,6 +532,7 @@ pub enum Error {
     Io(std::io::Error),
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
+    Reference(super::references::Error),
     Cycle(PathBuf),
     Unsupported(PathBuf),
     Limit,
@@ -321,13 +543,14 @@ impl std::fmt::Display for Error {
             Self::Io(error) => write!(f, "cannot read included ruleset: {error}"),
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
+            Self::Reference(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
                 f,
                 "unsupported reference or active directive at {}",
                 path.display()
             ),
-            Self::Limit => f.write_str("ruleset include depth, visit, or byte limit exceeded"),
+            Self::Limit => f.write_str("ruleset depth, visit, selection, or byte limit exceeded"),
         }
     }
 }
@@ -337,6 +560,7 @@ impl std::error::Error for Error {
             Self::Io(error) => Some(error),
             Self::Xml(error) => Some(error),
             Self::Lookup(error) => Some(error),
+            Self::Reference(error) => Some(error),
             _ => None,
         }
     }
