@@ -4,3 +4,4 @@ compatibility/baselines/**/*.stderr binary
 fixtures/cli-info/**/*.bin binary
 fixtures/cli-info/project/** -text
 compatibility/baselines/parity-cli-info-*/**/workspace/** -text
+compatibility/baselines/parity-config-discovery-*/workspace/** -text

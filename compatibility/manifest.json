@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "M1 informational CLI subset only: help/version and supported presentation-prefix behavior match the pinned oracle. Other CLI/configuration operations, persistent settings, XML resolution, and interactive/platform differential coverage remain pending.",
+      "reason": "Partial native informational argument behavior and structural standard-selection boundary; complete option processing, XML interpretation, persistent settings, and analysis remain unimplemented.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -10644,7 +10644,29 @@
         "cli-info/phpcbf/width-final-crlf",
         "cli-info/phpcbf/width-multiple-lf",
         "cli-info/phpcbf/width-huge",
-        "cli-info/phpcbf/width-zero-final-lf"
+        "cli-info/phpcbf/width-zero-final-lf",
+        "config-discovery/default-psr12",
+        "config-discovery/configured-default",
+        "config-discovery/filename-priority-0",
+        "config-discovery/filename-priority-1",
+        "config-discovery/filename-priority-2",
+        "config-discovery/filename-priority-3",
+        "config-discovery/nearest-before-filename",
+        "config-discovery/ancestor-through-empty-directories",
+        "config-discovery/project-over-configured-default",
+        "config-discovery/explicit-name-over-project",
+        "config-discovery/explicit-missing-path-is-not-resolved",
+        "config-discovery/explicit-order-and-duplicates",
+        "config-discovery/explicit-equal-to-default-skips-discovery",
+        "config-discovery/directory-is-not-a-ruleset",
+        "config-discovery/empty-file-is-selected",
+        "config-discovery/malformed-xml-is-selected",
+        "config-discovery/unrelated-xml-is-ignored",
+        "config-discovery/spaces-and-unicode",
+        "config-discovery/file-symlink-retains-name",
+        "config-discovery/broken-symlink-is-ignored",
+        "config-discovery/directory-symlink-is-not-a-ruleset",
+        "config-discovery/working-directory-symlink-is-physical"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -24579,7 +24601,7 @@
     "tag": "4.0.4"
   },
   "oracle_baseline": {
-    "native_parity": "full native parity remains blocked; the focused M1 informational CLI result is recorded separately",
+    "native_parity": "full native parity remains blocked; focused M1 informational CLI and structural configuration discovery results are recorded separately",
     "upstream_tests": {
       "artifacts": "compatibility/baselines/upstream-tests-1796650243107246963-2666181",
       "phpunit_cs": {
@@ -24635,7 +24657,7 @@
     "remaining_gaps": [
       "Individual diagnostic suffixes and dynamic message codes are not inventoried.",
       "The resolved sniff dependency graph and per-API core fixture mapping are pending.",
-      "Only the native informational CLI and its focused runner exist. General CLI/configuration, engine, sniffs, and full differential suites are pending.",
+      "Native informational CLI and structural ruleset discovery have focused suites. Complete CLI/configuration, engine, sniffs, and full differential suites are pending.",
       "Framework corpus definitions, paired release benchmarks, PHPCBF, and latency workloads are pending.",
       "Windows/macOS runtime execution and the wider PHP matrix have not been validated locally."
     ]
@@ -24672,7 +24694,49 @@
       "arbitrary PHP extension/bootstrap execution",
       "interactive terminal and native Windows/macOS PHP differential validation"
     ],
-    "full_parity_gate": "blocked; all other suites remain pending",
+    "full_parity_gate": "blocked; focused cli-info and config-discovery exist, complete configuration and engine suites remain pending",
+    "native_benchmark": null,
+    "regression_result": {
+      "artifacts": "compatibility/baselines/parity-cli-info-1796658747246438090-2780710",
+      "comparisons": 86,
+      "mismatches": 0,
+      "scope": "Rerun after adding the standalone configuration selection library."
+    }
+  },
+  "m1_configuration_discovery": {
+    "status": "partial",
+    "suite": "fixtures/config-discovery/cases.json",
+    "implementation_path": "crates/config/src/discovery.rs",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Structural library selection from resolved defaults/explicit standards; ordered names and fixture-relative project paths. Not CLI output or XML interpretation parity.",
+    "oracle_only_baseline": "compatibility/baselines/parity-config-discovery-1796658536456557157-2774956",
+    "failing_native_baseline": {
+      "artifacts": "compatibility/baselines/parity-config-discovery-1796658560868279841-2775397",
+      "comparisons": 22,
+      "mismatches": 22
+    },
+    "initial_native_result": {
+      "artifacts": "compatibility/baselines/parity-config-discovery-1796658619627654064-2777681",
+      "comparisons": 22,
+      "mismatches": 0
+    },
+    "verified_native_result": {
+      "artifacts": "compatibility/baselines/parity-config-discovery-1796658723689824020-2779275",
+      "comparisons": 22,
+      "mismatches": 0
+    },
+    "unverified": [
+      "unprivileged permission boundaries",
+      "network filesystem behavior",
+      "native macOS/Windows PHP comparisons"
+    ],
+    "unimplemented": [
+      "CLI standard-option preprocessing and integration",
+      "ordered XML/rule/include/property model",
+      "XML interpretation and ruleset resolution",
+      "persistent PHP configuration",
+      "native sniff/extension execution"
+    ],
     "native_benchmark": null
   }
 }

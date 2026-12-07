@@ -1,4 +1,4 @@
-# Phase Zero baselines
+# Compatibility baselines
 
 All results use PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96` with PHP 8.5.12.
@@ -19,7 +19,7 @@ compare only early informational CLI requests. Other features remain pending.
 - `parity-cli-info-1796656549247277443-2741528/`: expanded suite matched all 86
   comparisons, adding final LF/CRLF, repeated LF, zero, and overflow width cases.
 - `parity-cli-info-1796656837356664879-2752667/`: final verification against the
-  current native binaries, all 86 comparisons passed with no mismatches.
+  first-slice native binaries, all 86 comparisons passed with no mismatches.
 
 Each live comparison keeps raw stdout/stderr, process metadata, the isolated XML
 fixture, binary hashes, and per-case results. No paths, output bytes, diagnostics,
@@ -30,6 +30,28 @@ target operating system. No full CLI, analysis, fixer, or speedup claim follows.
 
 `cli-data-*` captures retain help metadata exports from the same oracle. The
 embedded asset is checked with `cargo xtask upstream cli-data --check`.
+
+## Second M1 slice: structural ruleset discovery
+
+- `parity-config-discovery-1796658536456557157-2774956/`: all 22 oracle cases
+  verified before implementation, with zero native comparisons.
+- `parity-config-discovery-1796658560868279841-2775397/`: native stubs produced
+  22 mismatches in 22 comparisons, retaining the failing baseline.
+- `parity-config-discovery-1796658619627654064-2777681/`: implemented selector
+  matched all 22 cases.
+- `parity-config-discovery-1796658723689824020-2779275/`: final runner/binary
+  verification, 22 comparisons with zero mismatches or fixture mutations.
+- `parity-cli-info-1796658747246438090-2780710/`: informational CLI regression
+  check after the discovery implementation, all 86 comparisons passed.
+
+The discovery suite observes upstream Config's ordered selected standards and
+fixture-relative project paths. The PHP adapter consumes resolved option inputs;
+this is not CLI-output, XML-interpretation, persistent-config, or analysis parity.
+Raw captures remain unchanged. Context records suite, adapter, and xtask hashes;
+the final capture includes the suite JSON used to construct fixture topology.
+Snapshots check directory entries, file bytes, and symlink text without following
+links. Permission boundaries, network filesystems, and actual Windows/macOS PHP
+execution remain unverified. No benchmark was run for either M1 slice.
 
 ## Recorded results
 
