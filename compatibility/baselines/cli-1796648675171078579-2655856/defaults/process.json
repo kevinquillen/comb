@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--name",
+    "comb-oracle-2655856-1796648678875634538",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--security-opt",
+    "label=disable",
+    "--volume",
+    "/home/kevinquillen/Projects/comb:/work:ro",
+    "--workdir",
+    "/tmp",
+    "--entrypoint",
+    "php",
+    "comb-oracle:php8.5.12",
+    "/work/compatibility/oracle/inventory.php",
+    "--defaults"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ns": 402656004
+}

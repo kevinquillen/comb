@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--name",
+    "comb-oracle-2651165-1796648400170781313",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--security-opt",
+    "label=disable",
+    "--volume",
+    "/home/kevinquillen/Projects/comb:/work:ro",
+    "--workdir",
+    "/tmp",
+    "--entrypoint",
+    "php",
+    "comb-oracle:php8.5.12",
+    "/work/.upstream/PHP_CodeSniffer/bin/phpcbf",
+    "--comb-intentionally-invalid"
+  ],
+  "cwd": null,
+  "exit_code": 16,
+  "timed_out": false,
+  "wall_ns": 412467754
+}

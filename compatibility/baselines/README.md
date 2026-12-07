@@ -1,0 +1,71 @@
+# Phase Zero baselines
+
+All results use PHPCS 4.0.4 at
+`bbdc3d0532623e21838b7041a4364383a8126f96` with PHP 8.5.12.
+The upstream checkout and fixtures remain unchanged. These are upstream results,
+not evidence of native parity.
+
+## Recorded results
+
+- `upstream-tests-1796650243107246963-2666181/`: final upstream test capture,
+  including skip details. Primary PHPUnit: 4,184 total, 4,176 passed, 8 skipped,
+  0 failures, 24,174 assertions, 824 PHPUnit deprecations. CBF mode: 82 total,
+  81 passed, 1 skipped, 0 failures, 157 assertions, 802 PHPUnit deprecations.
+  Bash end-to-end: 27 passed, 0 failed/skipped, 40 assertions. All three commands
+  returned zero. PHPUnit deprecations are retained under upstream's existing
+  test configuration.
+- `cli-1796648675171078579-2655856/`: final raw PHPCS/PHPCBF help/version,
+  installed standards, default sniffs, persistent and effective defaults, and
+  invalid-option behavior. The invalid option returns 16 on both commands.
+- `oracle-benchmark-1796650608805290163-2670729/`: final baseline with exact
+  corpus coverage and controller source hashes. Three warmups and 15 measured
+  samples scan 265 production PHP files totaling 2,303,597 bytes under PSR12,
+  one worker, caching disabled, quiet JSON report. Every report contains exactly
+  those 265 files, 1,232 errors, 321 warnings, and 1,232 fixable violations.
+  Exit status is 3 throughout. These are coding-style violations in upstream's
+  source under PSR12, not upstream test failures.
+
+The final benchmark median is 4,010,193,249 ns and nearest-rank p95 is
+4,117,637,257 ns. Per-sample timing starts before PHP child creation and ends
+after exit and output file close. Docker startup and the development controller
+are outside this interval. Machine details, source hashes, raw samples, output
+hashes, and the exact invocation are retained in JSON/CSV. The original report
+bytes are stored as base64. CPU/process-tree RSS are unavailable. This developer
+workstation run supports no native speedup or regression claim.
+
+## Upstream skips
+
+Primary PHPUnit skips two tests requiring bcmath, two requiring PHP below 8.2,
+one requiring a different initial short_open_tag setting, and two requiring
+Windows. Its SubversionProperties sniff test unconditionally skips because no
+SVN metadata is available. The CBF skip also requires bcmath. Exact test names
+and reasons are in the final stdout captures. No fixture or assertion was changed
+to remove these skips. Coverage outside the primary runtime remains pending.
+
+## Earlier attempts
+
+Raw failed and superseded attempts are retained to explain baseline setup:
+
+- `phase-zero/`: initial Docker sandbox denial and an absolute symlink that did
+  not resolve inside the container. These attempts did not run PHPUnit.
+- `upstream-tests-1796648367778955981-2648740/`: four Git-dependent assertions
+  failed because the copied checkout retained host ownership. The copy procedure
+  was corrected without changing upstream source or Git's ownership protection.
+- `upstream-tests-1796648482322047081-2652962/`: passing rerun before adding
+  detailed skip output.
+- `inventory-1796648365884604639-2648297/` and
+  `inventory-1796648395682672103-2650900/`: exporter development failures,
+  corrected before manifest creation.
+- `cli-1796648367208197728-2648604/`: default export failed while the exporter
+  was being developed. Other captures completed. Later runs corrected it.
+- `cli-1796648396813653402-2651165/`: successful intermediate CLI capture.
+- `oracle-benchmark-1796650141654901143-2664935/`: rejected repeated output
+  because PHPCS wrote variable timing information to stderr. Quiet JSON output
+  was selected explicitly for subsequent benchmark invocations.
+- `oracle-benchmark-1796650310701682725-2668116/`: first successful timing run,
+  superseded by a run that also asserts exact file coverage and records
+  controller source hashes.
+
+Successful inventory captures can be checked against the manifest using
+`cargo xtask inventory --check`. A future native case runner must compare both
+tools on identical fixture snapshots before any parity or speed claim.
