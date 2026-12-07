@@ -88,6 +88,8 @@ jobs:
         run: cargo xtask parity --suite xml-model
       - name: Compare local XML includes and config precedence
         run: cargo xtask parity --suite xml-includes
+      - name: Compare filesystem sniff and category references
+        run: cargo xtask parity --suite reference-lookup
       - name: Archive raw oracle evidence
         if: always()
         run: |
