@@ -1,0 +1,13 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {"id":"parent-wins","files":{"root.xml":"<ruleset><rule ref='./child.xml'/><config name='fixture_value' value='parent'/></ruleset>","child.xml":"<ruleset><config name='fixture_value' value='child'/></ruleset>"}},
+    {"id":"same-level-last","files":{"root.xml":"<ruleset><config name='fixture_value' value='first'/><config name='fixture_value' value='last'/></ruleset>"}},
+    {"id":"siblings-last","files":{"root.xml":"<ruleset><rule ref='./one.xml'/><rule ref='./two.xml'/></ruleset>","one.xml":"<ruleset><config name='fixture_value' value='one'/></ruleset>","two.xml":"<ruleset><config name='fixture_value' value='two'/></ruleset>"}},
+    {"id":"repeat-include","files":{"root.xml":"<ruleset><rule ref='./one.xml'/><rule ref='./two.xml'/><rule ref='./one.xml'/></ruleset>","one.xml":"<ruleset><config name='fixture_value' value='one'/></ruleset>","two.xml":"<ruleset><config name='fixture_value' value='two'/></ruleset>"}},
+    {"id":"nested-relative","files":{"root.xml":"<ruleset><rule ref='./nested/child.xml'/></ruleset>","nested/child.xml":"<ruleset><rule ref='../shared.xml'/></ruleset>","shared.xml":"<ruleset><config name='fixture_value' value='shared'/></ruleset>"}},
+    {"id":"directory-standard","files":{"root.xml":"<ruleset><rule ref='./standard'/></ruleset>","standard/ruleset.xml":"<ruleset><config name='fixture_value' value='directory'/></ruleset>"}},
+    {"id":"mode-filter","files":{"root.xml":"<ruleset><rule ref='./check.xml' phpcs-only='true'/><rule ref='./fix.xml' phpcbf-only='true'/></ruleset>","check.xml":"<ruleset><config name='fixture_value' value='check'/></ruleset>","fix.xml":"<ruleset><config name='fixture_value' value='fix'/></ruleset>"}},
+    {"id":"spaces-unicode","files":{"root.xml":"<ruleset><rule ref='./project space/café.xml'/></ruleset>","project space/café.xml":"<ruleset><config name='fixture_value' value='unicode'/></ruleset>"}}
+  ]
+}

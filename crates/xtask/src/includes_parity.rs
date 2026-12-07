@@ -1,0 +1,195 @@
+use crate::{Error, Result, oracle};
+use comb_config::ruleset::{Mode, includes};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::{Component, Path},
+};
+
+/// Reviewed original local-include cases; no PHP or sniff files are permitted.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Suite {
+    upstream_commit: String,
+    cases: Vec<Case>,
+}
+
+/// Disposable files rooted at one case; references are read from those XML bytes.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    id: String,
+    files: BTreeMap<String, String>,
+}
+
+/// Reject unsafe output names and filesystem paths before starting Docker.
+fn validate(suite: &Suite) -> Result<()> {
+    let mut ids = BTreeSet::new();
+    for case in &suite.cases {
+        if case.id.is_empty()
+            || !case.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+            || !ids.insert(&case.id)
+            || !case.files.contains_key("root.xml")
+        {
+            return Err(Error::Invalid("invalid include case".into()));
+        }
+        for path in case.files.keys() {
+            if path.is_empty()
+                || path.contains(['\\', ':', '\0'])
+                || !path.ends_with(".xml")
+                || !Path::new(path)
+                    .components()
+                    .all(|c| matches!(c, Component::Normal(_)))
+            {
+                return Err(Error::Invalid("unsafe include fixture path".into()));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Compare actual processRuleset traversal and one temporary config value.
+///
+/// This scoped library suite does not establish sniff or CLI diagnostic parity.
+///
+/// # Errors
+///
+/// Rejects unsafe fixture paths, pin drift, failed oracle runs, and mismatches.
+pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
+    if std::env::consts::OS != "linux" {
+        return Err(Error::Blocked(
+            "include parity requires Linux Docker".into(),
+        ));
+    }
+    let bytes = fs::read(root.join("fixtures/xml-includes/cases.json"))?;
+    let suite: Suite = serde_json::from_slice(&bytes)?;
+    let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
+    if suite.upstream_commit != lock["upstream"]["commit"] || suite.cases.is_empty() {
+        return Err(Error::Invalid("invalid include suite pin or cases".into()));
+    }
+    validate(&suite)?;
+    oracle::verify(root)?;
+    let directory = oracle::artifacts(root, "parity-xml-includes")?;
+    let workspace = directory.join("workspace");
+    for case in &suite.cases {
+        for (path, source) in &case.files {
+            let file = workspace.join(&case.id).join(path);
+            fs::create_dir_all(
+                file.parent()
+                    .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
+            )?;
+            fs::write(file, source)?;
+        }
+    }
+    let original_files = crate::parity::files(&workspace)?;
+    fs::write(
+        directory.join("context.json"),
+        serde_json::to_vec_pretty(&json!({
+            "scope":"Local dot-relative XML traversal and temporary fixture_value precedence only",
+            "upstream_lock":lock,"oracle_only":oracle_only,
+            "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
+            "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
+            "adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/xml-includes.php"))?)),
+        }))?,
+    )?;
+    fs::write(directory.join("suite.json"), &bytes)?;
+    let mut failures = 0;
+    let mut results = Vec::new();
+    for (tool, mode) in [("phpcs", Mode::Check), ("phpcbf", Mode::Fix)] {
+        let path = directory.join(tool);
+        let capture = oracle::xml_includes(root, &workspace, tool, &path)?;
+        if capture.exit_code != Some(0)
+            || capture.timed_out
+            || !fs::read(path.join("stderr.bin"))?.is_empty()
+        {
+            return Err(Error::Blocked(format!(
+                "include oracle failed; artifacts: {}",
+                directory.display()
+            )));
+        }
+        let expected: Vec<Value> = serde_json::from_slice(&fs::read(path.join("stdout.bin"))?)?;
+        if expected.len() != suite.cases.len() {
+            return Err(Error::Blocked("oracle include case count differs".into()));
+        }
+        for (case, expected) in suite.cases.iter().zip(expected) {
+            if expected["id"] != case.id {
+                return Err(Error::Blocked("oracle include identity differs".into()));
+            }
+            if oracle_only {
+                continue;
+            }
+            let base = workspace.join(&case.id).canonicalize()?;
+            let actual = match includes::resolve(&base.join("root.xml"), mode) {
+                Ok(resolution) => {
+                    let paths = resolution
+                        .documents
+                        .iter()
+                        .map(|doc| {
+                            doc.path
+                                .strip_prefix(&base)
+                                .map(|p| p.to_string_lossy().into_owned())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .collect::<Result<Vec<_>>>()?;
+                    let value = resolution
+                        .configs
+                        .iter()
+                        .find(|c| c.name == b"fixture_value")
+                        .map(|c| {
+                            String::from_utf8(c.value.clone())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .transpose()?;
+                    json!({"id":case.id,"paths":paths,"value":value})
+                }
+                Err(error) => json!({"id":case.id,"error":error.to_string()}),
+            };
+            let mismatch = actual != expected;
+            failures += usize::from(mismatch);
+            results.push(json!({"id":format!("xml-includes/{tool}/{}",case.id),"mismatch":mismatch,"actual":actual}));
+        }
+    }
+    if original_files != crate::parity::files(&workspace)? {
+        return Err(Error::Blocked(
+            "include resolution mutated its fixtures".into(),
+        ));
+    }
+    fs::write(
+        directory.join("summary.json"),
+        serde_json::to_vec_pretty(&json!({
+            "oracle_only":oracle_only,"oracle_cases":suite.cases.len()*2,"native_comparisons":results.len(),"failures":failures,"results":results,
+        }))?,
+    )?;
+    println!(
+        "XML includes: {} oracle cases, {} native comparisons, {failures} mismatches; artifacts: {}",
+        suite.cases.len() * 2,
+        results.len(),
+        directory.display()
+    );
+    if failures != 0 {
+        return Err(Error::Blocked("XML include mismatches".into()));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Suite, validate};
+    #[test]
+    fn unsafe_fixture_paths_and_duplicate_ids_are_rejected() {
+        let mut suite: Suite =
+            serde_json::from_slice(include_bytes!("../../../fixtures/xml-includes/cases.json"))
+                .unwrap();
+        assert!(validate(&suite).is_ok());
+        suite.cases[0]
+            .files
+            .insert("../outside.xml".into(), "<ruleset/>".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].files.remove("../outside.xml");
+        suite.cases[1].id = suite.cases[0].id.clone();
+        assert!(validate(&suite).is_err());
+    }
+}

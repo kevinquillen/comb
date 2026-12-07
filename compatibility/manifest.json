@@ -11547,7 +11547,7 @@
         }
       ],
       "parent": null,
-      "reason": "Unresolved ordered XML input model, exact mode predicate, and declared array/scalar classification only. Includes, precedence, property coercion/merge, diagnostics, sniff registration, and execution remain unimplemented.",
+      "reason": "Partial ordered XML input, mode predicate, and explicit local include/raw-config precedence. Named standards/sniffs, arguments, properties, diagnostics, registration, and execution remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11613,7 +11613,23 @@
         "xml-model/phpcbf/declaration-extra-setting",
         "xml-model/phpcbf/declaration-order-invalid",
         "xml-model/phpcbf/invalid-numeric-reference",
-        "xml-model/phpcbf/invalid-attribute-numeric-reference"
+        "xml-model/phpcbf/invalid-attribute-numeric-reference",
+        "xml-includes/phpcs/parent-wins",
+        "xml-includes/phpcs/same-level-last",
+        "xml-includes/phpcs/siblings-last",
+        "xml-includes/phpcs/repeat-include",
+        "xml-includes/phpcs/nested-relative",
+        "xml-includes/phpcs/directory-standard",
+        "xml-includes/phpcs/mode-filter",
+        "xml-includes/phpcs/spaces-unicode",
+        "xml-includes/phpcbf/parent-wins",
+        "xml-includes/phpcbf/same-level-last",
+        "xml-includes/phpcbf/siblings-last",
+        "xml-includes/phpcbf/repeat-include",
+        "xml-includes/phpcbf/nested-relative",
+        "xml-includes/phpcbf/directory-standard",
+        "xml-includes/phpcbf/mode-filter",
+        "xml-includes/phpcbf/spaces-unicode"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -24780,7 +24796,7 @@
       "arbitrary PHP extension/bootstrap execution",
       "interactive terminal and native Windows/macOS PHP differential validation"
     ],
-    "full_parity_gate": "blocked; focused cli-info, config-discovery, and xml-model exist; complete configuration and engine suites remain pending",
+    "full_parity_gate": "blocked; focused cli-info, config-discovery, xml-model, and xml-includes exist; complete configuration and engine suites remain pending",
     "native_benchmark": null,
     "regression_result": {
       "summary": "compatibility/baselines/cli-info.json#/runs/parity-cli-info-1796658747246438090-2780710",
@@ -24865,12 +24881,43 @@
       "tests/Core/Ruleset/RuleInclusionTest.xml"
     ],
     "unimplemented": [
-      "Include/reference resolution and cycle/missing-rule detection",
+      "Complete standard/sniff resolution and exact missing-rule diagnostics",
       "Configuration precedence and CLI integration",
       "Property coercion, PHP array-key behavior, extension and merging",
       "Exact XML CLI diagnostics and full platform/PHP matrix",
       "Execution of native sniffs and explicit compatibility mode"
     ],
+    "native_benchmark": null
+  },
+  "m1_xml_includes": {
+    "status": "partial",
+    "implementation_path": "crates/config/src/ruleset/includes.rs",
+    "suite": "fixtures/xml-includes/cases.json",
+    "scope": "Local explicit XML includes and temporary fixture_value precedence only; no sniff execution or CLI error parity",
+    "oracle_only_baseline": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671207487763127-2895288",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671209697281388-2895285",
+      "comparisons": 16,
+      "mismatches": 16
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671675534093990-2905213",
+      "comparisons": 16,
+      "mismatches": 0
+    },
+    "unsupported": [
+      "Named standards and sniff lookup",
+      "Home expansion and bare cwd-relative references",
+      "Active arguments, runtime executable operations, rule overrides, patterns and file directives",
+      "Property coercion and array merging",
+      "Fallback lookup after a missing dot-relative candidate; native errors immediately"
+    ],
+    "limits": {
+      "active_documents": 64,
+      "document_visits": 256,
+      "cumulative_source_bytes": 16777216
+    },
+    "error_parity": "Native cycle/missing-path/unsupported/limit checks are unit-only; exact PHPCS CLI errors are pending.",
     "native_benchmark": null
   }
 }

@@ -59,7 +59,7 @@ fn validate(suite: &Suite, commit: &str) -> Result<()> {
 }
 
 /// Snapshot an isolated fixture tree, rejecting symlinks and special files.
-fn files(root: &Path) -> Result<BTreeMap<String, Vec<u8>>> {
+pub(crate) fn files(root: &Path) -> Result<BTreeMap<String, Vec<u8>>> {
     let mut result = BTreeMap::new();
     let mut pending = vec![root.to_path_buf()];
     while let Some(directory) = pending.pop() {
