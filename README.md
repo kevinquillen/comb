@@ -1,12 +1,31 @@
 # Comb
 
-Comb is a behavioral Rust port of PHPCS and PHPCBF. Development is in Phase Zero.
-The repository currently contains development tooling, an upstream inventory,
-and oracle baselines. A native analyzer and fixer are not implemented.
+Comb is a behavioral Rust port of PHPCS and PHPCBF. The initial M1
+CLI/configuration slice is in progress after the Phase Zero bootstrap.
+The repository contains native informational entry points, development tooling,
+an upstream inventory, and oracle baselines. Native analysis and fixing are not
+implemented.
 
 Existing XML rulesets and upstream CLI behavior are the compatibility contract.
 Optional TOML configuration follows core parity. No compatibility or speedup is
-claimed by this initial workspace.
+claimed beyond the explicitly tested CLI subset.
+
+## Native CLI preview
+
+```sh
+cargo build --workspace --locked
+target/debug/phpcs --help
+target/debug/phpcbf --version
+```
+
+Both commands support help aliases, version output, presentation width/colors,
+and unknown-option errors. Ordered argument processing follows the pinned
+upstream, including early help/version exits and first-value precedence.
+Version output identifies the upstream compatibility target, not complete PHPCS
+support. Help retains upstream descriptions of the target CLI; other listed
+features are still unimplemented and return explicit errors. Analysis, fixing,
+standard resolution, XML/persistent settings, and bootstrap scripts are pending.
+Package-level PHP configuration is rejected without execution.
 
 ## Development
 
@@ -29,8 +48,10 @@ cargo xtask upstream setup
 cargo xtask upstream verify
 cargo xtask upstream test
 cargo xtask upstream capture
+cargo xtask upstream cli-data --check
 cargo xtask inventory --check
 cargo xtask coverage --check
+cargo xtask parity --suite cli-info
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -38,6 +59,15 @@ container, and installs locked PHPUnit dependencies with Composer plugins and
 scripts disabled. It does not install host PHP or change system configuration.
 The ignored `.upstream/` directory holds local source, dependencies, and tools.
 The lockfile, upstream license, inventory, and raw results remain tracked.
+
+The focused `cli-info` suite compares both native commands with fresh PHP oracle
+runs on disposable copies of the same fixture. It checks stdout/stderr bytes,
+exit status, timeouts, and unexpected file changes without normalization. It
+currently requires Linux Docker with closed stdin and fixed locale. Native
+snapshot tests are configured on Linux, macOS, and Windows; they adapt only
+PHP_EOL in the stored Linux screen output. Real Windows/macOS PHP differential
+runs and interactive terminal probes remain pending. CI retains parity evidence
+on success and failure. This initial suite is not the complete CLI/config suite.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
@@ -58,8 +88,9 @@ identical quiet JSON reports, per-file hashes, raw samples, and provenance.
 Docker startup is outside the per-sample timing. Results are informational
 workstation measurements. Native comparisons and framework corpora are pending.
 
-Parity suites and packaging commands currently exit with explicit blockers.
-No release or publishing pipeline exists.
+`cargo xtask parity --suite all` and unimplemented suites still exit with clear
+blockers. The focused informational CLI result is not a complete core-parity
+gate. No release or publishing pipeline exists.
 
 See [the compatibility coverage](compatibility/COVERAGE.md),
 [baseline notes](compatibility/baselines/README.md), and
