@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Local explicit XML includes and temporary fixture_value precedence only; no sniff execution or CLI error parity",
+  "runs": {
+    "parity-xml-includes-1796671207487763127-2895288": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796671207487763127-2895288",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 16,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "318e1342d325f49b35c476ac2bd228918c1f6d08d6aa7887f45767a04e780f77",
+      "adapter_sha256": "a7c9bf81da867c7e975c9e6c299ae8d89c7a6c583db56bc1c50423b9d4eb70c4",
+      "xtask_sha256": "04b02673d24a307dd6af5911e958422f473fc2c6860de0bcb4913a0e38789e57",
+      "original_summary_sha256": "fb9bc5c4aea7891661af099349107d98ae5baba1c3def3341e707eeed4d6a7e6"
+    },
+    "parity-xml-includes-1796671209697281388-2895285": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796671209697281388-2895285",
+      "result": {
+        "failures": 16,
+        "native_comparisons": 16,
+        "oracle_cases": 16,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "xml-includes/phpcs/parent-wins",
+        "xml-includes/phpcs/same-level-last",
+        "xml-includes/phpcs/siblings-last",
+        "xml-includes/phpcs/repeat-include",
+        "xml-includes/phpcs/nested-relative",
+        "xml-includes/phpcs/directory-standard",
+        "xml-includes/phpcs/mode-filter",
+        "xml-includes/phpcs/spaces-unicode",
+        "xml-includes/phpcbf/parent-wins",
+        "xml-includes/phpcbf/same-level-last",
+        "xml-includes/phpcbf/siblings-last",
+        "xml-includes/phpcbf/repeat-include",
+        "xml-includes/phpcbf/nested-relative",
+        "xml-includes/phpcbf/directory-standard",
+        "xml-includes/phpcbf/mode-filter",
+        "xml-includes/phpcbf/spaces-unicode"
+      ],
+      "suite_sha256": "318e1342d325f49b35c476ac2bd228918c1f6d08d6aa7887f45767a04e780f77",
+      "adapter_sha256": "a7c9bf81da867c7e975c9e6c299ae8d89c7a6c583db56bc1c50423b9d4eb70c4",
+      "xtask_sha256": "04b02673d24a307dd6af5911e958422f473fc2c6860de0bcb4913a0e38789e57",
+      "original_summary_sha256": "21c2ebb8fc3d7f632bab53284c4e12ca303b548f17f24d3c2f2131a4290b3211"
+    },
+    "parity-xml-includes-1796671287060647017-2897546": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796671287060647017-2897546",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 16,
+        "oracle_cases": 16,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "318e1342d325f49b35c476ac2bd228918c1f6d08d6aa7887f45767a04e780f77",
+      "adapter_sha256": "a7c9bf81da867c7e975c9e6c299ae8d89c7a6c583db56bc1c50423b9d4eb70c4",
+      "xtask_sha256": "43309677c6d7da2e35221610565e6a069c69991a672cccbb4d89b9a3b4d69702",
+      "original_summary_sha256": "83fe54aa6508b78e7d1c30612620fd864d0e2f5f1c8beebf5fc6171536d36adf"
+    },
+    "parity-xml-includes-1796671406787421263-2901432": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796671406787421263-2901432",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 16,
+        "oracle_cases": 16,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "318e1342d325f49b35c476ac2bd228918c1f6d08d6aa7887f45767a04e780f77",
+      "adapter_sha256": "2b79cb7fb92fa5f14cb92c02ddd3a16e10a05e4abfeca0a5a7abb40f5e8305e5",
+      "xtask_sha256": "680336a498210fe22542cd706ab68feed7eea3cfe3ff45a1de7b74dfe29c89ca",
+      "original_summary_sha256": "83fe54aa6508b78e7d1c30612620fd864d0e2f5f1c8beebf5fc6171536d36adf"
+    },
+    "parity-xml-includes-1796671675534093990-2905213": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796671675534093990-2905213",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 16,
+        "oracle_cases": 16,
+        "oracle_only": false
+      },
+      "suite_sha256": "318e1342d325f49b35c476ac2bd228918c1f6d08d6aa7887f45767a04e780f77",
+      "adapter_sha256": "2b79cb7fb92fa5f14cb92c02ddd3a16e10a05e4abfeca0a5a7abb40f5e8305e5",
+      "xtask_sha256": "3a40de91957f8af72c2701fa254e05fb6d14cdd9e759288f11cf4242021b02fc",
+      "original_summary_sha256": "83fe54aa6508b78e7d1c30612620fd864d0e2f5f1c8beebf5fc6171536d36adf",
+      "original_context_sha256": "48998f8a14de2a13865745b9d35676751a2e5f32d7674163d3b3379a66d64bd2",
+      "oracle_stdout_sha256": {
+        "phpcs": "b96292e668b3a56f3fc9c34baadf02b58a401f8115c25532a552df4fdc13abe9",
+        "phpcbf": "b4848c84d1bac4d9c1acf9fb1e6d91e480ba91d2a3edb5e2bc729ba0166dba34"
+      }
+    }
+  }
+}

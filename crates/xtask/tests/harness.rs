@@ -128,6 +128,7 @@ fn full_parity_cannot_pass_from_focused_suites() {
     assert!(stderr.contains("cli-info"));
     assert!(stderr.contains("config-discovery"));
     assert!(stderr.contains("xml-model"));
+    assert!(stderr.contains("xml-includes"));
 }
 
 #[test]
