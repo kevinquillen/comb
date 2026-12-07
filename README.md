@@ -36,8 +36,9 @@ bases. A library resolver now traverses explicit local XML includes and collects
 raw config assignments with depth precedence. Whole named standards can be looked
 up using resolved roots or an explicit installation context. The latter applies
 installed_paths preprocessing and XML assignment precedence in isolated state.
-CLI config loading, sniff/category expansion, argument precedence,
-property coercion, and CLI integration remain pending.
+A separate filesystem selector now locates category/sniff references and
+enumerates sniff paths without loading code. Ordered ruleset integration, CLI
+config loading, argument precedence, property coercion and execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -72,6 +73,7 @@ cargo xtask parity --suite cli-info
 cargo xtask parity --suite config-discovery
 cargo xtask parity --suite xml-model
 cargo xtask parity --suite xml-includes
+cargo xtask parity --suite reference-lookup
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -109,6 +111,11 @@ The focused `xml-includes` suite compares 74 observations of local/named
 traversal, installed roots and controlled config precedence using the real
 upstream ruleset processor. See
 [include fixtures](fixtures/xml-includes/README.md) for its explicit boundaries.
+
+The focused `reference-lookup` suite compares 96 filesystem selections, history
+updates and raw lookup errors. XML processing is intercepted and PHP fixture
+files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
+for the scope and traversal limits. Finding a sniff does not enable analysis.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
