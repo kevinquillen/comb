@@ -1,0 +1,695 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {
+      "id": "sniff-id",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "message-id",
+      "references": [
+        "Fixture.Category.One.Message"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "long-message-id",
+      "references": [
+        "Fixture.Category.One.Message.More"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "category-id",
+      "references": [
+        "Fixture.Category"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "whole-standard",
+      "references": [
+        "Fixture"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "slash-sniff",
+      "references": [
+        "Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "slash-category",
+      "references": [
+        "Fixture/Sniffs/Category"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "direct-standard-root",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor/Fixture"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "absolute-sniff",
+      "references": [
+        "@CASE@/vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "files": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "dot-sniff",
+      "references": [
+        "../vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "files": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "bare-sniff",
+      "references": [
+        "loose/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "files": [
+        "loose/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "bare-sniff-history",
+      "references": [
+        "loose/Fixture/Sniffs/Category/OneSniff.php",
+        "Fixture.Category.Two"
+      ],
+      "files": [
+        "loose/Fixture/Sniffs/Category/OneSniff.php",
+        "loose/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "cwd-file-before-installed",
+      "references": [
+        "Fixture"
+      ],
+      "files": [
+        "Fixture",
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "cwd-directory",
+      "references": [
+        "loose"
+      ],
+      "files": [
+        "loose/OneSniff.php",
+        "loose/Nested/TwoSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "cwd-directory-ruleset",
+      "references": [
+        "loose"
+      ],
+      "files": [
+        "loose/ruleset.xml",
+        "loose/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "dot-ruleset",
+      "references": [
+        "../external.xml"
+      ],
+      "files": [
+        "external.xml"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "dot-directory",
+      "references": [
+        "../loose"
+      ],
+      "files": [
+        "loose/ruleset.xml"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "history-last-existing",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [
+        "first/Fixture",
+        "second/Fixture",
+        "missing/Fixture"
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "history-case-insensitive-standard",
+      "references": [
+        "fixture.Category.One"
+      ],
+      "files": [
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [
+        "external/Fixture"
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "installed-before-history",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [
+        "external/Fixture"
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "missing-installed-tail-uses-history",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [
+        "external/Fixture"
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "history-whole-standard",
+      "references": [
+        "Fixture"
+      ],
+      "files": [
+        "external/Fixture/ruleset.xml"
+      ],
+      "roots": [],
+      "history": [
+        "external/Fixture"
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "category-filtering",
+      "references": [
+        "Fixture.Category"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/AbstractSniff.php",
+        "vendor/Fixture/Sniffs/Category/Nested/TwoSniff.php",
+        "vendor/Fixture/Sniffs/Category/.HiddenSniff.php",
+        "vendor/Fixture/Sniffs/Category/.hidden/HiddenSniff.php",
+        "vendor/Fixture/Sniffs/Category/LowerSniff.PHP",
+        "vendor/Fixture/Sniffs/Category/Helper.php",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php.txt"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "hidden-ancestor",
+      "references": [
+        "Fixture.Category"
+      ],
+      "files": [
+        ".above/Fixture/ruleset.xml",
+        ".above/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        ".above"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "empty-category",
+      "references": [
+        "Fixture.Category"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [
+        "vendor/Fixture/Sniffs/Category"
+      ],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "directory-named-like-sniff",
+      "references": [
+        "Fixture.Category"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [
+        "vendor/Fixture/Sniffs/Category/OddSniff.php"
+      ],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "unknown-standard",
+      "references": [
+        "Unknown.Category.One"
+      ],
+      "files": [],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "unknown-category",
+      "references": [
+        "Fixture.Missing"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "unknown-sniff",
+      "references": [
+        "Fixture.Category.Missing"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "missing-dot-ref",
+      "references": [
+        "./missing.xml"
+      ],
+      "files": [],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "reserved-internal",
+      "references": [
+        "Internal",
+        "internal",
+        "INTERNAL"
+      ],
+      "files": [],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "internal-message-retained",
+      "references": [
+        "Internal.Tokenizer.Exception",
+        "internal.Tokenizer.Exception"
+      ],
+      "files": [],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "repeated-direct-sniff",
+      "references": [
+        "../vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "../vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "files": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "unicode-and-spaces",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "project space/café/Fixture/ruleset.xml",
+        "project space/café/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "project space/café"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "cwd-and-rule-dir-differ",
+      "references": [
+        "OneSniff.php",
+        "./OtherSniff.php"
+      ],
+      "files": [
+        "work/OneSniff.php",
+        "rules/OtherSniff.php"
+      ],
+      "roots": [],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": "work"
+    },
+    {
+      "id": "hidden-selected-directory",
+      "references": [
+        "Fixture/Sniffs/.hidden"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/.hidden/VisibleSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "first-standard-controls-tail",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "first/Fixture/ruleset.xml",
+        "second/Fixture/ruleset.xml",
+        "second/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "first",
+        "second"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "cwd-dotted-file-shadows-sniff",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "Fixture.Category.One",
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "missing-category-component",
+      "references": [
+        "Fixture..One"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "case-sensitive-sniff-name",
+      "references": [
+        "Fixture.Category.one"
+      ],
+      "files": [
+        "vendor/Fixture/ruleset.xml",
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "vendor"
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "history-trailing-dot",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "external/Fixture/ruleset.xml",
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [],
+      "history": [
+        "external/Fixture/."
+      ],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    },
+    {
+      "id": "direct-root-trailing-dot",
+      "references": [
+        "Fixture.Category.One"
+      ],
+      "files": [
+        "external/Fixture/ruleset.xml",
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "roots": [
+        "external/Fixture/."
+      ],
+      "history": [],
+      "directories": [],
+      "ruleset_dir": "rules",
+      "cwd": ""
+    }
+  ]
+}
