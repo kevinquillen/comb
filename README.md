@@ -32,7 +32,9 @@ processed standard options. It preserves upstream filename/ancestor precedence,
 explicit overrides, and symlink behavior in the tested Linux cases. Selection
 is separate from parsing. The library now also parses an ordered, unresolved
 XML model, retaining duplicate directives, raw source values, and relative-path
-bases. Includes, precedence, property coercion, and CLI integration remain pending.
+bases. A library resolver now traverses explicit local XML includes and collects
+raw config assignments with depth precedence. Named standards/sniffs, argument
+precedence, property coercion, and CLI integration remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -66,6 +68,7 @@ cargo xtask coverage --check
 cargo xtask parity --suite cli-info
 cargo xtask parity --suite config-discovery
 cargo xtask parity --suite xml-model
+cargo xtask parity --suite xml-includes
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -98,6 +101,10 @@ the pinned mode predicate, including four unchanged upstream fixtures. It checks
 unresolved values and malformed-input rejection, not include resolution, property
 coercion, execution, or XML CLI diagnostics. See the
 [XML input fixtures](fixtures/xml-model/README.md) for scope and explicit limits.
+
+The focused `xml-includes` suite adds 16 observations of local traversal and
+controlled config precedence using the real upstream ruleset processor. See
+[include fixtures](fixtures/xml-includes/README.md) for its explicit boundaries.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
