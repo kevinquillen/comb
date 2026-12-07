@@ -174,9 +174,7 @@ pub fn locate(reference: &str, context: &Context<'_>) -> Result<Lookup, Error> {
         if probe.join("ruleset.xml").is_file() {
             Selection::Ruleset(target.join("ruleset.xml"))
         } else {
-            let mut files = Vec::new();
-            walk(&target, context.cwd, &mut Vec::new(), &mut 0, &mut files)?;
-            Selection::Sniffs(files)
+            Selection::Sniffs(directory(&target, context.cwd)?)
         }
     } else if !probe.is_file() {
         return Err(Error::Missing(target));
@@ -247,6 +245,13 @@ fn split(reference: &str) -> (&str, String) {
         format!("{sep}Sniffs{sep}{category}")
     };
     (standard, suffix)
+}
+
+/// Expand an own-Sniffs directory directly, without interpreting a ruleset.xml child.
+pub(super) fn directory(path: &Path, cwd: &Path) -> Result<Vec<PathBuf>, Error> {
+    let mut files = Vec::new();
+    walk(path, cwd, &mut Vec::new(), &mut 0, &mut files)?;
+    Ok(files)
 }
 
 /// Enumerate depth-first in filesystem order, bounded and without partial results.
