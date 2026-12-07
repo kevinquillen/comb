@@ -133,6 +133,17 @@ fn output(command: &mut Command) -> Result<Vec<u8>> {
 /// Tests that need writable fixtures must copy them into container-local storage.
 /// Provisioning uses a separate invocation that explicitly permits downloads.
 fn docker(root: &Path, lock: &Lock, entrypoint: &str) -> Command {
+    docker_at(root, lock, entrypoint, "/tmp", false)
+}
+
+/// Keep oracle cwd and locale explicit when comparing commands on fixture copies.
+fn docker_at(
+    root: &Path,
+    lock: &Lock,
+    entrypoint: &str,
+    cwd: &str,
+    cli_environment: bool,
+) -> Command {
     let mut command = Command::new("docker");
     command.args([
         "run",
@@ -145,13 +156,11 @@ fn docker(root: &Path, lock: &Lock, entrypoint: &str) -> Command {
         "--volume",
     ]);
     command.arg(format!("{}:/work:ro", root.display()));
-    command.args([
-        "--workdir",
-        "/tmp",
-        "--entrypoint",
-        entrypoint,
-        &lock.runtime.image,
-    ]);
+    command.args(["--workdir", cwd]);
+    if cli_environment {
+        command.args(["--env", "LC_ALL=C", "--env", "LANG=C", "--env", "TERM=dumb"]);
+    }
+    command.args(["--entrypoint", entrypoint, &lock.runtime.image]);
     command
 }
 
@@ -373,7 +382,7 @@ pub fn setup(root: &Path) -> Result<()> {
 }
 
 /// Name capture directories with timestamp and process ID to retain prior runs.
-fn artifacts(root: &Path, category: &str) -> Result<PathBuf> {
+pub(crate) fn artifacts(root: &Path, category: &str) -> Result<PathBuf> {
     let id = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|error| Error::Invalid(error.to_string()))?
@@ -530,6 +539,86 @@ pub fn capture_cli(root: &Path) -> Result<()> {
     }
     println!("Raw CLI captures: {}", directory.display());
     Ok(())
+}
+
+/// Export or verify embedded help definitions without replacing an existing pin.
+///
+/// # Errors
+///
+/// Rejects oracle failures, changed metadata in check mode, and attempts to
+/// overwrite an existing asset. Required oracle and artifact I/O errors propagate.
+pub fn cli_data(root: &Path, check: bool) -> Result<()> {
+    verify(root)?;
+    let lock = load(root)?;
+    let directory = artifacts(root, "cli-data")?;
+    let result = record(
+        docker(root, &lock, "php").arg("/work/compatibility/oracle/cli-help.php"),
+        &directory,
+        Duration::from_secs(30),
+    )?;
+    if result.exit_code != Some(0) {
+        return Err(Error::Blocked(format!(
+            "help export failed; see {}",
+            directory.display()
+        )));
+    }
+    let bytes = fs::read(directory.join("stdout.bin"))?;
+    let data: Value = serde_json::from_slice(&bytes)?;
+    if data["upstream_commit"] != lock.upstream.commit {
+        return Err(Error::Blocked(
+            "help export has the wrong upstream pin".into(),
+        ));
+    }
+    let path = root.join("crates/cli/data/help.json");
+    if check {
+        let existing: Value = serde_json::from_slice(&fs::read(&path)?)?;
+        if existing != data {
+            return Err(Error::Blocked(
+                "embedded help definitions differ from the oracle".into(),
+            ));
+        }
+    } else {
+        use std::io::Write;
+        fs::create_dir_all(
+            path.parent()
+                .ok_or_else(|| Error::Invalid("missing help asset parent".into()))?,
+        )?;
+        let mut file = fs::File::options()
+            .write(true)
+            .create_new(true)
+            .open(path)?;
+        file.write_all(&bytes)?;
+    }
+    println!(
+        "Pinned CLI help definitions {}.",
+        if check { "verified" } else { "exported" }
+    );
+    Ok(())
+}
+
+/// Run one informational CLI oracle case on a mirrored, read-only fixture copy.
+pub(crate) fn cli_case(
+    root: &Path,
+    tool: &str,
+    arguments: &[String],
+    cwd: &Path,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    if !matches!(tool, "phpcs" | "phpcbf") {
+        return Err(Error::Invalid("invalid oracle command".into()));
+    }
+    let lock = load(root)?;
+    let relative = cwd
+        .strip_prefix(root)
+        .map_err(|error| Error::Invalid(error.to_string()))?;
+    let cwd = format!("/work/{}", relative.display());
+    record(
+        docker_at(root, &lock, "php", &cwd, true)
+            .arg(format!("/work/.upstream/PHP_CodeSniffer/bin/{tool}"))
+            .args(arguments),
+        artifacts,
+        Duration::from_secs(15),
+    )
 }
 
 /// Export the pinned inventory and create or validate its manifest and coverage.

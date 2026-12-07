@@ -1,0 +1,4 @@
+ERROR: option "--version=anything" not known
+
+Run "phpcs --help" for usage information
+

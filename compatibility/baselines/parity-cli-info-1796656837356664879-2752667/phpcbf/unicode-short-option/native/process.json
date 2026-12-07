@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/kevinquillen/Projects/comb/target/debug/phpcbf",
+    "-é"
+  ],
+  "cwd": "/home/kevinquillen/Projects/comb/compatibility/baselines/parity-cli-info-1796656837356664879-2752667/phpcbf/unicode-short-option/workspace",
+  "exit_code": 16,
+  "timed_out": false,
+  "wall_ns": 5543120
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/kevinquillen/Projects/comb/target/debug/phpcbf",
+    "--report-width=junk",
+    "--help"
+  ],
+  "cwd": "/home/kevinquillen/Projects/comb/compatibility/baselines/parity-cli-info-1796656837356664879-2752667/phpcbf/width-21/workspace",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ns": 5475194
+}

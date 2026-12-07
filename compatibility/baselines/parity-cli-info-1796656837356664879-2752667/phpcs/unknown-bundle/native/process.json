@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/kevinquillen/Projects/comb/target/debug/phpcs",
+    "-xh"
+  ],
+  "cwd": "/home/kevinquillen/Projects/comb/compatibility/baselines/parity-cli-info-1796656837356664879-2752667/phpcs/unknown-bundle/workspace",
+  "exit_code": 16,
+  "timed_out": false,
+  "wall_ns": 5588206
+}
