@@ -63,7 +63,7 @@ jobs:
         run: cargo test --workspace --locked --verbose
 
   cli-parity:
-    name: CLI and configuration selection parity
+    name: CLI and configuration parity
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -84,6 +84,8 @@ jobs:
         run: cargo xtask parity --suite cli-info
       - name: Compare ruleset discovery
         run: cargo xtask parity --suite config-discovery
+      - name: Compare unresolved XML model
+        run: cargo xtask parity --suite xml-model
       - name: Archive raw oracle evidence
         if: always()
         run: |
