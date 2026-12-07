@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Local XML and fixed-root whole-standard traversal/config precedence only; no sniff execution, installed_paths preprocessing, or CLI error parity",
+  "scope": "Local/named XML traversal, installed-root preprocessing and isolated temporary config precedence; no sniff execution or full CLI config/error parity",
   "runs": {
     "parity-xml-includes-1796671207487763127-2895288": {
       "raw_artifacts": ".artifacts/parity-xml-includes-1796671207487763127-2895288",
@@ -216,6 +216,157 @@
       "oracle_stdout_sha256": {
         "phpcs": "dc760e5e5751254dac7ba3aa92e13f0b2ef3ebbb166b7911993a034111d9a479",
         "phpcbf": "bd50969ffe352aa031553e35c89c2ef3a207d3d529eb1bc4a47a00a0edac3dbd"
+      }
+    },
+    "parity-xml-includes-1796678268776420128-2972944": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796678268776420128-2972944",
+      "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 68,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "09da9814fe73a1d312fe71647427057572b563ff30ad34b5e99f46d5314f611a",
+      "adapter_sha256": "5602bc9349097423479385913802ea41ef66709d4cec74d1709825891a4debac",
+      "xtask_sha256": "975f049ccd9ecc2011c874b7a7298fe3c771a2d4b66885177b727ec9e5f9042a",
+      "original_summary_sha256": "07266636853efdf7375625177739797355fb26b0f8b98e8c65f0858342da40d8",
+      "original_context_sha256": "dcc94493448e99dba8133918228db23210ef019492b15484093db32dad371156",
+      "oracle_stdout_sha256": {
+        "phpcs": "a179e4ee3f41fd1d156a58fd044c65ed79ed7547b8eab23d416159189a1e67fa",
+        "phpcbf": "00fc9050b63bfc80b25ecd2d994388c33ea669abd3c422c9ef90958df44d7510"
+      }
+    },
+    "parity-xml-includes-1796678274870517412-2973362": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796678274870517412-2973362",
+      "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+      "result": {
+        "failures": 50,
+        "native_comparisons": 68,
+        "oracle_cases": 68,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "xml-includes/phpcs/named-collection",
+        "xml-includes/phpcs/named-direct",
+        "xml-includes/phpcs/named-first-root",
+        "xml-includes/phpcs/named-missing-root",
+        "xml-includes/phpcs/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcs/named-invalid-first-candidate",
+        "xml-includes/phpcs/named-nested-include",
+        "xml-includes/phpcs/named-parent-precedence",
+        "xml-includes/phpcs/named-repeated-visits",
+        "xml-includes/phpcs/named-mode-filter",
+        "xml-includes/phpcs/named-unicode-directory",
+        "xml-includes/phpcs/named-slash-reference",
+        "xml-includes/phpcs/paths-config-before-rules",
+        "xml-includes/phpcs/paths-config-last-wins",
+        "xml-includes/phpcs/paths-initial-overridden",
+        "xml-includes/phpcs/paths-parent-wins",
+        "xml-includes/phpcs/paths-child-affects-later-reference",
+        "xml-includes/phpcs/paths-sibling-last",
+        "xml-includes/phpcs/paths-mode-filter",
+        "xml-includes/phpcs/paths-dot-installation-relative",
+        "xml-includes/phpcs/paths-missing-dot-excluded",
+        "xml-includes/phpcs/paths-no-trimming",
+        "xml-includes/phpcs/paths-duplicates-and-empty",
+        "xml-includes/phpcs/paths-empty-clears-setting",
+        "xml-includes/phpcs/paths-dot-file-and-order",
+        "xml-includes/phpcbf/named-collection",
+        "xml-includes/phpcbf/named-direct",
+        "xml-includes/phpcbf/named-first-root",
+        "xml-includes/phpcbf/named-missing-root",
+        "xml-includes/phpcbf/named-existing-child-precedes-direct-root",
+        "xml-includes/phpcbf/named-invalid-first-candidate",
+        "xml-includes/phpcbf/named-nested-include",
+        "xml-includes/phpcbf/named-parent-precedence",
+        "xml-includes/phpcbf/named-repeated-visits",
+        "xml-includes/phpcbf/named-mode-filter",
+        "xml-includes/phpcbf/named-unicode-directory",
+        "xml-includes/phpcbf/named-slash-reference",
+        "xml-includes/phpcbf/paths-config-before-rules",
+        "xml-includes/phpcbf/paths-config-last-wins",
+        "xml-includes/phpcbf/paths-initial-overridden",
+        "xml-includes/phpcbf/paths-parent-wins",
+        "xml-includes/phpcbf/paths-child-affects-later-reference",
+        "xml-includes/phpcbf/paths-sibling-last",
+        "xml-includes/phpcbf/paths-mode-filter",
+        "xml-includes/phpcbf/paths-dot-installation-relative",
+        "xml-includes/phpcbf/paths-missing-dot-excluded",
+        "xml-includes/phpcbf/paths-no-trimming",
+        "xml-includes/phpcbf/paths-duplicates-and-empty",
+        "xml-includes/phpcbf/paths-empty-clears-setting",
+        "xml-includes/phpcbf/paths-dot-file-and-order"
+      ],
+      "suite_sha256": "09da9814fe73a1d312fe71647427057572b563ff30ad34b5e99f46d5314f611a",
+      "adapter_sha256": "5602bc9349097423479385913802ea41ef66709d4cec74d1709825891a4debac",
+      "xtask_sha256": "975f049ccd9ecc2011c874b7a7298fe3c771a2d4b66885177b727ec9e5f9042a",
+      "original_summary_sha256": "dba7c3f3e80fe01de42028ed94be215561ed06322340d82728cc11a8ad910ff4",
+      "original_context_sha256": "82bc57cf4f88f6a30e16764c767223f538cbd54f1674c80beb9434c016df2bc2",
+      "oracle_stdout_sha256": {
+        "phpcs": "a179e4ee3f41fd1d156a58fd044c65ed79ed7547b8eab23d416159189a1e67fa",
+        "phpcbf": "00fc9050b63bfc80b25ecd2d994388c33ea669abd3c422c9ef90958df44d7510"
+      }
+    },
+    "parity-xml-includes-1796678359632110764-2975534": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796678359632110764-2975534",
+      "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 68,
+        "oracle_cases": 68,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "09da9814fe73a1d312fe71647427057572b563ff30ad34b5e99f46d5314f611a",
+      "adapter_sha256": "5602bc9349097423479385913802ea41ef66709d4cec74d1709825891a4debac",
+      "xtask_sha256": "6431bc5f361c042ce55570eae246e3b84083a44a4a59809cad7ff4f1132ed366",
+      "original_summary_sha256": "26a914a91426fd043e19f2e4c0d5050197ad44ef85a9fa447a541354b62c84db",
+      "original_context_sha256": "a2f177c7fa14c1f83d5611bd19f7a1d9aa93f75a8fed41ab4de9f043a6c0b888",
+      "oracle_stdout_sha256": {
+        "phpcs": "a179e4ee3f41fd1d156a58fd044c65ed79ed7547b8eab23d416159189a1e67fa",
+        "phpcbf": "00fc9050b63bfc80b25ecd2d994388c33ea669abd3c422c9ef90958df44d7510"
+      }
+    },
+    "parity-xml-includes-1796678441051152755-2978454": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796678441051152755-2978454",
+      "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "c35c26d6629c8f8119614eadab2cf8442835f49a4bc9082574faef4aa8ee6c77",
+      "adapter_sha256": "2af5706d5508c1f5c0699a4cadc50363183a2cd206f92977ee36890c1d9cf7ee",
+      "xtask_sha256": "b53e49b771c160311f8bd02728b96c721cb71a84c7e8bd5878a7d2bf09dbea73",
+      "original_summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b",
+      "original_context_sha256": "7f2774f4350e7bec0a8eeae12197caf452a0d3f9a7ee96353aadd99aeda8a797",
+      "oracle_stdout_sha256": {
+        "phpcs": "e363d56e39c6111fc37166c3063792d3239aec315ed0590ba57a71240a4f33a5",
+        "phpcbf": "f077dd1b86560a216a963d3b7d486f72e9877c1c7be383d5ded250ef1f3d61bc"
+      }
+    },
+    "parity-xml-includes-1796678525553889068-2989612": {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1796678525553889068-2989612",
+      "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "c35c26d6629c8f8119614eadab2cf8442835f49a4bc9082574faef4aa8ee6c77",
+      "adapter_sha256": "2af5706d5508c1f5c0699a4cadc50363183a2cd206f92977ee36890c1d9cf7ee",
+      "xtask_sha256": "56fa090dfe44a1575eaefeddf80d383d126648d373f1d684879810ac14c6033b",
+      "original_summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b",
+      "original_context_sha256": "a979fa0f83f793804c557e614833f8218d48965eeb3d05690b319c8bafbd893f",
+      "oracle_stdout_sha256": {
+        "phpcs": "e363d56e39c6111fc37166c3063792d3239aec315ed0590ba57a71240a4f33a5",
+        "phpcbf": "f077dd1b86560a216a963d3b7d486f72e9877c1c7be383d5ded250ef1f3d61bc"
       }
     }
   }

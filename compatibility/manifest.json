@@ -11547,7 +11547,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML input, local/fixed-root whole-standard traversal, mode predicates and raw config precedence. Sniff/category expansion, mutable registry, arguments, properties, diagnostics and execution remain pending.",
+      "reason": "Partial XML input, local/named whole-standard traversal, mode predicates, raw config precedence and isolated installed_paths updates. Sniff/category expansion, autoloaders, CLI runtime overrides, arguments, properties, diagnostics and execution remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11653,7 +11653,41 @@
         "xml-includes/phpcbf/named-repeated-visits",
         "xml-includes/phpcbf/named-mode-filter",
         "xml-includes/phpcbf/named-unicode-directory",
-        "xml-includes/phpcbf/named-slash-reference"
+        "xml-includes/phpcbf/named-slash-reference",
+        "xml-includes/phpcs/paths-config-before-rules",
+        "xml-includes/phpcs/paths-config-last-wins",
+        "xml-includes/phpcs/paths-initial-overridden",
+        "xml-includes/phpcs/paths-parent-wins",
+        "xml-includes/phpcs/paths-child-affects-later-reference",
+        "xml-includes/phpcs/paths-sibling-last",
+        "xml-includes/phpcs/paths-mode-filter",
+        "xml-includes/phpcs/paths-dot-installation-relative",
+        "xml-includes/phpcs/paths-missing-dot-excluded",
+        "xml-includes/phpcs/paths-no-trimming",
+        "xml-includes/phpcs/paths-duplicates-and-empty",
+        "xml-includes/phpcs/paths-empty-clears-setting",
+        "xml-includes/phpcs/paths-null-default",
+        "xml-includes/phpcs/paths-dot-file-and-order",
+        "xml-includes/phpcs/paths-initial-empty",
+        "xml-includes/phpcs/paths-bare-cwd-root",
+        "xml-includes/phpcs/paths-shallower-after-deeper",
+        "xml-includes/phpcbf/paths-config-before-rules",
+        "xml-includes/phpcbf/paths-config-last-wins",
+        "xml-includes/phpcbf/paths-initial-overridden",
+        "xml-includes/phpcbf/paths-parent-wins",
+        "xml-includes/phpcbf/paths-child-affects-later-reference",
+        "xml-includes/phpcbf/paths-sibling-last",
+        "xml-includes/phpcbf/paths-mode-filter",
+        "xml-includes/phpcbf/paths-dot-installation-relative",
+        "xml-includes/phpcbf/paths-missing-dot-excluded",
+        "xml-includes/phpcbf/paths-no-trimming",
+        "xml-includes/phpcbf/paths-duplicates-and-empty",
+        "xml-includes/phpcbf/paths-empty-clears-setting",
+        "xml-includes/phpcbf/paths-null-default",
+        "xml-includes/phpcbf/paths-dot-file-and-order",
+        "xml-includes/phpcbf/paths-initial-empty",
+        "xml-includes/phpcbf/paths-bare-cwd-root",
+        "xml-includes/phpcbf/paths-shallower-after-deeper"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -12622,7 +12656,7 @@
         }
       ],
       "parent": null,
-      "reason": "Whole-standard filesystem lookup with ordered resolved absolute roots only. installed_paths preprocessing, standard listing/details, CLI case normalization, sniff/category expansion and archives remain unimplemented.",
+      "reason": "Partial filesystem whole-standard lookup and installed_paths preprocessing with bundled-first ordering, raw comma entries and installation-relative dot paths. Standard listing/details, autoloaders, CLI normalization, sniff/category expansion and archives remain pending.",
       "status": "partial",
       "test_ids": [
         "xml-includes/phpcs/named-collection",
@@ -12648,7 +12682,41 @@
         "xml-includes/phpcbf/named-repeated-visits",
         "xml-includes/phpcbf/named-mode-filter",
         "xml-includes/phpcbf/named-unicode-directory",
-        "xml-includes/phpcbf/named-slash-reference"
+        "xml-includes/phpcbf/named-slash-reference",
+        "xml-includes/phpcs/paths-config-before-rules",
+        "xml-includes/phpcs/paths-config-last-wins",
+        "xml-includes/phpcs/paths-initial-overridden",
+        "xml-includes/phpcs/paths-parent-wins",
+        "xml-includes/phpcs/paths-child-affects-later-reference",
+        "xml-includes/phpcs/paths-sibling-last",
+        "xml-includes/phpcs/paths-mode-filter",
+        "xml-includes/phpcs/paths-dot-installation-relative",
+        "xml-includes/phpcs/paths-missing-dot-excluded",
+        "xml-includes/phpcs/paths-no-trimming",
+        "xml-includes/phpcs/paths-duplicates-and-empty",
+        "xml-includes/phpcs/paths-empty-clears-setting",
+        "xml-includes/phpcs/paths-null-default",
+        "xml-includes/phpcs/paths-dot-file-and-order",
+        "xml-includes/phpcs/paths-initial-empty",
+        "xml-includes/phpcs/paths-bare-cwd-root",
+        "xml-includes/phpcs/paths-shallower-after-deeper",
+        "xml-includes/phpcbf/paths-config-before-rules",
+        "xml-includes/phpcbf/paths-config-last-wins",
+        "xml-includes/phpcbf/paths-initial-overridden",
+        "xml-includes/phpcbf/paths-parent-wins",
+        "xml-includes/phpcbf/paths-child-affects-later-reference",
+        "xml-includes/phpcbf/paths-sibling-last",
+        "xml-includes/phpcbf/paths-mode-filter",
+        "xml-includes/phpcbf/paths-dot-installation-relative",
+        "xml-includes/phpcbf/paths-missing-dot-excluded",
+        "xml-includes/phpcbf/paths-no-trimming",
+        "xml-includes/phpcbf/paths-duplicates-and-empty",
+        "xml-includes/phpcbf/paths-empty-clears-setting",
+        "xml-includes/phpcbf/paths-null-default",
+        "xml-includes/phpcbf/paths-dot-file-and-order",
+        "xml-includes/phpcbf/paths-initial-empty",
+        "xml-includes/phpcbf/paths-bare-cwd-root",
+        "xml-includes/phpcbf/paths-shallower-after-deeper"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/Standards.php"
@@ -24942,7 +25010,7 @@
     "status": "partial",
     "implementation_path": "crates/config/src/ruleset/includes.rs",
     "suite": "fixtures/xml-includes/cases.json",
-    "scope": "Local explicit XML includes and temporary fixture_value precedence only; no sniff execution or CLI error parity",
+    "scope": "Local/named XML traversal, installed-root preprocessing and isolated temporary config precedence; no sniff execution or full CLI config/error parity",
     "oracle_only_baseline": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671207487763127-2895288",
     "failing_native_baseline": {
       "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796671209697281388-2895285",
@@ -24950,12 +25018,12 @@
       "mismatches": 16
     },
     "verified_native_result": {
-      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676809336385485-2952895",
-      "comparisons": 40,
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796678525553889068-2989612",
+      "comparisons": 74,
       "mismatches": 0
     },
     "unsupported": [
-      "Sniff/category lookup; whole-standard lookup requires supplied resolved roots",
+      "Sniff/category lookup; named lookup requires explicit roots or an installation context",
       "Home expansion and bare cwd-relative references",
       "Active arguments, runtime executable operations, rule overrides, patterns and file directives",
       "Property coercion and array merging",
@@ -24982,17 +25050,52 @@
       "mismatches": 23
     },
     "verified_native_result": {
-      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796676809336385485-2952895",
-      "comparisons": 40,
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796678525553889068-2989612",
+      "comparisons": 74,
       "mismatches": 0
     },
     "unsupported": [
-      "installed_paths preprocessing and dynamic registry mutation",
-      "Bundled-root injection and CLI standard case normalization",
-      "Sniff/category expansion and archive paths",
-      "Cwd-file shadowing, home and historical-rule-directory fallback",
+      "CLI config loading and protected runtime overrides",
+      "Standard listing/details and PHP autoloader registration",
+      "Sniff/category expansion and archives",
+      "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
       "Reserved Internal references and executable/rule overrides"
     ],
+    "native_benchmark": null,
+    "extended_by": "m1_installed_paths"
+  },
+  "m1_installed_paths": {
+    "status": "partial",
+    "branch": "feat/installed-paths-resolution",
+    "implementation_paths": [
+      "crates/config/src/ruleset/standards.rs",
+      "crates/config/src/ruleset/includes.rs"
+    ],
+    "suite": "fixtures/xml-includes/cases.json",
+    "scope": "Local/named XML traversal, installed-root preprocessing and isolated temporary config precedence; no sniff execution or full CLI config/error parity",
+    "oracle_only_baseline": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796678268776420128-2972944",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796678274870517412-2973362",
+      "comparisons": 68,
+      "mismatches": 50
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/xml-includes.json#/runs/parity-xml-includes-1796678525553889068-2989612",
+      "comparisons": 74,
+      "mismatches": 0
+    },
+    "unsupported": [
+      "CLI config loading and protected runtime overrides",
+      "Standard listing/details and PHP autoloader registration",
+      "Sniff/category expansion and archives",
+      "CLI standard case normalization, cwd-file shadowing, home and historical-rule-directory fallback",
+      "Reserved Internal references and executable/rule overrides"
+    ],
+    "regression_artifacts": {
+      "xml-model": ".artifacts/parity-xml-model-1796678441043827262-2978452",
+      "config-discovery": ".artifacts/parity-config-discovery-1796678440943439097-2978453",
+      "cli-info": ".artifacts/parity-cli-info-1796678440856123998-2978451"
+    },
     "native_benchmark": null
   }
 }

@@ -186,6 +186,153 @@
         "root.xml": "<ruleset><rule ref='Group/CombFixture'/></ruleset>",
         "vendor/Group/CombFixture/ruleset.xml": "<ruleset name='DisplayNameNotDirectory'><config name='fixture_value' value='nested-name'/></ruleset>"
       }
+    },
+    {
+      "id": "paths-config-before-rules",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/><config name='installed_paths' value='@REL@/first'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-config-last-wins",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/first'/><config name='installed_paths' value='@REL@/second'/><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-initial-overridden",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": "@CASE@/first"
+    },
+    {
+      "id": "paths-parent-wins",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/first'/><rule ref='./child.xml'/><rule ref='CombFixture'/></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-child-affects-later-reference",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><rule ref='CombFixture'/></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": "@CASE@/first"
+    },
+    {
+      "id": "paths-sibling-last",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./one.xml'/><rule ref='./two.xml'/><rule ref='CombFixture'/></ruleset>",
+        "one.xml": "<ruleset><config name='installed_paths' value='@REL@/first'/></ruleset>",
+        "two.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-mode-filter",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/first'/><config name='installed_paths' value='@REL@/second' phpcbf-only='true'/><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-dot-installation-relative",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": "@REL@/first"
+    },
+    {
+      "id": "paths-missing-dot-excluded",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": "@REL@/missing,@CASE@/first"
+    },
+    {
+      "id": "paths-no-trimming",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": " @CASE@/second,@CASE@/first"
+    },
+    {
+      "id": "paths-duplicates-and-empty",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": ",@CASE@/first,@CASE@/first,"
+    },
+    {
+      "id": "paths-empty-clears-setting",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value=''/></ruleset>"
+      },
+      "initial_paths": "@CASE@/first"
+    },
+    {
+      "id": "paths-null-default",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      }
+    },
+    {
+      "id": "paths-dot-file-and-order",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "not-directory.xml": "<ruleset></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='first'/></ruleset>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='second'/></ruleset>"
+      },
+      "initial_paths": "@REL@/not-directory.xml,@CASE@/second,@CASE@/first"
+    },
+    {
+      "id": "paths-initial-empty",
+      "initial_paths": "",
+      "files": {
+        "root.xml": "<ruleset/>"
+      }
+    },
+    {
+      "id": "paths-bare-cwd-root",
+      "initial_paths": "vendor",
+      "files": {
+        "root.xml": "<ruleset><rule ref='CombFixture'/></ruleset>",
+        "vendor/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='cwd'/></ruleset>"
+      }
+    },
+    {
+      "id": "paths-shallower-after-deeper",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/><rule ref='CombFixture'/></ruleset>",
+        "first.xml": "<ruleset><rule ref='./deep.xml'/></ruleset>",
+        "deep.xml": "<ruleset><config name='installed_paths' value='@REL@/first'/></ruleset>",
+        "second.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/CombFixture/ruleset.xml": "<ruleset/>",
+        "second/CombFixture/ruleset.xml": "<ruleset><config name='fixture_value' value='shallower'/></ruleset>"
+      }
     }
   ]
 }

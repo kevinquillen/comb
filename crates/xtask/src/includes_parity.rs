@@ -1,5 +1,5 @@
 use crate::{Error, Result, oracle};
-use comb_config::ruleset::{Mode, includes};
+use comb_config::ruleset::{Mode, includes, standards};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -25,6 +25,8 @@ struct Case {
     files: BTreeMap<String, String>,
     #[serde(default)]
     installed_paths: Vec<String>,
+    #[serde(default)]
+    initial_paths: Option<String>,
 }
 
 /// Reject unsafe output names and filesystem paths before starting Docker.
@@ -93,6 +95,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 file.parent()
                     .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
             )?;
+            let base = workspace.join(&case.id);
+            let relative = format!(
+                "../../{}",
+                base.strip_prefix(root)
+                    .map_err(|e| Error::Invalid(e.to_string()))?
+                    .display()
+            );
+            let source = source
+                .replace("@CASE@", &base.to_string_lossy())
+                .replace("@REL@", &relative);
             fs::write(file, source)?;
         }
     }
@@ -100,7 +112,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Local XML plus fixed-root named-standard traversal and temporary fixture_value precedence only",
+            "scope":"Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -134,37 +146,79 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 continue;
             }
             let base = workspace.join(&case.id).canonicalize()?;
-            let roots = case
-                .installed_paths
-                .iter()
-                .map(|path| base.join(path))
-                .collect::<Vec<_>>();
-            let actual =
-                match includes::resolve_with_standards(&base.join("root.xml"), mode, &roots) {
-                    Ok(resolution) => {
-                        let paths = resolution
-                            .documents
+            let relative = format!(
+                "../../{}",
+                base.strip_prefix(root)
+                    .map_err(|e| Error::Invalid(e.to_string()))?
+                    .display()
+            );
+            let initial = case
+                .initial_paths
+                .clone()
+                .or_else(|| {
+                    (!case.installed_paths.is_empty()).then(|| {
+                        case.installed_paths
                             .iter()
-                            .map(|doc| {
-                                doc.path
-                                    .strip_prefix(&base)
-                                    .map(|p| p.to_string_lossy().into_owned())
-                                    .map_err(|e| Error::Invalid(e.to_string()))
-                            })
-                            .collect::<Result<Vec<_>>>()?;
-                        let value = resolution
-                            .configs
-                            .iter()
-                            .find(|c| c.name == b"fixture_value")
-                            .map(|c| {
-                                String::from_utf8(c.value.clone())
-                                    .map_err(|e| Error::Invalid(e.to_string()))
-                            })
-                            .transpose()?;
-                        json!({"id":case.id,"paths":paths,"value":value})
-                    }
-                    Err(error) => json!({"id":case.id,"error":error.to_string()}),
-                };
+                            .map(|p| base.join(p).to_string_lossy().into_owned())
+                            .collect::<Vec<_>>()
+                            .join(",")
+                    })
+                })
+                .map(|s| {
+                    s.replace("@CASE@", &base.to_string_lossy())
+                        .replace("@REL@", &relative)
+                });
+            let installation = root.join(".upstream/PHP_CodeSniffer");
+            let actual = match includes::resolve_with_installation(
+                &base.join("root.xml"),
+                mode,
+                &installation,
+                &base,
+                initial.as_deref(),
+            ) {
+                Ok(resolution) => {
+                    let paths = resolution
+                        .documents
+                        .iter()
+                        .map(|doc| {
+                            doc.path
+                                .strip_prefix(&base)
+                                .map(|p| p.to_string_lossy().into_owned())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .collect::<Result<Vec<_>>>()?;
+                    let value = resolution
+                        .configs
+                        .iter()
+                        .find(|c| c.name == b"fixture_value")
+                        .map(|c| {
+                            String::from_utf8(c.value.clone())
+                                .map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .transpose()?;
+                    let setting = resolution
+                        .configs
+                        .iter()
+                        .find(|c| c.name == b"installed_paths")
+                        .map(|c| {
+                            std::str::from_utf8(&c.value).map_err(|e| Error::Invalid(e.to_string()))
+                        })
+                        .transpose()?
+                        .or(initial.as_deref());
+                    let roots = standards::installed_paths(&installation, setting)
+                        .map_err(|e| Error::Invalid(e.to_string()))?;
+                    let roots = roots
+                        .iter()
+                        .map(|p| {
+                            p.to_string_lossy()
+                                .replace(&base.to_string_lossy().to_string(), "@CASE@")
+                                .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
+                        })
+                        .collect::<Vec<_>>();
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots})
+                }
+                Err(error) => json!({"id":case.id,"error":error.to_string()}),
+            };
             let mismatch = actual != expected;
             failures += usize::from(mismatch);
             results.push(json!({"id":format!("xml-includes/{tool}/{}",case.id),"mismatch":mismatch,"actual":actual}));
