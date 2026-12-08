@@ -4,6 +4,9 @@ use std::ffi::OsString;
 use std::io;
 use std::path::Path;
 
+mod options;
+pub use options::{OptionError, select_standard_options};
+
 /// The source that supplied the selected standards before XML interpretation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Source {
@@ -25,8 +28,8 @@ pub struct Selection {
 
 /// Select command-line standards, the nearest project XML, or restored defaults.
 ///
-/// Inputs are already processed option values: callers handle comma splitting,
-/// installed-name capitalization, and repeated/empty `--standard` arguments.
+/// Inputs are already processed option values. Use [`select_standard_options`]
+/// for comma splitting, installed-name capitalization, and repeated/empty options.
 /// `Some` suppresses discovery even when its values equal the defaults. No XML,
 /// PHP configuration, bootstrap, or standard implementation is executed.
 ///
