@@ -232,6 +232,168 @@
       "installed_paths": [
         "vendor"
       ]
+    },
+    {
+      "id": "args-root-order",
+      "files": {
+        "root.xml": "<ruleset><arg name='parallel' value='8'/><arg name='report-width' value='120'/><arg value='psvv'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-parent-before-child",
+      "files": {
+        "root.xml": "<ruleset><arg name='no-colors'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='colors'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-parent-after-child",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><arg name='tab-width' value='3'/></ruleset>",
+        "child.xml": "<ruleset><arg name='tab-width' value='9'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-warning-aliases",
+      "files": {
+        "root.xml": "<ruleset><arg value='w'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg value='npvs'/><arg name='warning-severity' value='2'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-long-warning-blocks-short",
+      "files": {
+        "root.xml": "<ruleset><arg name='warning-severity' value='7'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg value='nwp'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-same-document-duplicates",
+      "files": {
+        "root.xml": "<ruleset><arg name='colors'/><arg name='no-colors'/><arg value='nwnw'/><arg name='parallel' value='2'/><arg name='parallel' value='4'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-sibling-batches",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='report-width' value='111'/></ruleset>",
+        "second.xml": "<ruleset><arg name='report-width' value='222'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-deeper-before-shallower",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><rule ref='./deep.xml'/></ruleset>",
+        "deep.xml": "<ruleset><arg name='parallel' value='2'/></ruleset>",
+        "second.xml": "<ruleset><arg name='parallel' value='9'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-shallower-before-deeper",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='parallel' value='9'/></ruleset>",
+        "second.xml": "<ruleset><rule ref='./deep.xml'/></ruleset>",
+        "deep.xml": "<ruleset><arg name='parallel' value='2'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-mode-filter",
+      "files": {
+        "root.xml": "<ruleset><arg name='colors' phpcs-only='true'/><arg name='no-colors' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-missing-and-empty-values",
+      "files": {
+        "root.xml": "<ruleset><arg name='colors'/><arg name='colors' value=''/><arg name='report-width' value=''/><arg/><arg value=\"\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-no-flag-remains",
+      "files": {
+        "root.xml": "<ruleset><arg value='n'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg value='wn'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-short-cluster-cleaning",
+      "files": {
+        "root.xml": "<ruleset><arg value='p'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg value='psp'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-multiple-document-cwd",
+      "files": {
+        "root.xml": "<ruleset><arg name='tab-width' value='4'/><rule ref='./sub/child.xml'/></ruleset>",
+        "sub/child.xml": "<ruleset><arg name='report-width' value='80'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-raw-lexical-values",
+      "files": {
+        "root.xml": "<ruleset><arg name='report-width' value=' 00120 '/><arg name='extensions' value='php,module'/><arg name='parallel' value='café&amp;value'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-cache-alias",
+      "files": {
+        "root.xml": "<ruleset><arg name='no-cache'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='cache' value='./cache'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-severity-uses-distinct-key",
+      "files": {
+        "root.xml": "<ruleset><arg name='severity' value='5'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='warning-severity' value='7'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "args-quiet-does-not-filter-progress",
+      "files": {
+        "root.xml": "<ruleset><arg value='q'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg value='pv'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

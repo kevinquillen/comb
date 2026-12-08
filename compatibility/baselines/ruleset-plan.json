@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Plain-rule filesystem plan, actual XML processing without constructor registration: own/included sniff ordering, rule visit order/depth, XML visits, roots, config and history; no PHP loaded",
+  "scope": "Plain-rule filesystem planning plus deferred XML argv selection and batch order; Config value application intercepted, no PHP loaded or native rules registered",
   "runs": {
     "parity-ruleset-plan-1796682159907596970-3031081": {
       "raw_artifacts": ".artifacts/parity-ruleset-plan-1796682159907596970-3031081",
@@ -118,6 +118,119 @@
       "oracle_stdout_sha256": {
         "phpcs": "7dec74a32d033e0a36cfd6c71b461ce7fce7fa5f4b923aaed877e7d3fc108a52",
         "phpcbf": "9d12f1bcdbe2e74fecd0a348d8839fb1f152873a9f8423800282ff0d69f2590a"
+      }
+    },
+    "parity-ruleset-plan-1796696844635343398-3131579": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796696844635343398-3131579",
+      "scope": "Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 72,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "5813904a75320164d652f935afc4b5014655f175e94cd1371573b0fac1e8e063",
+      "adapter_sha256": "be33bdb087e0ad392d6da32fdfe0c709093d0e8d95e17d301123cd62b779b706",
+      "xtask_sha256": "9e4f302ac36cda9c499455e3291ce362a608936fcd18b93ea1043babeadfa22b",
+      "original_summary_sha256": "2c330b5f1b5377117470ebb917ac3c55eeb0c1dafa1c24be075e7a3824bdbb34",
+      "original_context_sha256": "ebbe4637d101d4063eb06d3691c3d77920906bbbc18fc047e291cef4371f40fd",
+      "oracle_stdout_sha256": {
+        "phpcs": "7b8a5b6ae38eda3c4da1d7393d7fea1e3a533587569932413595400141c853cf",
+        "phpcbf": "6eb209adcfbd92f9648bc361003dabfeb2800c4a866c897ed93e944ff8653eb4"
+      }
+    },
+    "parity-ruleset-plan-1796696862585702175-3132431": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796696862585702175-3132431",
+      "scope": "Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
+      "result": {
+        "failures": 32,
+        "native_comparisons": 72,
+        "oracle_cases": 72,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/args-root-order",
+        "ruleset-plan/phpcs/args-parent-before-child",
+        "ruleset-plan/phpcs/args-parent-after-child",
+        "ruleset-plan/phpcs/args-warning-aliases",
+        "ruleset-plan/phpcs/args-long-warning-blocks-short",
+        "ruleset-plan/phpcs/args-same-document-duplicates",
+        "ruleset-plan/phpcs/args-sibling-batches",
+        "ruleset-plan/phpcs/args-deeper-before-shallower",
+        "ruleset-plan/phpcs/args-shallower-before-deeper",
+        "ruleset-plan/phpcs/args-mode-filter",
+        "ruleset-plan/phpcs/args-missing-and-empty-values",
+        "ruleset-plan/phpcs/args-no-flag-remains",
+        "ruleset-plan/phpcs/args-short-case-sensitive",
+        "ruleset-plan/phpcs/args-multiple-document-cwd",
+        "ruleset-plan/phpcs/args-raw-lexical-values",
+        "ruleset-plan/phpcs/args-cache-alias",
+        "ruleset-plan/phpcbf/args-root-order",
+        "ruleset-plan/phpcbf/args-parent-before-child",
+        "ruleset-plan/phpcbf/args-parent-after-child",
+        "ruleset-plan/phpcbf/args-warning-aliases",
+        "ruleset-plan/phpcbf/args-long-warning-blocks-short",
+        "ruleset-plan/phpcbf/args-same-document-duplicates",
+        "ruleset-plan/phpcbf/args-sibling-batches",
+        "ruleset-plan/phpcbf/args-deeper-before-shallower",
+        "ruleset-plan/phpcbf/args-shallower-before-deeper",
+        "ruleset-plan/phpcbf/args-mode-filter",
+        "ruleset-plan/phpcbf/args-missing-and-empty-values",
+        "ruleset-plan/phpcbf/args-no-flag-remains",
+        "ruleset-plan/phpcbf/args-short-case-sensitive",
+        "ruleset-plan/phpcbf/args-multiple-document-cwd",
+        "ruleset-plan/phpcbf/args-raw-lexical-values",
+        "ruleset-plan/phpcbf/args-cache-alias"
+      ],
+      "suite_sha256": "5813904a75320164d652f935afc4b5014655f175e94cd1371573b0fac1e8e063",
+      "adapter_sha256": "be33bdb087e0ad392d6da32fdfe0c709093d0e8d95e17d301123cd62b779b706",
+      "xtask_sha256": "9e4f302ac36cda9c499455e3291ce362a608936fcd18b93ea1043babeadfa22b",
+      "original_summary_sha256": "8a6f5034d88481ebc16dfc1d773d2fae070e84437935806ddf2a8158895a4d93",
+      "original_context_sha256": "3798ba508f1a1ef8e1bc0eac1324a4c401f801d5a7d2cbe33666eee27ef88263",
+      "oracle_stdout_sha256": {
+        "phpcs": "7b8a5b6ae38eda3c4da1d7393d7fea1e3a533587569932413595400141c853cf",
+        "phpcbf": "6eb209adcfbd92f9648bc361003dabfeb2800c4a866c897ed93e944ff8653eb4"
+      }
+    },
+    "parity-ruleset-plan-1796696950104472833-3134294": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796696950104472833-3134294",
+      "scope": "Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 72,
+        "oracle_cases": 72,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "5813904a75320164d652f935afc4b5014655f175e94cd1371573b0fac1e8e063",
+      "adapter_sha256": "be33bdb087e0ad392d6da32fdfe0c709093d0e8d95e17d301123cd62b779b706",
+      "xtask_sha256": "42391e8962ee6ef436b9a74b0c03a90cf2ccdac3bfa871a3f385fe8a11df5a13",
+      "original_summary_sha256": "591d868e0cdd1f54157fb18bca64f7d11adfda7c3cfef8d6db63c89378dde4c7",
+      "original_context_sha256": "c2b02bca84ab77902629935d8b28a66074a1edc96ceaf28f9ae66e5c4d75b366",
+      "oracle_stdout_sha256": {
+        "phpcs": "7b8a5b6ae38eda3c4da1d7393d7fea1e3a533587569932413595400141c853cf",
+        "phpcbf": "6eb209adcfbd92f9648bc361003dabfeb2800c4a866c897ed93e944ff8653eb4"
+      }
+    },
+    "parity-ruleset-plan-1796697038286206896-3137627": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796697038286206896-3137627",
+      "scope": "Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 76,
+        "oracle_cases": 76,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "58d4a14fb39a777ec2d148af8e9397ccdad863663b205b9b9952833166ab93fa",
+      "adapter_sha256": "be33bdb087e0ad392d6da32fdfe0c709093d0e8d95e17d301123cd62b779b706",
+      "xtask_sha256": "c35b882f539a303e4f1dad45558408a12500d4925f3e88cf32187ebd821fbe2f",
+      "original_summary_sha256": "377aacf9a9ab424f3aa34ccb56157c3abb5989abdf16b0b892af5bc8bf65d968",
+      "original_context_sha256": "ecb105deb977e67a65b742022f5ec6608bdeb3d2eb2594930b04c8ae2c751c1e",
+      "oracle_stdout_sha256": {
+        "phpcs": "b9f3519bfd4ece9a76662ff784db1171eb30b5b74ed11fc3ade64cbcdab3aabc",
+        "phpcbf": "a7cc55a7ef9dd28328b894c9eff5074b372794034d2c0e9e4f9d9f3872ae4c66"
       }
     }
   }

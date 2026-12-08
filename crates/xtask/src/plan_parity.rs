@@ -133,7 +133,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; no registration or PHP loading",
+            "scope":"Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -210,6 +210,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         .map(|p| normalize(p))
                         .collect::<Vec<_>>();
                     let rules = plan.rules.iter().map(|r| json!({"reference":String::from_utf8_lossy(&r.reference),"depth":r.depth})).collect::<Vec<_>>();
+                    let arguments = plan.arguments.iter().map(|batch| json!({"cwd":normalize(&batch.cwd),"depth":batch.depth,"argv_hex":batch.arguments.iter().map(|arg| arg.token.iter().map(|byte|format!("{byte:02x}")).collect::<String>()).collect::<Vec<_>>()})).collect::<Vec<_>>();
                     let resolution = plan.resolution;
                     let paths = resolution
                         .documents
@@ -249,7 +250,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
                         })
                         .collect::<Vec<_>>();
-                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules})
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments})
                 }
                 Err(error) => json!({"id":case.id,"error":error.to_string()}),
             };
