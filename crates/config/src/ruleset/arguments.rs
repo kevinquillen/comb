@@ -3,19 +3,25 @@ use super::{Document, Kind, Mode, SettingName};
 use crate::Origin;
 use std::{collections::BTreeMap, path::PathBuf};
 
-/// One argv token after XML alias/depth selection, retaining its source directive.
+/// One source-aware argv token or conditional XML file token.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SelectedArgument {
     pub token: Vec<u8>,
     pub origin: Origin,
 }
 
-/// A document's deferred Config call in application order, after its includes.
+/// A document's deferred Config call recipe, after its includes.
+///
+/// Ordinary arguments are selected before includes. File defaults are unfiltered
+/// raw file text: append all of them after arguments only when effective files are
+/// empty before this batch. Their mode flags do not apply, matching upstream.
+/// Use settings::apply_plan to evaluate eligibility with the initial CLI state.
 #[derive(Debug)]
 pub struct ArgumentBatch {
     pub cwd: PathBuf,
     pub depth: usize,
     pub arguments: Vec<SelectedArgument>,
+    pub file_defaults: Vec<SelectedArgument>,
 }
 
 /// Per-plan depth history; equal-depth selections remain ordered duplicates.
@@ -132,5 +138,20 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
         directive
             .setting(SettingName::Value)
             .is_none_or(|value| value.decoded.iter().all(|byte| b"psqvnwml".contains(byte)))
+    }
+}
+
+/// Admit passive file tokens while rejecting operations outside native planning.
+/// Paths, supported switches and unknown long options are safe to defer; known
+/// executable/traversal/early-exit options fail closed before any rule expansion.
+pub(super) fn file_supported(directive: &super::Directive) -> bool {
+    let token = directive.text.decoded.as_slice();
+    if let Some(long) = token.strip_prefix(b"--") {
+        let name = long.split(|b| *b == b'=').next().unwrap_or_default();
+        !super::settings::unsupported_long(name)
+    } else if token == b"-" || !token.starts_with(b"-") {
+        true
+    } else {
+        token[1..].iter().all(|byte| b"psqvnwml-".contains(byte))
     }
 }
