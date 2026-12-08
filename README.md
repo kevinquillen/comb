@@ -38,8 +38,9 @@ up using resolved roots or an explicit installation context. The latter applies
 installed_paths preprocessing and XML assignment precedence in isolated state.
 A filesystem selector locates category/sniff references without loading code.
 The library can now build an ordered plan for plain rule references, including
-own sniffs, nested standards and lookup history. CLI config loading, arguments,
-property coercion, overrides and native execution remain pending.
+own sniffs, nested standards and lookup history. Reviewed XML arguments are
+retained as deferred argv batches with alias/depth selection. CLI config loading,
+argument value application, property coercion, overrides and execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -119,8 +120,8 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite adds 40 observations of actual XML processing and final
-sniff ordering without registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
+The `ruleset-plan` suite compares 76 observations of XML processing, final sniff
+ordering and deferred argument batches without registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported plain-rule subset and remaining limits.
 
 Upstream tests run in disposable container copies with networking disabled and

@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Twenty small original layouts run in both PHPCS modes for 40 observations. XML
+Thirty-eight small original layouts run in both PHPCS modes for 76 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
 
@@ -8,7 +8,8 @@ The oracle calls actual processRuleset on an object created without its
 constructor. XML processing, lookup and own-directory expansion run normally;
 sniff registration and execution never run. Preflight checks every XML document,
 including inactive/unvisited branches, and admits only descriptions, raw fixture
-config data, installed_paths and plain rule references. Rule children, executable
+config data, installed_paths, plain references and the reviewed deferred-argument
+subset. Rule children, executable
 directives, Internal.* operations and implicit four-part message filters are
 outside this probe. A rule with no ref remains skipped as upstream specifies.
 Named targets are checked against every admitted path setting to prevent a
@@ -29,6 +30,16 @@ hidden/abstract sniff names and missing ref directives. A mixed bare/absolute
 reference case confirms that deduplication happens before canonicalization:
 distinct lexical inputs can yield repeated canonical paths. An XML file inside
 a Sniffs directory is inspected by preflight but not parsed by the real scanner.
+
+Argument cases capture Config::setCommandLineValues calls rather than applying
+them. The Config subclass delegates only trusted constructor options to its
+parent parser. Batches are compared after included documents, with physical cwd,
+depth and hexadecimal argv bytes. Tests cover alias/depth suppression, partial
+short-cluster filtering, equal-depth duplicates, sibling and nested batch order,
+missing/empty values, raw Unicode/whitespace and mode flags. severity versus
+warning-severity and quiet versus progress deliberately remain distinct keys in
+this raw selection phase. Effective scalar settings, protected CLI overrides,
+value validation and path coercion are not compared or implemented here.
 
 Native tests additionally cover source origins, per-rule new-sniff differences,
 unsupported operations, missing-reference errors and cycles. These are not claims
