@@ -4,11 +4,23 @@ These are original selection fixtures for the pinned PHPCS 4.0.4 Config
 constructor. They contain unavailable rules and deliberately malformed XML:
 selection checks file identity, not XML validity or rule execution.
 
-`cases.json` supplies resolved default and explicit standard lists, file bytes,
-directories, relative symlinks, working directories, and expected ordered
-selections. Explicit values are canonical names or relative paths; CLI splitting,
-trimming, repeated options, installed-name capitalization, and persistent PHP
-configuration are outside this suite. The native CLI still rejects analysis.
+`cases.json` supplies defaults, optional resolved explicit lists, file bytes,
+directories, relative symlinks, working directories and expected ordered
+selections. Eighteen additional cases supply separated raw `--standard=<value>`
+tokens with an ordered installed-name catalog. The oracle verifies that catalog
+against actual bundled Standards enumeration; the native selector takes it as
+input. No native enumeration or full CLI parsing is claimed. `@CASE@` in raw
+options expands to the disposable case root on each side. The CLI still rejects
+analysis and standard options outside the informational prefix.
+
+Raw-option cases verify last-nonempty precedence, explicit empty suppression of
+project discovery, default capitalization, PHP trim bytes (including NUL/VT and
+excluding form feed), comma entries without individual trimming, empty entries,
+duplicates, unknown/Generic names and unresolved relative/absolute paths. Only
+ASCII case folds; the first matching catalog spelling wins. Catalog-order and
+non-ASCII/raw-byte boundaries have separate native tests. The library rejects
+other tokens and bounds combined inputs to 100,000 entries/8 MiB and each split
+list to 100,000 entries. These are explicit resource limits, not upstream limits.
 
 Run `cargo xtask parity --suite config-discovery [--oracle-only]` on Linux with
 the pinned Docker oracle installed. The runner validates fixture paths and pins,
@@ -25,7 +37,7 @@ ignored `.artifacts/`. CI archives the original suite JSON, capture files, and
 symlinks in a tar artifact. Only compact reviewed summaries belong in
 `compatibility/baselines/`.
 
-The 22 cases cover filename and directory precedence, defaults, explicit
+The original 22 cases cover filename and directory precedence, defaults, explicit
 overrides and duplicates, empty/malformed files, ignored directories and TOML,
 spaces, Unicode, file and working-directory symlinks, and broken symlinks.
 Unprivileged permission failures, network filesystems, and actual Windows/macOS
