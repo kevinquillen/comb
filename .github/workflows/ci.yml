@@ -92,6 +92,8 @@ jobs:
         run: cargo xtask parity --suite reference-lookup
       - name: Compare ordered ruleset planning
         run: cargo xtask parity --suite ruleset-plan
+      - name: Compare supported argument settings
+        run: cargo xtask parity --suite argument-settings
       - name: Archive raw oracle evidence
         if: always()
         run: |
