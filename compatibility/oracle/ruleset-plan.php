@@ -53,6 +53,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
                 continue;
             }
             foreach ($node->children() as $group) {
+                if (in_array($group->getName(), ['severity', 'type', 'message'], true) && count($group->children()) === 0) { continue; }
                 if ($group->getName() !== 'properties') {
                     throw new RuntimeException('Rule operation is outside property probe');
                 }
@@ -69,9 +70,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             }
             $ref = (string) $node['ref'];
             $parts = explode('.', $ref);
-            if (str_starts_with($ref, 'Internal.') || (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[2] !== '')) {
-                throw new RuntimeException('Rule operations are outside this plan probe');
-            }
+            if (str_starts_with($ref, 'Internal.')) { continue; }
             if (str_contains($ref, ':') || str_contains($ref, '\\') || str_contains($ref, "\0") || str_starts_with($ref, '~/')) {
                 throw new RuntimeException('Unsafe plan reference');
             }
@@ -137,6 +136,17 @@ function propertySnapshot(Ruleset $ruleset): array
             $properties[] = ['name' => $key($name), 'value' => $encode($convert->invoke($ruleset, $property['value'])), 'scope' => $property['scope'], 'extend' => $property['extend'] ?? null];
         }
         $result[] = ['code' => $key($code), 'properties' => $properties];
+    }
+    return $result;
+}
+
+/** Observe actual override metadata, preserving missing values separately from empty text. */
+function overrideSnapshot(Ruleset $ruleset): array
+{
+    $result = [];
+    foreach ($ruleset->ruleset as $code => $entry) {
+        if (!isset($entry['severity']) && !isset($entry['type']) && !isset($entry['message'])) { continue; }
+        $result[] = ['code' => is_int($code) ? ['integer' => $code] : ['bytes' => bin2hex($code)], 'severity' => $entry['severity'] ?? null, 'type' => $entry['type'] ?? null, 'message_hex' => isset($entry['message']) ? bin2hex($entry['message']) : null];
     }
     return $result;
 }
@@ -208,7 +218,7 @@ function observePlan(string $workspace, string $mode): void
         $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
         $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
         $arguments = array_map(static fn($batch) => ['cwd' => $normalize($batch['cwd']), 'depth' => $batch['depth'], 'argv_hex' => $batch['argv_hex']], $config->argumentBatches);
-        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset)];
+        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset), 'overrides' => overrideSnapshot($ruleset)];
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Filesystem plan, deferred arguments and typed property declarations; no native sniff registration, schemas, class-default merging or execution",
+  "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission, sniff registration, property schemas or class-default binding",
   "runs": {
     "parity-ruleset-plan-1796682159907596970-3031081": {
       "raw_artifacts": ".artifacts/parity-ruleset-plan-1796682159907596970-3031081",
@@ -356,6 +356,163 @@
       "oracle_stdout_sha256": {
         "phpcs": "ae0b83dcd7f0f71aaafb2c45a75e4617da8314d8b3d18b859fdda01c0c00b4ce",
         "phpcbf": "879e92b2e1e1a5e4a7b82f0253621028cee7c36aa73c6dd5a6b93fd08e43e0d7"
+      }
+    },
+    "parity-ruleset-plan-1796740120253762730-3431621": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796740120253762730-3431621",
+      "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 196,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "9d56bdbd364b8a0802057744642f0c0ec25f18ab8062dc8c0c47e6db16fe54b8",
+      "adapter_sha256": "85c18db18fd56eecfbba4139dca87a7cfa5175ba339646f0601c65f271e9fbac",
+      "xtask_sha256": "237ed054e66e46235bfe087bb79fe6f65c3114514bc693077265b2e4c9ec62f2",
+      "original_summary_sha256": "dff527a4c414c79fb68db91ec496c6c1e345a0277d0ec737b7cf1d744146bce1",
+      "original_context_sha256": "2f3589f819a768c7a9f519308ecb3e77010fb15ee6cb303106e9ba96989946d5",
+      "oracle_stdout_sha256": {
+        "phpcs": "48a4067e3bfabee77820180a0397564d8d3b5db643e8d6eb316b0668fb9760a8",
+        "phpcbf": "6c783bb5e878351b626af86f22ba4beea4507c89aed961ec7ae54b35dcccf8e8"
+      }
+    },
+    "parity-ruleset-plan-1796740132659234331-3432061": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796740132659234331-3432061",
+      "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
+      "result": {
+        "failures": 76,
+        "native_comparisons": 196,
+        "oracle_cases": 196,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/override-severity-zero",
+        "ruleset-plan/phpcs/override-severity-negative",
+        "ruleset-plan/phpcs/override-severity-prefix",
+        "ruleset-plan/phpcs/override-severity-fraction",
+        "ruleset-plan/phpcs/override-severity-leading-fraction",
+        "ruleset-plan/phpcs/override-severity-exponent",
+        "ruleset-plan/phpcs/override-severity-bad-exponent",
+        "ruleset-plan/phpcs/override-severity-nonnumeric",
+        "ruleset-plan/phpcs/override-severity-empty",
+        "ruleset-plan/phpcs/override-severity-max",
+        "ruleset-plan/phpcs/override-severity-min",
+        "ruleset-plan/phpcs/override-severity-overflow",
+        "ruleset-plan/phpcs/override-severity-underflow",
+        "ruleset-plan/phpcs/override-severity-infinite",
+        "ruleset-plan/phpcs/override-severity-hex",
+        "ruleset-plan/phpcs/override-severity-whitespace",
+        "ruleset-plan/phpcs/override-combined",
+        "ruleset-plan/phpcs/override-empty-message",
+        "ruleset-plan/phpcs/override-first-child",
+        "ruleset-plan/phpcs/override-inactive-first-child",
+        "ruleset-plan/phpcs/override-mode",
+        "ruleset-plan/phpcs/override-category",
+        "ruleset-plan/phpcs/override-standard",
+        "ruleset-plan/phpcs/override-file",
+        "ruleset-plan/phpcs/override-postorder",
+        "ruleset-plan/phpcs/override-repeat-category",
+        "ruleset-plan/phpcs/override-internal",
+        "ruleset-plan/phpcs/override-message-first",
+        "ruleset-plan/phpcs/override-message-after-sniff",
+        "ruleset-plan/phpcs/override-message-reenable",
+        "ruleset-plan/phpcs/override-message-own-sniff",
+        "ruleset-plan/phpcs/override-message-own-directory",
+        "ruleset-plan/phpcs/override-message-empty-code",
+        "ruleset-plan/phpcs/override-target-order",
+        "ruleset-plan/phpcs/override-type-empty",
+        "ruleset-plan/phpcs/override-type-space",
+        "ruleset-plan/phpcs/override-type-unknown",
+        "ruleset-plan/phpcs/override-invalid-type-order",
+        "ruleset-plan/phpcbf/override-severity-zero",
+        "ruleset-plan/phpcbf/override-severity-negative",
+        "ruleset-plan/phpcbf/override-severity-prefix",
+        "ruleset-plan/phpcbf/override-severity-fraction",
+        "ruleset-plan/phpcbf/override-severity-leading-fraction",
+        "ruleset-plan/phpcbf/override-severity-exponent",
+        "ruleset-plan/phpcbf/override-severity-bad-exponent",
+        "ruleset-plan/phpcbf/override-severity-nonnumeric",
+        "ruleset-plan/phpcbf/override-severity-empty",
+        "ruleset-plan/phpcbf/override-severity-max",
+        "ruleset-plan/phpcbf/override-severity-min",
+        "ruleset-plan/phpcbf/override-severity-overflow",
+        "ruleset-plan/phpcbf/override-severity-underflow",
+        "ruleset-plan/phpcbf/override-severity-infinite",
+        "ruleset-plan/phpcbf/override-severity-hex",
+        "ruleset-plan/phpcbf/override-severity-whitespace",
+        "ruleset-plan/phpcbf/override-combined",
+        "ruleset-plan/phpcbf/override-empty-message",
+        "ruleset-plan/phpcbf/override-first-child",
+        "ruleset-plan/phpcbf/override-inactive-first-child",
+        "ruleset-plan/phpcbf/override-mode",
+        "ruleset-plan/phpcbf/override-category",
+        "ruleset-plan/phpcbf/override-standard",
+        "ruleset-plan/phpcbf/override-file",
+        "ruleset-plan/phpcbf/override-postorder",
+        "ruleset-plan/phpcbf/override-repeat-category",
+        "ruleset-plan/phpcbf/override-internal",
+        "ruleset-plan/phpcbf/override-message-first",
+        "ruleset-plan/phpcbf/override-message-after-sniff",
+        "ruleset-plan/phpcbf/override-message-reenable",
+        "ruleset-plan/phpcbf/override-message-own-sniff",
+        "ruleset-plan/phpcbf/override-message-own-directory",
+        "ruleset-plan/phpcbf/override-message-empty-code",
+        "ruleset-plan/phpcbf/override-target-order",
+        "ruleset-plan/phpcbf/override-type-empty",
+        "ruleset-plan/phpcbf/override-type-space",
+        "ruleset-plan/phpcbf/override-type-unknown",
+        "ruleset-plan/phpcbf/override-invalid-type-order"
+      ],
+      "suite_sha256": "9d56bdbd364b8a0802057744642f0c0ec25f18ab8062dc8c0c47e6db16fe54b8",
+      "adapter_sha256": "85c18db18fd56eecfbba4139dca87a7cfa5175ba339646f0601c65f271e9fbac",
+      "xtask_sha256": "237ed054e66e46235bfe087bb79fe6f65c3114514bc693077265b2e4c9ec62f2",
+      "original_summary_sha256": "826c8c8cc8dc7323137f33d4fd1bd37d219452742a80b9e3935a2e847dc67975",
+      "original_context_sha256": "403df81baa3a868f523042e97fd3eb727dcad6caea1f53af628b96349951cc79",
+      "oracle_stdout_sha256": {
+        "phpcs": "48a4067e3bfabee77820180a0397564d8d3b5db643e8d6eb316b0668fb9760a8",
+        "phpcbf": "6c783bb5e878351b626af86f22ba4beea4507c89aed961ec7ae54b35dcccf8e8"
+      }
+    },
+    "parity-ruleset-plan-1796740232887541628-3434804": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796740232887541628-3434804",
+      "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 196,
+        "oracle_cases": 196,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "9d56bdbd364b8a0802057744642f0c0ec25f18ab8062dc8c0c47e6db16fe54b8",
+      "adapter_sha256": "85c18db18fd56eecfbba4139dca87a7cfa5175ba339646f0601c65f271e9fbac",
+      "xtask_sha256": "42e8cd3d59783044021cab04f1edc04e3c0743a4b21fb33f734efde45bef70ac",
+      "original_summary_sha256": "f1e529e2faa4d3e49e14310a3418250d5a2260d2ad47cd2dee1982991eb8cc38",
+      "original_context_sha256": "5662a1974809d2013446bcad7cbb068c073e95c500318c934ff83aca09da6e7e",
+      "oracle_stdout_sha256": {
+        "phpcs": "48a4067e3bfabee77820180a0397564d8d3b5db643e8d6eb316b0668fb9760a8",
+        "phpcbf": "6c783bb5e878351b626af86f22ba4beea4507c89aed961ec7ae54b35dcccf8e8"
+      }
+    },
+    "parity-ruleset-plan-1796740307641734225-3437225": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796740307641734225-3437225",
+      "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 196,
+        "oracle_cases": 196,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "9d56bdbd364b8a0802057744642f0c0ec25f18ab8062dc8c0c47e6db16fe54b8",
+      "adapter_sha256": "85c18db18fd56eecfbba4139dca87a7cfa5175ba339646f0601c65f271e9fbac",
+      "xtask_sha256": "42e8cd3d59783044021cab04f1edc04e3c0743a4b21fb33f734efde45bef70ac",
+      "original_summary_sha256": "f1e529e2faa4d3e49e14310a3418250d5a2260d2ad47cd2dee1982991eb8cc38",
+      "original_context_sha256": "5662a1974809d2013446bcad7cbb068c073e95c500318c934ff83aca09da6e7e",
+      "oracle_stdout_sha256": {
+        "phpcs": "48a4067e3bfabee77820180a0397564d8d3b5db643e8d6eb316b0668fb9760a8",
+        "phpcbf": "6c783bb5e878351b626af86f22ba4beea4507c89aed961ec7ae54b35dcccf8e8"
       }
     }
   }
