@@ -12,7 +12,8 @@ Whole-standard filesystem lookup follows `src/Util/Standards.php`.
 Reference selection, sniff-directory enumeration and typed rule property
 declarations, diagnostic overrides, rule exclusions and raw pattern settings port portions of `src/Ruleset.php`,
 including processRuleset, processRule and getRealPropertyValue.
-Supported argument settings and coercions port portions of `src/Config.php`.
+Supported argument settings, input-target selection and coercions port portions
+of `src/Config.php`, including processFilePath and file-list/stdin-path handling.
 Embedded help definitions and CLI output
 snapshots are exported from that same pinned release. The source copyright
 notices for these portions are retained here:

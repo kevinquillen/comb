@@ -34,7 +34,8 @@ distinct lexical inputs can yield repeated canonical paths. An XML file inside
 a Sniffs directory is inspected by preflight but not parsed by the real scanner.
 
 Argument cases capture Config::setCommandLineValues calls rather than applying
-them. The Config subclass delegates only trusted constructor options to its
+them. The admitted long options now also include file-list and stdin-path;
+file targets and stdin content are not selected/read by this raw-plan probe. The Config subclass delegates only trusted constructor options to its
 parent parser. Batches are compared after included documents, with physical cwd,
 depth and hexadecimal argv bytes. Tests cover alias/depth suppression, partial
 short-cluster filtering, equal-depth duplicates, sibling and nested batch order,
