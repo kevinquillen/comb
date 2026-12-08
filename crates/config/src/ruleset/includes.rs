@@ -18,6 +18,8 @@ pub struct Resolution {
 /// repeated canonical paths. History retains the paths used during lookup.
 /// Argument batches are deferred raw argv, ordered after each document's includes;
 /// their values are not applied or validated as effective CLI configuration.
+/// Properties retain typed values, declaration scope and array-extension policy;
+/// sniff schemas and class-default merging are not applied.
 #[derive(Debug)]
 pub struct Plan {
     pub resolution: Resolution,
@@ -25,6 +27,7 @@ pub struct Plan {
     pub rules: Vec<PlannedRule>,
     pub history: Vec<PathBuf>,
     pub arguments: Vec<super::arguments::ArgumentBatch>,
+    pub properties: super::properties::Table,
 }
 
 /// One source rule in visit order, populated with its completed expansion.
@@ -32,7 +35,8 @@ pub struct Plan {
 /// Expanded paths retain lookup's lexical spelling. new_sniffs is the string
 /// difference against earlier included references in this document, before own
 /// sniffs are merged. Origin and decoded reference bytes remain available for
-/// later rule processing; no properties, filters or overrides are applied here.
+/// later rule processing. The plan holds properties separately; filters and
+/// overrides remain unsupported.
 #[derive(Debug)]
 pub struct PlannedRule {
     pub reference: Vec<u8>,
@@ -50,7 +54,7 @@ pub struct PlannedRule {
 /// and a bounded subset of deferred XML arguments are modeled. Argument batches
 /// admit colors/cache toggles, report/tab width, parallel, severity, extensions
 /// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
-/// options, rule children, Internal.* operations and four-part message filters
+/// options, rule children other than properties, Internal.* operations and four-part message filters
 /// fail explicitly. No argument values or effective CLI settings are applied.
 /// No process cwd, persistent config
 /// or source file changes, and no selected PHP is read or executed.
@@ -86,6 +90,7 @@ pub fn plan(
         selections: 0,
         argument_selector: super::arguments::Selector::default(),
         arguments: Vec::new(),
+        properties: super::properties::Table::default(),
     });
     let path = if path.is_absolute() {
         path.to_path_buf()
@@ -100,6 +105,7 @@ pub fn plan(
         rules: planning.rules,
         history: planning.history,
         arguments: planning.arguments,
+        properties: planning.properties,
     })
 }
 
@@ -211,6 +217,7 @@ struct Planning {
     selections: usize,
     argument_selector: super::arguments::Selector,
     arguments: Vec<super::arguments::ArgumentBatch>,
+    properties: super::properties::Table,
 }
 impl State {
     /// Construct isolated installation context shared by strict resolution and planning.
@@ -431,7 +438,13 @@ impl State {
                     let Some(reference) = directive.setting(SettingName::Reference) else {
                         continue;
                     };
-                    if !directive.children.is_empty() {
+                    if !directive.children.is_empty()
+                        && (self.planning.is_none()
+                            || directive
+                                .children
+                                .iter()
+                                .any(|child| child.kind != Kind::Properties))
+                    {
                         return Err(Error::Unsupported(path.clone()));
                     }
                     let value = std::str::from_utf8(&reference.decoded)
@@ -444,7 +457,7 @@ impl State {
                             return Err(Error::Unsupported(path.clone()));
                         }
                     }
-                    references.push((value.to_owned(), directive.origin.clone()));
+                    references.push((value.to_owned(), directive.clone()));
                 }
                 Kind::Argument => {
                     if self.planning.is_none() || !super::arguments::supported(directive) {
@@ -468,7 +481,7 @@ impl State {
         self.active.push(path.clone());
         let mut included = Vec::<PathBuf>::new();
         let mut included_seen = std::collections::BTreeSet::new();
-        for (reference, origin) in references {
+        for (reference, directive) in references {
             if self.planning.is_none() {
                 let target = self.reference(&reference, parent, &path)?;
                 self.visit(&target, depth + 2)?;
@@ -499,7 +512,7 @@ impl State {
             let slot = planning.rules.len();
             planning.rules.push(PlannedRule {
                 reference: reference.as_bytes().to_vec(),
-                origin,
+                origin: directive.origin.clone(),
                 depth,
                 expanded: Vec::new(),
                 new_sniffs: Vec::new(),
@@ -516,13 +529,17 @@ impl State {
                 .iter()
                 .filter(|file| !included_seen.contains(file.as_os_str()))
                 .cloned()
-                .collect();
+                .collect::<Vec<_>>();
             included_seen.extend(expanded.iter().map(|file| file.as_os_str().to_os_string()));
             included.extend(expanded.iter().cloned());
             let planning = self
                 .planning
                 .as_mut()
                 .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            planning
+                .properties
+                .apply(&directive, &new_sniffs, self.mode)
+                .map_err(Error::Properties)?;
             let rule = planning.rules.get_mut(slot).ok_or(Error::Limit)?;
             rule.expanded = expanded;
             rule.new_sniffs = new_sniffs;
@@ -570,6 +587,7 @@ pub enum Error {
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
     Reference(super::references::Error),
+    Properties(super::properties::Error),
     Cycle(PathBuf),
     Unsupported(PathBuf),
     Limit,
@@ -581,6 +599,7 @@ impl std::fmt::Display for Error {
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
             Self::Reference(error) => write!(f, "{error}"),
+            Self::Properties(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
                 f,
@@ -598,6 +617,7 @@ impl std::error::Error for Error {
             Self::Xml(error) => Some(error),
             Self::Lookup(error) => Some(error),
             Self::Reference(error) => Some(error),
+            Self::Properties(error) => Some(error),
             _ => None,
         }
     }

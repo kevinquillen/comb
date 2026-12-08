@@ -10,9 +10,11 @@ use crate::Origin;
 
 pub mod arguments;
 pub mod includes;
+pub mod properties;
 pub mod references;
 pub mod settings;
 pub mod standards;
+mod values;
 mod xml;
 
 /// Roles recognized by the pinned ruleset reader, before resolution or execution.
