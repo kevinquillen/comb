@@ -135,7 +135,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
+            "scope":"Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -252,7 +252,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
                         })
                         .collect::<Vec<_>>();
-                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.properties)})
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.rule_settings),"overrides":override_snapshot(&plan.rule_settings)})
                 }
                 Err(error) => json!({"id":case.id,"error":error.to_string()}),
             };
@@ -311,7 +311,19 @@ fn property_snapshot(table: &comb_config::ruleset::properties::Table) -> Value {
             }
         }
     }
-    json!(table.targets.iter().map(|target| json!({"code":key(&target.code),"properties":target.properties.iter().map(|p|json!({"name":key(&p.name),"value":value(&p.value),"scope":match p.scope {Scope::Sniff=>"sniff",Scope::Standard=>"standard"},"extend":p.extend})).collect::<Vec<_>>()})).collect::<Vec<_>>())
+    json!(table.targets.iter().filter(|target| !target.properties.is_empty()).map(|target| json!({"code":key(&target.code),"properties":target.properties.iter().map(|p|json!({"name":key(&p.name),"value":value(&p.value),"scope":match p.scope {Scope::Sniff=>"sniff",Scope::Standard=>"standard"},"extend":p.extend})).collect::<Vec<_>>()})).collect::<Vec<_>>())
+}
+
+/// Compare override presence and raw message bytes independently of JSON strings.
+fn override_snapshot(table: &comb_config::ruleset::rules::Table) -> Value {
+    use comb_config::ruleset::{properties::Key, rules::MessageType};
+    json!(table.targets.iter().filter(|t| t.severity.is_some() || t.message_type.is_some() || t.message.is_some()).map(|t| {
+        let code = match &t.code {
+            Key::Integer(i) => json!({"integer":i}),
+            Key::Bytes(b) => json!({"bytes":b.iter().map(|b|format!("{b:02x}")).collect::<String>()}),
+        };
+        json!({"code":code,"severity":t.severity.as_ref().map(|v|v.value),"type":t.message_type.as_ref().map(|v| match v.value {MessageType::Error=>"error",MessageType::Warning=>"warning"}),"message_hex":t.message.as_ref().map(|v|v.value.iter().map(|b|format!("{b:02x}")).collect::<String>())})
+    }).collect::<Vec<_>>())
 }
 
 #[cfg(test)]
