@@ -16,12 +16,15 @@ pub struct Resolution {
 /// sniff paths are canonical, with own sniffs before included sniffs. Upstream
 /// deduplicates lexical strings before canonicalization, so aliases can leave
 /// repeated canonical paths. History retains the paths used during lookup.
+/// Argument batches are deferred raw argv, ordered after each document's includes;
+/// their values are not applied or validated as effective CLI configuration.
 #[derive(Debug)]
 pub struct Plan {
     pub resolution: Resolution,
     pub sniffs: Vec<PathBuf>,
     pub rules: Vec<PlannedRule>,
     pub history: Vec<PathBuf>,
+    pub arguments: Vec<super::arguments::ArgumentBatch>,
 }
 
 /// One source rule in visit order, populated with its completed expansion.
@@ -43,9 +46,13 @@ pub struct PlannedRule {
 ///
 /// The entry point is an XML file or a directory containing ruleset.xml. Relative
 /// entry points use explicit cwd; dot-prefixed installed paths use installation.
-/// Plain references, own-Sniffs discovery, raw config precedence and lookup
-/// history are modeled. Arguments, rule children, Internal.* operations and
-/// four-part message filters fail explicitly. No process cwd, persistent config
+/// Plain references, own-Sniffs discovery, raw config precedence, lookup history
+/// and a bounded subset of deferred XML arguments are modeled. Argument batches
+/// admit colors/cache toggles, report/tab width, parallel, severity, extensions
+/// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
+/// options, rule children, Internal.* operations and four-part message filters
+/// fail explicitly. No argument values or effective CLI settings are applied.
+/// No process cwd, persistent config
 /// or source file changes, and no selected PHP is read or executed.
 ///
 /// ```
@@ -77,6 +84,8 @@ pub fn plan(
         rules: Vec::new(),
         history: Vec::new(),
         selections: 0,
+        argument_selector: super::arguments::Selector::default(),
+        arguments: Vec::new(),
     });
     let path = if path.is_absolute() {
         path.to_path_buf()
@@ -90,6 +99,7 @@ pub fn plan(
         sniffs,
         rules: planning.rules,
         history: planning.history,
+        arguments: planning.arguments,
     })
 }
 
@@ -199,6 +209,8 @@ struct Planning {
     rules: Vec<PlannedRule>,
     history: Vec<PathBuf>,
     selections: usize,
+    argument_selector: super::arguments::Selector,
+    arguments: Vec<super::arguments::ArgumentBatch>,
 }
 impl State {
     /// Construct isolated installation context shared by strict resolution and planning.
@@ -434,10 +446,24 @@ impl State {
                     }
                     references.push((value.to_owned(), directive.origin.clone()));
                 }
+                Kind::Argument => {
+                    if self.planning.is_none() || !super::arguments::supported(directive) {
+                        return Err(Error::Unsupported(path.clone()));
+                    }
+                }
                 Kind::Description => (),
                 _ => return Err(Error::Unsupported(path.clone())),
             }
         }
+        let arguments = self
+            .planning
+            .as_mut()
+            .map(|planning| {
+                planning
+                    .argument_selector
+                    .select(&document, self.mode, depth)
+            })
+            .unwrap_or_default();
         self.result.documents.push(document);
         self.active.push(path.clone());
         let mut included = Vec::<PathBuf>::new();
@@ -500,6 +526,17 @@ impl State {
             let rule = planning.rules.get_mut(slot).ok_or(Error::Limit)?;
             rule.expanded = expanded;
             rule.new_sniffs = new_sniffs;
+        }
+        if !arguments.is_empty() {
+            let planning = self
+                .planning
+                .as_mut()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            planning.arguments.push(super::arguments::ArgumentBatch {
+                cwd: parent.to_path_buf(),
+                depth,
+                arguments,
+            });
         }
         self.active.pop();
         if self.planning.is_none() {

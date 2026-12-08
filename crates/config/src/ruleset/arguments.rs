@@ -1,0 +1,134 @@
+//! Deferred XML argument selection; no CLI settings or process state are applied.
+use super::{Document, Kind, Mode, SettingName};
+use crate::Origin;
+use std::{collections::BTreeMap, path::PathBuf};
+
+/// One argv token after XML alias/depth selection, retaining its source directive.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SelectedArgument {
+    pub token: Vec<u8>,
+    pub origin: Origin,
+}
+
+/// A document's deferred Config call in application order, after its includes.
+#[derive(Debug)]
+pub struct ArgumentBatch {
+    pub cwd: PathBuf,
+    pub depth: usize,
+    pub arguments: Vec<SelectedArgument>,
+}
+
+/// Per-plan depth history; equal-depth selections remain ordered duplicates.
+#[derive(Default)]
+pub struct Selector {
+    seen: BTreeMap<Vec<u8>, usize>,
+}
+
+impl Selector {
+    /// Select raw argv tokens at the pre-include phase of one document visit.
+    ///
+    /// A shallower selection protects its canonical setting key from deeper
+    /// documents. Equal-depth occurrences remain ordered, including duplicates;
+    /// this phase does not choose an effective scalar value. Short clusters are
+    /// filtered byte by byte using the pinned five-entry alias table. Presence
+    /// of name selects long syntax even when empty; missing and empty values
+    /// remain distinct. No flag validation, coercion, PHP, I/O or Config effects
+    /// occur. Callers must apply the resulting batch after its included documents.
+    /// The source document and its original directive bytes are not modified.
+    ///
+    /// ```
+    /// use comb_config::ruleset::{Mode, arguments::Selector, parse};
+    /// let doc = parse(std::path::Path::new("ruleset.xml"),
+    ///     b"<ruleset><arg name='colors'/><arg name='no-colors'/></ruleset>")?;
+    /// let args = Selector::default().select(&doc, Mode::Check, 0);
+    /// assert_eq!(args.len(), 2);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn select(
+        &mut self,
+        document: &Document,
+        mode: Mode,
+        depth: usize,
+    ) -> Vec<SelectedArgument> {
+        let mut selected = Vec::new();
+        for directive in &document.root.children {
+            if directive.kind != Kind::Argument || !directive.applies_to(mode) {
+                continue;
+            }
+            let value = directive.setting(SettingName::Value);
+            let token = if let Some(name) = directive.setting(SettingName::Name) {
+                if !self.accept(&name.decoded, depth) {
+                    continue;
+                }
+                let mut token = b"--".to_vec();
+                token.extend_from_slice(&name.decoded);
+                if let Some(value) = value {
+                    token.push(b'=');
+                    token.extend_from_slice(&value.decoded);
+                }
+                token
+            } else {
+                let mut token = vec![b'-'];
+                if let Some(value) = value {
+                    for byte in &value.decoded {
+                        if self.accept(std::slice::from_ref(byte), depth) {
+                            token.push(*byte);
+                        }
+                    }
+                }
+                if token.len() == 1 {
+                    continue;
+                }
+                token
+            };
+            selected.push(SelectedArgument {
+                token,
+                origin: directive.origin.clone(),
+            });
+        }
+        selected
+    }
+
+    /// Record accepted depth using exactly Config::CLI_FLAGS_TO_SETTING_NAME.
+    fn accept(&mut self, flag: &[u8], depth: usize) -> bool {
+        let key: &[u8] = match flag {
+            b"n" | b"w" | b"warning-severity" => b"warningSeverity",
+            b"no-colors" => b"colors",
+            b"no-cache" => b"cache",
+            other => other,
+        };
+        if self.seen.get(key).is_some_and(|previous| *previous < depth) {
+            return false;
+        }
+        self.seen.insert(key.to_vec(), depth);
+        true
+    }
+}
+
+/// Restrict planning to deferred flags that cannot change XML/reference traversal.
+/// All tokens still need Config validation and value application before execution.
+pub(super) fn supported(directive: &super::Directive) -> bool {
+    if !directive.children.is_empty() {
+        return false;
+    }
+    if let Some(name) = directive.setting(SettingName::Name) {
+        matches!(
+            name.decoded.as_slice(),
+            b"colors"
+                | b"no-colors"
+                | b"cache"
+                | b"no-cache"
+                | b"report-width"
+                | b"tab-width"
+                | b"parallel"
+                | b"severity"
+                | b"error-severity"
+                | b"warning-severity"
+                | b"extensions"
+        )
+    } else {
+        directive
+            .setting(SettingName::Value)
+            .is_none_or(|value| value.decoded.iter().all(|byte| b"psqvnwml".contains(byte)))
+    }
+}
