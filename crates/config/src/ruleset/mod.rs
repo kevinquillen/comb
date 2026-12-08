@@ -10,6 +10,7 @@ use crate::Origin;
 
 pub mod arguments;
 pub mod includes;
+pub mod patterns;
 pub mod properties;
 pub mod references;
 pub mod rules;
