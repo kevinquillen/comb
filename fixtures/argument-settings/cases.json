@@ -1,0 +1,908 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {
+      "id": "defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "colors-first-wins",
+      "cli": [
+        "--colors"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--no-colors"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "colors-xml-first-batch",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--no-colors",
+            "--colors"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "--colors"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "quiet-progress-interactions",
+      "cli": [
+        "-pv"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-qvp"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "verbosity-not-protected",
+      "cli": [
+        "-vv"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-v"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "quiet-retains-track-time",
+      "cli": [
+        "-vvv"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-q",
+            "-vvv"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "short-flags",
+      "cli": [
+        "-lmspp",
+        "-p-s"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "warning-first-wins",
+      "cli": [
+        "-n"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-w",
+            "--warning-severity=9"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "warning-copies-error",
+      "cli": [
+        "--error-severity=3",
+        "-w"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "severity-bypasses-protection",
+      "cli": [
+        "--warning-severity=8",
+        "--error-severity=7"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--severity=2"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "severity-blocks-specific",
+      "cli": [
+        "--severity=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--warning-severity=8",
+            "--error-severity=7"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "parallel-cli-protection",
+      "cli": [
+        "--parallel=8"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--parallel=2"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "tab-first-batch",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--tab-width=3"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "--tab-width=9"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-zero",
+      "cli": [
+        "--tab-width=0"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-negative",
+      "cli": [
+        "--tab-width=-3"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-positive-sign",
+      "cli": [
+        "--tab-width=+12"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-leading-space",
+      "cli": [
+        "--tab-width= \t42tail"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-decimal",
+      "cli": [
+        "--tab-width=12.9tail"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-negative-decimal",
+      "cli": [
+        "--tab-width=-12.9"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-exponent",
+      "cli": [
+        "--tab-width=1.5e2tail"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-bad-exponent",
+      "cli": [
+        "--tab-width=12e+tail"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-fraction",
+      "cli": [
+        "--tab-width=.5"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-negative-fraction",
+      "cli": [
+        "--tab-width=-.9"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-nonnumeric",
+      "cli": [
+        "--tab-width=café"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-hexadecimal",
+      "cli": [
+        "--tab-width=0xFF"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-underscore",
+      "cli": [
+        "--tab-width=1_000"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-max",
+      "cli": [
+        "--tab-width=9223372036854775807"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-near-max",
+      "cli": [
+        "--tab-width=9223372036854775806"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-overflow",
+      "cli": [
+        "--tab-width=9223372036854775808"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-min",
+      "cli": [
+        "--tab-width=-9223372036854775808"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-underflow",
+      "cli": [
+        "--tab-width=-9223372036854775809"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-huge-exponent",
+      "cli": [
+        "--tab-width=1e9999"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-huge-negative-exponent",
+      "cli": [
+        "--tab-width=-1e9999"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "numeric-near-max-exponent",
+      "cli": [
+        "--tab-width=9.223372036854775806e18"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "parallel-clamps-low",
+      "cli": [
+        "--parallel=-2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "severity-numeric-prefix",
+      "cli": [
+        "--severity= 3.8garbage"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-auto",
+      "cli": [
+        "--report-width=auto"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-zero",
+      "cli": [
+        "--report-width=0"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-digits",
+      "cli": [
+        "--report-width=00120"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-negative",
+      "cli": [
+        "--report-width=-120"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-space",
+      "cli": [
+        "--report-width= 120 "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-newline",
+      "cli": [
+        "--report-width=120\n"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-crlf",
+      "cli": [
+        "--report-width=120\r\n"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-bad",
+      "cli": [
+        "--report-width=wide"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "width-overflow",
+      "cli": [
+        "--report-width=999999999999999999999999"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-toggle",
+      "cli": [
+        "--cache"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--no-cache"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-disabled-before-path",
+      "cli": [
+        "--no-cache"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--cache=missing/file"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-first-path",
+      "cli": [
+        "--cache=first.cache"
+      ],
+      "batches": [
+        {
+          "cwd": "sub",
+          "args": [
+            "--cache=second.cache"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "sub"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "cache-subdirectory",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "sub",
+          "args": [
+            "--cache=./new.cache"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "sub"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "cache-existing",
+      "cli": [
+        "--cache=existing.cache"
+      ],
+      "batches": [],
+      "files": [
+        "existing.cache"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-missing-parent",
+      "cli": [
+        "--cache=missing/file.cache"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-directory",
+      "cli": [
+        "--cache=sub"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "sub"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "cache-empty",
+      "cli": [
+        "--cache="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "cache-plain-enable-then-path",
+      "cli": [
+        "--cache"
+      ],
+      "batches": [
+        {
+          "cwd": "sub",
+          "args": [
+            "--cache=new.cache"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "sub"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "extensions-default-overridden",
+      "cli": [
+        "--extensions=php,module,php,inc/PHP,theme/php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-zero-is-empty",
+      "cli": [
+        "--extensions=0"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-empty",
+      "cli": [
+        "--extensions="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-keys",
+      "cli": [
+        "--extensions=1,01,-1,-0,0,,  php,9223372036854775808"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-tokenizer-remainder",
+      "cli": [
+        "--extensions=inc/php/ignored"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-invalid-tokenizer",
+      "cli": [
+        "--extensions=js/JS"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "extensions-protected-invalid-ignored",
+      "cli": [
+        "--extensions=php"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--extensions=js/JS"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "invalid-colors-value",
+      "cli": [
+        "--colors="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "missing-value",
+      "cli": [
+        "--parallel"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "unknown-option",
+      "cli": [
+        "--bogus"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "unknown-short",
+      "cli": [
+        "-z"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "ignored-empty-and-separator",
+      "cli": [
+        "",
+        "--",
+        "-p"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "xml-parent-precedence",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='parallel' value='8'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='parallel' value='2'/><arg name='colors'/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-sibling-first-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='report-width' value='111'/></ruleset>",
+        "second.xml": "<ruleset><arg name='report-width' value='222'/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-cli-protection",
+      "cli": [
+        "--parallel=6"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='parallel' value='8'/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-child-cache-base",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./sub/child.xml'/></ruleset>",
+        "sub/child.xml": "<ruleset><arg name='cache' value='./new.cache'/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-mode-flags",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='colors' phpcs-only='true'/><arg name='no-colors' phpcbf-only='true'/></ruleset>"
+      }
+    },
+    {
+      "cli": [
+        "--cache=missing/."
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "id": "cache-trailing-dot-missing-parent"
+    },
+    {
+      "cli": [
+        "--tab-width=1e20"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "id": "numeric-finite-float-overflow"
+    },
+    {
+      "cli": [
+        "--tab-width=-1e20"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "id": "numeric-finite-float-underflow"
+    },
+    {
+      "cli": [
+        "--cache=new.cache/"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "id": "cache-trailing-separator"
+    },
+    {
+      "cli": [
+        "--warning-severity=8"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='severity' value='2'/></ruleset>"
+      },
+      "id": "xml-severity-overrides-cli"
+    }
+  ]
+}

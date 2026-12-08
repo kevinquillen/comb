@@ -1,0 +1,267 @@
+use crate::{Error, Result, oracle};
+use comb_config::ruleset::{
+    Mode, includes,
+    settings::{self, ExtensionKey, ReportWidth, Settings},
+};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::{Component, Path},
+};
+
+/// Controlled Config requests; filesystem contents are generated inert bytes/XML.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Suite {
+    upstream_commit: String,
+    cases: Vec<Case>,
+}
+
+/// One clean CLI initialization followed by explicit batches or plain XML includes.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    id: String,
+    cli: Vec<String>,
+    batches: Vec<Batch>,
+    files: Vec<String>,
+    directories: Vec<String>,
+    xml: BTreeMap<String, String>,
+}
+
+/// A late Config call with an explicit fixture-relative working directory.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Batch {
+    cwd: String,
+    args: Vec<String>,
+}
+
+/// Refuse generated file paths outside the disposable case before any write.
+fn safe(path: &str) -> bool {
+    !path.is_empty()
+        && !path.contains(['\\', ':', '\0'])
+        && Path::new(path)
+            .components()
+            .all(|p| matches!(p, Component::Normal(_)))
+}
+
+/// Validate fixture layout independently of the PHP option preflight.
+fn validate(suite: &Suite) -> Result<()> {
+    let mut ids = BTreeSet::new();
+    for c in &suite.cases {
+        if c.id.is_empty()
+            || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+            || !ids.insert(&c.id)
+            || c.files.iter().chain(&c.directories).any(|p| !safe(p))
+            || c.xml.keys().any(|p| !safe(p) || !p.ends_with(".xml"))
+            || c.batches.iter().any(|b| !b.cwd.is_empty() && !safe(&b.cwd))
+            || (!c.xml.is_empty() && (!c.xml.contains_key("root.xml") || !c.batches.is_empty()))
+        {
+            return Err(Error::Invalid("unsafe settings fixture".into()));
+        }
+        let mut files = BTreeSet::new();
+        if c.files.iter().chain(c.xml.keys()).any(|p| !files.insert(p)) {
+            return Err(Error::Invalid("duplicate settings fixture path".into()));
+        }
+    }
+    Ok(())
+}
+
+/// Hex encoding preserves raw extension key bytes across JSON observations.
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Export only the supported effective settings; auto width stays symbolic.
+fn state(s: &Settings, base: &Path) -> Value {
+    let width = match s.report_width {
+        ReportWidth::Auto => json!("auto"),
+        ReportWidth::Columns(v) => json!(v),
+    };
+    let extensions = s
+        .extensions
+        .iter()
+        .map(|key| match key {
+            ExtensionKey::Integer(v) => json!({"integer":v}),
+            ExtensionKey::Bytes(v) => json!({"bytes":hex(v)}),
+        })
+        .collect::<Vec<_>>();
+    json!({"colors":s.colors,"cache":s.cache,"cacheFile":s.cache_file.as_ref().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@")),"reportWidth":width,"tabWidth":s.tab_width,"parallel":s.parallel,"errorSeverity":s.error_severity,"warningSeverity":s.warning_severity,"verbosity":s.verbosity,"showSources":s.show_sources,"showProgress":s.show_progress,"quiet":s.quiet,"recordErrors":s.record_errors,"local":s.local,"trackTime":s.track_time,"extensions":extensions})
+}
+
+/// Apply the public native APIs so XML integration and direct Config batches share code.
+fn native(
+    c: &Case,
+    base: &Path,
+    root: &Path,
+    mode: Mode,
+) -> std::result::Result<Settings, (u8, String)> {
+    let tokens = |args: &[String]| {
+        args.iter()
+            .map(|arg| arg.replace("@CASE@", &base.to_string_lossy()).into_bytes())
+            .collect::<Vec<_>>()
+    };
+    let cli = tokens(&c.cli);
+    if !c.xml.is_empty() {
+        let plan = includes::plan(
+            &base.join("root.xml"),
+            mode,
+            &root.join(".upstream/PHP_CodeSniffer"),
+            base,
+            None,
+        )
+        .map_err(|e| (16, e.to_string()))?;
+        return settings::apply_plan(&plan, &cli, base).map_err(|e| (e.exit_code(), e.to_string()));
+    }
+    let mut state = Settings::default()
+        .apply(&cli, base)
+        .map_err(|e| (e.exit_code(), e.to_string()))?;
+    for batch in &c.batches {
+        state = state
+            .apply(&tokens(&batch.args), &base.join(&batch.cwd))
+            .map_err(|e| (e.exit_code(), e.to_string()))?;
+    }
+    Ok(state)
+}
+
+/// Compare supported Config values and first-line/exit-code validation outcomes.
+///
+/// Full usage text remains in raw oracle captures; it is not claimed as native CLI parity.
+///
+/// # Errors
+///
+/// Rejects unsafe fixture layouts, pin drift, failed oracle runs, mutations and mismatches.
+pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
+    if std::env::consts::OS != "linux" {
+        return Err(Error::Blocked(
+            "settings parity requires Linux Docker".into(),
+        ));
+    }
+    let bytes = fs::read(root.join("fixtures/argument-settings/cases.json"))?;
+    let suite: Suite = serde_json::from_slice(&bytes)?;
+    let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
+    if suite.cases.is_empty() || suite.upstream_commit != lock["upstream"]["commit"] {
+        return Err(Error::Invalid("invalid settings suite pin or cases".into()));
+    }
+    validate(&suite)?;
+    oracle::verify(root)?;
+    let directory = oracle::artifacts(root, "parity-argument-settings")?;
+    let workspace = directory.join("workspace");
+    for c in &suite.cases {
+        let base = workspace.join(&c.id);
+        fs::create_dir_all(&base)?;
+        for path in c
+            .directories
+            .iter()
+            .map(String::as_str)
+            .chain(c.batches.iter().map(|b| b.cwd.as_str()))
+        {
+            fs::create_dir_all(base.join(path))?;
+        }
+        for name in &c.files {
+            let path = base.join(name);
+            fs::create_dir_all(
+                path.parent()
+                    .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
+            )?;
+            fs::write(path, b"INERT_SETTINGS_FIXTURE\n")?;
+        }
+        for (name, source) in &c.xml {
+            let path = base.join(name);
+            fs::create_dir_all(
+                path.parent()
+                    .ok_or_else(|| Error::Invalid("missing XML parent".into()))?,
+            )?;
+            fs::write(path, source)?;
+        }
+    }
+    let original = crate::parity::files(&workspace)?;
+    fs::write(directory.join("suite.json"), &bytes)?;
+    fs::write(
+        directory.join("context.json"),
+        serde_json::to_vec_pretty(
+            &json!({"scope":"Supported effective Config settings and XML/CLI batch application; exact first error line/code only, no CLI usage rendering or execution","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
+        )?,
+    )?;
+    let mut results = Vec::new();
+    let mut failures = 0;
+    for (tool, mode) in [("phpcs", Mode::Check), ("phpcbf", Mode::Fix)] {
+        let output = directory.join(tool);
+        let capture = oracle::argument_settings(root, &workspace, tool, &output)?;
+        if capture.exit_code != Some(0)
+            || capture.timed_out
+            || !fs::read(output.join("stderr.bin"))?.is_empty()
+        {
+            return Err(Error::Blocked(format!(
+                "settings oracle failed; artifacts: {}",
+                directory.display()
+            )));
+        }
+        let expected: Vec<Value> = serde_json::from_slice(&fs::read(output.join("stdout.bin"))?)?;
+        if expected.len() != suite.cases.len() {
+            return Err(Error::Blocked("settings oracle count differs".into()));
+        }
+        for (c, mut expected) in suite.cases.iter().zip(expected) {
+            if expected["id"] != c.id {
+                return Err(Error::Blocked("settings oracle identity differs".into()));
+            }
+            if oracle_only {
+                continue;
+            }
+            expected
+                .as_object_mut()
+                .ok_or_else(|| Error::Blocked("invalid settings observation".into()))?
+                .remove("raw_error");
+            let base = workspace.join(&c.id).canonicalize()?;
+            let actual = match native(c, &base, root, mode) {
+                Ok(s) => json!({"id":c.id,"state":state(&s,&base)}),
+                Err((code, e)) => {
+                    json!({"id":c.id,"error":{"code":code,"first_line":e.replace(&base.to_string_lossy().to_string(),"@CASE@")}})
+                }
+            };
+            let mismatch = actual != expected;
+            failures += usize::from(mismatch);
+            results.push(json!({"id":format!("argument-settings/{tool}/{}",c.id),"mismatch":mismatch,"actual":actual}));
+        }
+    }
+    if original != crate::parity::files(&workspace)? {
+        return Err(Error::Blocked(
+            "settings application mutated fixtures".into(),
+        ));
+    }
+    fs::write(
+        directory.join("summary.json"),
+        serde_json::to_vec_pretty(
+            &json!({"oracle_only":oracle_only,"oracle_cases":suite.cases.len()*2,"native_comparisons":results.len(),"failures":failures,"results":results}),
+        )?,
+    )?;
+    println!(
+        "Argument settings: {} oracle cases, {} native comparisons, {failures} mismatches; artifacts: {}",
+        suite.cases.len() * 2,
+        results.len(),
+        directory.display()
+    );
+    if failures != 0 {
+        return Err(Error::Blocked("argument settings mismatches".into()));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Suite, validate};
+    #[test]
+    fn unsafe_settings_fixture_paths_fail_before_writing() {
+        let mut suite: Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/argument-settings/cases.json"
+        ))
+        .unwrap();
+        assert!(validate(&suite).is_ok());
+        suite.cases[0].files.push("../escape".into());
+        assert!(validate(&suite).is_err());
+    }
+}
