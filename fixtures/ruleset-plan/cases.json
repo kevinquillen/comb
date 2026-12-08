@@ -1180,6 +1180,373 @@
         "vendor"
       ],
       "expect_error": true
+    },
+    {
+      "id": "exclude-sniff",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-category",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture\"><exclude name=\"Fixture.Category\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-standard",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-directory",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"./vendor/Fixture/Sniffs/Category\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-file",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"./vendor/Fixture/Sniffs/Category/OneSniff.php\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-repeat",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\"/><exclude name=\"Fixture.Category.One\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-later-include",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\"/></rule><rule ref=\"Fixture.Category.One\"><severity>2</severity></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-earlier-include",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"></rule><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-mode",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\" phpcs-only=\"true\"/><exclude name=\"Fixture.Category.Two\" phpcbf-only=\"true\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-missing-name",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude/><exclude phpcs-only=\"true\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-inactive-invalid",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"NotInstalled.Category.Nope\" phpcs-only=\"false\" phpcbf-only=\"false\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-message",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"Fixture.Category.One.Message\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-message-reenable",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"Fixture.Category.One.Message\"/><severity>0</severity></rule><rule ref=\"Fixture.Category.One.Message\"></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-explicit-after-exclude",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One.Message\"><exclude name=\"Fixture.Category.One.Message\"/><severity>2</severity><type>warning</type></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-message-unknown",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"NotInstalled.Category.Sniff.Message\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-message-empty-components",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"...\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-internal",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"Internal.Tokenizer.Exception\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-internal-message",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"Internal.Tokenizer.Exception.Code\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-nested-local",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"./excluded.xml\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>",
+        "excluded.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><severity>4</severity></rule><arg name=\"tab-width\" value=\"2\"/></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-nested-config",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"./excluded.xml\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>",
+        "excluded.xml": "<ruleset><config name=\"fixture_value\" value=\"from-exclusion\"/><rule ref=\"Fixture.Category.One\"><message>retained</message></rule></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-child-local",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"./child.xml\"></rule><rule ref=\"Fixture.Category.One\"></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>",
+        "child.xml": "<ruleset><rule ref=\"Fixture.Category\"><exclude name=\"Fixture.Category.One\"/></rule></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-own-sniffs",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Internal.NoCodeFound\"><exclude name=\"./Sniffs/Category/OwnSniff.php\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OwnSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-lexical-alias",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"vendor/Fixture/Sniffs/Category/OneSniff.php\"></rule><rule ref=\"./vendor/Fixture/Sniffs/Category/OneSniff.php\"><exclude name=\"Fixture.Category.One\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "exclude-missing-sniff",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"NotInstalled.Category.Nope\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ],
+      "expect_error": true
+    },
+    {
+      "id": "exclude-empty-name",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude name=\"\"/></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ],
+      "expect_error": true
+    },
+    {
+      "id": "exclude-history",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Internal.NoCodeFound\"><exclude name=\"./external/Other/Sniffs/Category/OneSniff.php\"/></rule><rule ref=\"Other.Category.One\"></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "external/Other/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
     }
   ]
 }

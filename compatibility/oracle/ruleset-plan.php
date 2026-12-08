@@ -52,7 +52,14 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             if (!isset($node['ref'])) {
                 continue;
             }
+            $references = [(string) $node['ref']];
             foreach ($node->children() as $group) {
+                if ($group->getName() === 'exclude' && count($group->children()) === 0) {
+                    if (isset($group['name']) && count(explode('.', (string) $group['name'])) !== 4) {
+                        $references[] = (string) $group['name'];
+                    }
+                    continue;
+                }
                 if (in_array($group->getName(), ['severity', 'type', 'message'], true) && count($group->children()) === 0) { continue; }
                 if ($group->getName() !== 'properties') {
                     throw new RuntimeException('Rule operation is outside property probe');
@@ -68,23 +75,23 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
                     }
                 }
             }
-            $ref = (string) $node['ref'];
-            $parts = explode('.', $ref);
-            if (str_starts_with($ref, 'Internal.')) { continue; }
-            if (str_contains($ref, ':') || str_contains($ref, '\\') || str_contains($ref, "\0") || str_starts_with($ref, '~/')) {
-                throw new RuntimeException('Unsafe plan reference');
-            }
-            if (str_starts_with($ref, '.') || str_starts_with($ref, '/')) {
-                $target = realpath(str_starts_with($ref, '.') ? dirname($base . '/' . $name) . '/' . $ref : $ref);
-                if ($target === false || !str_starts_with($target, $base . '/')) {
-                    throw new RuntimeException('Reference leaves plan fixture');
+            foreach ($references as $ref) {
+                if (str_starts_with($ref, 'Internal.')) { continue; }
+                if (str_contains($ref, ':') || str_contains($ref, '\\') || str_contains($ref, "\0") || str_starts_with($ref, '~/')) {
+                    throw new RuntimeException('Unsafe plan reference');
                 }
-            } else {
-                if (in_array('..', explode('/', $ref), true)) {
-                    throw new RuntimeException('Named reference leaves plan fixture');
+                if (str_starts_with($ref, '.') || str_starts_with($ref, '/')) {
+                    $target = realpath(str_starts_with($ref, '.') ? dirname($base . '/' . $name) . '/' . $ref : $ref);
+                    if ($target === false || !str_starts_with($target, $base . '/')) {
+                        throw new RuntimeException('Reference leaves plan fixture');
+                    }
+                } else {
+                    if (in_array('..', explode('/', $ref), true)) {
+                        throw new RuntimeException('Named reference leaves plan fixture');
+                    }
+                    $standard = explode('.', explode('/', $ref)[0])[0];
+                    $standards[$standard] = true;
                 }
-                $standard = explode('.', explode('/', $ref)[0])[0];
-                $standards[$standard] = true;
             }
         }
     }

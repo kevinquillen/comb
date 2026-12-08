@@ -135,7 +135,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission or property binding",
+            "scope":"Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),

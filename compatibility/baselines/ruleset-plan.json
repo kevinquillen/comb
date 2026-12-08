@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission, sniff registration, property schemas or class-default binding",
+  "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics, sniff registration or property binding",
   "runs": {
     "parity-ruleset-plan-1796682159907596970-3031081": {
       "raw_artifacts": ".artifacts/parity-ruleset-plan-1796682159907596970-3031081",
@@ -513,6 +513,139 @@
       "oracle_stdout_sha256": {
         "phpcs": "48a4067e3bfabee77820180a0397564d8d3b5db643e8d6eb316b0668fb9760a8",
         "phpcbf": "6c783bb5e878351b626af86f22ba4beea4507c89aed961ec7ae54b35dcccf8e8"
+      }
+    },
+    "parity-ruleset-plan-1796741099115303135-3456715": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796741099115303135-3456715",
+      "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 248,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "d948e0e8ae31dac1b6c7995a898ffa9632d82b54d3fb65f874ca653b7ddc3392",
+      "adapter_sha256": "c95d6e76af010546226b167d03a8d7e8987a9ed8f12196a0f399c78dcb85273e",
+      "xtask_sha256": "9a835e1d190b7153dcaa39b9ca45d525bc54d6b22af6d304704a638946e0be1b",
+      "original_summary_sha256": "78f8fd6e2c64a39922931fe647501c8b0e2472d0218087480f375cb4de8def9f",
+      "original_context_sha256": "94924985c69f91013f8e24fc3c953952f9fef8022e94e69ad219df0268f7f2dd",
+      "oracle_stdout_sha256": {
+        "phpcs": "b03d844b5793ccded53a53086abb9574823ee81a3522bea87816717868a2946d",
+        "phpcbf": "5e4fc6acd62fec4d422f337579d6b872df368c8e1e61c74a0937bc563dbbd707"
+      }
+    },
+    "parity-ruleset-plan-1796741109599525162-3457158": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796741109599525162-3457158",
+      "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
+      "result": {
+        "failures": 52,
+        "native_comparisons": 248,
+        "oracle_cases": 248,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/exclude-sniff",
+        "ruleset-plan/phpcs/exclude-category",
+        "ruleset-plan/phpcs/exclude-standard",
+        "ruleset-plan/phpcs/exclude-directory",
+        "ruleset-plan/phpcs/exclude-file",
+        "ruleset-plan/phpcs/exclude-repeat",
+        "ruleset-plan/phpcs/exclude-later-include",
+        "ruleset-plan/phpcs/exclude-earlier-include",
+        "ruleset-plan/phpcs/exclude-mode",
+        "ruleset-plan/phpcs/exclude-missing-name",
+        "ruleset-plan/phpcs/exclude-inactive-invalid",
+        "ruleset-plan/phpcs/exclude-message",
+        "ruleset-plan/phpcs/exclude-message-reenable",
+        "ruleset-plan/phpcs/exclude-explicit-after-exclude",
+        "ruleset-plan/phpcs/exclude-message-unknown",
+        "ruleset-plan/phpcs/exclude-message-empty-components",
+        "ruleset-plan/phpcs/exclude-internal",
+        "ruleset-plan/phpcs/exclude-internal-message",
+        "ruleset-plan/phpcs/exclude-nested-local",
+        "ruleset-plan/phpcs/exclude-nested-config",
+        "ruleset-plan/phpcs/exclude-child-local",
+        "ruleset-plan/phpcs/exclude-own-sniffs",
+        "ruleset-plan/phpcs/exclude-lexical-alias",
+        "ruleset-plan/phpcs/exclude-missing-sniff",
+        "ruleset-plan/phpcs/exclude-empty-name",
+        "ruleset-plan/phpcs/exclude-history",
+        "ruleset-plan/phpcbf/exclude-sniff",
+        "ruleset-plan/phpcbf/exclude-category",
+        "ruleset-plan/phpcbf/exclude-standard",
+        "ruleset-plan/phpcbf/exclude-directory",
+        "ruleset-plan/phpcbf/exclude-file",
+        "ruleset-plan/phpcbf/exclude-repeat",
+        "ruleset-plan/phpcbf/exclude-later-include",
+        "ruleset-plan/phpcbf/exclude-earlier-include",
+        "ruleset-plan/phpcbf/exclude-mode",
+        "ruleset-plan/phpcbf/exclude-missing-name",
+        "ruleset-plan/phpcbf/exclude-inactive-invalid",
+        "ruleset-plan/phpcbf/exclude-message",
+        "ruleset-plan/phpcbf/exclude-message-reenable",
+        "ruleset-plan/phpcbf/exclude-explicit-after-exclude",
+        "ruleset-plan/phpcbf/exclude-message-unknown",
+        "ruleset-plan/phpcbf/exclude-message-empty-components",
+        "ruleset-plan/phpcbf/exclude-internal",
+        "ruleset-plan/phpcbf/exclude-internal-message",
+        "ruleset-plan/phpcbf/exclude-nested-local",
+        "ruleset-plan/phpcbf/exclude-nested-config",
+        "ruleset-plan/phpcbf/exclude-child-local",
+        "ruleset-plan/phpcbf/exclude-own-sniffs",
+        "ruleset-plan/phpcbf/exclude-lexical-alias",
+        "ruleset-plan/phpcbf/exclude-missing-sniff",
+        "ruleset-plan/phpcbf/exclude-empty-name",
+        "ruleset-plan/phpcbf/exclude-history"
+      ],
+      "suite_sha256": "d948e0e8ae31dac1b6c7995a898ffa9632d82b54d3fb65f874ca653b7ddc3392",
+      "adapter_sha256": "c95d6e76af010546226b167d03a8d7e8987a9ed8f12196a0f399c78dcb85273e",
+      "xtask_sha256": "9a835e1d190b7153dcaa39b9ca45d525bc54d6b22af6d304704a638946e0be1b",
+      "original_summary_sha256": "395ef3bdec6fce1e5880821acfea497c908282177b75d1972f1982f03f5cd2b6",
+      "original_context_sha256": "dca632eae01e50b4ff0717b87118f400cc79f24ab56ec5f2144380ee02480347",
+      "oracle_stdout_sha256": {
+        "phpcs": "b03d844b5793ccded53a53086abb9574823ee81a3522bea87816717868a2946d",
+        "phpcbf": "5e4fc6acd62fec4d422f337579d6b872df368c8e1e61c74a0937bc563dbbd707"
+      }
+    },
+    "parity-ruleset-plan-1796741179442572778-3458688": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796741179442572778-3458688",
+      "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 248,
+        "oracle_cases": 248,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "d948e0e8ae31dac1b6c7995a898ffa9632d82b54d3fb65f874ca653b7ddc3392",
+      "adapter_sha256": "c95d6e76af010546226b167d03a8d7e8987a9ed8f12196a0f399c78dcb85273e",
+      "xtask_sha256": "6b5f1328b752bb6865a59507b90a46ef858baf32acf05c3a3096156fe54c40df",
+      "original_summary_sha256": "255eae10af971dd5820f8aacf220514ca6bedd02c26c20ed40bca90f2f5b6798",
+      "original_context_sha256": "3c8bb5eca864ebcfc769749316d28456aef76514898ce7efc8aa42f78253af7b",
+      "oracle_stdout_sha256": {
+        "phpcs": "b03d844b5793ccded53a53086abb9574823ee81a3522bea87816717868a2946d",
+        "phpcbf": "5e4fc6acd62fec4d422f337579d6b872df368c8e1e61c74a0937bc563dbbd707"
+      }
+    },
+    "parity-ruleset-plan-1796741254631564374-3462201": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796741254631564374-3462201",
+      "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 248,
+        "oracle_cases": 248,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "d948e0e8ae31dac1b6c7995a898ffa9632d82b54d3fb65f874ca653b7ddc3392",
+      "adapter_sha256": "c95d6e76af010546226b167d03a8d7e8987a9ed8f12196a0f399c78dcb85273e",
+      "xtask_sha256": "1fd177bf23ea780e221afcde0ba1d8c7ec706f0ab81e4e61047d6630ee28721b",
+      "original_summary_sha256": "255eae10af971dd5820f8aacf220514ca6bedd02c26c20ed40bca90f2f5b6798",
+      "original_context_sha256": "b44cab14af7a0ba52a62778ca4e86366d1516c70d7eb29a402d1ba2aba929729",
+      "oracle_stdout_sha256": {
+        "phpcs": "b03d844b5793ccded53a53086abb9574823ee81a3522bea87816717868a2946d",
+        "phpcbf": "5e4fc6acd62fec4d422f337579d6b872df368c8e1e61c74a0937bc563dbbd707"
       }
     }
   }
