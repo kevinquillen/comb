@@ -11,6 +11,7 @@ use crate::Origin;
 pub mod arguments;
 pub mod includes;
 pub mod references;
+pub mod settings;
 pub mod standards;
 mod xml;
 
