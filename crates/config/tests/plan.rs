@@ -60,8 +60,6 @@ fn unsupported_rule_semantics_and_executable_directives_never_return_a_plan() {
     let d = tempfile::tempdir().unwrap();
     let path = d.path().join("root.xml");
     for source in [
-        "<ruleset><rule ref='Fixture.Category.One.Message'/></ruleset>",
-        "<ruleset><rule ref='Internal.Tokenizer.Exception'/></ruleset>",
         "<ruleset><rule ref='Fixture'><exclude name='Other'/></rule></ruleset>",
         "<ruleset><arg name='bootstrap' value='unsafe.php'/></ruleset>",
         "<ruleset><autoload>unsafe.php</autoload></ruleset>",

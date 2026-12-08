@@ -18,7 +18,8 @@ pub struct Resolution {
 /// repeated canonical paths. History retains the paths used during lookup.
 /// Argument batches are deferred raw argv, ordered after each document's includes;
 /// their values are not applied or validated as effective CLI configuration.
-/// Properties retain typed values, declaration scope and array-extension policy;
+/// Rule settings retain severity/type/message overrides, typed property values,
+/// declaration scope and array-extension policy;
 /// sniff schemas and class-default merging are not applied.
 #[derive(Debug)]
 pub struct Plan {
@@ -27,7 +28,7 @@ pub struct Plan {
     pub rules: Vec<PlannedRule>,
     pub history: Vec<PathBuf>,
     pub arguments: Vec<super::arguments::ArgumentBatch>,
-    pub properties: super::properties::Table,
+    pub rule_settings: super::rules::Table,
 }
 
 /// One source rule in visit order, populated with its completed expansion.
@@ -35,8 +36,8 @@ pub struct Plan {
 /// Expanded paths retain lookup's lexical spelling. new_sniffs is the string
 /// difference against earlier included references in this document, before own
 /// sniffs are merged. Origin and decoded reference bytes remain available for
-/// later rule processing. The plan holds properties separately; filters and
-/// overrides remain unsupported.
+/// later rule processing. Rule settings include explicit overrides and implicit
+/// four-part message selection; exclusions and file patterns remain unsupported.
 #[derive(Debug)]
 pub struct PlannedRule {
     pub reference: Vec<u8>,
@@ -54,8 +55,8 @@ pub struct PlannedRule {
 /// and a bounded subset of deferred XML arguments are modeled. Argument batches
 /// admit colors/cache toggles, report/tab width, parallel, severity, extensions
 /// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
-/// options, rule children other than properties, Internal.* operations and four-part message filters
-/// fail explicitly. No argument values or effective CLI settings are applied.
+/// options and rule children other than properties/severity/type/message fail
+/// explicitly. Internal message overrides and four-part selection are retained. No argument values or effective CLI settings are applied.
 /// No process cwd, persistent config
 /// or source file changes, and no selected PHP is read or executed.
 ///
@@ -90,7 +91,7 @@ pub fn plan(
         selections: 0,
         argument_selector: super::arguments::Selector::default(),
         arguments: Vec::new(),
-        properties: super::properties::Table::default(),
+        rule_settings: super::rules::Table::default(),
     });
     let path = if path.is_absolute() {
         path.to_path_buf()
@@ -105,7 +106,7 @@ pub fn plan(
         rules: planning.rules,
         history: planning.history,
         arguments: planning.arguments,
-        properties: planning.properties,
+        rule_settings: planning.rule_settings,
     })
 }
 
@@ -217,7 +218,7 @@ struct Planning {
     selections: usize,
     argument_selector: super::arguments::Selector,
     arguments: Vec<super::arguments::ArgumentBatch>,
-    properties: super::properties::Table,
+    rule_settings: super::rules::Table,
 }
 impl State {
     /// Construct isolated installation context shared by strict resolution and planning.
@@ -440,23 +441,20 @@ impl State {
                     };
                     if !directive.children.is_empty()
                         && (self.planning.is_none()
-                            || directive
-                                .children
-                                .iter()
-                                .any(|child| child.kind != Kind::Properties))
+                            || directive.children.iter().any(|child| {
+                                !matches!(
+                                    child.kind,
+                                    Kind::Properties
+                                        | Kind::Severity
+                                        | Kind::MessageType
+                                        | Kind::Message
+                                )
+                            }))
                     {
                         return Err(Error::Unsupported(path.clone()));
                     }
                     let value = std::str::from_utf8(&reference.decoded)
                         .map_err(|_| Error::Unsupported(path.clone()))?;
-                    if self.planning.is_some() {
-                        let parts = value.split('.').collect::<Vec<_>>();
-                        if value.starts_with("Internal.")
-                            || (parts.len() == 4 && parts[..3].iter().all(|p| !p.is_empty()))
-                        {
-                            return Err(Error::Unsupported(path.clone()));
-                        }
-                    }
                     references.push((value.to_owned(), directive.clone()));
                 }
                 Kind::Argument => {
@@ -520,9 +518,7 @@ impl State {
             let expanded = match lookup.selection {
                 super::references::Selection::Ruleset(target) => self.visit(&target, depth + 2)?,
                 super::references::Selection::Sniffs(files) => files,
-                super::references::Selection::InternalMessage(_) => {
-                    return Err(Error::Unsupported(path.clone()));
-                }
+                super::references::Selection::InternalMessage(_) => Vec::new(),
             };
             self.reserve(expanded.len())?;
             let new_sniffs = expanded
@@ -537,9 +533,13 @@ impl State {
                 .as_mut()
                 .ok_or_else(|| Error::Unsupported(path.clone()))?;
             planning
-                .properties
+                .rule_settings
+                .include_message(&directive, &new_sniffs, &own_sniffs)
+                .map_err(Error::Rules)?;
+            planning
+                .rule_settings
                 .apply(&directive, &new_sniffs, self.mode)
-                .map_err(Error::Properties)?;
+                .map_err(Error::Rules)?;
             let rule = planning.rules.get_mut(slot).ok_or(Error::Limit)?;
             rule.expanded = expanded;
             rule.new_sniffs = new_sniffs;
@@ -587,7 +587,7 @@ pub enum Error {
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
     Reference(super::references::Error),
-    Properties(super::properties::Error),
+    Rules(super::rules::Error),
     Cycle(PathBuf),
     Unsupported(PathBuf),
     Limit,
@@ -599,7 +599,7 @@ impl std::fmt::Display for Error {
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
             Self::Reference(error) => write!(f, "{error}"),
-            Self::Properties(error) => write!(f, "{error}"),
+            Self::Rules(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
                 f,
@@ -617,7 +617,7 @@ impl std::error::Error for Error {
             Self::Xml(error) => Some(error),
             Self::Lookup(error) => Some(error),
             Self::Reference(error) => Some(error),
-            Self::Properties(error) => Some(error),
+            Self::Rules(error) => Some(error),
             _ => None,
         }
     }
