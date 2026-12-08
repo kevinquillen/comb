@@ -317,7 +317,7 @@
     {
       "id": "numeric-nonnumeric",
       "cli": [
-        "--tab-width=café"
+        "--tab-width=caf\u00e9"
       ],
       "batches": [],
       "files": [],
@@ -903,6 +903,496 @@
         "root.xml": "<ruleset><arg name='severity' value='2'/></ruleset>"
       },
       "id": "xml-severity-overrides-cli"
+    },
+    {
+      "id": "input-positional",
+      "cli": [
+        "one.php",
+        "two.php",
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-directory",
+      "cli": [
+        "source"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "source"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "input-dot",
+      "cli": [
+        "."
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-absolute",
+      "cli": [
+        "@CASE@/one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-spaces",
+      "cli": [
+        " one.php "
+      ],
+      "batches": [],
+      "files": [
+        " one.php "
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-dash-prefix",
+      "cli": [
+        "./-one.php"
+      ],
+      "batches": [],
+      "files": [
+        "-one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-missing",
+      "cli": [
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-double-dash",
+      "cli": [
+        "--",
+        "-q",
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-first",
+      "cli": [
+        "-",
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-later",
+      "cli": [
+        "one.php",
+        "-",
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-batches",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "missing.php"
+          ]
+        }
+      ],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-cwd-batches",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "child",
+          "args": [
+            "one.php"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "one.php"
+          ]
+        }
+      ],
+      "files": [
+        "child/one.php",
+        "other/one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-existing",
+      "cli": [
+        "--stdin-path=one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-directory",
+      "cli": [
+        "--stdin-path=source"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "source"
+      ],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-missing",
+      "cli": [
+        "--stdin-path= missing.php "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-no-retry",
+      "cli": [
+        "--stdin-path= one.php "
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-empty",
+      "cli": [
+        "--stdin-path="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-whitespace",
+      "cli": [
+        "--stdin-path=   "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-protection",
+      "cli": [
+        "--stdin-path=first"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--stdin-path=second"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-bare",
+      "cli": [
+        "--stdin-path"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-file-list-bare",
+      "cli": [
+        "--file-list"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-list-order",
+      "cli": [
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "two.php\r\n one.php \r\n\n\t\u000b\u0000one.php\u0000\r\n"
+      }
+    },
+    {
+      "id": "input-list-cwd",
+      "cli": [
+        "--file-list=lists/input.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "lists/one.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "lists/input.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "input-list-absolute",
+      "cli": [
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "@CASE@/one.php\n"
+      }
+    },
+    {
+      "id": "input-list-empty",
+      "cli": [
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "\n \t\r\n"
+      }
+    },
+    {
+      "id": "input-list-repeat",
+      "cli": [
+        "one.php",
+        "--file-list=input.txt",
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "input-list-dashes",
+      "cli": [
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [
+        "-",
+        "--"
+      ],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "-\n--\n"
+      }
+    },
+    {
+      "id": "input-list-missing",
+      "cli": [
+        "--file-list=missing.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-list-missing-entry",
+      "cli": [
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "missing.php\n"
+      }
+    },
+    {
+      "id": "input-stdin-list-skips-entries",
+      "cli": [
+        "-",
+        "--file-list=input.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "file_lists": {
+        "input.txt": "missing.php\n"
+      }
+    },
+    {
+      "id": "input-stdin-list-still-opens",
+      "cli": [
+        "-",
+        "--file-list=missing.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-stdin-path-and-request",
+      "cli": [
+        "--stdin-path=virtual.php",
+        "-"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {}
+    },
+    {
+      "id": "input-xml-list",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"file-list\" value=\"input.txt\"/></ruleset>"
+      },
+      "file_lists": {
+        "input.txt": "two.php\n"
+      }
+    },
+    {
+      "id": "input-xml-stdin-path-protected",
+      "cli": [
+        "--stdin-path=cli.php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"stdin-path\" value=\"xml.php\"/></ruleset>"
+      }
+    },
+    {
+      "id": "input-xml-list-child",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "child/one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref=\"./child/rules.xml\"/></ruleset>",
+        "child/rules.xml": "<ruleset><arg name=\"file-list\" value=\"input.txt\"/></ruleset>"
+      },
+      "file_lists": {
+        "child/input.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "input-xml-list-depth",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"file-list\" value=\"parent.txt\"/><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><arg name=\"file-list\" value=\"child.txt\"/></ruleset>"
+      },
+      "file_lists": {
+        "parent.txt": "one.php\n",
+        "child.txt": "two.php\n"
+      }
     }
   ]
 }

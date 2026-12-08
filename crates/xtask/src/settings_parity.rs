@@ -28,6 +28,8 @@ struct Case {
     cli: Vec<String>,
     batches: Vec<Batch>,
     files: Vec<String>,
+    #[serde(default)]
+    file_lists: BTreeMap<String, String>,
     directories: Vec<String>,
     xml: BTreeMap<String, String>,
 }
@@ -58,13 +60,21 @@ fn validate(suite: &Suite) -> Result<()> {
             || !ids.insert(&c.id)
             || c.files.iter().chain(&c.directories).any(|p| !safe(p))
             || c.xml.keys().any(|p| !safe(p) || !p.ends_with(".xml"))
+            || c.file_lists
+                .keys()
+                .any(|p| !safe(p) || !p.ends_with(".txt"))
             || c.batches.iter().any(|b| !b.cwd.is_empty() && !safe(&b.cwd))
             || (!c.xml.is_empty() && (!c.xml.contains_key("root.xml") || !c.batches.is_empty()))
         {
             return Err(Error::Invalid("unsafe settings fixture".into()));
         }
         let mut files = BTreeSet::new();
-        if c.files.iter().chain(c.xml.keys()).any(|p| !files.insert(p)) {
+        if c.files
+            .iter()
+            .chain(c.xml.keys())
+            .chain(c.file_lists.keys())
+            .any(|p| !files.insert(p))
+        {
             return Err(Error::Invalid("duplicate settings fixture path".into()));
         }
     }
@@ -90,7 +100,7 @@ fn state(s: &Settings, base: &Path) -> Value {
             ExtensionKey::Bytes(v) => json!({"bytes":hex(v)}),
         })
         .collect::<Vec<_>>();
-    json!({"colors":s.colors,"cache":s.cache,"cacheFile":s.cache_file.as_ref().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@")),"reportWidth":width,"tabWidth":s.tab_width,"parallel":s.parallel,"errorSeverity":s.error_severity,"warningSeverity":s.warning_severity,"verbosity":s.verbosity,"showSources":s.show_sources,"showProgress":s.show_progress,"quiet":s.quiet,"recordErrors":s.record_errors,"local":s.local,"trackTime":s.track_time,"extensions":extensions})
+    json!({"files":s.files.iter().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@")).collect::<Vec<_>>(),"stdin":s.stdin,"stdinPath":s.stdin_path.as_ref().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@")),"colors":s.colors,"cache":s.cache,"cacheFile":s.cache_file.as_ref().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@")),"reportWidth":width,"tabWidth":s.tab_width,"parallel":s.parallel,"errorSeverity":s.error_severity,"warningSeverity":s.warning_severity,"verbosity":s.verbosity,"showSources":s.show_sources,"showProgress":s.show_progress,"quiet":s.quiet,"recordErrors":s.record_errors,"local":s.local,"trackTime":s.track_time,"extensions":extensions})
 }
 
 /// Apply the public native APIs so XML integration and direct Config batches share code.
@@ -151,47 +161,71 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     oracle::verify(root)?;
     let directory = oracle::artifacts(root, "parity-argument-settings")?;
     let workspace = directory.join("workspace");
-    for c in &suite.cases {
-        let base = workspace.join(&c.id);
-        fs::create_dir_all(&base)?;
-        for path in c
-            .directories
-            .iter()
-            .map(String::as_str)
-            .chain(c.batches.iter().map(|b| b.cwd.as_str()))
-        {
-            fs::create_dir_all(base.join(path))?;
-        }
-        for name in &c.files {
-            let path = base.join(name);
-            fs::create_dir_all(
-                path.parent()
-                    .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
-            )?;
-            fs::write(path, b"INERT_SETTINGS_FIXTURE\n")?;
-        }
-        for (name, source) in &c.xml {
-            let path = base.join(name);
-            fs::create_dir_all(
-                path.parent()
-                    .ok_or_else(|| Error::Invalid("missing XML parent".into()))?,
-            )?;
-            fs::write(path, source)?;
+    let oracle_workspace = directory.join("oracle-workspace");
+    for (workspace, in_container) in [(&workspace, false), (&oracle_workspace, true)] {
+        for c in &suite.cases {
+            let base = workspace.join(&c.id);
+            fs::create_dir_all(&base)?;
+            for path in c
+                .directories
+                .iter()
+                .map(String::as_str)
+                .chain(c.batches.iter().map(|b| b.cwd.as_str()))
+            {
+                fs::create_dir_all(base.join(path))?;
+            }
+            for name in &c.files {
+                let path = base.join(name);
+                fs::create_dir_all(
+                    path.parent()
+                        .ok_or_else(|| Error::Invalid("missing fixture parent".into()))?,
+                )?;
+                fs::write(path, b"INERT_SETTINGS_FIXTURE\n")?;
+            }
+            for (name, contents) in &c.file_lists {
+                let path = base.join(name);
+                fs::create_dir_all(
+                    path.parent()
+                        .ok_or_else(|| Error::Invalid("missing list parent".into()))?,
+                )?;
+                let target_base = if in_container {
+                    format!(
+                        "/work/{}",
+                        base.strip_prefix(root)
+                            .map_err(|e| Error::Invalid(e.to_string()))?
+                            .display()
+                    )
+                } else {
+                    base.to_string_lossy().into_owned()
+                };
+                fs::write(path, contents.replace("@CASE@", &target_base))?;
+            }
+            for (name, source) in &c.xml {
+                let path = base.join(name);
+                fs::create_dir_all(
+                    path.parent()
+                        .ok_or_else(|| Error::Invalid("missing XML parent".into()))?,
+                )?;
+                fs::write(path, source)?;
+            }
         }
     }
-    let original = crate::parity::files(&workspace)?;
+    let original = (
+        crate::parity::files(&workspace)?,
+        crate::parity::files(&oracle_workspace)?,
+    );
     fs::write(directory.join("suite.json"), &bytes)?;
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(
-            &json!({"scope":"Supported effective Config settings and XML/CLI batch application; exact first error line/code only, no CLI usage rendering or execution","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
+            &json!({"scope":"Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
         )?,
     )?;
     let mut results = Vec::new();
     let mut failures = 0;
     for (tool, mode) in [("phpcs", Mode::Check), ("phpcbf", Mode::Fix)] {
         let output = directory.join(tool);
-        let capture = oracle::argument_settings(root, &workspace, tool, &output)?;
+        let capture = oracle::argument_settings(root, &oracle_workspace, tool, &output)?;
         if capture.exit_code != Some(0)
             || capture.timed_out
             || !fs::read(output.join("stderr.bin"))?.is_empty()
@@ -228,7 +262,12 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             results.push(json!({"id":format!("argument-settings/{tool}/{}",c.id),"mismatch":mismatch,"actual":actual}));
         }
     }
-    if original != crate::parity::files(&workspace)? {
+    if original
+        != (
+            crate::parity::files(&workspace)?,
+            crate::parity::files(&oracle_workspace)?,
+        )
+    {
         return Err(Error::Blocked(
             "settings application mutated fixtures".into(),
         ));
@@ -262,6 +301,17 @@ mod tests {
         .unwrap();
         assert!(validate(&suite).is_ok());
         suite.cases[0].files.push("../escape".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].files.clear();
+        suite.cases[0]
+            .file_lists
+            .insert("../escape.txt".into(), "".into());
+        assert!(validate(&suite).is_err());
+        suite.cases[0].file_lists.clear();
+        suite.cases[0].files.push("duplicate.txt".into());
+        suite.cases[0]
+            .file_lists
+            .insert("duplicate.txt".into(), "".into());
         assert!(validate(&suite).is_err());
     }
 }

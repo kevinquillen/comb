@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Supported clean Config settings, CLI/XML batch application and exact first error line/process-error code; no full CLI rendering or native rule execution",
+  "scope": "Supported Config and input-target settings with CLI/XML batches and closed stdin; no stdin content, source scanning, persistent config or full CLI rendering",
   "runs": {
     "parity-argument-settings-1796698298657066232-3156699": {
       "raw_artifacts": ".artifacts/parity-argument-settings-1796698298657066232-3156699",
@@ -236,6 +236,159 @@
       "oracle_stdout_sha256": {
         "phpcs": "db10f4cd03cd6364ddd0c5a3f632620a34527d518203c86a30069bf21cb6717e",
         "phpcbf": "2706a5c6d84fe8655c09cd8648adedd5535764c21a80e2a9cb95d1ecf252ed9a"
+      }
+    },
+    "parity-argument-settings-1796745960932994501-3523411": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796745960932994501-3523411",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 224,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "948d2cfefceabec290126efdae79cf51924b84db5e7cad26c3a9acf5166b75b0",
+      "adapter_sha256": "ac70d0a9afbef17427f76cab0cc2b0dc91a9cb6a3f0c16248e591e7d67c5e804",
+      "xtask_sha256": "b81e14a2c8c930c57803d792a2f953c9667a9add93c392ca7383ebd341138c53",
+      "original_summary_sha256": "c9ccdf2d2245352082a93656f09f1100d0c046a5edd4dfaa641b5098fecbbcf1",
+      "original_context_sha256": "a0e68088b2d5c22507f68e5d7018872182ef4ce4692a4ac89086362392f32ec4",
+      "oracle_stdout_sha256": {
+        "phpcs": "3bdae7c7e4fb0c30139396a3024a8ae85ecde73cca01c6100dba51acb6fa0875",
+        "phpcbf": "fbcad6aecc988361904fd639f07f7942f43aca2b83fa38cd6ad5ef1b22a53019"
+      }
+    },
+    "parity-argument-settings-1796746029908564525-3524370": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796746029908564525-3524370",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 72,
+        "native_comparisons": 224,
+        "oracle_cases": 224,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/input-positional",
+        "argument-settings/phpcs/input-directory",
+        "argument-settings/phpcs/input-dot",
+        "argument-settings/phpcs/input-absolute",
+        "argument-settings/phpcs/input-spaces",
+        "argument-settings/phpcs/input-dash-prefix",
+        "argument-settings/phpcs/input-missing",
+        "argument-settings/phpcs/input-double-dash",
+        "argument-settings/phpcs/input-stdin-first",
+        "argument-settings/phpcs/input-stdin-later",
+        "argument-settings/phpcs/input-stdin-batches",
+        "argument-settings/phpcs/input-cwd-batches",
+        "argument-settings/phpcs/input-stdin-path-existing",
+        "argument-settings/phpcs/input-stdin-path-directory",
+        "argument-settings/phpcs/input-stdin-path-missing",
+        "argument-settings/phpcs/input-stdin-path-no-retry",
+        "argument-settings/phpcs/input-stdin-path-empty",
+        "argument-settings/phpcs/input-stdin-path-whitespace",
+        "argument-settings/phpcs/input-stdin-path-protection",
+        "argument-settings/phpcs/input-stdin-path-bare",
+        "argument-settings/phpcs/input-file-list-bare",
+        "argument-settings/phpcs/input-list-order",
+        "argument-settings/phpcs/input-list-cwd",
+        "argument-settings/phpcs/input-list-absolute",
+        "argument-settings/phpcs/input-list-empty",
+        "argument-settings/phpcs/input-list-repeat",
+        "argument-settings/phpcs/input-list-dashes",
+        "argument-settings/phpcs/input-list-missing",
+        "argument-settings/phpcs/input-list-missing-entry",
+        "argument-settings/phpcs/input-stdin-list-skips-entries",
+        "argument-settings/phpcs/input-stdin-list-still-opens",
+        "argument-settings/phpcs/input-stdin-path-and-request",
+        "argument-settings/phpcs/input-xml-list",
+        "argument-settings/phpcs/input-xml-stdin-path-protected",
+        "argument-settings/phpcs/input-xml-list-child",
+        "argument-settings/phpcs/input-xml-list-depth",
+        "argument-settings/phpcbf/input-positional",
+        "argument-settings/phpcbf/input-directory",
+        "argument-settings/phpcbf/input-dot",
+        "argument-settings/phpcbf/input-absolute",
+        "argument-settings/phpcbf/input-spaces",
+        "argument-settings/phpcbf/input-dash-prefix",
+        "argument-settings/phpcbf/input-missing",
+        "argument-settings/phpcbf/input-double-dash",
+        "argument-settings/phpcbf/input-stdin-first",
+        "argument-settings/phpcbf/input-stdin-later",
+        "argument-settings/phpcbf/input-stdin-batches",
+        "argument-settings/phpcbf/input-cwd-batches",
+        "argument-settings/phpcbf/input-stdin-path-existing",
+        "argument-settings/phpcbf/input-stdin-path-directory",
+        "argument-settings/phpcbf/input-stdin-path-missing",
+        "argument-settings/phpcbf/input-stdin-path-no-retry",
+        "argument-settings/phpcbf/input-stdin-path-empty",
+        "argument-settings/phpcbf/input-stdin-path-whitespace",
+        "argument-settings/phpcbf/input-stdin-path-protection",
+        "argument-settings/phpcbf/input-stdin-path-bare",
+        "argument-settings/phpcbf/input-file-list-bare",
+        "argument-settings/phpcbf/input-list-order",
+        "argument-settings/phpcbf/input-list-cwd",
+        "argument-settings/phpcbf/input-list-absolute",
+        "argument-settings/phpcbf/input-list-empty",
+        "argument-settings/phpcbf/input-list-repeat",
+        "argument-settings/phpcbf/input-list-dashes",
+        "argument-settings/phpcbf/input-list-missing",
+        "argument-settings/phpcbf/input-list-missing-entry",
+        "argument-settings/phpcbf/input-stdin-list-skips-entries",
+        "argument-settings/phpcbf/input-stdin-list-still-opens",
+        "argument-settings/phpcbf/input-stdin-path-and-request",
+        "argument-settings/phpcbf/input-xml-list",
+        "argument-settings/phpcbf/input-xml-stdin-path-protected",
+        "argument-settings/phpcbf/input-xml-list-child",
+        "argument-settings/phpcbf/input-xml-list-depth"
+      ],
+      "suite_sha256": "948d2cfefceabec290126efdae79cf51924b84db5e7cad26c3a9acf5166b75b0",
+      "adapter_sha256": "ac70d0a9afbef17427f76cab0cc2b0dc91a9cb6a3f0c16248e591e7d67c5e804",
+      "xtask_sha256": "b81e14a2c8c930c57803d792a2f953c9667a9add93c392ca7383ebd341138c53",
+      "original_summary_sha256": "176c3a3fa5ae322ff3118076be9edf10b0f566003d81d492822b0fec206d00c6",
+      "original_context_sha256": "c53230e361e8b11c897f6b9575c87b5b5e22ac0b6bd4f85f7c2aa52314fd18b5",
+      "oracle_stdout_sha256": {
+        "phpcs": "3bdae7c7e4fb0c30139396a3024a8ae85ecde73cca01c6100dba51acb6fa0875",
+        "phpcbf": "fbcad6aecc988361904fd639f07f7942f43aca2b83fa38cd6ad5ef1b22a53019"
+      }
+    },
+    "parity-argument-settings-1796746076002137372-3525728": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796746076002137372-3525728",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 224,
+        "oracle_cases": 224,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "948d2cfefceabec290126efdae79cf51924b84db5e7cad26c3a9acf5166b75b0",
+      "adapter_sha256": "ac70d0a9afbef17427f76cab0cc2b0dc91a9cb6a3f0c16248e591e7d67c5e804",
+      "xtask_sha256": "f435109f7cf772d19cee1e7f01f6798d0179bc61b8bddd305ff20cd251f468b5",
+      "original_summary_sha256": "44a4df9010e7159d58f4070a7b9d786ac5493a6d72cee1e18062c868c55ac809",
+      "original_context_sha256": "8c95450c441132605f5040c7e2a009776a96a6614909d654d2171a9b4648189a",
+      "oracle_stdout_sha256": {
+        "phpcs": "3bdae7c7e4fb0c30139396a3024a8ae85ecde73cca01c6100dba51acb6fa0875",
+        "phpcbf": "fbcad6aecc988361904fd639f07f7942f43aca2b83fa38cd6ad5ef1b22a53019"
+      }
+    },
+    "parity-argument-settings-1796746287718385130-3530024": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796746287718385130-3530024",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 224,
+        "oracle_cases": 224,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "948d2cfefceabec290126efdae79cf51924b84db5e7cad26c3a9acf5166b75b0",
+      "adapter_sha256": "ac70d0a9afbef17427f76cab0cc2b0dc91a9cb6a3f0c16248e591e7d67c5e804",
+      "xtask_sha256": "f435109f7cf772d19cee1e7f01f6798d0179bc61b8bddd305ff20cd251f468b5",
+      "original_summary_sha256": "44a4df9010e7159d58f4070a7b9d786ac5493a6d72cee1e18062c868c55ac809",
+      "original_context_sha256": "8c95450c441132605f5040c7e2a009776a96a6614909d654d2171a9b4648189a",
+      "oracle_stdout_sha256": {
+        "phpcs": "3bdae7c7e4fb0c30139396a3024a8ae85ecde73cca01c6100dba51acb6fa0875",
+        "phpcbf": "fbcad6aecc988361904fd639f07f7942f43aca2b83fa38cd6ad5ef1b22a53019"
       }
     }
   }
