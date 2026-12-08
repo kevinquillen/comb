@@ -11735,7 +11735,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/config traversal and plain-rule filesystem planning, including raw deferred XML argument alias/depth selection and batch order. No argument value application, rule registration/execution, properties, filters, overrides, exclusions or full diagnostics.",
+      "reason": "Partial XML/config traversal, filesystem planning, deferred argv selection and typed rule property declarations with array key/extension precedence. No sniff schemas, class-default merging, registration/execution, filters, overrides, exclusions or full CLI diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -12059,7 +12059,51 @@
         "argument-settings/phpcbf/xml-cli-protection",
         "argument-settings/phpcbf/xml-child-cache-base",
         "argument-settings/phpcbf/xml-mode-flags",
-        "argument-settings/phpcbf/xml-severity-overrides-cli"
+        "argument-settings/phpcbf/xml-severity-overrides-cli",
+        "ruleset-plan/phpcs/property-scalars",
+        "ruleset-plan/phpcs/property-keys",
+        "ruleset-plan/phpcs/property-negative-append",
+        "ruleset-plan/phpcs/property-string-negative-append",
+        "ruleset-plan/phpcs/property-max-key",
+        "ruleset-plan/phpcs/property-extend-false",
+        "ruleset-plan/phpcs/property-extend-true",
+        "ruleset-plan/phpcs/property-replace",
+        "ruleset-plan/phpcs/property-nonliteral-extend",
+        "ruleset-plan/phpcs/property-scalar-replaces-array",
+        "ruleset-plan/phpcs/property-first-group",
+        "ruleset-plan/phpcs/property-inactive-first-group",
+        "ruleset-plan/phpcs/property-mode",
+        "ruleset-plan/phpcs/property-type-case",
+        "ruleset-plan/phpcs/property-category",
+        "ruleset-plan/phpcs/property-standard",
+        "ruleset-plan/phpcs/property-file",
+        "ruleset-plan/phpcs/property-zero-component",
+        "ruleset-plan/phpcs/property-repeat-category",
+        "ruleset-plan/phpcs/property-postorder",
+        "ruleset-plan/phpcs/property-names",
+        "ruleset-plan/phpcs/property-legacy-array",
+        "ruleset-plan/phpcbf/property-scalars",
+        "ruleset-plan/phpcbf/property-keys",
+        "ruleset-plan/phpcbf/property-negative-append",
+        "ruleset-plan/phpcbf/property-string-negative-append",
+        "ruleset-plan/phpcbf/property-max-key",
+        "ruleset-plan/phpcbf/property-extend-false",
+        "ruleset-plan/phpcbf/property-extend-true",
+        "ruleset-plan/phpcbf/property-replace",
+        "ruleset-plan/phpcbf/property-nonliteral-extend",
+        "ruleset-plan/phpcbf/property-scalar-replaces-array",
+        "ruleset-plan/phpcbf/property-first-group",
+        "ruleset-plan/phpcbf/property-inactive-first-group",
+        "ruleset-plan/phpcbf/property-mode",
+        "ruleset-plan/phpcbf/property-type-case",
+        "ruleset-plan/phpcbf/property-category",
+        "ruleset-plan/phpcbf/property-standard",
+        "ruleset-plan/phpcbf/property-file",
+        "ruleset-plan/phpcbf/property-zero-component",
+        "ruleset-plan/phpcbf/property-repeat-category",
+        "ruleset-plan/phpcbf/property-postorder",
+        "ruleset-plan/phpcbf/property-names",
+        "ruleset-plan/phpcbf/property-legacy-array"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25582,12 +25626,15 @@
       "mismatches": 0
     },
     "unsupported": [
-      "Rule children, properties, exclusions, overrides and executable directives",
+      "Rule overrides, exclusions, patterns and executable directives; properties are extended by m1_rule_properties",
       "Internal.* operations and implicit four-part message filtering",
       "Native registration/dispatch and complete CLI diagnostics"
     ],
     "native_benchmark": null,
-    "extended_by": "m1_xml_arguments"
+    "extended_by": [
+      "m1_xml_arguments",
+      "m1_rule_properties"
+    ]
   },
   "m1_xml_arguments": {
     "status": "partial",
@@ -25626,7 +25673,7 @@
     "unsupported": [
       "Remaining Config options and complete CLI integration; reviewed value subset is available through settings::apply_plan",
       "Executable, interactive, early-exit, unknown and traversal-changing arguments",
-      "Properties/arrays, rule overrides and exclusion semantics",
+      "Rule overrides and exclusion semantics; property declarations are extended by m1_rule_properties",
       "Native registration, dispatch and sniff execution"
     ],
     "native_benchmark": null,
@@ -25658,8 +25705,50 @@
       "Persistent Config data and raw config assignments outside installed-path planning",
       "Unimplemented CLI options, home/archive/process-substitution cache paths",
       "Terminal auto-width discovery, full usage/error rendering and Config mutation after caught exceptions",
-      "Rule properties/overrides/exclusions, native registration/dispatch and sniff execution"
+      "Rule overrides/exclusions, sniff property binding, native registration/dispatch and sniff execution"
     ],
     "native_benchmark": null
+  },
+  "m1_rule_properties": {
+    "branch": "feat/rule-properties",
+    "deviations": [
+      "Failed property application rolls back all declarations in the call",
+      "Scalar-to-array extension and append overflow fail explicitly without PHP warnings or partial state",
+      "A resource limit fails the entire plan rather than returning partial work"
+    ],
+    "failing_native_baseline": {
+      "comparisons": 120,
+      "mismatches": 44,
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796738179531712667-3402897"
+    },
+    "implementation_paths": [
+      "crates/config/src/ruleset/properties.rs",
+      "crates/config/src/ruleset/values.rs",
+      "crates/config/src/ruleset/includes.rs"
+    ],
+    "limits": {
+      "cumulative_assignments_and_elements": 100000
+    },
+    "native_benchmark": null,
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796738169071099756-3402217",
+    "scope": "Filesystem plan, deferred arguments and typed property declarations; no native sniff registration, schemas, class-default merging or execution",
+    "status": "partial",
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "unsupported": [
+      "Sniff property schemas, class-default array merging and native object binding",
+      "Inline name[] binding and scalar-to-array extension",
+      "Other rule overrides, exclusions, patterns and executable operations",
+      "Full CLI diagnostic aggregation/rendering and cross-platform PHP differential execution"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/PropertyTypeHandlingTest.php",
+      "tests/Core/Ruleset/PropertyTypeHandlingTest.xml",
+      "tests/Core/Ruleset/ProcessRuleShouldProcessElementTest.xml"
+    ],
+    "verified_native_result": {
+      "comparisons": 120,
+      "mismatches": 0,
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796738355275482204-3408528"
+    }
   }
 }

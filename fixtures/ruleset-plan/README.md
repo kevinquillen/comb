@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Thirty-eight small original layouts run in both PHPCS modes for 76 observations. XML
+Sixty small original layouts run in both PHPCS modes for 120 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
 
@@ -9,7 +9,7 @@ constructor. XML processing, lookup and own-directory expansion run normally;
 sniff registration and execution never run. Preflight checks every XML document,
 including inactive/unvisited branches, and admits only descriptions, raw fixture
 config data, installed_paths, plain references and the reviewed deferred-argument
-subset. Rule children, executable
+subset, plus property groups and array elements. Other rule children, executable
 directives, Internal.* operations and implicit four-part message filters are
 outside this probe. A rule with no ref remains skipped as upstream specifies.
 Named targets are checked against every admitted path setting to prevent a
@@ -41,9 +41,30 @@ warning-severity and quiet versus progress deliberately remain distinct keys in
 this raw selection phase. Effective scalar settings, protected CLI overrides,
 value validation and path coercion are not compared or implemented here.
 
+Property cases compare final target/name insertion order, integer/string keys,
+scalar conversion, array values, declaration scope and extension policy. The
+oracle reads actual processRule metadata and calls actual getRealPropertyValue
+through reflection. It never creates a sniff instance. Numeric strings remain
+strings; empty, true, false and null strings are converted after PHP trimming.
+Tests cover negative append indices, duplicate keys, replacement/extension,
+mode flags at each level, first-group selection, standard/category/file scopes,
+repeated references and parent-after-child precedence. Explicit key/value tags
+preserve order and distinguish PHP integer keys from raw byte strings in JSON.
+One reviewed legacy comma-array case compares the exact blocking library message;
+expected errors must be present and singular. Other oracle failures stop the suite.
+
+Native tests additionally cover append overflow with rollback, unsupported scalar
+extension and inline name[] binding, raw-byte trimming and the operation budget.
+Property applications are transactional, with 100,000 cumulative assignments and
+element operations per table. Sniff schema checks, class-default array merging,
+inline name[] binding, full CLI error aggregation/rendering and native sniff
+execution remain pending. Extending a scalar fails explicitly rather than
+reproducing PHP warnings or partial mutation. XML bytes retain the original
+unconverted declarations and source locations.
+
 Native tests additionally cover source origins, per-rule new-sniff differences,
 unsupported operations, missing-reference errors and cycles. These are not claims
-of differential property/override or CLI error parity. Directory/read/selection
+of complete property binding, override or CLI error parity. Directory/read/selection
 bounds fail the whole plan rather than returning partial work. The plan retains
 original XML bytes and is not an executable native rule registry.
 

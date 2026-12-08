@@ -41,8 +41,10 @@ The library can now build an ordered plan for plain rule references, including
 own sniffs, nested standards and lookup history. Reviewed XML arguments are
 retained as deferred argv batches with alias/depth selection. A separate settings
 API now applies the reviewed batch subset with value coercion and protected CLI
-state. Persistent config loading, arbitrary options, rule properties/overrides
-and native execution remain pending.
+state. The plan also retains typed rule properties, PHP array keys, declaration
+scope and extension precedence. Sniff property validation, class-default merging,
+persistent config loading, arbitrary options, overrides and native execution
+remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -123,9 +125,10 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 76 observations of XML processing, final sniff
-ordering and deferred argument batches without registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
-for the supported plain-rule subset and remaining limits.
+The `ruleset-plan` suite compares 120 observations of XML processing, final sniff
+ordering, deferred argument batches and typed property declarations without
+registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
+for the supported subset and remaining limits.
 
 The `argument-settings` suite compares 152 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths and validation failures. See
