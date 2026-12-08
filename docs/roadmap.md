@@ -9,7 +9,8 @@ M1 library slices cover XML discovery/modeling, nested standards and sniff looku
 installed paths and precedence, supported argument settings, typed properties and
 arrays, severity/type/message overrides, message selection, rule exclusions and
 raw global/per-rule pattern settings. Pattern compilation and path matching remain
-unimplemented.
+unimplemented. Supported settings now also select positional/file-list targets
+and record stdin requests/paths without reading source or stdin content.
 The native binaries currently expose informational requests and explicit errors
 for unsupported analysis. Library capabilities are not complete CLI integration.
 
@@ -17,7 +18,7 @@ for unsupported analysis. Library capabilities are not complete CLI integration.
 
 | Milestone | Work remaining |
 | --- | --- |
-| M1: CLI/configuration | Pattern execution, remaining CLI options, file/stdin inputs, persistent configuration, complete integration and diagnostics |
+| M1: CLI/configuration | Pattern execution, remaining CLI options, XML file defaults, stdin content, persistent configuration, complete integration and diagnostics |
 | M2: tokenization | Lossless PHP tokens and PHPCS metadata, malformed/version-dependent syntax, other inventoried tokenizers |
 | M3: ruleset/engine | Native registry, property validation/default binding, dependencies, file selection, annotations, pattern matching and diagnostic dispatch |
 | M4: native sniffs | PSR12 dependency closure first, then every bundled sniff with exact diagnostic and fix parity |

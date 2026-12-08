@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial native informational CLI plus supported clean Config option application, protected first values, numeric/width coercions, extension keys and cache paths. Persistent data, arbitrary options, terminal auto-width discovery, full CLI rendering and analysis remain pending.",
+      "reason": "Partial informational CLI and supported clean Config application, including input-target selection, stdin request/path state, option protection/coercions and cache paths. No stdin content, XML file defaults, persistent data, arbitrary options, full CLI rendering or native analysis.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -10854,7 +10854,79 @@
         "argument-settings/phpcbf/numeric-finite-float-overflow",
         "argument-settings/phpcbf/numeric-finite-float-underflow",
         "argument-settings/phpcbf/cache-trailing-separator",
-        "argument-settings/phpcbf/xml-severity-overrides-cli"
+        "argument-settings/phpcbf/xml-severity-overrides-cli",
+        "argument-settings/phpcs/input-positional",
+        "argument-settings/phpcs/input-directory",
+        "argument-settings/phpcs/input-dot",
+        "argument-settings/phpcs/input-absolute",
+        "argument-settings/phpcs/input-spaces",
+        "argument-settings/phpcs/input-dash-prefix",
+        "argument-settings/phpcs/input-missing",
+        "argument-settings/phpcs/input-double-dash",
+        "argument-settings/phpcs/input-stdin-first",
+        "argument-settings/phpcs/input-stdin-later",
+        "argument-settings/phpcs/input-stdin-batches",
+        "argument-settings/phpcs/input-cwd-batches",
+        "argument-settings/phpcs/input-stdin-path-existing",
+        "argument-settings/phpcs/input-stdin-path-directory",
+        "argument-settings/phpcs/input-stdin-path-missing",
+        "argument-settings/phpcs/input-stdin-path-no-retry",
+        "argument-settings/phpcs/input-stdin-path-empty",
+        "argument-settings/phpcs/input-stdin-path-whitespace",
+        "argument-settings/phpcs/input-stdin-path-protection",
+        "argument-settings/phpcs/input-stdin-path-bare",
+        "argument-settings/phpcs/input-file-list-bare",
+        "argument-settings/phpcs/input-list-order",
+        "argument-settings/phpcs/input-list-cwd",
+        "argument-settings/phpcs/input-list-absolute",
+        "argument-settings/phpcs/input-list-empty",
+        "argument-settings/phpcs/input-list-repeat",
+        "argument-settings/phpcs/input-list-dashes",
+        "argument-settings/phpcs/input-list-missing",
+        "argument-settings/phpcs/input-list-missing-entry",
+        "argument-settings/phpcs/input-stdin-list-skips-entries",
+        "argument-settings/phpcs/input-stdin-list-still-opens",
+        "argument-settings/phpcs/input-stdin-path-and-request",
+        "argument-settings/phpcs/input-xml-list",
+        "argument-settings/phpcs/input-xml-stdin-path-protected",
+        "argument-settings/phpcs/input-xml-list-child",
+        "argument-settings/phpcs/input-xml-list-depth",
+        "argument-settings/phpcbf/input-positional",
+        "argument-settings/phpcbf/input-directory",
+        "argument-settings/phpcbf/input-dot",
+        "argument-settings/phpcbf/input-absolute",
+        "argument-settings/phpcbf/input-spaces",
+        "argument-settings/phpcbf/input-dash-prefix",
+        "argument-settings/phpcbf/input-missing",
+        "argument-settings/phpcbf/input-double-dash",
+        "argument-settings/phpcbf/input-stdin-first",
+        "argument-settings/phpcbf/input-stdin-later",
+        "argument-settings/phpcbf/input-stdin-batches",
+        "argument-settings/phpcbf/input-cwd-batches",
+        "argument-settings/phpcbf/input-stdin-path-existing",
+        "argument-settings/phpcbf/input-stdin-path-directory",
+        "argument-settings/phpcbf/input-stdin-path-missing",
+        "argument-settings/phpcbf/input-stdin-path-no-retry",
+        "argument-settings/phpcbf/input-stdin-path-empty",
+        "argument-settings/phpcbf/input-stdin-path-whitespace",
+        "argument-settings/phpcbf/input-stdin-path-protection",
+        "argument-settings/phpcbf/input-stdin-path-bare",
+        "argument-settings/phpcbf/input-file-list-bare",
+        "argument-settings/phpcbf/input-list-order",
+        "argument-settings/phpcbf/input-list-cwd",
+        "argument-settings/phpcbf/input-list-absolute",
+        "argument-settings/phpcbf/input-list-empty",
+        "argument-settings/phpcbf/input-list-repeat",
+        "argument-settings/phpcbf/input-list-dashes",
+        "argument-settings/phpcbf/input-list-missing",
+        "argument-settings/phpcbf/input-list-missing-entry",
+        "argument-settings/phpcbf/input-stdin-list-skips-entries",
+        "argument-settings/phpcbf/input-stdin-list-still-opens",
+        "argument-settings/phpcbf/input-stdin-path-and-request",
+        "argument-settings/phpcbf/input-xml-list",
+        "argument-settings/phpcbf/input-xml-stdin-path-protected",
+        "argument-settings/phpcbf/input-xml-list-child",
+        "argument-settings/phpcbf/input-xml-list-depth"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -12281,7 +12353,15 @@
         "ruleset-plan/phpcbf/pattern-type-raw",
         "ruleset-plan/phpcbf/pattern-regex-text-only",
         "ruleset-plan/phpcbf/pattern-decoded-bytes",
-        "ruleset-plan/phpcbf/pattern-metadata-order"
+        "ruleset-plan/phpcbf/pattern-metadata-order",
+        "argument-settings/phpcs/input-xml-list",
+        "argument-settings/phpcs/input-xml-stdin-path-protected",
+        "argument-settings/phpcs/input-xml-list-child",
+        "argument-settings/phpcs/input-xml-list-depth",
+        "argument-settings/phpcbf/input-xml-list",
+        "argument-settings/phpcbf/input-xml-stdin-path-protected",
+        "argument-settings/phpcbf/input-xml-list-child",
+        "argument-settings/phpcbf/input-xml-list-depth"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25847,7 +25927,9 @@
       "severity",
       "error-severity",
       "warning-severity",
-      "extensions"
+      "extensions",
+      "file-list",
+      "stdin-path"
     ],
     "supported_deferred_short_bytes": "psqvnwml",
     "unsupported": [
@@ -25887,7 +25969,8 @@
       "Terminal auto-width discovery, full usage/error rendering and Config mutation after caught exceptions",
       "Pattern compilation/matching, sniff property binding, native registration/dispatch and sniff execution"
     ],
-    "native_benchmark": null
+    "native_benchmark": null,
+    "extended_by": "m1_input_target_settings"
   },
   "m1_rule_properties": {
     "branch": "feat/rule-properties",
@@ -26064,6 +26147,50 @@
       "Native file selection, sniff property binding and CLI analysis",
       "Rule pattern writes over an existing global scalar",
       "Complete CLI diagnostics and cross-platform PHP differential execution"
+    ],
+    "native_benchmark": null
+  },
+  "m1_input_target_settings": {
+    "status": "partial",
+    "branch": "feat/input-target-settings",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/config/src/ruleset/values.rs"
+    ],
+    "suite": "fixtures/argument-settings/cases.json",
+    "scope": "Supported Config and input-target settings with CLI/XML batches and closed stdin; no stdin content, source scanning, persistent config or full CLI rendering",
+    "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796745960932994501-3523411",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796746029908564525-3524370",
+      "comparisons": 224,
+      "mismatches": 72
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796746287718385130-3530024",
+      "comparisons": 224,
+      "mismatches": 0
+    },
+    "upstream_source": "src/Config.php",
+    "limits": {
+      "tokens_per_batch": 100000,
+      "combined_token_list_bytes_per_batch": 8388608,
+      "target_paths_per_state": 100000
+    },
+    "rust_api_changes": [
+      "Settings gains input-target fields and Error gains missing-input/list and list-I/O variants; exhaustive Error matches need handling"
+    ],
+    "deviations": [
+      "Failed batches roll back rather than retain partial PHP state",
+      "Non-regular lists and list I/O failures return typed errors instead of reproducing PHP warnings",
+      "Home/archive/process-substitution path contexts are unsupported"
+    ],
+    "unsupported": [
+      "Stdin content consumption and implicit pipe/TTY behavior",
+      "XML file directives and conditional default-file selection",
+      "Native frontend integration, source scanning and file-pattern execution",
+      "Persistent configuration, full CLI rendering and native analysis",
+      "Unprivileged list I/O warnings/permission parity and cross-platform PHP comparisons"
     ],
     "native_benchmark": null
   }
