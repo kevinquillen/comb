@@ -1,6 +1,7 @@
 # Ordered ruleset plan fixtures
 
-Ninety-eight small original layouts run in both PHPCS modes for 196 observations. XML
+One hundred twenty-four small original layouts run in both PHPCS modes for 248
+observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
 
@@ -11,8 +12,8 @@ including inactive/unvisited branches, and admits only descriptions, raw fixture
 config data, installed_paths, plain references and the reviewed deferred-argument
 subset, property groups/array elements and severity/type/message overrides.
 Internal message references and implicit four-part message selection are admitted.
-Exclusions, patterns, other rule children and executable directives remain outside
-this probe. A rule with no ref remains skipped as upstream specifies.
+Rule exclusions are admitted; patterns, other rule children and executable
+directives remain outside this probe. A rule with no ref remains skipped as upstream specifies.
 Named targets are checked against every admitted path setting to prevent a
 bundled or external standard escaping the disposable fixture.
 
@@ -64,6 +65,22 @@ including previously selected and own-directory sniffs. Internal message codes
 select no PHP files. Four additional reviewed invalid-type cases compare exact
 blocking messages, including lowercase/whitespace handling. Expected errors must
 still be singular; this is not full CLI error aggregation or emitted diagnostics.
+
+Exclusion cases cover sniff/category/standard/directory/file selection, mode flags,
+missing names, duplicates, later includes and per-document scope. Four-part names
+set message severity to zero without resolving a file, even with empty components
+or an unknown sniff prefix. Other exclusions use actual reference expansion and
+filter lexical paths before canonicalization. Exclusion rulesets can affect config,
+argument batches, properties and overrides. They run at depth + 3; includes run
+at depth + 2. History from an explicit excluded file remains available to later
+lookups. Previously applied metadata is retained even when a sniff is removed.
+Two new expected errors compare exact missing/empty reference library messages.
+
+Native tests additionally cover source retention, exclusion origins, cycles,
+missing targets and executable directives reached through exclusion XML. Direct
+rules::Table application still rejects exclusion children: only the planner
+resolves their structural effects before applying explicit metadata. Exclusion
+paths share the plan's 100,000-selection budget. All failures return no plan.
 
 Native tests additionally cover append overflow with rollback, unsupported scalar
 extension and inline name[] binding, raw-byte trimming and the operation budget.

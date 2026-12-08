@@ -11735,7 +11735,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/config traversal, filesystem planning, deferred argv selection, typed properties and severity/type/message overrides with implicit four-part selection. No native diagnostic emission, sniff schemas/default binding, registration/execution, patterns, exclusions or full CLI diagnostics.",
+      "reason": "Partial XML/config traversal, filesystem planning with rule exclusions, deferred argv selection, properties and diagnostic overrides. No file-pattern matching, native diagnostics, sniff schemas/default binding, registration/execution or full CLI diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -12179,7 +12179,59 @@
         "ruleset-plan/phpcbf/override-type-empty",
         "ruleset-plan/phpcbf/override-type-space",
         "ruleset-plan/phpcbf/override-type-unknown",
-        "ruleset-plan/phpcbf/override-invalid-type-order"
+        "ruleset-plan/phpcbf/override-invalid-type-order",
+        "ruleset-plan/phpcs/exclude-sniff",
+        "ruleset-plan/phpcs/exclude-category",
+        "ruleset-plan/phpcs/exclude-standard",
+        "ruleset-plan/phpcs/exclude-directory",
+        "ruleset-plan/phpcs/exclude-file",
+        "ruleset-plan/phpcs/exclude-repeat",
+        "ruleset-plan/phpcs/exclude-later-include",
+        "ruleset-plan/phpcs/exclude-earlier-include",
+        "ruleset-plan/phpcs/exclude-mode",
+        "ruleset-plan/phpcs/exclude-missing-name",
+        "ruleset-plan/phpcs/exclude-inactive-invalid",
+        "ruleset-plan/phpcs/exclude-message",
+        "ruleset-plan/phpcs/exclude-message-reenable",
+        "ruleset-plan/phpcs/exclude-explicit-after-exclude",
+        "ruleset-plan/phpcs/exclude-message-unknown",
+        "ruleset-plan/phpcs/exclude-message-empty-components",
+        "ruleset-plan/phpcs/exclude-internal",
+        "ruleset-plan/phpcs/exclude-internal-message",
+        "ruleset-plan/phpcs/exclude-nested-local",
+        "ruleset-plan/phpcs/exclude-nested-config",
+        "ruleset-plan/phpcs/exclude-child-local",
+        "ruleset-plan/phpcs/exclude-own-sniffs",
+        "ruleset-plan/phpcs/exclude-lexical-alias",
+        "ruleset-plan/phpcs/exclude-missing-sniff",
+        "ruleset-plan/phpcs/exclude-empty-name",
+        "ruleset-plan/phpcs/exclude-history",
+        "ruleset-plan/phpcbf/exclude-sniff",
+        "ruleset-plan/phpcbf/exclude-category",
+        "ruleset-plan/phpcbf/exclude-standard",
+        "ruleset-plan/phpcbf/exclude-directory",
+        "ruleset-plan/phpcbf/exclude-file",
+        "ruleset-plan/phpcbf/exclude-repeat",
+        "ruleset-plan/phpcbf/exclude-later-include",
+        "ruleset-plan/phpcbf/exclude-earlier-include",
+        "ruleset-plan/phpcbf/exclude-mode",
+        "ruleset-plan/phpcbf/exclude-missing-name",
+        "ruleset-plan/phpcbf/exclude-inactive-invalid",
+        "ruleset-plan/phpcbf/exclude-message",
+        "ruleset-plan/phpcbf/exclude-message-reenable",
+        "ruleset-plan/phpcbf/exclude-explicit-after-exclude",
+        "ruleset-plan/phpcbf/exclude-message-unknown",
+        "ruleset-plan/phpcbf/exclude-message-empty-components",
+        "ruleset-plan/phpcbf/exclude-internal",
+        "ruleset-plan/phpcbf/exclude-internal-message",
+        "ruleset-plan/phpcbf/exclude-nested-local",
+        "ruleset-plan/phpcbf/exclude-nested-config",
+        "ruleset-plan/phpcbf/exclude-child-local",
+        "ruleset-plan/phpcbf/exclude-own-sniffs",
+        "ruleset-plan/phpcbf/exclude-lexical-alias",
+        "ruleset-plan/phpcbf/exclude-missing-sniff",
+        "ruleset-plan/phpcbf/exclude-empty-name",
+        "ruleset-plan/phpcbf/exclude-history"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25702,14 +25754,15 @@
       "mismatches": 0
     },
     "unsupported": [
-      "Rule exclusions, patterns and executable directives",
+      "File patterns and executable directives",
       "Native registration/dispatch, diagnostic emission and complete CLI diagnostics"
     ],
     "native_benchmark": null,
     "extended_by": [
       "m1_xml_arguments",
       "m1_rule_properties",
-      "m1_rule_overrides"
+      "m1_rule_overrides",
+      "m1_rule_exclusions"
     ]
   },
   "m1_xml_arguments": {
@@ -25749,7 +25802,7 @@
     "unsupported": [
       "Remaining Config options and complete CLI integration; reviewed value subset is available through settings::apply_plan",
       "Executable, interactive, early-exit, unknown and traversal-changing arguments",
-      "Rule exclusions and file patterns; rule metadata is extended by m1_rule_overrides",
+      "File patterns; rule metadata is extended by m1_rule_overrides",
       "Native registration, dispatch and sniff execution"
     ],
     "native_benchmark": null,
@@ -25781,7 +25834,7 @@
       "Persistent Config data and raw config assignments outside installed-path planning",
       "Unimplemented CLI options, home/archive/process-substitution cache paths",
       "Terminal auto-width discovery, full usage/error rendering and Config mutation after caught exceptions",
-      "Rule exclusions/patterns, sniff property binding, native registration/dispatch and sniff execution"
+      "File patterns, sniff property binding, native registration/dispatch and sniff execution"
     ],
     "native_benchmark": null
   },
@@ -25814,7 +25867,7 @@
     "unsupported": [
       "Sniff property schemas, class-default array merging and native object binding",
       "Inline name[] binding and scalar-to-array extension",
-      "Rule exclusions, patterns and executable operations",
+      "File patterns and executable operations",
       "Full CLI diagnostic aggregation/rendering and cross-platform PHP differential execution"
     ],
     "upstream_fixtures": [
@@ -25869,9 +25922,53 @@
     ],
     "unsupported": [
       "Native diagnostic lookup, filtering, emission, reports and CLI rendering",
-      "Exclusions, global/per-rule file patterns and executable operations",
+      "Global/per-rule file patterns and executable operations",
       "Sniff schemas, class-default property merging and native registration/dispatch",
       "Complete CLI error aggregation and cross-platform PHP differential execution"
+    ],
+    "native_benchmark": null,
+    "extended_by": "m1_rule_exclusions"
+  },
+  "m1_rule_exclusions": {
+    "status": "partial",
+    "branch": "feat/rule-exclusions",
+    "implementation_paths": [
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/rules.rs",
+      "crates/config/src/ruleset/references.rs"
+    ],
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics, sniff registration or property binding",
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796741099115303135-3456715",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796741109599525162-3457158",
+      "comparisons": 248,
+      "mismatches": 52
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796741254631564374-3462201",
+      "comparisons": 248,
+      "mismatches": 0
+    },
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/ProcessRulesetExcludeSniffGroupTest.xml",
+      "tests/Core/Ruleset/ProcessRulesetTest.php"
+    ],
+    "limits": {
+      "cumulative_path_selections": 100000,
+      "active_documents": 64,
+      "document_visits": 256,
+      "cumulative_source_bytes": 16777216
+    },
+    "deviations": [
+      "Cycles, resource bounds and unsupported operations fail the complete plan",
+      "Native planning returns the first error rather than complete upstream CLI aggregation"
+    ],
+    "unsupported": [
+      "Global/per-rule file patterns and native file selection",
+      "Home/archive lookup contexts and executable extension operations",
+      "Native sniff registry, property binding, diagnostic emission and full CLI integration",
+      "Complete CLI diagnostic aggregation/rendering and cross-platform PHP comparisons"
     ],
     "native_benchmark": null
   }

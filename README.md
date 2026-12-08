@@ -44,8 +44,10 @@ API now applies the reviewed batch subset with value coercion and protected CLI
 state. The plan also retains typed rule properties, PHP array keys, declaration
 scope and extension precedence. One ordered table now also holds severity, type
 and message overrides, including internal message codes and four-part message
-selection. Sniff property validation, class-default merging, persistent config
-loading, arbitrary options, exclusions and native execution remain pending.
+selection. Rule exclusions now filter sniff selections or set message severity,
+including the side effects of referenced exclusion rulesets. Sniff property
+validation, class-default merging, persistent config loading, arbitrary options,
+file patterns and native execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -126,14 +128,17 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 196 observations of XML processing, final sniff
-ordering, deferred arguments, properties and diagnostic override declarations without
+The `ruleset-plan` suite compares 248 observations of XML processing, final sniff
+ordering, rule exclusions, deferred arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
 The `argument-settings` suite compares 152 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths and validation failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
+
+See [the roadmap](docs/roadmap.md) for completed foundations and the remaining
+implementation milestones.
 
 The planned diagnostic, real-project and performance gates, including their
 GitHub Actions split, are described in [the testing plan](docs/testing.md).
