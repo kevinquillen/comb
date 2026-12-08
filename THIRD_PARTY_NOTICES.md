@@ -32,3 +32,8 @@ Rust tooling dependencies and their license expressions are recorded in
 These cover native CLI metadata, XML input parsing (quick-xml under MIT), and
 development tooling. Packaging,
 complete distribution notices, and an SBOM remain future release work.
+
+Standard-option selection in `crates/config/src/discovery/options.rs` translates
+PHP_CodeSniffer `Config::__set` and `processLongArgument` standard handling from
+the same pinned BSD-3-Clause source. Installed-name enumeration is supplied as
+context and is not translated in this module.

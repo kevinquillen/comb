@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial informational CLI and supported clean Config application, including input-target selection, stdin request/path state, option protection/coercions and cache paths. Conditional XML file defaults are supported through deferred batches. No stdin content, persistent data, arbitrary options, full CLI rendering or native analysis.",
+      "reason": "Partial informational CLI and supported Config application, including standard-option selection with a supplied installed-name catalog, input-target selection and conditional XML file defaults. No native catalog enumeration, full CLI integration, stdin content, persistent data, complete diagnostics or analysis.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -10974,7 +10974,25 @@
         "argument-settings/phpcbf/xml-files-double-dash-child",
         "argument-settings/phpcbf/xml-files-excluded-document",
         "argument-settings/phpcbf/xml-files-file-option",
-        "argument-settings/phpcbf/xml-files-missing"
+        "argument-settings/phpcbf/xml-files-missing",
+        "config-discovery/options-case",
+        "config-discovery/options-last-wins",
+        "config-discovery/options-empty-suppresses",
+        "config-discovery/options-empty-retains",
+        "config-discovery/options-empty-then-value",
+        "config-discovery/options-php-trim",
+        "config-discovery/options-whitespace-only",
+        "config-discovery/options-form-feed-retained",
+        "config-discovery/options-no-entry-trim",
+        "config-discovery/options-empty-components",
+        "config-discovery/options-only-commas",
+        "config-discovery/options-duplicates",
+        "config-discovery/options-unknown",
+        "config-discovery/options-relative-path",
+        "config-discovery/options-absolute-path",
+        "config-discovery/options-default-case",
+        "config-discovery/options-no-options",
+        "config-discovery/options-no-project"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -25777,7 +25795,7 @@
       "native macOS/Windows PHP comparisons"
     ],
     "unimplemented": [
-      "CLI standard-option preprocessing and integration",
+      "full CLI standard-option integration and installed-name enumeration",
       "XML configuration resolution and semantic integration",
       "XML interpretation and ruleset resolution",
       "persistent PHP configuration",
@@ -26331,5 +26349,55 @@
       "Cross-platform PHP differential execution and full CLI error ordering"
     ],
     "native_benchmark": null
+  },
+  "m1_standard_option_selection": {
+    "status": "partial",
+    "suite": "fixtures/config-discovery/cases.json",
+    "implementation_path": "crates/config/src/discovery/options.rs",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Structural standard selection, including separated raw standard options and supplied installed-name catalogs; no full CLI, native enumeration, XML interpretation or analysis claim.",
+    "test_ids": [
+      "config-discovery/options-case",
+      "config-discovery/options-last-wins",
+      "config-discovery/options-empty-suppresses",
+      "config-discovery/options-empty-retains",
+      "config-discovery/options-empty-then-value",
+      "config-discovery/options-php-trim",
+      "config-discovery/options-whitespace-only",
+      "config-discovery/options-form-feed-retained",
+      "config-discovery/options-no-entry-trim",
+      "config-discovery/options-empty-components",
+      "config-discovery/options-only-commas",
+      "config-discovery/options-duplicates",
+      "config-discovery/options-unknown",
+      "config-discovery/options-relative-path",
+      "config-discovery/options-absolute-path",
+      "config-discovery/options-default-case",
+      "config-discovery/options-no-options",
+      "config-discovery/options-no-project"
+    ],
+    "limits": [
+      "100,000 combined input entries",
+      "8 MiB combined encoded input bytes",
+      "100,000 names per selected split list"
+    ],
+    "unimplemented": [
+      "native installed-name catalog enumeration",
+      "full CLI ordering and early-exit integration",
+      "XML argument standard semantics",
+      "persistent config loading",
+      "native analysis"
+    ],
+    "oracle_only_baseline": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796758200950155376-3796293",
+    "failing_native_baseline": {
+      "comparisons": 40,
+      "mismatches": 17,
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796758208973201788-3797151"
+    },
+    "verified_native_result": {
+      "comparisons": 40,
+      "mismatches": 0,
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796758326210650042-3804465"
+    }
   }
 }
