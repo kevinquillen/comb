@@ -6,26 +6,50 @@ use PHP_CodeSniffer\Ruleset;
 use PHP_CodeSniffer\Exceptions\DeepExitException;
 use PHP_CodeSniffer\Util\MessageCollector;
 
-/** Refuse executable, early-exit and traversal-changing options before Config runs. */
-function validateSettingsArg(string $arg, string $base): void
+/** Restrict all path probes and list reads to the generated case. */
+function validateSettingsPath(string $path, string $base, string $cwd): void
 {
-    if ($arg === '' || $arg === '--') {
+    if (str_contains($path, ':') || str_contains($path, '\\') || str_contains($path, "\0") || str_starts_with($path, '~/') || in_array('..', explode('/', $path), true)) {
+        throw new RuntimeException('Unsafe input/settings path');
+    }
+    $absolute = str_starts_with($path, '/') ? $path : $cwd . '/' . $path;
+    $resolved = realpath($absolute);
+    if (($absolute !== $base && !str_starts_with($absolute, $base . '/')) || ($resolved !== false && $resolved !== $base && !str_starts_with($resolved, $base . '/'))) {
+        throw new RuntimeException('Settings path leaves fixture');
+    }
+}
+
+/** Refuse executable/early-exit options and preflight every admitted list entry. */
+function validateSettingsArg(string $arg, string $base, ?string $cwd = null): void
+{
+    $cwd ??= $base;
+    if ($arg === '' || $arg === '--' || $arg === '-') { return; }
+    if (!str_starts_with($arg, '-')) {
+        validateSettingsPath($arg, $base, $cwd);
         return;
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'bogus'], true)) {
+        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'bogus'], true)) {
             throw new RuntimeException('Unsafe settings option');
         }
-        if (str_starts_with($arg, '--cache=')) {
-            $value = substr($arg, 8);
-            if (str_contains($value, ':') || str_contains($value, '\\') || str_starts_with($value, '~/') || in_array('..', explode('/', $value), true) || (str_starts_with($value, '/') && !str_starts_with($value, $base . '/'))) {
-                throw new RuntimeException('Unsafe cache path');
+        if (in_array($name, ['cache', 'file-list', 'stdin-path'], true) && str_contains($arg, '=')) {
+            $value = explode('=', $arg, 2)[1];
+            validateSettingsPath($value, $base, $cwd);
+            if ($name === 'file-list') {
+                $path = str_starts_with($value, '/') ? $value : $cwd . '/' . $value;
+                if (file_exists($path)) {
+                    if (!is_file($path)) { throw new RuntimeException('Only regular fixture lists are admitted'); }
+                    foreach (file($path) as $line) {
+                        $line = trim($line);
+                        if ($line !== '') { validateSettingsPath($line, $base, $cwd); }
+                    }
+                }
             }
         }
         return;
     }
-    if (!str_starts_with($arg, '-') || $arg === '-' || strspn(substr($arg, 1), 'psqvnwmlz-') !== strlen($arg) - 1) {
+    if (strspn(substr($arg, 1), 'psqvnwmlz-') !== strlen($arg) - 1) {
         throw new RuntimeException('Unsafe settings short argument');
     }
 }
@@ -48,7 +72,7 @@ function validateSettingsXml(string $base, array $files): void
             }
             if ($node->getName() === 'arg') {
                 $arg = isset($node['name']) ? '--' . (string) $node['name'] . (isset($node['value']) ? '=' . (string) $node['value'] : '') : '-' . (string) $node['value'];
-                validateSettingsArg($arg, $base);
+                validateSettingsArg($arg, $base, dirname($base . '/' . $name));
             } elseif ($node->getName() === 'rule') {
                 $ref = (string) $node['ref'];
                 $target = realpath(dirname($base . '/' . $name) . '/' . $ref);
@@ -79,7 +103,7 @@ function observeSettings(string $workspace, string $mode): void
         }
         foreach ($case['batches'] as $batch) {
             foreach ($batch['args'] as $arg) {
-                validateSettingsArg(str_replace('@CASE@', $base, $arg), $base);
+                validateSettingsArg(str_replace('@CASE@', $base, $arg), $base, $base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
             }
         }
         validateSettingsXml($base, $case['xml']);
@@ -103,8 +127,10 @@ function observeSettings(string $workspace, string $mode): void
                 }
             }
             $all = $config->getSettings();
-            $state = array_intersect_key($all, array_flip(['colors','cache','cacheFile','reportWidth','tabWidth','parallel','errorSeverity','warningSeverity','verbosity','showSources','showProgress','quiet','recordErrors','local','trackTime']));
+            $state = array_intersect_key($all, array_flip(['colors','cache','cacheFile','reportWidth','tabWidth','parallel','errorSeverity','warningSeverity','verbosity','showSources','showProgress','quiet','recordErrors','local','trackTime','files','stdin','stdinPath']));
             $state['cacheFile'] = $state['cacheFile'] === null ? null : str_replace($base, '@CASE@', $state['cacheFile']);
+            $state['files'] = array_map(static fn($path) => str_replace($base, '@CASE@', $path), $all['files']);
+            $state['stdinPath'] = $all['stdinPath'] === null ? null : str_replace($base, '@CASE@', $all['stdinPath']);
             $state['extensions'] = array_map(static fn($key) => is_int($key) ? ['integer' => $key] : ['bytes' => bin2hex($key)], array_keys($all['extensions']));
             $results[] = ['id' => $case['id'], 'state' => $state];
         } catch (DeepExitException $error) {
