@@ -1,0 +1,65 @@
+# Diagnostic and performance testing plan
+
+Comb currently has focused CLI/configuration parity checks. Native diagnostics,
+fixing, real-project corpus parity and paired native benchmarks are future gates.
+The full parity command reports these missing suites as blockers. The upstream
+reference and runtime are pinned in upstream.lock.json; changing that baseline
+requires review and a baseline refresh.
+
+## Correctness gates
+
+Compare native output with pinned PHPCS for rule ID, exact message, file, line,
+column, severity, error/warning type, fixability, ordering and totals. Check report
+schemas and stable bytes, stdout/stderr and exit codes. Cover clean and violating
+files, malformed PHP, rule properties, mode flags and configuration precedence.
+Only documented fixture roots and genuinely nondeterministic fields may be
+normalized. Crashes, timeouts and unknown or unsupported rules are failures.
+
+Run upstream sniff fixtures and boundary cases before full projects. For fixes,
+use separate disposable copies, compare final bytes and exit codes, then lint both
+results and compare remaining diagnostics. Tests must preserve source line endings
+and encoding and prove that the harness detects deliberately introduced mismatches.
+
+## Real projects
+
+Pin exact WordPress and Drupal commits, dependency locks, file lists and rulesets.
+WordPress 7.x and Drupal 12 are intended target lines when suitable releases are
+selected; these are not currently installed or verified corpora. Start with the
+same bundled PSR12 rules on each tool. Drupal Coder and WordPress Coding Standards
+need separate pinned dependency closures and native parity before framework-rule
+results can be claimed. Bundled PHPCS parity is not ecosystem parity.
+
+Use the same PHP/source compatibility baseline on both sides. An oracle version
+change is explicit and reviewed, not an automatic upgrade for a newer corpus.
+
+## Paired measurements
+
+Measure only after correctness passes. Use native release builds and identical
+rules, file bytes, worker counts, reports and cache states. Record three warmups
+and at least 15 alternating or seeded paired runs; preserve every raw sample,
+including failures. Report wall-time median, nearest-rank p95, spread, throughput,
+and CPU/process-tree peak memory where comparable. Time child spawn through exit
+and output drain. Do not count Docker startup as linter execution time.
+
+Measure direct binaries, Composer launchers and complete pre-commit invocations
+separately. Hook tests use staged bytes in disposable Git snapshots without
+mutating the real index. Include empty, small and larger staged sets, partial
+staging, filenames with spaces/newlines, cold and warm caches and one-file changes.
+Use at least 50 paired samples for latency p95. Build/cache restore costs are
+reported separately. The 10x target requires equivalent native work, not fallback,
+omitted files, stale results or reduced rule coverage.
+
+## GitHub Actions
+
+Current PR Actions run formatting, Clippy, workspace tests, documentation and
+focused configuration parity. As native capabilities arrive, correctness suites
+will gate PRs; larger pinned corpus/fixer suites will run nightly or on demand.
+Upload mismatch details, raw timing samples and provenance as bounded artifacts;
+track compact fixtures and reviewed summaries in Git rather than generated trees.
+
+Shared-runner timing is informational. Enforce performance thresholds only on a
+dedicated runner with stable hardware and settings, with a confirmation rerun for
+regressions. Record exact engine/oracle/corpus commits, dependency locks, ruleset
+and executable hashes, runtime/toolchain, OS, CPU, RAM, cache state and workers.
+These future corpus and performance workflows are not implemented by the current
+configuration work.

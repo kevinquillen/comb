@@ -11735,7 +11735,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/config traversal, filesystem planning, deferred argv selection and typed rule property declarations with array key/extension precedence. No sniff schemas, class-default merging, registration/execution, filters, overrides, exclusions or full CLI diagnostics.",
+      "reason": "Partial XML/config traversal, filesystem planning, deferred argv selection, typed properties and severity/type/message overrides with implicit four-part selection. No native diagnostic emission, sniff schemas/default binding, registration/execution, patterns, exclusions or full CLI diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -12103,7 +12103,83 @@
         "ruleset-plan/phpcbf/property-repeat-category",
         "ruleset-plan/phpcbf/property-postorder",
         "ruleset-plan/phpcbf/property-names",
-        "ruleset-plan/phpcbf/property-legacy-array"
+        "ruleset-plan/phpcbf/property-legacy-array",
+        "ruleset-plan/phpcs/override-severity-zero",
+        "ruleset-plan/phpcs/override-severity-negative",
+        "ruleset-plan/phpcs/override-severity-prefix",
+        "ruleset-plan/phpcs/override-severity-fraction",
+        "ruleset-plan/phpcs/override-severity-leading-fraction",
+        "ruleset-plan/phpcs/override-severity-exponent",
+        "ruleset-plan/phpcs/override-severity-bad-exponent",
+        "ruleset-plan/phpcs/override-severity-nonnumeric",
+        "ruleset-plan/phpcs/override-severity-empty",
+        "ruleset-plan/phpcs/override-severity-max",
+        "ruleset-plan/phpcs/override-severity-min",
+        "ruleset-plan/phpcs/override-severity-overflow",
+        "ruleset-plan/phpcs/override-severity-underflow",
+        "ruleset-plan/phpcs/override-severity-infinite",
+        "ruleset-plan/phpcs/override-severity-hex",
+        "ruleset-plan/phpcs/override-severity-whitespace",
+        "ruleset-plan/phpcs/override-combined",
+        "ruleset-plan/phpcs/override-empty-message",
+        "ruleset-plan/phpcs/override-first-child",
+        "ruleset-plan/phpcs/override-inactive-first-child",
+        "ruleset-plan/phpcs/override-mode",
+        "ruleset-plan/phpcs/override-category",
+        "ruleset-plan/phpcs/override-standard",
+        "ruleset-plan/phpcs/override-file",
+        "ruleset-plan/phpcs/override-postorder",
+        "ruleset-plan/phpcs/override-repeat-category",
+        "ruleset-plan/phpcs/override-internal",
+        "ruleset-plan/phpcs/override-message-first",
+        "ruleset-plan/phpcs/override-message-after-sniff",
+        "ruleset-plan/phpcs/override-message-reenable",
+        "ruleset-plan/phpcs/override-message-own-sniff",
+        "ruleset-plan/phpcs/override-message-own-directory",
+        "ruleset-plan/phpcs/override-message-empty-code",
+        "ruleset-plan/phpcs/override-target-order",
+        "ruleset-plan/phpcs/override-type-empty",
+        "ruleset-plan/phpcs/override-type-space",
+        "ruleset-plan/phpcs/override-type-unknown",
+        "ruleset-plan/phpcs/override-invalid-type-order",
+        "ruleset-plan/phpcbf/override-severity-zero",
+        "ruleset-plan/phpcbf/override-severity-negative",
+        "ruleset-plan/phpcbf/override-severity-prefix",
+        "ruleset-plan/phpcbf/override-severity-fraction",
+        "ruleset-plan/phpcbf/override-severity-leading-fraction",
+        "ruleset-plan/phpcbf/override-severity-exponent",
+        "ruleset-plan/phpcbf/override-severity-bad-exponent",
+        "ruleset-plan/phpcbf/override-severity-nonnumeric",
+        "ruleset-plan/phpcbf/override-severity-empty",
+        "ruleset-plan/phpcbf/override-severity-max",
+        "ruleset-plan/phpcbf/override-severity-min",
+        "ruleset-plan/phpcbf/override-severity-overflow",
+        "ruleset-plan/phpcbf/override-severity-underflow",
+        "ruleset-plan/phpcbf/override-severity-infinite",
+        "ruleset-plan/phpcbf/override-severity-hex",
+        "ruleset-plan/phpcbf/override-severity-whitespace",
+        "ruleset-plan/phpcbf/override-combined",
+        "ruleset-plan/phpcbf/override-empty-message",
+        "ruleset-plan/phpcbf/override-first-child",
+        "ruleset-plan/phpcbf/override-inactive-first-child",
+        "ruleset-plan/phpcbf/override-mode",
+        "ruleset-plan/phpcbf/override-category",
+        "ruleset-plan/phpcbf/override-standard",
+        "ruleset-plan/phpcbf/override-file",
+        "ruleset-plan/phpcbf/override-postorder",
+        "ruleset-plan/phpcbf/override-repeat-category",
+        "ruleset-plan/phpcbf/override-internal",
+        "ruleset-plan/phpcbf/override-message-first",
+        "ruleset-plan/phpcbf/override-message-after-sniff",
+        "ruleset-plan/phpcbf/override-message-reenable",
+        "ruleset-plan/phpcbf/override-message-own-sniff",
+        "ruleset-plan/phpcbf/override-message-own-directory",
+        "ruleset-plan/phpcbf/override-message-empty-code",
+        "ruleset-plan/phpcbf/override-target-order",
+        "ruleset-plan/phpcbf/override-type-empty",
+        "ruleset-plan/phpcbf/override-type-space",
+        "ruleset-plan/phpcbf/override-type-unknown",
+        "ruleset-plan/phpcbf/override-invalid-type-order"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25626,14 +25702,14 @@
       "mismatches": 0
     },
     "unsupported": [
-      "Rule overrides, exclusions, patterns and executable directives; properties are extended by m1_rule_properties",
-      "Internal.* operations and implicit four-part message filtering",
-      "Native registration/dispatch and complete CLI diagnostics"
+      "Rule exclusions, patterns and executable directives",
+      "Native registration/dispatch, diagnostic emission and complete CLI diagnostics"
     ],
     "native_benchmark": null,
     "extended_by": [
       "m1_xml_arguments",
-      "m1_rule_properties"
+      "m1_rule_properties",
+      "m1_rule_overrides"
     ]
   },
   "m1_xml_arguments": {
@@ -25673,7 +25749,7 @@
     "unsupported": [
       "Remaining Config options and complete CLI integration; reviewed value subset is available through settings::apply_plan",
       "Executable, interactive, early-exit, unknown and traversal-changing arguments",
-      "Rule overrides and exclusion semantics; property declarations are extended by m1_rule_properties",
+      "Rule exclusions and file patterns; rule metadata is extended by m1_rule_overrides",
       "Native registration, dispatch and sniff execution"
     ],
     "native_benchmark": null,
@@ -25705,7 +25781,7 @@
       "Persistent Config data and raw config assignments outside installed-path planning",
       "Unimplemented CLI options, home/archive/process-substitution cache paths",
       "Terminal auto-width discovery, full usage/error rendering and Config mutation after caught exceptions",
-      "Rule overrides/exclusions, sniff property binding, native registration/dispatch and sniff execution"
+      "Rule exclusions/patterns, sniff property binding, native registration/dispatch and sniff execution"
     ],
     "native_benchmark": null
   },
@@ -25724,7 +25800,8 @@
     "implementation_paths": [
       "crates/config/src/ruleset/properties.rs",
       "crates/config/src/ruleset/values.rs",
-      "crates/config/src/ruleset/includes.rs"
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/rules.rs"
     ],
     "limits": {
       "cumulative_assignments_and_elements": 100000
@@ -25737,7 +25814,7 @@
     "unsupported": [
       "Sniff property schemas, class-default array merging and native object binding",
       "Inline name[] binding and scalar-to-array extension",
-      "Other rule overrides, exclusions, patterns and executable operations",
+      "Rule exclusions, patterns and executable operations",
       "Full CLI diagnostic aggregation/rendering and cross-platform PHP differential execution"
     ],
     "upstream_fixtures": [
@@ -25749,6 +25826,53 @@
       "comparisons": 120,
       "mismatches": 0,
       "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796738355275482204-3408528"
-    }
+    },
+    "extended_by": "m1_rule_overrides"
+  },
+  "m1_rule_overrides": {
+    "status": "partial",
+    "branch": "feat/rule-overrides",
+    "implementation_paths": [
+      "crates/config/src/ruleset/rules.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/values.rs"
+    ],
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "scope": "Filesystem plan, deferred arguments, properties and diagnostic override declarations; no native diagnostic emission, sniff registration, property schemas or class-default binding",
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796740120253762730-3431621",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796740132659234331-3432061",
+      "comparisons": 196,
+      "mismatches": 76
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796740307641734225-3437225",
+      "comparisons": 196,
+      "mismatches": 0
+    },
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/ProcessRuleShouldProcessElementTest.php",
+      "tests/Core/Ruleset/ProcessRuleShouldProcessElementTest.xml",
+      "tests/Core/Ruleset/ProcessRulesetTest.php",
+      "tests/Core/Ruleset/ExpandRulesetReferenceInternalIgnoreTest.xml"
+    ],
+    "limits": {
+      "cumulative_override_property_assignments_and_elements": 100000
+    },
+    "rust_api_changes": [
+      "Plan.properties renamed to Plan.rule_settings",
+      "includes::Error::Properties renamed to includes::Error::Rules; property table/type aliases retained"
+    ],
+    "deviations": [
+      "Explicit application rolls back on failure; complete planning returns the first error rather than upstream aggregated messages",
+      "A shared resource limit fails the whole plan without a usable partial result"
+    ],
+    "unsupported": [
+      "Native diagnostic lookup, filtering, emission, reports and CLI rendering",
+      "Exclusions, global/per-rule file patterns and executable operations",
+      "Sniff schemas, class-default property merging and native registration/dispatch",
+      "Complete CLI error aggregation and cross-platform PHP differential execution"
+    ],
+    "native_benchmark": null
   }
 }

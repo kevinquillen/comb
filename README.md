@@ -42,9 +42,10 @@ own sniffs, nested standards and lookup history. Reviewed XML arguments are
 retained as deferred argv batches with alias/depth selection. A separate settings
 API now applies the reviewed batch subset with value coercion and protected CLI
 state. The plan also retains typed rule properties, PHP array keys, declaration
-scope and extension precedence. Sniff property validation, class-default merging,
-persistent config loading, arbitrary options, overrides and native execution
-remain pending.
+scope and extension precedence. One ordered table now also holds severity, type
+and message overrides, including internal message codes and four-part message
+selection. Sniff property validation, class-default merging, persistent config
+loading, arbitrary options, exclusions and native execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -125,14 +126,18 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 120 observations of XML processing, final sniff
-ordering, deferred argument batches and typed property declarations without
+The `ruleset-plan` suite compares 196 observations of XML processing, final sniff
+ordering, deferred arguments, properties and diagnostic override declarations without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
 The `argument-settings` suite compares 152 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths and validation failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
+
+The planned diagnostic, real-project and performance gates, including their
+GitHub Actions split, are described in [the testing plan](docs/testing.md).
+These future gates do not imply native linting is available today.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those

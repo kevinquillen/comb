@@ -10,8 +10,8 @@ The initial native argument handling and help renderer port portions of
 `src/Ruleset.php`, including its mode predicate and array declaration test.
 Whole-standard filesystem lookup follows `src/Util/Standards.php`.
 Reference selection, sniff-directory enumeration and typed rule property
-declarations port portions of `src/Ruleset.php`, including processRule and
-getRealPropertyValue.
+declarations and diagnostic override planning port portions of `src/Ruleset.php`,
+including processRuleset, processRule and getRealPropertyValue.
 Supported argument settings and coercions port portions of `src/Config.php`.
 Embedded help definitions and CLI output
 snapshots are exported from that same pinned release. The source copyright
