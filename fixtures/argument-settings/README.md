@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-One hundred twelve compact cases run in both PHPCS modes for 224 observations. Each
+One hundred thirty-six compact cases run in both PHPCS modes for 272 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -42,6 +42,25 @@ missing lists/entries. Stdin-path tests cover canonical existing paths, missing
 paths, empty/whitespace values and first-value protection. A failed raw resolution
 falls back to trimmed text without retrying. XML argument cases verify input-option
 depth selection, child cwd, append behavior and protected stdin paths.
+
+XML file-default cases compare actual processRuleset decisions with deferred
+native application. Each document checks files after included/excluded documents
+finish and before applying its own arguments. If empty, all file text appends after
+ordinary arguments in one Config call. File-list arguments in that same call do
+not suppress those defaults. CLI/earlier targets do suppress them; empty or
+option-only child defaults can leave parent defaults eligible. File mode flags
+are ignored as upstream specifies. Raw whitespace, duplicate/empty text, CDATA,
+entities, stdin requests and safe option tokens retain argv semantics. Reviewed
+unknown options error only when their default token is selected. Local exclusion
+XML is preflighted and participates in the same ordering.
+
+Native tests also verify file-token origins, strict-resolver rejection and known
+unimplemented operations. Planning rejects executable/traversal/early-exit options
+in file text conservatively even if initial CLI files could later suppress them:
+the raw planner does not have that CLI state. Passive unknown long options remain
+available for conditional Config validation. No unsupported operation executes.
+ArgumentBatch.file_defaults is a separate conditional field; it must not be
+flattened into ordinary arguments before the eligibility check.
 
 Native and oracle trees are generated separately from the same templates so
 @CASE@ inside list contents expands to the correct native/container root. These

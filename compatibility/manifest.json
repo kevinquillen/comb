@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial informational CLI and supported clean Config application, including input-target selection, stdin request/path state, option protection/coercions and cache paths. No stdin content, XML file defaults, persistent data, arbitrary options, full CLI rendering or native analysis.",
+      "reason": "Partial informational CLI and supported clean Config application, including input-target selection, stdin request/path state, option protection/coercions and cache paths. Conditional XML file defaults are supported through deferred batches. No stdin content, persistent data, arbitrary options, full CLI rendering or native analysis.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -10926,7 +10926,55 @@
         "argument-settings/phpcbf/input-xml-list",
         "argument-settings/phpcbf/input-xml-stdin-path-protected",
         "argument-settings/phpcbf/input-xml-list-child",
-        "argument-settings/phpcbf/input-xml-list-depth"
+        "argument-settings/phpcbf/input-xml-list-depth",
+        "argument-settings/phpcs/xml-files-basic",
+        "argument-settings/phpcs/xml-files-duplicates",
+        "argument-settings/phpcs/xml-files-cli-wins",
+        "argument-settings/phpcs/xml-files-cli-directory-wins",
+        "argument-settings/phpcs/xml-files-child-wins",
+        "argument-settings/phpcs/xml-files-first-sibling-wins",
+        "argument-settings/phpcs/xml-files-empty-child",
+        "argument-settings/phpcs/xml-files-flag-child",
+        "argument-settings/phpcs/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcs/xml-files-stdin",
+        "argument-settings/phpcs/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcs/xml-files-spaces",
+        "argument-settings/phpcs/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcs/xml-files-empty",
+        "argument-settings/phpcs/xml-files-mode-flags-ignored",
+        "argument-settings/phpcs/xml-files-decoded",
+        "argument-settings/phpcs/xml-files-file-list-same-batch",
+        "argument-settings/phpcs/xml-files-parent-list-after-child",
+        "argument-settings/phpcs/xml-files-unknown-option",
+        "argument-settings/phpcs/xml-files-skipped-unknown-option",
+        "argument-settings/phpcs/xml-files-double-dash-child",
+        "argument-settings/phpcs/xml-files-excluded-document",
+        "argument-settings/phpcs/xml-files-file-option",
+        "argument-settings/phpcs/xml-files-missing",
+        "argument-settings/phpcbf/xml-files-basic",
+        "argument-settings/phpcbf/xml-files-duplicates",
+        "argument-settings/phpcbf/xml-files-cli-wins",
+        "argument-settings/phpcbf/xml-files-cli-directory-wins",
+        "argument-settings/phpcbf/xml-files-child-wins",
+        "argument-settings/phpcbf/xml-files-first-sibling-wins",
+        "argument-settings/phpcbf/xml-files-empty-child",
+        "argument-settings/phpcbf/xml-files-flag-child",
+        "argument-settings/phpcbf/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcbf/xml-files-stdin",
+        "argument-settings/phpcbf/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcbf/xml-files-spaces",
+        "argument-settings/phpcbf/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcbf/xml-files-empty",
+        "argument-settings/phpcbf/xml-files-mode-flags-ignored",
+        "argument-settings/phpcbf/xml-files-decoded",
+        "argument-settings/phpcbf/xml-files-file-list-same-batch",
+        "argument-settings/phpcbf/xml-files-parent-list-after-child",
+        "argument-settings/phpcbf/xml-files-unknown-option",
+        "argument-settings/phpcbf/xml-files-skipped-unknown-option",
+        "argument-settings/phpcbf/xml-files-double-dash-child",
+        "argument-settings/phpcbf/xml-files-excluded-document",
+        "argument-settings/phpcbf/xml-files-file-option",
+        "argument-settings/phpcbf/xml-files-missing"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -11807,7 +11855,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/config traversal, filesystem planning with rule exclusions, deferred argv selection, properties, overrides and raw global/per-rule pattern settings. No regex compilation/path matching, native diagnostics, property binding, registration/execution or full CLI diagnostics.",
+      "reason": "Partial XML/config traversal, filesystem planning with rule exclusions, deferred argv selection, properties, overrides and raw global/per-rule patterns and conditional XML file defaults. No regex compilation/path matching, native diagnostics, property binding, registration/execution or full CLI diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -12361,7 +12409,55 @@
         "argument-settings/phpcbf/input-xml-list",
         "argument-settings/phpcbf/input-xml-stdin-path-protected",
         "argument-settings/phpcbf/input-xml-list-child",
-        "argument-settings/phpcbf/input-xml-list-depth"
+        "argument-settings/phpcbf/input-xml-list-depth",
+        "argument-settings/phpcs/xml-files-basic",
+        "argument-settings/phpcs/xml-files-duplicates",
+        "argument-settings/phpcs/xml-files-cli-wins",
+        "argument-settings/phpcs/xml-files-cli-directory-wins",
+        "argument-settings/phpcs/xml-files-child-wins",
+        "argument-settings/phpcs/xml-files-first-sibling-wins",
+        "argument-settings/phpcs/xml-files-empty-child",
+        "argument-settings/phpcs/xml-files-flag-child",
+        "argument-settings/phpcs/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcs/xml-files-stdin",
+        "argument-settings/phpcs/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcs/xml-files-spaces",
+        "argument-settings/phpcs/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcs/xml-files-empty",
+        "argument-settings/phpcs/xml-files-mode-flags-ignored",
+        "argument-settings/phpcs/xml-files-decoded",
+        "argument-settings/phpcs/xml-files-file-list-same-batch",
+        "argument-settings/phpcs/xml-files-parent-list-after-child",
+        "argument-settings/phpcs/xml-files-unknown-option",
+        "argument-settings/phpcs/xml-files-skipped-unknown-option",
+        "argument-settings/phpcs/xml-files-double-dash-child",
+        "argument-settings/phpcs/xml-files-excluded-document",
+        "argument-settings/phpcs/xml-files-file-option",
+        "argument-settings/phpcs/xml-files-missing",
+        "argument-settings/phpcbf/xml-files-basic",
+        "argument-settings/phpcbf/xml-files-duplicates",
+        "argument-settings/phpcbf/xml-files-cli-wins",
+        "argument-settings/phpcbf/xml-files-cli-directory-wins",
+        "argument-settings/phpcbf/xml-files-child-wins",
+        "argument-settings/phpcbf/xml-files-first-sibling-wins",
+        "argument-settings/phpcbf/xml-files-empty-child",
+        "argument-settings/phpcbf/xml-files-flag-child",
+        "argument-settings/phpcbf/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcbf/xml-files-stdin",
+        "argument-settings/phpcbf/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcbf/xml-files-spaces",
+        "argument-settings/phpcbf/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcbf/xml-files-empty",
+        "argument-settings/phpcbf/xml-files-mode-flags-ignored",
+        "argument-settings/phpcbf/xml-files-decoded",
+        "argument-settings/phpcbf/xml-files-file-list-same-batch",
+        "argument-settings/phpcbf/xml-files-parent-list-after-child",
+        "argument-settings/phpcbf/xml-files-unknown-option",
+        "argument-settings/phpcbf/xml-files-skipped-unknown-option",
+        "argument-settings/phpcbf/xml-files-double-dash-child",
+        "argument-settings/phpcbf/xml-files-excluded-document",
+        "argument-settings/phpcbf/xml-files-file-option",
+        "argument-settings/phpcbf/xml-files-missing"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25893,7 +25989,8 @@
       "m1_rule_properties",
       "m1_rule_overrides",
       "m1_rule_exclusions",
-      "m1_file_pattern_settings"
+      "m1_file_pattern_settings",
+      "m1_xml_file_defaults"
     ]
   },
   "m1_xml_arguments": {
@@ -26187,10 +26284,51 @@
     ],
     "unsupported": [
       "Stdin content consumption and implicit pipe/TTY behavior",
-      "XML file directives and conditional default-file selection",
       "Native frontend integration, source scanning and file-pattern execution",
       "Persistent configuration, full CLI rendering and native analysis",
       "Unprivileged list I/O warnings/permission parity and cross-platform PHP comparisons"
+    ],
+    "native_benchmark": null,
+    "extended_by": "m1_xml_file_defaults"
+  },
+  "m1_xml_file_defaults": {
+    "status": "partial",
+    "branch": "feat/xml-file-defaults",
+    "implementation_paths": [
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/settings.rs"
+    ],
+    "suite": "fixtures/argument-settings/cases.json",
+    "scope": "Supported Config/input settings and conditional XML file defaults with CLI/nested batches; no stdin content, source scanning, persistent config or full CLI rendering",
+    "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796748062556801454-3561346",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796748100460916807-3562912",
+      "comparisons": 272,
+      "mismatches": 48
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796748459589915598-3570490",
+      "comparisons": 272,
+      "mismatches": 0
+    },
+    "upstream_source": "src/Ruleset.php:processRuleset",
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/ProcessRulesetShouldProcessElementTest.xml"
+    ],
+    "rust_api_changes": [
+      "ArgumentBatch gains file_defaults; struct literals must initialize it and consumers must evaluate eligibility before flattening"
+    ],
+    "deviations": [
+      "Raw planning conservatively rejects file tokens for known unimplemented operations even if initial CLI targets could suppress them",
+      "Strict resolvers reject file defaults rather than dropping them",
+      "Existing settings resource bounds and transactional failures apply"
+    ],
+    "unsupported": [
+      "Executable/traversal/early-exit options in file text",
+      "Remaining CLI/standard selection, persistent config and complete diagnostics",
+      "Stdin content, native frontend analysis and pattern matching",
+      "Cross-platform PHP differential execution and full CLI error ordering"
     ],
     "native_benchmark": null
   }

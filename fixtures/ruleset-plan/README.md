@@ -35,7 +35,11 @@ a Sniffs directory is inspected by preflight but not parsed by the real scanner.
 
 Argument cases capture Config::setCommandLineValues calls rather than applying
 them. The admitted long options now also include file-list and stdin-path;
-file targets and stdin content are not selected/read by this raw-plan probe. The Config subclass delegates only trusted constructor options to its
+file targets and stdin content are not selected/read by this raw-plan probe.
+This capture-only probe still excludes XML file directives because their actual
+argv inclusion depends on applied Config state. The argument-settings suite
+verifies that conditional application with real Config; native unit tests also
+check the plan's separate file_defaults tokens and origins. The Config subclass delegates only trusted constructor options to its
 parent parser. Batches are compared after included documents, with physical cwd,
 depth and hexadecimal argv bytes. Tests cover alias/depth suppression, partial
 short-cluster filtering, equal-depth duplicates, sibling and nested batch order,

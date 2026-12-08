@@ -51,7 +51,9 @@ compilation/path matching, sniff property validation, class-default merging,
 persistent config loading, remaining options and native execution remain pending.
 The settings API also selects positional/list targets and records stdin requests
 and paths. It reads bounded file lists, but not target source or stdin content;
-these capabilities are not yet wired into native analysis.
+these capabilities are not yet wired into native analysis. XML file defaults are
+retained as conditional batch inputs and applied only when earlier CLI/nested
+batches have no file targets, before the current batch changes that state.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -137,7 +139,7 @@ ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 224 supported Config outcomes, including
+The `argument-settings` suite compares 272 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
