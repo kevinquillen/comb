@@ -37,7 +37,8 @@ pub struct Plan {
 /// difference against earlier included references in this document, before own
 /// sniffs are merged. Origin and decoded reference bytes remain available for
 /// later rule processing. Rule settings include explicit overrides and implicit
-/// four-part message selection; exclusions and file patterns remain unsupported.
+/// four-part message selection. Exclusions filter the final document list without
+/// erasing expansion or metadata; file patterns remain unsupported.
 #[derive(Debug)]
 pub struct PlannedRule {
     pub reference: Vec<u8>,
@@ -55,8 +56,12 @@ pub struct PlannedRule {
 /// and a bounded subset of deferred XML arguments are modeled. Argument batches
 /// admit colors/cache toggles, report/tab width, parallel, severity, extensions
 /// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
-/// options and rule children other than properties/severity/type/message fail
-/// explicitly. Internal message overrides and four-part selection are retained. No argument values or effective CLI settings are applied.
+/// options and rule children other than properties/severity/type/message/exclude
+/// fail explicitly. Sniff exclusions filter lexical paths per document before
+/// canonicalization; four-part exclusions set message severity to zero. Exclusion
+/// rulesets run at depth + 3, before the including rule's explicit overrides.
+/// Internal message overrides and four-part selection are retained. No argument
+/// values or effective CLI settings are applied.
 /// No process cwd, persistent config
 /// or source file changes, and no selected PHP is read or executed.
 ///
@@ -74,8 +79,8 @@ pub struct PlannedRule {
 ///
 /// Returns the I/O, XML, context, cycle and unsupported errors of strict resolution
 /// or a typed reference-selection error. Bounds are 64 active documents, 256
-/// visits, 16 MiB of XML and 100,000 cumulative own/rule path selections before
-/// deduplication. Directory expansion has its own bounded traversal. Any failure
+/// visits, 16 MiB of XML and 100,000 cumulative own/rule/exclusion path selections
+/// before deduplication. Directory expansion has its own bounded traversal. Any failure
 /// returns no partial plan. This API does not establish executable rule support.
 pub fn plan(
     path: &Path,
@@ -244,7 +249,46 @@ impl State {
         Ok(state)
     }
 
-    /// Bound cumulative own/rule selection occurrences, including repeated visits.
+    /// Expand an inclusion or exclusion with the same lookup history and resource budget.
+    fn expand(
+        &mut self,
+        reference: &str,
+        parent: &Path,
+        source: &Path,
+        nested_depth: usize,
+    ) -> Result<Vec<PathBuf>, Error> {
+        let roots = self.roots()?;
+        let registry = self
+            .registry
+            .as_ref()
+            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))?;
+        let planning = self
+            .planning
+            .as_mut()
+            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))?;
+        let lookup = super::references::locate(
+            reference,
+            &super::references::Context {
+                cwd: &registry.cwd,
+                ruleset_dir: parent,
+                roots: &roots,
+                history: &planning.history,
+            },
+        )
+        .map_err(Error::Reference)?;
+        if let Some(directory) = lookup.remember {
+            planning.history.push(directory);
+        }
+        let files = match lookup.selection {
+            super::references::Selection::Ruleset(path) => self.visit(&path, nested_depth)?,
+            super::references::Selection::Sniffs(files) => files,
+            super::references::Selection::InternalMessage(_) => Vec::new(),
+        };
+        self.reserve(files.len())?;
+        Ok(files)
+    }
+
+    /// Bound cumulative own/rule/exclusion selection occurrences, including repeated visits.
     fn reserve(&mut self, count: usize) -> Result<(), Error> {
         if let Some(planning) = &mut self.planning {
             planning.selections = planning.selections.checked_add(count).ok_or(Error::Limit)?;
@@ -445,6 +489,7 @@ impl State {
                                 !matches!(
                                     child.kind,
                                     Kind::Properties
+                                        | Kind::Exclude
                                         | Kind::Severity
                                         | Kind::MessageType
                                         | Kind::Message
@@ -479,34 +524,17 @@ impl State {
         self.active.push(path.clone());
         let mut included = Vec::<PathBuf>::new();
         let mut included_seen = std::collections::BTreeSet::new();
-        for (reference, directive) in references {
+        let mut excluded = std::collections::BTreeSet::<std::ffi::OsString>::new();
+        for (reference, mut directive) in references {
             if self.planning.is_none() {
                 let target = self.reference(&reference, parent, &path)?;
                 self.visit(&target, depth + 2)?;
                 continue;
             }
-            let roots = self.roots()?;
-            let registry = self
-                .registry
-                .as_ref()
-                .ok_or_else(|| Error::Unsupported(path.clone()))?;
             let planning = self
                 .planning
                 .as_mut()
                 .ok_or_else(|| Error::Unsupported(path.clone()))?;
-            let lookup = super::references::locate(
-                &reference,
-                &super::references::Context {
-                    cwd: &registry.cwd,
-                    ruleset_dir: parent,
-                    roots: &roots,
-                    history: &planning.history,
-                },
-            )
-            .map_err(Error::Reference)?;
-            if let Some(directory) = lookup.remember {
-                planning.history.push(directory);
-            }
             let slot = planning.rules.len();
             planning.rules.push(PlannedRule {
                 reference: reference.as_bytes().to_vec(),
@@ -515,12 +543,7 @@ impl State {
                 expanded: Vec::new(),
                 new_sniffs: Vec::new(),
             });
-            let expanded = match lookup.selection {
-                super::references::Selection::Ruleset(target) => self.visit(&target, depth + 2)?,
-                super::references::Selection::Sniffs(files) => files,
-                super::references::Selection::InternalMessage(_) => Vec::new(),
-            };
-            self.reserve(expanded.len())?;
+            let expanded = self.expand(&reference, parent, &path, depth + 2)?;
             let new_sniffs = expanded
                 .iter()
                 .filter(|file| !included_seen.contains(file.as_os_str()))
@@ -536,6 +559,38 @@ impl State {
                 .rule_settings
                 .include_message(&directive, &new_sniffs, &own_sniffs)
                 .map_err(Error::Rules)?;
+            for exclude in directive
+                .children
+                .iter()
+                .filter(|child| child.kind == Kind::Exclude)
+            {
+                let Some(name) = exclude.setting(SettingName::Name) else {
+                    continue;
+                };
+                if !exclude.applies_to(self.mode) {
+                    continue;
+                }
+                if name.decoded.split(|byte| *byte == b'.').count() == 4 {
+                    self.planning
+                        .as_mut()
+                        .ok_or_else(|| Error::Unsupported(path.clone()))?
+                        .rule_settings
+                        .set_severity(&name.decoded, 0, exclude.origin.clone())
+                        .map_err(Error::Rules)?;
+                } else {
+                    let reference = std::str::from_utf8(&name.decoded)
+                        .map_err(|_| Error::Unsupported(path.clone()))?;
+                    let files = self.expand(reference, parent, &path, depth + 3)?;
+                    excluded.extend(files.into_iter().map(PathBuf::into_os_string));
+                }
+            }
+            directive
+                .children
+                .retain(|child| child.kind != Kind::Exclude);
+            let planning = self
+                .planning
+                .as_mut()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
             planning
                 .rule_settings
                 .apply(&directive, &new_sniffs, self.mode)
@@ -567,7 +622,8 @@ impl State {
         let mut seen = std::collections::BTreeSet::new();
         let mut files = Vec::new();
         for file in own_sniffs.into_iter().chain(included) {
-            if seen.insert(file.as_os_str().to_os_string()) {
+            if seen.insert(file.as_os_str().to_os_string()) && !excluded.contains(file.as_os_str())
+            {
                 let file = if file.is_absolute() {
                     file
                 } else {

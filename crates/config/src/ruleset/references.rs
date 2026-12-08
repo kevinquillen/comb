@@ -115,6 +115,9 @@ pub fn locate(reference: &str, context: &Context<'_>) -> Result<Lookup, Error> {
             return Err(Error::Unsupported(path.to_path_buf()));
         }
     }
+    if reference.is_empty() {
+        return Err(Error::Missing(PathBuf::new()));
+    }
     if reference.contains('\0') || reference.starts_with("~/") || reference.contains("://") {
         return Err(Error::Unsupported(reference.into()));
     }
