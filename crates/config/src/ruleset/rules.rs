@@ -90,7 +90,8 @@ impl Table {
     ///
     /// Severity, type and message apply in that order before properties, regardless
     /// of XML child order. Message text retains decoded bytes without trimming.
-    /// The planner separately applies implicit four-part inclusion severities.
+    /// The planner separately resolves exclusions and applies implicit four-part
+    /// inclusion severities. This metadata-only API rejects exclusion children.
     ///
     /// # Errors
     ///
@@ -219,7 +220,12 @@ impl Table {
     }
 
     /// Assign implicit and explicit severities through the same operation budget.
-    fn set_severity(&mut self, code: &[u8], value: i64, origin: Origin) -> Result<(), Error> {
+    pub(super) fn set_severity(
+        &mut self,
+        code: &[u8],
+        value: i64,
+        origin: Origin,
+    ) -> Result<(), Error> {
         self.reserve()?;
         let index = self.target(code);
         self.targets[index].severity = Some(Override { value, origin });
