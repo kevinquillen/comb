@@ -45,9 +45,10 @@ state. The plan also retains typed rule properties, PHP array keys, declaration
 scope and extension precedence. One ordered table now also holds severity, type
 and message overrides, including internal message codes and four-part message
 selection. Rule exclusions now filter sniff selections or set message severity,
-including the side effects of referenced exclusion rulesets. Sniff property
-validation, class-default merging, persistent config loading, arbitrary options,
-file patterns and native execution remain pending.
+including the side effects of referenced exclusion rulesets. Global and per-rule
+pattern declarations now retain their raw maps, modes and replacement order. Regex
+compilation/path matching, sniff property validation, class-default merging,
+persistent config loading, remaining options and native execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -128,8 +129,8 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 248 observations of XML processing, final sniff
-ordering, rule exclusions, deferred arguments, properties and overrides without
+The `ruleset-plan` suite compares 298 observations of XML processing, final sniff
+ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 

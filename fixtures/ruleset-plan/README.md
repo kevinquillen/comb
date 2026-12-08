@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred twenty-four small original layouts run in both PHPCS modes for 248
+One hundred forty-nine small original layouts run in both PHPCS modes for 298
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -12,8 +12,8 @@ including inactive/unvisited branches, and admits only descriptions, raw fixture
 config data, installed_paths, plain references and the reviewed deferred-argument
 subset, property groups/array elements and severity/type/message overrides.
 Internal message references and implicit four-part message selection are admitted.
-Rule exclusions are admitted; patterns, other rule children and executable
-directives remain outside this probe. A rule with no ref remains skipped as upstream specifies.
+Rule exclusions and raw global/per-rule pattern declarations are admitted; other
+rule children and executable directives remain outside this probe. A rule with no ref remains skipped as upstream specifies.
 Named targets are checked against every admitted path setting to prevent a
 bundled or external standard escaping the disposable fixture.
 
@@ -82,10 +82,27 @@ rules::Table application still rejects exclusion children: only the planner
 resolves their structural effects before applying explicit metadata. Exclusion
 paths share the plan's 100,000-selection budget. All failures return no plan.
 
+Pattern cases observe actual getIgnorePatterns/getIncludePatterns maps, preserving
+PHP integer/string keys and the mixed global-string/per-rule-array shape. Rule
+exclude patterns apply after properties, followed by rule include patterns. Global
+excludes apply after document rules and argument batches, regardless of where they
+appear in XML. All active pattern children participate. Missing types default to
+absolute; explicit empty/unknown types and whitespace are retained. Duplicate keys
+replace values without changing insertion position. Tests cover scopes, repeated
+references, nested and excluded XML, modes, decoding and a global replacing a rule
+map at the same key. Invalid regex text is deliberately retained as metadata.
+
+These are declaration tests only. Regex translation, compilation, path matching,
+include/exclude match precedence and native diagnostic suppression are not covered
+or implemented here. Patterns never filter the plan's sniff implementation files.
+An existing global scalar followed by rule patterns at the same key fails explicitly
+rather than emulating PHP string-offset mutation. Native tests verify this failure,
+transactional batches, malformed public-model nodes and the shared operation limit.
+
 Native tests additionally cover append overflow with rollback, unsupported scalar
 extension and inline name[] binding, raw-byte trimming and the operation budget.
 Explicit rule-setting applications are transactional, with 100,000 cumulative
-override/property assignments and element operations per shared table. Sniff schema checks, class-default array merging,
+override/property/pattern assignments and element operations per shared table. Sniff schema checks, class-default array merging,
 inline name[] binding, full CLI error aggregation/rendering and native sniff
 execution remain pending. Extending a scalar fails explicitly rather than
 reproducing PHP warnings or partial mutation. XML bytes retain the original
