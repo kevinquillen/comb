@@ -39,8 +39,10 @@ installed_paths preprocessing and XML assignment precedence in isolated state.
 A filesystem selector locates category/sniff references without loading code.
 The library can now build an ordered plan for plain rule references, including
 own sniffs, nested standards and lookup history. Reviewed XML arguments are
-retained as deferred argv batches with alias/depth selection. CLI config loading,
-argument value application, property coercion, overrides and execution remain pending.
+retained as deferred argv batches with alias/depth selection. A separate settings
+API now applies the reviewed batch subset with value coercion and protected CLI
+state. Persistent config loading, arbitrary options, rule properties/overrides
+and native execution remain pending.
 
 A future `comb` command will expose `lint` and `fix` alongside the compatibility
 binaries. `comb scan` is reserved for separate future PHPStan compatibility;
@@ -77,6 +79,7 @@ cargo xtask parity --suite xml-model
 cargo xtask parity --suite xml-includes
 cargo xtask parity --suite reference-lookup
 cargo xtask parity --suite ruleset-plan
+cargo xtask parity --suite argument-settings
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -123,6 +126,10 @@ for the scope and traversal limits. Finding a sniff does not enable analysis.
 The `ruleset-plan` suite compares 76 observations of XML processing, final sniff
 ordering and deferred argument batches without registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported plain-rule subset and remaining limits.
+
+The `argument-settings` suite compares 152 supported Config outcomes, including
+CLI/XML precedence, numeric coercions, cache paths and validation failures. See
+[settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those
