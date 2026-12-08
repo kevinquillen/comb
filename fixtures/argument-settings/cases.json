@@ -1393,6 +1393,309 @@
         "parent.txt": "one.php\n",
         "child.txt": "two.php\n"
       }
+    },
+    {
+      "id": "xml-files-basic",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-duplicates",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>two.php</file><file>one.php</file><file>one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-cli-wins",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-cli-directory-wins",
+      "cli": [
+        "."
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-child-wins",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "child/one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file><rule ref=\"./child/rules.xml\"/></ruleset>",
+        "child/rules.xml": "<ruleset><file>one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-first-sibling-wins",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref=\"./first.xml\"/><rule ref=\"./second.xml\"/></ruleset>",
+        "first.xml": "<ruleset><file>one.php</file></ruleset>",
+        "second.xml": "<ruleset><file>missing.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-empty-child",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><file/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-flag-child",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><file>--colors</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-ignored-cli-double-dash",
+      "cli": [
+        "--"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-stdin",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>-</file><file>missing.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-cli-stdin-keeps-file-flags",
+      "cli": [
+        "-"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--colors</file><file>missing.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-spaces",
+      "cli": [],
+      "batches": [],
+      "files": [
+        " one.php "
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file> one.php </file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-spaces-not-trimmed",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file> one.php </file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file/></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-mode-flags-ignored",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file phpcs-only=\"false\" phpcbf-only=\"false\">one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-decoded",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "caf\u00e9.php",
+        "a&b.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file><![CDATA[caf\u00e9.php]]></file><file>a&amp;b.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-file-list-same-batch",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>two.php</file><arg name=\"file-list\" value=\"input.txt\"/></ruleset>"
+      },
+      "file_lists": {
+        "input.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "xml-files-parent-list-after-child",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file><arg name=\"file-list\" value=\"input.txt\"/><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><file>one.php</file></ruleset>"
+      },
+      "file_lists": {
+        "input.txt": "two.php\n"
+      }
+    },
+    {
+      "id": "xml-files-unknown-option",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--bogus</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-skipped-unknown-option",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--bogus</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-double-dash-child",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><file>--</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-excluded-document",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref=\"./empty.xml\"><exclude name=\"./excluded.xml\"/></rule><file>missing.php</file></ruleset>",
+        "empty.xml": "<ruleset/>",
+        "excluded.xml": "<ruleset><file>one.php</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-file-option",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--tab-width=8</file></ruleset>"
+      }
+    },
+    {
+      "id": "xml-files-missing",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file></ruleset>"
+      }
     }
   ]
 }
