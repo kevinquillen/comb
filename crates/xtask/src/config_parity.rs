@@ -16,7 +16,7 @@ mod implementation {
     use std::fs;
     use std::path::{Component, Path};
 
-    use comb_config::discovery::{self, Source};
+    use comb_config::discovery;
     use serde::Deserialize;
     use serde_json::{Value, json};
     use sha2::{Digest, Sha256};
@@ -33,7 +33,7 @@ mod implementation {
         cases: Vec<Case>,
     }
 
-    /// Disposable file topology plus already resolved defaults and CLI standards.
+    /// Disposable topology with resolved values or separated raw standard options.
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Case {
@@ -41,6 +41,10 @@ mod implementation {
         cwd: String,
         defaults: Vec<String>,
         explicit: Option<Vec<String>>,
+        #[serde(default)]
+        standard_options: Option<Vec<String>>,
+        #[serde(default)]
+        installed_names: Vec<String>,
         files: BTreeMap<String, String>,
         directories: Vec<String>,
         symlinks: BTreeMap<String, String>,
@@ -71,6 +75,7 @@ mod implementation {
                     .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-')
                 || !ids.insert(&case.id)
                 || !relative(&case.cwd, true)
+                || (case.standard_options.is_none() && !case.installed_names.is_empty())
                 || case
                     .files
                     .keys()
@@ -78,6 +83,16 @@ mod implementation {
                     .chain(case.symlinks.keys())
                     .chain(case.symlinks.values())
                     .any(|path| !relative(path, false))
+                || case.standard_options.as_ref().is_some_and(|options| {
+                    case.explicit.is_some()
+                        || options
+                            .iter()
+                            .any(|value| !value.starts_with("--standard="))
+                })
+                || case
+                    .installed_names
+                    .iter()
+                    .any(|name| name.is_empty() || name.contains(['/', '\\', '\0']))
                 || [
                     &case.defaults,
                     case.explicit.as_ref().unwrap_or(&case.defaults),
@@ -181,10 +196,28 @@ mod implementation {
             .explicit
             .as_ref()
             .map(|values| values.iter().map(OsString::from).collect::<Vec<_>>());
-        let selection = discovery::select(&base.join(&case.cwd), &defaults, explicit.as_deref())?;
+        let selection = if let Some(options) = &case.standard_options {
+            let options = options
+                .iter()
+                .map(|value| {
+                    value
+                        .replace("@CASE@", &base.to_string_lossy())
+                        .into_bytes()
+                })
+                .collect::<Vec<_>>();
+            let catalog = case
+                .installed_names
+                .iter()
+                .map(OsString::from)
+                .collect::<Vec<_>>();
+            discovery::select_standard_options(&base.join(&case.cwd), &defaults, &options, &catalog)
+                .map_err(|error| Error::Invalid(error.to_string()))?
+        } else {
+            discovery::select(&base.join(&case.cwd), &defaults, explicit.as_deref())?
+        };
         let mut standards = Vec::new();
         for standard in selection.standards {
-            let entry = if selection.source == Source::Project {
+            let entry = if Path::new(&standard).is_absolute() {
                 let relative = Path::new(&standard)
                     .strip_prefix(base)
                     .map_err(|error| Error::Invalid(error.to_string()))?;
@@ -194,7 +227,11 @@ mod implementation {
             };
             standards.push(entry);
         }
-        Ok(json!({"id": case.id, "standards": standards}))
+        let mut result = json!({"id": case.id, "standards": standards});
+        if case.standard_options.is_some() {
+            result["installed_names"] = json!(case.installed_names);
+        }
+        Ok(result)
     }
 
     /// Compare structural selections with upstream Config, retaining raw oracle output.
@@ -233,7 +270,13 @@ mod implementation {
         let expected: Vec<Value> = suite
             .cases
             .iter()
-            .map(|case| json!({"id":case.id, "standards":case.expected}))
+            .map(|case| {
+                let mut expected = json!({"id":case.id, "standards":case.expected});
+                if case.standard_options.is_some() {
+                    expected["installed_names"] = json!(case.installed_names);
+                }
+                expected
+            })
             .collect();
         fs::write(
             artifacts.join("context.json"),
