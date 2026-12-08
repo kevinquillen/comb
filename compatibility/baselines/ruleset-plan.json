@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics, sniff registration or property binding",
+  "scope": "Filesystem plan with raw pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
   "runs": {
     "parity-ruleset-plan-1796682159907596970-3031081": {
       "raw_artifacts": ".artifacts/parity-ruleset-plan-1796682159907596970-3031081",
@@ -646,6 +646,136 @@
       "oracle_stdout_sha256": {
         "phpcs": "b03d844b5793ccded53a53086abb9574823ee81a3522bea87816717868a2946d",
         "phpcbf": "5e4fc6acd62fec4d422f337579d6b872df368c8e1e61c74a0937bc563dbbd707"
+      }
+    },
+    "parity-ruleset-plan-1796742697725930061-3482773": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796742697725930061-3482773",
+      "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 298,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "f00a5a2d29be3dcaed1c31f422dd04e44db39aee5f678e75ac08c6302e3f39f6",
+      "adapter_sha256": "a80ff743a65851ce02cb894b58951f4fd206584d5ddd9f0f1a40d4feec50dd9c",
+      "xtask_sha256": "a3e9326a5001548b906144f6e0ed1c1c756f2dbddc224d88289e5b92b313ab89",
+      "original_summary_sha256": "5b4ef8d12429db915a0d48401cb97bbaa44a66ebafb39bba87a2853ccb5a73ef",
+      "original_context_sha256": "d0a3dfb70fc48844c07e034304e5d09495f43733c1833073098b0be45493e825",
+      "oracle_stdout_sha256": {
+        "phpcs": "6f60d82889ce0e1e5300711deac8b0f8136566061962336c92db6f98e8166ac7",
+        "phpcbf": "2cf1af077491c7367e11ec68c0d3a4306549dcbad80dc8483d135335b80bdd80"
+      }
+    },
+    "parity-ruleset-plan-1796742738293180053-3483682": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796742738293180053-3483682",
+      "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+      "result": {
+        "failures": 49,
+        "native_comparisons": 298,
+        "oracle_cases": 298,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/pattern-globals",
+        "ruleset-plan/phpcs/pattern-global-empty",
+        "ruleset-plan/phpcs/pattern-rule-mixed",
+        "ruleset-plan/phpcs/pattern-duplicate-global",
+        "ruleset-plan/phpcs/pattern-duplicate-rule",
+        "ruleset-plan/phpcs/pattern-duplicate-include",
+        "ruleset-plan/phpcs/pattern-numeric-keys",
+        "ruleset-plan/phpcs/pattern-global-after-rule",
+        "ruleset-plan/phpcs/pattern-mode-global",
+        "ruleset-plan/phpcs/pattern-mode-rule",
+        "ruleset-plan/phpcs/pattern-rule-mode-parent",
+        "ruleset-plan/phpcs/pattern-category",
+        "ruleset-plan/phpcs/pattern-standard",
+        "ruleset-plan/phpcs/pattern-file",
+        "ruleset-plan/phpcs/pattern-message",
+        "ruleset-plan/phpcs/pattern-repeat-category",
+        "ruleset-plan/phpcs/pattern-postorder",
+        "ruleset-plan/phpcs/pattern-exclusion-xml",
+        "ruleset-plan/phpcs/pattern-excluded-sniff",
+        "ruleset-plan/phpcs/pattern-global-replaces-child",
+        "ruleset-plan/phpcs/pattern-global-shadows-rule",
+        "ruleset-plan/phpcs/pattern-type-raw",
+        "ruleset-plan/phpcs/pattern-regex-text-only",
+        "ruleset-plan/phpcs/pattern-decoded-bytes",
+        "ruleset-plan/phpcs/pattern-metadata-order",
+        "ruleset-plan/phpcbf/pattern-globals",
+        "ruleset-plan/phpcbf/pattern-global-empty",
+        "ruleset-plan/phpcbf/pattern-rule-mixed",
+        "ruleset-plan/phpcbf/pattern-duplicate-global",
+        "ruleset-plan/phpcbf/pattern-duplicate-rule",
+        "ruleset-plan/phpcbf/pattern-duplicate-include",
+        "ruleset-plan/phpcbf/pattern-numeric-keys",
+        "ruleset-plan/phpcbf/pattern-global-after-rule",
+        "ruleset-plan/phpcbf/pattern-mode-global",
+        "ruleset-plan/phpcbf/pattern-mode-rule",
+        "ruleset-plan/phpcbf/pattern-category",
+        "ruleset-plan/phpcbf/pattern-standard",
+        "ruleset-plan/phpcbf/pattern-file",
+        "ruleset-plan/phpcbf/pattern-message",
+        "ruleset-plan/phpcbf/pattern-repeat-category",
+        "ruleset-plan/phpcbf/pattern-postorder",
+        "ruleset-plan/phpcbf/pattern-exclusion-xml",
+        "ruleset-plan/phpcbf/pattern-excluded-sniff",
+        "ruleset-plan/phpcbf/pattern-global-replaces-child",
+        "ruleset-plan/phpcbf/pattern-global-shadows-rule",
+        "ruleset-plan/phpcbf/pattern-type-raw",
+        "ruleset-plan/phpcbf/pattern-regex-text-only",
+        "ruleset-plan/phpcbf/pattern-decoded-bytes",
+        "ruleset-plan/phpcbf/pattern-metadata-order"
+      ],
+      "suite_sha256": "f00a5a2d29be3dcaed1c31f422dd04e44db39aee5f678e75ac08c6302e3f39f6",
+      "adapter_sha256": "a80ff743a65851ce02cb894b58951f4fd206584d5ddd9f0f1a40d4feec50dd9c",
+      "xtask_sha256": "a3e9326a5001548b906144f6e0ed1c1c756f2dbddc224d88289e5b92b313ab89",
+      "original_summary_sha256": "2349b94865d2bb0dce1d19189cab932a93dd53e805a74c2b03aa79d55fdaee05",
+      "original_context_sha256": "b4d7867abffe83283d5fcd6fa072fe586382fd2d2d60a1a83c18407d3922ae47",
+      "oracle_stdout_sha256": {
+        "phpcs": "6f60d82889ce0e1e5300711deac8b0f8136566061962336c92db6f98e8166ac7",
+        "phpcbf": "2cf1af077491c7367e11ec68c0d3a4306549dcbad80dc8483d135335b80bdd80"
+      }
+    },
+    "parity-ruleset-plan-1796742819965767306-3485219": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796742819965767306-3485219",
+      "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 298,
+        "oracle_cases": 298,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "f00a5a2d29be3dcaed1c31f422dd04e44db39aee5f678e75ac08c6302e3f39f6",
+      "adapter_sha256": "a80ff743a65851ce02cb894b58951f4fd206584d5ddd9f0f1a40d4feec50dd9c",
+      "xtask_sha256": "9df8e9fef95cf92d56f6e9ddd494034733b3f0c2d13e423a802e0653f6b2ff72",
+      "original_summary_sha256": "48939924c918515d17c1a9e4a5066d78a5ece884a2febb89bd4549deff08eac5",
+      "original_context_sha256": "952d50381ac965b5422ec5933f6baaea1eb0f4cc407ebe709ab8d2c40f3f6a01",
+      "oracle_stdout_sha256": {
+        "phpcs": "6f60d82889ce0e1e5300711deac8b0f8136566061962336c92db6f98e8166ac7",
+        "phpcbf": "2cf1af077491c7367e11ec68c0d3a4306549dcbad80dc8483d135335b80bdd80"
+      }
+    },
+    "parity-ruleset-plan-1796742887156691910-3488924": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796742887156691910-3488924",
+      "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 298,
+        "oracle_cases": 298,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "f00a5a2d29be3dcaed1c31f422dd04e44db39aee5f678e75ac08c6302e3f39f6",
+      "adapter_sha256": "a80ff743a65851ce02cb894b58951f4fd206584d5ddd9f0f1a40d4feec50dd9c",
+      "xtask_sha256": "b21524b44ef9831e54186aa019984587fca7ed9a6b0cf6670027ee35fea10571",
+      "original_summary_sha256": "48939924c918515d17c1a9e4a5066d78a5ece884a2febb89bd4549deff08eac5",
+      "original_context_sha256": "32524b907066e6e36b3156570ae4be09fadcece5a7872a0714fb393c543d2834",
+      "oracle_stdout_sha256": {
+        "phpcs": "6f60d82889ce0e1e5300711deac8b0f8136566061962336c92db6f98e8166ac7",
+        "phpcbf": "2cf1af077491c7367e11ec68c0d3a4306549dcbad80dc8483d135335b80bdd80"
       }
     }
   }
