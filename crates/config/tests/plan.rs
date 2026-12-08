@@ -63,7 +63,7 @@ fn unsupported_rule_semantics_and_executable_directives_never_return_a_plan() {
         "<ruleset><rule ref='Fixture.Category.One.Message'/></ruleset>",
         "<ruleset><rule ref='Internal.Tokenizer.Exception'/></ruleset>",
         "<ruleset><rule ref='Fixture'><exclude name='Other'/></rule></ruleset>",
-        "<ruleset><arg name='parallel' value='8'/></ruleset>",
+        "<ruleset><arg name='bootstrap' value='unsafe.php'/></ruleset>",
         "<ruleset><autoload>unsafe.php</autoload></ruleset>",
     ] {
         fs::write(&path, source).unwrap();
