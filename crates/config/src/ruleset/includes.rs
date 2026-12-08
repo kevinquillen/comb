@@ -38,7 +38,8 @@ pub struct Plan {
 /// sniffs are merged. Origin and decoded reference bytes remain available for
 /// later rule processing. Rule settings include explicit overrides and implicit
 /// four-part message selection. Exclusions filter the final document list without
-/// erasing expansion or metadata; file patterns remain unsupported.
+/// erasing expansion or metadata. Pattern declarations retain raw ordered metadata;
+/// regex compilation and path matching remain unimplemented.
 #[derive(Debug)]
 pub struct PlannedRule {
     pub reference: Vec<u8>,
@@ -56,8 +57,8 @@ pub struct PlannedRule {
 /// and a bounded subset of deferred XML arguments are modeled. Argument batches
 /// admit colors/cache toggles, report/tab width, parallel, severity, extensions
 /// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
-/// options and rule children other than properties/severity/type/message/exclude
-/// fail explicitly. Sniff exclusions filter lexical paths per document before
+/// options and unsupported rule children fail explicitly. Raw global excludes and
+/// per-rule include/exclude patterns are collected without compilation or matching. Sniff exclusions filter lexical paths per document before
 /// canonicalization; four-part exclusions set message severity to zero. Exclusion
 /// rulesets run at depth + 3, before the including rule's explicit overrides.
 /// Internal message overrides and four-part selection are retained. No argument
@@ -437,6 +438,7 @@ impl State {
             self.reserve(own_sniffs.len())?;
         }
         let mut references = Vec::new();
+        let mut global_patterns = Vec::new();
         for directive in &document.root.children {
             if !directive.applies_to(self.mode) {
                 continue;
@@ -490,6 +492,8 @@ impl State {
                                     child.kind,
                                     Kind::Properties
                                         | Kind::Exclude
+                                        | Kind::ExcludePattern
+                                        | Kind::IncludePattern
                                         | Kind::Severity
                                         | Kind::MessageType
                                         | Kind::Message
@@ -506,6 +510,12 @@ impl State {
                     if self.planning.is_none() || !super::arguments::supported(directive) {
                         return Err(Error::Unsupported(path.clone()));
                     }
+                }
+                Kind::ExcludePattern => {
+                    if self.planning.is_none() {
+                        return Err(Error::Unsupported(path.clone()));
+                    }
+                    global_patterns.push(directive.clone());
                 }
                 Kind::Description => (),
                 _ => return Err(Error::Unsupported(path.clone())),
@@ -609,6 +619,12 @@ impl State {
                 depth,
                 arguments,
             });
+        }
+        if let Some(planning) = self.planning.as_mut() {
+            planning
+                .rule_settings
+                .apply_global_patterns(&global_patterns, self.mode)
+                .map_err(Error::Rules)?;
         }
         self.active.pop();
         if self.planning.is_none() {

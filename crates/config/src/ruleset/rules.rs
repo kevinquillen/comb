@@ -33,10 +33,12 @@ pub struct Target {
 /// This is a typed view of declarations, before sniff schemas or class defaults.
 /// Repeated names replace values in place. A rule applies after its included
 /// rules. Only the first child of each override kind or properties group
-/// participates, matching SimpleXML. Empty messages differ from absent ones.
+/// participates, matching SimpleXML. All active pattern declarations participate.
+/// Empty messages differ from absent ones. Patterns are not compiled or matched.
 #[derive(Clone, Debug, Default)]
 pub struct Table {
     pub targets: Vec<Target>,
+    pub patterns: super::patterns::Table,
     operations: usize,
 }
 
@@ -89,7 +91,8 @@ impl Table {
     /// Apply a rule's explicit overrides and property declarations after its includes.
     ///
     /// Severity, type and message apply in that order before properties, regardless
-    /// of XML child order. Message text retains decoded bytes without trimming.
+    /// of XML child order. Exclude patterns then include patterns apply after
+    /// properties. Message and pattern text retain decoded bytes without trimming.
     /// The planner separately resolves exclusions and applies implicit four-part
     /// inclusion severities. This metadata-only API rejects exclusion children.
     ///
@@ -97,7 +100,8 @@ impl Table {
     ///
     /// Returns invalid-type, unsupported, legacy-array, append-overflow or resource-limit
     /// errors. A failed application leaves the table unchanged. Each table admits
-    /// 100,000 cumulative override/property assignments and array element operations.
+    /// 100,000 cumulative override/property/pattern assignments and array elements.
+    /// A rule-pattern target colliding with a global scalar fails explicitly.
     /// Sniff schemas, inline name[] syntax and extension from scalar values are
     /// unsupported. Values are converted without instantiating PHP objects.
     pub fn apply(
@@ -110,12 +114,17 @@ impl Table {
             || rule.children.iter().any(|c| {
                 !matches!(
                     c.kind,
-                    Kind::Properties | Kind::Severity | Kind::MessageType | Kind::Message
+                    Kind::Properties
+                        | Kind::Severity
+                        | Kind::MessageType
+                        | Kind::Message
+                        | Kind::ExcludePattern
+                        | Kind::IncludePattern
                 )
             })
         {
             return Err(Error::Unsupported(
-                "only properties, severity, type and message are supported",
+                "only properties, overrides and pattern declarations are supported",
             ));
         }
         if !rule.applies_to(mode) {
@@ -166,6 +175,53 @@ impl Table {
                     next.assign(&code, reference, property, mode)?;
                 }
             }
+            for kind in [Kind::ExcludePattern, Kind::IncludePattern] {
+                for directive in rule
+                    .children
+                    .iter()
+                    .filter(|c| c.kind == kind && c.applies_to(mode))
+                {
+                    next.reserve()?;
+                    next.patterns.insert_rule(
+                        code.as_slice(),
+                        super::patterns::declaration(directive)?,
+                        kind == Kind::IncludePattern,
+                    )?;
+                }
+            }
+        }
+        *self = next;
+        Ok(())
+    }
+
+    /// Apply a document's global excludes after its rules and deferred arguments.
+    ///
+    /// Defaults absent types to absolute, preserving explicit empty/unknown types.
+    /// Pattern keys and type bytes remain raw; no regex or path matching runs.
+    ///
+    /// # Errors
+    ///
+    /// Rejects non-global or nested directives and the shared 100,000-operation
+    /// budget. Failed calls leave all metadata and pattern declarations unchanged.
+    pub fn apply_global_patterns(
+        &mut self,
+        patterns: &[Directive],
+        mode: Mode,
+    ) -> Result<(), Error> {
+        if patterns.is_empty() {
+            return Ok(());
+        }
+        let mut next = self.clone();
+        for pattern in patterns {
+            if pattern.kind != Kind::ExcludePattern {
+                return Err(Error::Unsupported("only exclude-pattern is global"));
+            }
+            if !pattern.applies_to(mode) {
+                continue;
+            }
+            next.reserve()?;
+            next.patterns
+                .insert_global(super::patterns::declaration(pattern)?);
         }
         *self = next;
         Ok(())
@@ -413,5 +469,22 @@ mod tests {
             table.reserve().unwrap();
         }
         assert!(matches!(table.reserve(), Err(Error::Limit)));
+    }
+    #[test]
+    fn pattern_operations_share_the_metadata_budget_and_roll_back_at_limit() {
+        use crate::ruleset::{Mode, parse};
+        let doc = parse(std::path::Path::new("root.xml"),b"<ruleset><rule ref='Internal.NoCodeFound'><exclude-pattern>one</exclude-pattern><include-pattern>two</include-pattern></rule></ruleset>").unwrap();
+        let mut table = Table::default();
+        for _ in 0..99_999 {
+            table.reserve().unwrap();
+        }
+        assert!(matches!(
+            table.apply(&doc.root.children[0], &[], Mode::Check),
+            Err(Error::Limit)
+        ));
+        assert_eq!(table.operations, 99_999);
+        assert!(table.patterns.ignore.is_empty());
+        assert!(table.patterns.include.is_empty());
+        assert!(table.targets.is_empty());
     }
 }

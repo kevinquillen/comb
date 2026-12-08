@@ -98,9 +98,9 @@ fn invalid_type_rolls_back_severity_message_and_properties() {
 }
 
 #[test]
-fn malformed_model_children_and_file_patterns_fail_explicitly() {
+fn malformed_model_children_and_structural_exclusions_fail_explicitly() {
     use comb_config::ruleset::rules::Error;
-    let mut doc = parse(Path::new("root.xml"), b"<ruleset><rule ref='Internal.NoCodeFound'><severity>1</severity></rule><rule ref='Internal.NoCodeFound'><exclude-pattern>*/ignored/*</exclude-pattern></rule></ruleset>").unwrap();
+    let mut doc = parse(Path::new("root.xml"), b"<ruleset><rule ref='Internal.NoCodeFound'><severity>1</severity></rule><rule ref='Internal.NoCodeFound'><exclude name='unresolved'/></rule></ruleset>").unwrap();
     let severity = doc.root.children[0].children[0].clone();
     doc.root.children[0].children[0].children.push(severity);
     let mut table = Table::default();
