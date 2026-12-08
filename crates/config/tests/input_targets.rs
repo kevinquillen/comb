@@ -126,21 +126,51 @@ fn target_count_and_cumulative_list_reads_are_bounded() {
 
 #[cfg(unix)]
 #[test]
-fn unix_list_paths_preserve_non_utf8_bytes_and_resolve_symlinks() {
-    use std::{
-        ffi::OsString,
-        os::unix::{ffi::OsStringExt, fs::symlink},
-    };
+fn unix_lists_resolve_symlinks_without_losing_duplicate_targets() {
+    use std::os::unix::fs::symlink;
     let d = tempfile::tempdir().unwrap();
-    let name = vec![b's', 0xff, b'.', b'p', b'h', b'p'];
-    let file = d.path().join(OsString::from_vec(name.clone()));
+    let file = d.path().join("source.php");
     fs::write(&file, b"INERT").unwrap();
     symlink(&file, d.path().join("linked.php")).unwrap();
-    let mut list = name;
-    list.extend_from_slice(b"\nlinked.php\n");
-    fs::write(d.path().join("input.txt"), list).unwrap();
+    fs::write(d.path().join("input.txt"), b"source.php\nlinked.php\n").unwrap();
     let state = Settings::default()
         .apply(&[b"--file-list=input.txt".to_vec()], d.path())
         .unwrap();
     assert_eq!(state.files, vec![file.canonicalize().unwrap(); 2]);
+}
+
+/// Raw path bytes remain intact even when the filesystem cannot create that name.
+#[cfg(unix)]
+#[test]
+fn unix_list_path_bytes_follow_filesystem_limits() {
+    use comb_config::ruleset::settings::Error;
+    use std::{ffi::OsString, os::unix::ffi::OsStringExt};
+    let d = tempfile::tempdir().unwrap();
+    let name = vec![b's', 0xff, b'.', b'p', b'h', b'p'];
+    let file = d.path().join(OsString::from_vec(name.clone()));
+    let mut list = name.clone();
+    list.push(b'\n');
+    fs::write(d.path().join("input.txt"), list).unwrap();
+    match fs::write(&file, b"INERT") {
+        Ok(()) => {
+            std::os::unix::fs::symlink(&file, d.path().join("linked-raw.php")).unwrap();
+            let mut entries = name.clone();
+            entries.extend_from_slice(b"\nlinked-raw.php\n");
+            fs::write(d.path().join("input.txt"), entries).unwrap();
+            let state = Settings::default()
+                .apply(&[b"--file-list=input.txt".to_vec()], d.path())
+                .unwrap();
+            assert_eq!(state.files, vec![file.canonicalize().unwrap(); 2]);
+        }
+        Err(error) if cfg!(target_os = "macos") => {
+            assert_eq!(error.raw_os_error(), Some(92));
+            let result = Settings::default().apply(&[b"--file-list=input.txt".to_vec()], d.path());
+            assert!(matches!(result, Err(Error::MissingInput(value)) if value == name));
+            let mut argument = b"--stdin-path=".to_vec();
+            argument.extend_from_slice(&name);
+            let state = Settings::default().apply(&[argument], d.path()).unwrap();
+            assert_eq!(state.stdin_path, Some(OsString::from_vec(name).into()));
+        }
+        Err(error) => panic!("unexpected raw-name creation failure: {error}"),
+    }
 }

@@ -51,6 +51,9 @@ Oracle preflight confines every admitted path/list entry to its disposable case.
 No actual stdin bytes are supplied: this suite does not test stream consumption,
 implicit piped-input detection or source scanning. Native Unix tests separately
 cover raw path bytes and symlinks; Windows invalid-byte paths are unsupported.
+Symlink tests use valid filenames on every Unix host. When macOS rejects creation
+of an invalid-byte filename, tests assert the specific filesystem error, retained
+missing-input bytes and raw stdin-path fallback instead of skipping coverage.
 
 Native calls roll back on error. The API bounds each batch to 100,000 tokens,
 8 MiB combined argv/list bytes and a cumulative 100,000 target paths. It accepts
