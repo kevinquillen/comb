@@ -37,3 +37,10 @@ Standard-option selection in `crates/config/src/discovery/options.rs` translates
 PHP_CodeSniffer `Config::__set` and `processLongArgument` standard handling from
 the same pinned BSD-3-Clause source. Installed-name enumeration is supplied as
 context and is not translated in this module.
+
+Installed-standard name enumeration in `crates/config/src/ruleset/standards.rs`
+translates `Standards::getInstalledStandards` from the pinned PHPCS source.
+`crates/config/src/ruleset/standards/natural.rs` is an altered Rust translation of
+PHP 8.5.12's case-sensitive `strnatcmp` algorithm, originally copyright (C) 2000
+Martin Pool and modified for PHP by Andrei Zmievski. Its permissive license notice
+is retained in [NATURAL-ORDER-LICENSE.txt](compatibility/oracle/NATURAL-ORDER-LICENSE.txt).

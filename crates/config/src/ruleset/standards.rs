@@ -1,4 +1,6 @@
-//! Filesystem lookup of a whole installed standard without loading PHP or XML.
+//! Filesystem standard lookup and name enumeration without loading PHP or XML.
+
+mod natural;
 use std::{
     ffi::OsStr,
     path::{Path, PathBuf},
@@ -133,4 +135,142 @@ fn append(root: &Path, name: &OsStr) -> PathBuf {
     value.push(std::path::MAIN_SEPARATOR_STR);
     value.push(name);
     value.into()
+}
+
+/// Failure while enumerating filesystem standard names without reading XML.
+#[derive(Debug)]
+pub enum EnumerationError {
+    /// A caller supplied an unresolved relative installed root.
+    RelativeRoot(RelativeRoot),
+    /// Directory enumeration failed.
+    Io(std::io::Error),
+    /// A lexical direct-root name cannot be represented on this platform.
+    Encoding,
+    /// The explicit root/entry/byte resource bounds were exceeded.
+    Limit,
+}
+
+impl std::fmt::Display for EnumerationError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::RelativeRoot(error) => error.fmt(f),
+            Self::Io(error) => error.fmt(f),
+            Self::Encoding => {
+                f.write_str("installed root name cannot be represented on this platform")
+            }
+            Self::Limit => f.write_str("installed-standard enumeration resource limit exceeded"),
+        }
+    }
+}
+impl std::error::Error for EnumerationError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::RelativeRoot(error) => Some(error),
+            Self::Io(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+/// Enumerate canonical filesystem names in ordered, absolute installed roots.
+///
+/// A root containing a regular `ruleset.xml` contributes its lexical basename
+/// directly and shadows its children. Other directory roots contribute immediate
+/// subdirectories containing that marker, naturally sorted within each root using
+/// PHP's case-sensitive C-locale order. The sort preserves filesystem iteration
+/// order for equal comparisons. Exact duplicate names retain their first position;
+/// case variants remain distinct. Symlinks to directories/files qualify.
+///
+/// `Generic` is excluded only among children when `include_generic` is false.
+/// A direct root named `Generic` still contributes. Missing/non-directory roots
+/// and broken links contribute nothing. Dot/hidden standard names are included.
+/// Root paths are not canonicalized. Relative settings must be resolved by the
+/// caller before this boundary. No XML, PHP, sniff registration or analysis runs.
+///
+/// ```
+/// use comb_config::ruleset::standards::installed_names;
+/// let d = tempfile::tempdir()?;
+/// std::fs::create_dir(d.path().join("Project"))?;
+/// std::fs::write(d.path().join("Project/ruleset.xml"), b"not parsed")?;
+/// assert_eq!(installed_names(&[d.path().to_path_buf()], false)?,
+///            [std::ffi::OsString::from("Project")]);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+///
+/// Returns an error for relative roots, unrepresentable direct-root names,
+/// directory-read failures or resource bounds. Inputs and scanned entries share
+/// a 100,000-entry limit; root paths and all scanned names share an 8 MiB encoded
+/// byte limit. These fail explicitly rather than returning an incomplete catalog.
+/// Filesystem metadata predicates follow upstream's missing/non-file behavior.
+pub fn installed_names(
+    roots: &[PathBuf],
+    include_generic: bool,
+) -> Result<Vec<std::ffi::OsString>, EnumerationError> {
+    const MAX_ENTRIES: usize = 100_000;
+    const MAX_BYTES: usize = 8 * 1024 * 1024;
+    let mut bytes = roots
+        .iter()
+        .map(|root| root.as_os_str().as_encoded_bytes().len())
+        .fold(0usize, usize::saturating_add);
+    if roots.len() > MAX_ENTRIES || bytes > MAX_BYTES {
+        return Err(EnumerationError::Limit);
+    }
+    for root in roots {
+        if !root.is_absolute() {
+            return Err(EnumerationError::RelativeRoot(RelativeRoot(root.clone())));
+        }
+    }
+    let mut names = Vec::new();
+    let mut seen = std::collections::BTreeSet::new();
+    let mut entries = roots.len();
+    for root in roots {
+        let candidates = if root.join("ruleset.xml").is_file() {
+            vec![direct_name(root)?]
+        } else if root.is_dir() {
+            let mut candidates = Vec::new();
+            for entry in std::fs::read_dir(root).map_err(EnumerationError::Io)? {
+                let entry = entry.map_err(EnumerationError::Io)?;
+                entries = entries.saturating_add(1);
+                let name = entry.file_name();
+                bytes = bytes.saturating_add(name.as_encoded_bytes().len());
+                if entries > MAX_ENTRIES || bytes > MAX_BYTES {
+                    return Err(EnumerationError::Limit);
+                }
+                if (include_generic || name != "Generic")
+                    && entry.path().is_dir()
+                    && entry.path().join("ruleset.xml").is_file()
+                {
+                    candidates.push(name);
+                }
+            }
+            candidates.sort_by(|a, b| natural::compare(a.as_encoded_bytes(), b.as_encoded_bytes()));
+            candidates
+        } else {
+            continue;
+        };
+        for name in candidates {
+            if seen.insert(name.clone()) {
+                names.push(name);
+            }
+        }
+    }
+    Ok(names)
+}
+
+/// Preserve PHP's lexical basename, including a terminal dot or symlink spelling.
+fn direct_name(root: &Path) -> Result<std::ffi::OsString, EnumerationError> {
+    let bytes = basename(root);
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStringExt;
+        Ok(std::ffi::OsString::from_vec(bytes.to_vec()))
+    }
+    #[cfg(not(unix))]
+    {
+        std::str::from_utf8(bytes)
+            .map(std::ffi::OsString::from)
+            .map_err(|_| EnumerationError::Encoding)
+    }
 }
