@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Resolved standard selection only; no CLI, XML interpretation, persistent config file, or native sniff execution claim.",
+  "scope": "Structural standard selection, including separated raw standard options and supplied installed-name catalogs; no full CLI, native enumeration, XML interpretation or analysis claim.",
   "cases": [
     {
       "id": "default-psr12",
@@ -439,6 +439,565 @@
       "expected": [
         {
           "path": "physical/phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "options-case",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=pSr12,sQUIZ"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        },
+        {
+          "name": "Squiz"
+        }
+      ]
+    },
+    {
+      "id": "options-last-wins",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=PSR1",
+        "--standard=PSR2"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "options-empty-suppresses",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard="
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ]
+    },
+    {
+      "id": "options-empty-retains",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=PSR1",
+        "--standard="
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR1"
+        }
+      ]
+    },
+    {
+      "id": "options-empty-then-value",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=",
+        "--standard=Zend"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "Zend"
+        }
+      ]
+    },
+    {
+      "id": "options-php-trim",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard= \t\r\n\u0000\u000bpsr2\u000b\u0000\n\r\t "
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "options-whitespace-only",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard= \t\r\n\u0000\u000b"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ]
+    },
+    {
+      "id": "options-form-feed-retained",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=\fpsr2\f"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "\fpsr2\f"
+        }
+      ]
+    },
+    {
+      "id": "options-no-entry-trim",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=PSR2, psr12,psr1 "
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": " psr12"
+        },
+        {
+          "name": "PSR1"
+        }
+      ]
+    },
+    {
+      "id": "options-empty-components",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=,psr2,,"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": ""
+        },
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": ""
+        },
+        {
+          "name": ""
+        }
+      ]
+    },
+    {
+      "id": "options-only-commas",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=,,"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": ""
+        },
+        {
+          "name": ""
+        },
+        {
+          "name": ""
+        }
+      ]
+    },
+    {
+      "id": "options-duplicates",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=psr2,PSR2,pSr2"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": "PSR2"
+        }
+      ]
+    },
+    {
+      "id": "options-unknown",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=unknown,GENERIC,PhÄr"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "unknown"
+        },
+        {
+          "name": "GENERIC"
+        },
+        {
+          "name": "PhÄr"
+        }
+      ]
+    },
+    {
+      "id": "options-relative-path",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=./missing.xml"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "./missing.xml"
+        }
+      ]
+    },
+    {
+      "id": "options-absolute-path",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard=@CASE@/missing.xml"
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "missing.xml"
+        }
+      ]
+    },
+    {
+      "id": "options-default-case",
+      "cwd": ".",
+      "defaults": [
+        "psr2",
+        "sQUIZ"
+      ],
+      "explicit": null,
+      "standard_options": [
+        "--standard="
+      ],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
+        },
+        {
+          "name": "Squiz"
+        }
+      ]
+    },
+    {
+      "id": "options-no-options",
+      "cwd": ".",
+      "defaults": [
+        "psr2"
+      ],
+      "explicit": null,
+      "standard_options": [],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {
+        "phpcs.xml": "<ruleset/>\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "path": "phpcs.xml"
+        }
+      ]
+    },
+    {
+      "id": "options-no-project",
+      "cwd": ".",
+      "defaults": [
+        "psr2"
+      ],
+      "explicit": null,
+      "standard_options": [],
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ],
+      "files": {},
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR2"
         }
       ]
     }

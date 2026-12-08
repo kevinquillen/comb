@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 use PHP_CodeSniffer\Config;
+use PHP_CodeSniffer\Util\Standards;
 
 /**
  * Observe Config's standard selection on disposable fixture trees.
  *
- * The adapter supplies already resolved defaults/explicit standards, using only
- * temporary Config data. Selected project paths are expressed as fixture-relative
+ * The adapter supplies resolved values or separated raw standard options, using
+ * temporary Config data. Raw-option cases also verify the supplied installed-name
+ * catalog against Standards. Selected absolute paths are fixture-relative
  * identities, not CLI output. XML and sniff execution are outside this probe.
  */
 function observeDiscovery(string $suitePath, string $workspace): void
@@ -26,6 +28,12 @@ function observeDiscovery(string $suitePath, string $workspace): void
         }
         $settings->setConfigData('default_standard', implode(',', $case['defaults']), true);
         $args = $case['explicit'] === null ? ['--'] : ['--standard=' . implode(',', $case['explicit'])];
+        if (array_key_exists('standard_options', $case)) {
+            $args = array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $case['standard_options']);
+            if ($args === []) {
+                $args = ['--'];
+            }
+        }
         $config = new Config($args);
         $standards = [];
         foreach ($config->standards as $standard) {
@@ -37,7 +45,11 @@ function observeDiscovery(string $suitePath, string $workspace): void
                 $standards[] = ['name' => $standard];
             }
         }
-        $results[] = ['id' => $case['id'], 'standards' => $standards];
+        $result = ['id' => $case['id'], 'standards' => $standards];
+        if (array_key_exists('standard_options', $case)) {
+            $result['installed_names'] = array_values(Standards::getInstalledStandards());
+        }
+        $results[] = $result;
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }
