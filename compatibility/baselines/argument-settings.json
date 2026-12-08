@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Supported Config and input-target settings with CLI/XML batches and closed stdin; no stdin content, source scanning, persistent config or full CLI rendering",
+  "scope": "Supported Config/input settings and conditional XML file defaults with CLI/nested batches; no stdin content, source scanning, persistent config or full CLI rendering",
   "runs": {
     "parity-argument-settings-1796698298657066232-3156699": {
       "raw_artifacts": ".artifacts/parity-argument-settings-1796698298657066232-3156699",
@@ -389,6 +389,135 @@
       "oracle_stdout_sha256": {
         "phpcs": "3bdae7c7e4fb0c30139396a3024a8ae85ecde73cca01c6100dba51acb6fa0875",
         "phpcbf": "fbcad6aecc988361904fd639f07f7942f43aca2b83fa38cd6ad5ef1b22a53019"
+      }
+    },
+    "parity-argument-settings-1796748062556801454-3561346": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796748062556801454-3561346",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 272,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "f87b80ce826bbf8409bdb1f5824c295734130601cb78a7b414ef87c510e75686",
+      "adapter_sha256": "bddd307f9c3fa2346ad58048cbd482e275fa3e865be8ccd1d6af17430beb78c9",
+      "xtask_sha256": "512d4032e136d465b5be694c8f019a9aef9741e3613e6322afef75e1c877d8ee",
+      "original_summary_sha256": "7ea01b47f80452d795ee6a1b803861f81c7d33fa2a2fcdeb7faf866ac156cda1",
+      "original_context_sha256": "cdcf5331e355fb277b2bb8d4624f4813ef0a3017df00a841245c305706b2584b",
+      "oracle_stdout_sha256": {
+        "phpcs": "bec38a20cbb9377d41cec85df1b7751a03063a6ec29b15da77d1d34437c02cc0",
+        "phpcbf": "38064b0d9088d42dd0fee314f5ee021dcd5924544caff156fc204e439c0f554d"
+      }
+    },
+    "parity-argument-settings-1796748100460916807-3562912": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796748100460916807-3562912",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 48,
+        "native_comparisons": 272,
+        "oracle_cases": 272,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/xml-files-basic",
+        "argument-settings/phpcs/xml-files-duplicates",
+        "argument-settings/phpcs/xml-files-cli-wins",
+        "argument-settings/phpcs/xml-files-cli-directory-wins",
+        "argument-settings/phpcs/xml-files-child-wins",
+        "argument-settings/phpcs/xml-files-first-sibling-wins",
+        "argument-settings/phpcs/xml-files-empty-child",
+        "argument-settings/phpcs/xml-files-flag-child",
+        "argument-settings/phpcs/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcs/xml-files-stdin",
+        "argument-settings/phpcs/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcs/xml-files-spaces",
+        "argument-settings/phpcs/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcs/xml-files-empty",
+        "argument-settings/phpcs/xml-files-mode-flags-ignored",
+        "argument-settings/phpcs/xml-files-decoded",
+        "argument-settings/phpcs/xml-files-file-list-same-batch",
+        "argument-settings/phpcs/xml-files-parent-list-after-child",
+        "argument-settings/phpcs/xml-files-unknown-option",
+        "argument-settings/phpcs/xml-files-skipped-unknown-option",
+        "argument-settings/phpcs/xml-files-double-dash-child",
+        "argument-settings/phpcs/xml-files-excluded-document",
+        "argument-settings/phpcs/xml-files-file-option",
+        "argument-settings/phpcs/xml-files-missing",
+        "argument-settings/phpcbf/xml-files-basic",
+        "argument-settings/phpcbf/xml-files-duplicates",
+        "argument-settings/phpcbf/xml-files-cli-wins",
+        "argument-settings/phpcbf/xml-files-cli-directory-wins",
+        "argument-settings/phpcbf/xml-files-child-wins",
+        "argument-settings/phpcbf/xml-files-first-sibling-wins",
+        "argument-settings/phpcbf/xml-files-empty-child",
+        "argument-settings/phpcbf/xml-files-flag-child",
+        "argument-settings/phpcbf/xml-files-ignored-cli-double-dash",
+        "argument-settings/phpcbf/xml-files-stdin",
+        "argument-settings/phpcbf/xml-files-cli-stdin-keeps-file-flags",
+        "argument-settings/phpcbf/xml-files-spaces",
+        "argument-settings/phpcbf/xml-files-spaces-not-trimmed",
+        "argument-settings/phpcbf/xml-files-empty",
+        "argument-settings/phpcbf/xml-files-mode-flags-ignored",
+        "argument-settings/phpcbf/xml-files-decoded",
+        "argument-settings/phpcbf/xml-files-file-list-same-batch",
+        "argument-settings/phpcbf/xml-files-parent-list-after-child",
+        "argument-settings/phpcbf/xml-files-unknown-option",
+        "argument-settings/phpcbf/xml-files-skipped-unknown-option",
+        "argument-settings/phpcbf/xml-files-double-dash-child",
+        "argument-settings/phpcbf/xml-files-excluded-document",
+        "argument-settings/phpcbf/xml-files-file-option",
+        "argument-settings/phpcbf/xml-files-missing"
+      ],
+      "suite_sha256": "f87b80ce826bbf8409bdb1f5824c295734130601cb78a7b414ef87c510e75686",
+      "adapter_sha256": "bddd307f9c3fa2346ad58048cbd482e275fa3e865be8ccd1d6af17430beb78c9",
+      "xtask_sha256": "512d4032e136d465b5be694c8f019a9aef9741e3613e6322afef75e1c877d8ee",
+      "original_summary_sha256": "84949607fe9bc64ed0b8a1d815c265f711ef831bf3ad35b6af1e860c72d81d6d",
+      "original_context_sha256": "77a7b7e371bcc38a93bbddbc58de092d1ae8cb0fffa043c75946b3fa974e23b0",
+      "oracle_stdout_sha256": {
+        "phpcs": "bec38a20cbb9377d41cec85df1b7751a03063a6ec29b15da77d1d34437c02cc0",
+        "phpcbf": "38064b0d9088d42dd0fee314f5ee021dcd5924544caff156fc204e439c0f554d"
+      }
+    },
+    "parity-argument-settings-1796748282401928625-3566274": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796748282401928625-3566274",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 272,
+        "oracle_cases": 272,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "f87b80ce826bbf8409bdb1f5824c295734130601cb78a7b414ef87c510e75686",
+      "adapter_sha256": "bddd307f9c3fa2346ad58048cbd482e275fa3e865be8ccd1d6af17430beb78c9",
+      "xtask_sha256": "6b53335cb5bf2521b4e4908097fe7c5443a1854b2a8be8080643ded8f6ec5872",
+      "original_summary_sha256": "07acbda3ef0278a433432793d4800b8adb73545cde2e9f39c809dc77b142c6d8",
+      "original_context_sha256": "beb464194e7741c9cbca6467083d39d7d86326495f140af33332be78a8fcddbc",
+      "oracle_stdout_sha256": {
+        "phpcs": "bec38a20cbb9377d41cec85df1b7751a03063a6ec29b15da77d1d34437c02cc0",
+        "phpcbf": "38064b0d9088d42dd0fee314f5ee021dcd5924544caff156fc204e439c0f554d"
+      }
+    },
+    "parity-argument-settings-1796748459589915598-3570490": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796748459589915598-3570490",
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 272,
+        "oracle_cases": 272,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "f87b80ce826bbf8409bdb1f5824c295734130601cb78a7b414ef87c510e75686",
+      "adapter_sha256": "bddd307f9c3fa2346ad58048cbd482e275fa3e865be8ccd1d6af17430beb78c9",
+      "xtask_sha256": "6b53335cb5bf2521b4e4908097fe7c5443a1854b2a8be8080643ded8f6ec5872",
+      "original_summary_sha256": "07acbda3ef0278a433432793d4800b8adb73545cde2e9f39c809dc77b142c6d8",
+      "original_context_sha256": "beb464194e7741c9cbca6467083d39d7d86326495f140af33332be78a8fcddbc",
+      "oracle_stdout_sha256": {
+        "phpcs": "bec38a20cbb9377d41cec85df1b7751a03063a6ec29b15da77d1d34437c02cc0",
+        "phpcbf": "38064b0d9088d42dd0fee314f5ee021dcd5924544caff156fc204e439c0f554d"
       }
     }
   }

@@ -54,34 +54,42 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
 }
 
+/** Keep every XML include/exclusion inside the reviewed disposable document tree. */
+function validateSettingsReference(string $ref, string $base, string $directory): void
+{
+    $target = realpath($directory . '/' . $ref);
+    if (!str_starts_with($ref, '.') || $target === false || !str_starts_with($target, $base . '/') || !str_ends_with($target, '.xml')) {
+        throw new RuntimeException('Settings include leaves fixture');
+    }
+}
+
 /** Validate every XML document before invoking actual ruleset processing. */
 function validateSettingsXml(string $base, array $files): void
 {
     foreach ($files as $name => $_source) {
         $source = file_get_contents($base . '/' . $name);
-        if (stripos($source, '<!DOCTYPE') !== false) {
-            throw new RuntimeException('DTD is outside settings probe');
-        }
+        if (stripos($source, '<!DOCTYPE') !== false) { throw new RuntimeException('DTD is outside settings probe'); }
         $xml = simplexml_load_string($source, SimpleXMLElement::class, LIBXML_NONET);
-        if ($xml === false || $xml->getName() !== 'ruleset') {
-            throw new RuntimeException('Invalid settings XML');
-        }
+        if ($xml === false || $xml->getName() !== 'ruleset') { throw new RuntimeException('Invalid settings XML'); }
+        $directory = dirname($base . '/' . $name);
         foreach ($xml->children() as $node) {
-            if (count($node->children()) !== 0) {
-                throw new RuntimeException('Nested settings XML operation');
+            if ($node->getName() === 'rule') {
+                validateSettingsReference((string) $node['ref'], $base, $directory);
+                foreach ($node->children() as $exclude) {
+                    if ($exclude->getName() !== 'exclude' || count($exclude->children()) !== 0 || !isset($exclude['name'])) {
+                        throw new RuntimeException('Unsupported settings rule operation');
+                    }
+                    validateSettingsReference((string) $exclude['name'], $base, $directory);
+                }
+                continue;
             }
+            if (count($node->children()) !== 0) { throw new RuntimeException('Nested settings XML operation'); }
             if ($node->getName() === 'arg') {
                 $arg = isset($node['name']) ? '--' . (string) $node['name'] . (isset($node['value']) ? '=' . (string) $node['value'] : '') : '-' . (string) $node['value'];
-                validateSettingsArg($arg, $base, dirname($base . '/' . $name));
-            } elseif ($node->getName() === 'rule') {
-                $ref = (string) $node['ref'];
-                $target = realpath(dirname($base . '/' . $name) . '/' . $ref);
-                if (!str_starts_with($ref, '.') || $target === false || !str_starts_with($target, $base . '/') || !str_ends_with($target, '.xml')) {
-                    throw new RuntimeException('Settings include leaves fixture');
-                }
-            } else {
-                throw new RuntimeException('Unsupported settings XML directive');
-            }
+                validateSettingsArg($arg, $base, $directory);
+            } elseif ($node->getName() === 'file') {
+                validateSettingsArg((string) $node, $base, $directory);
+            } else { throw new RuntimeException('Unsupported settings XML directive'); }
         }
     }
 }
