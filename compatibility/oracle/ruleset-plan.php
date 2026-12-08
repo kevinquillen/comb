@@ -52,9 +52,24 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             if (!isset($node['ref'])) {
                 continue;
             }
+            foreach ($node->children() as $group) {
+                if ($group->getName() !== 'properties') {
+                    throw new RuntimeException('Rule operation is outside property probe');
+                }
+                foreach ($group->children() as $property) {
+                    if ($property->getName() !== 'property' || str_ends_with((string) $property['name'], '[]')) {
+                        throw new RuntimeException('Unsupported property operation');
+                    }
+                    foreach ($property->children() as $element) {
+                        if ($element->getName() !== 'element' || count($element->children()) !== 0) {
+                            throw new RuntimeException('Unsupported property element');
+                        }
+                    }
+                }
+            }
             $ref = (string) $node['ref'];
             $parts = explode('.', $ref);
-            if (count($node->children()) !== 0 || str_starts_with($ref, 'Internal.') || (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[2] !== '')) {
+            if (str_starts_with($ref, 'Internal.') || (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[2] !== '')) {
                 throw new RuntimeException('Rule operations are outside this plan probe');
             }
             if (str_contains($ref, ':') || str_contains($ref, '\\') || str_contains($ref, "\0") || str_starts_with($ref, '~/')) {
@@ -99,6 +114,31 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
         }
     }
     $config->setConfigData('installed_paths', $initial, true);
+}
+
+/** Encode typed values from the pinned conversion method without loading a sniff. */
+function propertySnapshot(Ruleset $ruleset): array
+{
+    $key = static fn($k) => is_int($k) ? ['integer' => $k] : ['bytes' => bin2hex($k)];
+    $encode = static function ($v) use (&$encode, $key): array {
+        if ($v === null) { return ['null' => true]; }
+        if (is_bool($v)) { return ['boolean' => $v]; }
+        if (is_string($v)) { return ['bytes' => bin2hex($v)]; }
+        $items = [];
+        foreach ($v as $k => $item) { $items[] = ['key' => $key($k), 'value' => $encode($item)]; }
+        return ['array' => $items];
+    };
+    $convert = new ReflectionMethod(Ruleset::class, 'getRealPropertyValue');
+    $result = [];
+    foreach ($ruleset->ruleset as $code => $entry) {
+        if (!isset($entry['properties'])) { continue; }
+        $properties = [];
+        foreach ($entry['properties'] as $name => $property) {
+            $properties[] = ['name' => $key($name), 'value' => $encode($convert->invoke($ruleset, $property['value'])), 'scope' => $property['scope'], 'extend' => $property['extend'] ?? null];
+        }
+        $result[] = ['code' => $key($code), 'properties' => $properties];
+    }
+    return $result;
 }
 
 /** Observe actual processing and debug rule order without sniff registration. */
@@ -147,7 +187,14 @@ function observePlan(string $workspace, string $mode): void
         $files = $ruleset->processRuleset($base . '/root.xml');
         if ($messages->containsBlockingErrors()) {
             $errors = (new ReflectionProperty(MessageCollector::class, 'cache'))->getValue($messages);
-            throw new RuntimeException('Unexpected plan oracle error: ' . json_encode($errors));
+            if (($case['expect_error'] ?? false) !== true || count($errors) !== 1 || $errors[0]['type'] !== MessageCollector::ERROR) {
+                throw new RuntimeException('Unexpected plan oracle error: ' . json_encode($errors));
+            }
+            $results[] = ['id' => $case['id'], 'error' => $errors[0]['message']];
+            continue;
+        }
+        if ($case['expect_error'] ?? false) {
+            throw new RuntimeException('Expected property error was not observed');
         }
         rewind($stream);
         $trace = stream_get_contents($stream);
@@ -161,7 +208,7 @@ function observePlan(string $workspace, string $mode): void
         $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
         $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
         $arguments = array_map(static fn($batch) => ['cwd' => $normalize($batch['cwd']), 'depth' => $batch['depth'], 'argv_hex' => $batch['argv_hex']], $config->argumentBatches);
-        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments];
+        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset)];
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }

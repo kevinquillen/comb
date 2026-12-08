@@ -363,7 +363,7 @@
     {
       "id": "args-raw-lexical-values",
       "files": {
-        "root.xml": "<ruleset><arg name='report-width' value=' 00120 '/><arg name='extensions' value='php,module'/><arg name='parallel' value='café&amp;value'/></ruleset>"
+        "root.xml": "<ruleset><arg name='report-width' value=' 00120 '/><arg name='extensions' value='php,module'/><arg name='parallel' value='caf\u00e9&amp;value'/></ruleset>"
       },
       "sniffs": [],
       "installed_paths": []
@@ -394,6 +394,294 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "property-scalars",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"integer\" value=\" 42 \"/><property name=\"float\" value=\"1.25\"/><property name=\"yes\" value=\" TrUe \"/><property name=\"no\" value=\" FALSE \"/><property name=\"nil\" value=\" NuLl \"/><property name=\"empty\" value=\"\"/><property name=\"text\" value=\" word \"/><property name=\"tab\" value=\"&#9;hi&#10;\"/><property name=\"missing\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-keys",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"01\" value=\"first\"/><element key=\"1\" value=\"one\"/><element key=\"+1\" value=\"plus\"/><element key=\"-0\" value=\"negative-zero\"/><element key=\"1\" value=\"replaced\"/><element key=\"9223372036854775808\" value=\"large\"/><element key=\"\" value=\"empty\"/><element value=\"true\"/><element/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-negative-append",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"-5\" value=\"first\"/><element value=\"next\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-string-negative-append",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"label\" value=\"first\"/><element key=\"-5\" value=\"negative\"/><element value=\"next\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-max-key",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"9223372036854775807\" value=\"max\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-extend-false",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"word\" value=\"first\"/><element value=\"1\"/></property><property name=\"items\" type=\"array\" extend=\"true\"><element key=\"word\" value=\"false\"/><element value=\"2\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-extend-true",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\" extend=\"true\"><element key=\"word\" value=\"first\"/><element value=\"1\"/></property><property name=\"items\" type=\"array\" extend=\"true\"><element key=\"word\" value=\"false\"/><element value=\"2\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-replace",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\" extend=\"true\"><element key=\"word\" value=\"first\"/><element value=\"1\"/></property><property name=\"items\" type=\"array\"><element key=\"word\" value=\"false\"/><element value=\"2\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-nonliteral-extend",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element key=\"word\" value=\"first\"/><element value=\"1\"/></property><property name=\"items\" type=\"array\" extend=\"TRUE\"><element key=\"word\" value=\"false\"/><element value=\"2\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-scalar-replaces-array",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\"><element value=\"one\"/></property><property name=\"items\" value=\"false\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-first-group",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"one\" value=\"first\"/></properties><properties><property name=\"two\" value=\"second\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-inactive-first-group",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties phpcs-only=\"true\"><property name=\"first\" value=\"one\"/></properties><properties phpcbf-only=\"true\"><property name=\"second\" value=\"two\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-mode",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"check\" value=\"1\" phpcs-only=\"true\"/><property name=\"fix\" value=\"2\" phpcbf-only=\"true\"/><property name=\"items\" type=\"array\"><element value=\"true\" phpcs-only=\"true\"/><element value=\"false\" phpcbf-only=\"true\"/><element value=\"null\" phpcs-only=\"false\" phpcbf-only=\"true\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-type-case",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"ARRAY\" value=\"scalar\"><element value=\"ignored\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-category",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><properties><property name=\"size\" value=\"42\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-standard",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture\"><properties><property name=\"size\" value=\"42\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-file",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"./vendor/Fixture/Sniffs/Category/OneSniff.php\"><properties><property name=\"size\" value=\"42\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-zero-component",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.0\"><properties><property name=\"items\" type=\"array\" extend=\"true\"><element value=\"one\"/></property></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/0Sniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-repeat-category",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><properties><property name=\"size\" value=\"first\"/></properties></rule><rule ref=\"Fixture.Category\"><properties><property name=\"size\" value=\"second\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-postorder",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"./child.xml\"><properties><property name=\"size\" value=\"parent\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>",
+        "child.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"size\" value=\"child\"/></properties></rule></ruleset>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-names",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"01\" value=\"one\"/><property name=\"1\" value=\"two\"/><property name=\" 1 \" value=\"three\"/><property value=\"missing\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "property-legacy-array",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><properties><property name=\"items\" type=\"array\" value=\"\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ],
+      "expect_error": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Plain-rule filesystem planning plus deferred XML argv selection and batch order; Config value application intercepted, no PHP loaded or native rules registered",
+  "scope": "Filesystem plan, deferred arguments and typed property declarations; no native sniff registration, schemas, class-default merging or execution",
   "runs": {
     "parity-ruleset-plan-1796682159907596970-3031081": {
       "raw_artifacts": ".artifacts/parity-ruleset-plan-1796682159907596970-3031081",
@@ -231,6 +231,131 @@
       "oracle_stdout_sha256": {
         "phpcs": "b9f3519bfd4ece9a76662ff784db1171eb30b5b74ed11fc3ade64cbcdab3aabc",
         "phpcbf": "a7cc55a7ef9dd28328b894c9eff5074b372794034d2c0e9e4f9d9f3872ae4c66"
+      }
+    },
+    "parity-ruleset-plan-1796738169071099756-3402217": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796738169071099756-3402217",
+      "scope": "Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 120,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "suite_sha256": "a07c36cc376393022f08c55465721445483380dd9d322e2e39584aff8fc2ebd9",
+      "adapter_sha256": "5d822f730564093d8349b144ba202d36d54e12e36f185de1aa6de82079cdb9c5",
+      "xtask_sha256": "fcb588d95eee65828287bd8b404d97dd284b35b4838035048c495cb541d6f4f0",
+      "original_summary_sha256": "b986768c16c849bda26ccb6bbc56d1c63b9a298aab20c25a255ae9fcfc6a6de9",
+      "original_context_sha256": "9ce6439fe7ea2a449644378ba9359e5c154385b007e344154d5b18e30bd9cbc5",
+      "oracle_stdout_sha256": {
+        "phpcs": "ae0b83dcd7f0f71aaafb2c45a75e4617da8314d8b3d18b859fdda01c0c00b4ce",
+        "phpcbf": "879e92b2e1e1a5e4a7b82f0253621028cee7c36aa73c6dd5a6b93fd08e43e0d7"
+      }
+    },
+    "parity-ruleset-plan-1796738179531712667-3402897": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796738179531712667-3402897",
+      "scope": "Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
+      "result": {
+        "failures": 44,
+        "native_comparisons": 120,
+        "oracle_cases": 120,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/property-scalars",
+        "ruleset-plan/phpcs/property-keys",
+        "ruleset-plan/phpcs/property-negative-append",
+        "ruleset-plan/phpcs/property-string-negative-append",
+        "ruleset-plan/phpcs/property-max-key",
+        "ruleset-plan/phpcs/property-extend-false",
+        "ruleset-plan/phpcs/property-extend-true",
+        "ruleset-plan/phpcs/property-replace",
+        "ruleset-plan/phpcs/property-nonliteral-extend",
+        "ruleset-plan/phpcs/property-scalar-replaces-array",
+        "ruleset-plan/phpcs/property-first-group",
+        "ruleset-plan/phpcs/property-inactive-first-group",
+        "ruleset-plan/phpcs/property-mode",
+        "ruleset-plan/phpcs/property-type-case",
+        "ruleset-plan/phpcs/property-category",
+        "ruleset-plan/phpcs/property-standard",
+        "ruleset-plan/phpcs/property-file",
+        "ruleset-plan/phpcs/property-zero-component",
+        "ruleset-plan/phpcs/property-repeat-category",
+        "ruleset-plan/phpcs/property-postorder",
+        "ruleset-plan/phpcs/property-names",
+        "ruleset-plan/phpcs/property-legacy-array",
+        "ruleset-plan/phpcbf/property-scalars",
+        "ruleset-plan/phpcbf/property-keys",
+        "ruleset-plan/phpcbf/property-negative-append",
+        "ruleset-plan/phpcbf/property-string-negative-append",
+        "ruleset-plan/phpcbf/property-max-key",
+        "ruleset-plan/phpcbf/property-extend-false",
+        "ruleset-plan/phpcbf/property-extend-true",
+        "ruleset-plan/phpcbf/property-replace",
+        "ruleset-plan/phpcbf/property-nonliteral-extend",
+        "ruleset-plan/phpcbf/property-scalar-replaces-array",
+        "ruleset-plan/phpcbf/property-first-group",
+        "ruleset-plan/phpcbf/property-inactive-first-group",
+        "ruleset-plan/phpcbf/property-mode",
+        "ruleset-plan/phpcbf/property-type-case",
+        "ruleset-plan/phpcbf/property-category",
+        "ruleset-plan/phpcbf/property-standard",
+        "ruleset-plan/phpcbf/property-file",
+        "ruleset-plan/phpcbf/property-zero-component",
+        "ruleset-plan/phpcbf/property-repeat-category",
+        "ruleset-plan/phpcbf/property-postorder",
+        "ruleset-plan/phpcbf/property-names",
+        "ruleset-plan/phpcbf/property-legacy-array"
+      ],
+      "suite_sha256": "a07c36cc376393022f08c55465721445483380dd9d322e2e39584aff8fc2ebd9",
+      "adapter_sha256": "5d822f730564093d8349b144ba202d36d54e12e36f185de1aa6de82079cdb9c5",
+      "xtask_sha256": "fcb588d95eee65828287bd8b404d97dd284b35b4838035048c495cb541d6f4f0",
+      "original_summary_sha256": "432d61250e4f19e96b5e6a7c0956efac2ae4f00d48884d6df4c67181e6bef18d",
+      "original_context_sha256": "f14c84f725d1dededdabd3dbaea70d5ad3db144512d7b2994440a363b715cb0a",
+      "oracle_stdout_sha256": {
+        "phpcs": "ae0b83dcd7f0f71aaafb2c45a75e4617da8314d8b3d18b859fdda01c0c00b4ce",
+        "phpcbf": "879e92b2e1e1a5e4a7b82f0253621028cee7c36aa73c6dd5a6b93fd08e43e0d7"
+      }
+    },
+    "parity-ruleset-plan-1796738244996417087-3404331": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796738244996417087-3404331",
+      "scope": "Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 120,
+        "oracle_cases": 120,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "a07c36cc376393022f08c55465721445483380dd9d322e2e39584aff8fc2ebd9",
+      "adapter_sha256": "5d822f730564093d8349b144ba202d36d54e12e36f185de1aa6de82079cdb9c5",
+      "xtask_sha256": "c567fdcd3ff947bf6550481caabbe4e336574da63296c5049f65c22caa1e4397",
+      "original_summary_sha256": "f367bb6253915db1f7c1c86672fe7d04e648ae02eef793ea1a7a2508400e45e8",
+      "original_context_sha256": "e7a598f5e0c25aa3c3d857e9f43c1db0732fdd84f7623a65f325c08bfe9cb2ee",
+      "oracle_stdout_sha256": {
+        "phpcs": "ae0b83dcd7f0f71aaafb2c45a75e4617da8314d8b3d18b859fdda01c0c00b4ce",
+        "phpcbf": "879e92b2e1e1a5e4a7b82f0253621028cee7c36aa73c6dd5a6b93fd08e43e0d7"
+      }
+    },
+    "parity-ruleset-plan-1796738355275482204-3408528": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796738355275482204-3408528",
+      "scope": "Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 120,
+        "oracle_cases": 120,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "suite_sha256": "a07c36cc376393022f08c55465721445483380dd9d322e2e39584aff8fc2ebd9",
+      "adapter_sha256": "5d822f730564093d8349b144ba202d36d54e12e36f185de1aa6de82079cdb9c5",
+      "xtask_sha256": "803d74a52abca828b77713676f5260ad853819158d4b5b36382eacb00b210229",
+      "original_summary_sha256": "f367bb6253915db1f7c1c86672fe7d04e648ae02eef793ea1a7a2508400e45e8",
+      "original_context_sha256": "cd9263257ffda9c92084dfe93bae5d194e62a43698a4b05c16049bbdc78f0892",
+      "oracle_stdout_sha256": {
+        "phpcs": "ae0b83dcd7f0f71aaafb2c45a75e4617da8314d8b3d18b859fdda01c0c00b4ce",
+        "phpcbf": "879e92b2e1e1a5e4a7b82f0253621028cee7c36aa73c6dd5a6b93fd08e43e0d7"
       }
     }
   }

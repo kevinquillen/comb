@@ -28,6 +28,8 @@ struct Case {
     #[serde(default)]
     initial_paths: Option<String>,
     sniffs: Vec<String>,
+    #[serde(default)]
+    expect_error: bool,
 }
 
 /// Reject unsafe output names and filesystem paths before starting Docker.
@@ -133,7 +135,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Plain-rule filesystem plan: own/included sniff order, XML visits, rule visit order, config roots and history; deferred argument selection without value application, no registration or PHP loading",
+            "scope":"Filesystem plan, deferred arguments and typed rule property declarations; no registration, property schema validation or class-default merging",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -250,10 +252,15 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
                         })
                         .collect::<Vec<_>>();
-                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments})
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.properties)})
                 }
                 Err(error) => json!({"id":case.id,"error":error.to_string()}),
             };
+            if case.expect_error != expected.get("error").is_some() {
+                return Err(Error::Blocked(
+                    "oracle property error expectation differs".into(),
+                ));
+            }
             let mismatch = actual != expected;
             failures += usize::from(mismatch);
             results.push(json!({"id":format!("ruleset-plan/{tool}/{}",case.id),"mismatch":mismatch,"actual":actual}));
@@ -280,6 +287,31 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         return Err(Error::Blocked("ruleset plan mismatches".into()));
     }
     Ok(())
+}
+
+/// Explicit tags preserve PHP key identity and insertion order in JSON.
+fn property_snapshot(table: &comb_config::ruleset::properties::Table) -> Value {
+    use comb_config::ruleset::properties::{Key, Scope, Value as PropertyValue};
+    fn key(key: &Key) -> Value {
+        match key {
+            Key::Integer(i) => json!({"integer":i}),
+            Key::Bytes(b) => json!({"bytes":hex(b)}),
+        }
+    }
+    fn hex(bytes: &[u8]) -> String {
+        bytes.iter().map(|b| format!("{b:02x}")).collect()
+    }
+    fn value(v: &PropertyValue) -> Value {
+        match v {
+            PropertyValue::Null => json!({"null":true}),
+            PropertyValue::Boolean(b) => json!({"boolean":b}),
+            PropertyValue::Bytes(b) => json!({"bytes":hex(b)}),
+            PropertyValue::Array(a) => {
+                json!({"array":a.entries().iter().map(|(k,v)|json!({"key":key(k),"value":value(v)})).collect::<Vec<_>>()})
+            }
+        }
+    }
+    json!(table.targets.iter().map(|target| json!({"code":key(&target.code),"properties":target.properties.iter().map(|p|json!({"name":key(&p.name),"value":value(&p.value),"scope":match p.scope {Scope::Sniff=>"sniff",Scope::Standard=>"standard"},"extend":p.extend})).collect::<Vec<_>>()})).collect::<Vec<_>>())
 }
 
 #[cfg(test)]
