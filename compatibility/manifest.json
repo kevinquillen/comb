@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial native informational argument behavior and structural standard-selection boundary; complete option processing, XML interpretation, persistent settings, and analysis remain unimplemented.",
+      "reason": "Partial native informational argument behavior and structural standard-selection boundary; complete option processing, XML interpretation, persistent settings, and analysis remain unimplemented. The XML argument selector reuses the pinned five-entry CLI_FLAGS_TO_SETTING_NAME table; it does not apply Config values or claim full CLI/XML precedence.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -10666,7 +10666,43 @@
         "config-discovery/file-symlink-retains-name",
         "config-discovery/broken-symlink-is-ignored",
         "config-discovery/directory-symlink-is-not-a-ruleset",
-        "config-discovery/working-directory-symlink-is-physical"
+        "config-discovery/working-directory-symlink-is-physical",
+        "ruleset-plan/phpcs/args-root-order",
+        "ruleset-plan/phpcs/args-parent-before-child",
+        "ruleset-plan/phpcs/args-parent-after-child",
+        "ruleset-plan/phpcs/args-warning-aliases",
+        "ruleset-plan/phpcs/args-long-warning-blocks-short",
+        "ruleset-plan/phpcs/args-same-document-duplicates",
+        "ruleset-plan/phpcs/args-sibling-batches",
+        "ruleset-plan/phpcs/args-deeper-before-shallower",
+        "ruleset-plan/phpcs/args-shallower-before-deeper",
+        "ruleset-plan/phpcs/args-mode-filter",
+        "ruleset-plan/phpcs/args-missing-and-empty-values",
+        "ruleset-plan/phpcs/args-no-flag-remains",
+        "ruleset-plan/phpcs/args-short-cluster-cleaning",
+        "ruleset-plan/phpcs/args-multiple-document-cwd",
+        "ruleset-plan/phpcs/args-raw-lexical-values",
+        "ruleset-plan/phpcs/args-cache-alias",
+        "ruleset-plan/phpcs/args-severity-uses-distinct-key",
+        "ruleset-plan/phpcs/args-quiet-does-not-filter-progress",
+        "ruleset-plan/phpcbf/args-root-order",
+        "ruleset-plan/phpcbf/args-parent-before-child",
+        "ruleset-plan/phpcbf/args-parent-after-child",
+        "ruleset-plan/phpcbf/args-warning-aliases",
+        "ruleset-plan/phpcbf/args-long-warning-blocks-short",
+        "ruleset-plan/phpcbf/args-same-document-duplicates",
+        "ruleset-plan/phpcbf/args-sibling-batches",
+        "ruleset-plan/phpcbf/args-deeper-before-shallower",
+        "ruleset-plan/phpcbf/args-shallower-before-deeper",
+        "ruleset-plan/phpcbf/args-mode-filter",
+        "ruleset-plan/phpcbf/args-missing-and-empty-values",
+        "ruleset-plan/phpcbf/args-no-flag-remains",
+        "ruleset-plan/phpcbf/args-short-cluster-cleaning",
+        "ruleset-plan/phpcbf/args-multiple-document-cwd",
+        "ruleset-plan/phpcbf/args-raw-lexical-values",
+        "ruleset-plan/phpcbf/args-cache-alias",
+        "ruleset-plan/phpcbf/args-severity-uses-distinct-key",
+        "ruleset-plan/phpcbf/args-quiet-does-not-filter-progress"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -11547,7 +11583,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial ordered XML/config traversal and plain-rule filesystem planning with own-Sniffs discovery, nested references, lexical deduplication and lookup history. No registration/execution; arguments, properties, filters, overrides, exclusions and full diagnostics remain pending.",
+      "reason": "Partial XML/config traversal and plain-rule filesystem planning, including raw deferred XML argument alias/depth selection and batch order. No argument value application, rule registration/execution, properties, filters, overrides, exclusions or full diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -11823,7 +11859,43 @@
         "ruleset-plan/phpcbf/missing-ref-is-skipped",
         "ruleset-plan/phpcbf/hidden-and-abstract-sniffs",
         "ruleset-plan/phpcbf/rule-followed-by-path-setting",
-        "ruleset-plan/phpcbf/nested-explicit-new-sniffs"
+        "ruleset-plan/phpcbf/nested-explicit-new-sniffs",
+        "ruleset-plan/phpcs/args-root-order",
+        "ruleset-plan/phpcs/args-parent-before-child",
+        "ruleset-plan/phpcs/args-parent-after-child",
+        "ruleset-plan/phpcs/args-warning-aliases",
+        "ruleset-plan/phpcs/args-long-warning-blocks-short",
+        "ruleset-plan/phpcs/args-same-document-duplicates",
+        "ruleset-plan/phpcs/args-sibling-batches",
+        "ruleset-plan/phpcs/args-deeper-before-shallower",
+        "ruleset-plan/phpcs/args-shallower-before-deeper",
+        "ruleset-plan/phpcs/args-mode-filter",
+        "ruleset-plan/phpcs/args-missing-and-empty-values",
+        "ruleset-plan/phpcs/args-no-flag-remains",
+        "ruleset-plan/phpcs/args-short-cluster-cleaning",
+        "ruleset-plan/phpcs/args-multiple-document-cwd",
+        "ruleset-plan/phpcs/args-raw-lexical-values",
+        "ruleset-plan/phpcs/args-cache-alias",
+        "ruleset-plan/phpcs/args-severity-uses-distinct-key",
+        "ruleset-plan/phpcs/args-quiet-does-not-filter-progress",
+        "ruleset-plan/phpcbf/args-root-order",
+        "ruleset-plan/phpcbf/args-parent-before-child",
+        "ruleset-plan/phpcbf/args-parent-after-child",
+        "ruleset-plan/phpcbf/args-warning-aliases",
+        "ruleset-plan/phpcbf/args-long-warning-blocks-short",
+        "ruleset-plan/phpcbf/args-same-document-duplicates",
+        "ruleset-plan/phpcbf/args-sibling-batches",
+        "ruleset-plan/phpcbf/args-deeper-before-shallower",
+        "ruleset-plan/phpcbf/args-shallower-before-deeper",
+        "ruleset-plan/phpcbf/args-mode-filter",
+        "ruleset-plan/phpcbf/args-missing-and-empty-values",
+        "ruleset-plan/phpcbf/args-no-flag-remains",
+        "ruleset-plan/phpcbf/args-short-cluster-cleaning",
+        "ruleset-plan/phpcbf/args-multiple-document-cwd",
+        "ruleset-plan/phpcbf/args-raw-lexical-values",
+        "ruleset-plan/phpcbf/args-cache-alias",
+        "ruleset-plan/phpcbf/args-severity-uses-distinct-key",
+        "ruleset-plan/phpcbf/args-quiet-does-not-filter-progress"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25049,6 +25121,18 @@
         "Native registration/dispatch and complete CLI diagnostics"
       ],
       "diagnostics": "Successful planning is differentially checked; unsupported/cycle/source-origin/new-sniff checks are native-unit scope."
+    },
+    {
+      "id": "deferred-xml-argument-subset",
+      "status": "partial",
+      "scope": "Raw alias/depth selection and deferred batch order, not effective Config settings.",
+      "behavior": "A reviewed traversal-independent argument subset is retained as byte-preserving batches. Unknown/executable/traversal-affecting options fail the plan. Values remain deferred and must be validated/applied before execution. Strict include APIs reject active args.",
+      "oracle_boundary": "Actual processRuleset uses a Config subclass capturing setCommandLineValues; only trusted constructor options are applied. argv is compared in hex, preserving bytes.",
+      "unimplemented": [
+        "Protected CLI defaults",
+        "Effective scalar precedence and value/path coercion",
+        "Application to native CLI settings"
+      ]
     }
   ],
   "m1_cli": {
@@ -25309,7 +25393,7 @@
     "branch": "feat/ordered-ruleset-plan",
     "implementation_path": "crates/config/src/ruleset/includes.rs",
     "suite": "fixtures/ruleset-plan/cases.json",
-    "scope": "Plain-rule filesystem plan, actual XML processing without constructor registration: own/included sniff ordering, rule visit order/depth, XML visits, roots, config and history; no PHP loaded",
+    "scope": "Plain-rule filesystem planning plus deferred XML argv selection and batch order; Config value application intercepted, no PHP loaded or native rules registered",
     "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682159907596970-3031081",
     "failing_native_baseline": {
       "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682165767276555-3031491",
@@ -25317,14 +25401,57 @@
       "mismatches": 40
     },
     "verified_native_result": {
-      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796682391498074175-3036504",
-      "comparisons": 40,
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796697038286206896-3137627",
+      "comparisons": 76,
       "mismatches": 0
     },
     "unsupported": [
       "Rule children, properties, exclusions, overrides and executable directives",
       "Internal.* operations and implicit four-part message filtering",
       "Native registration/dispatch and complete CLI diagnostics"
+    ],
+    "native_benchmark": null,
+    "extended_by": "m1_xml_arguments"
+  },
+  "m1_xml_arguments": {
+    "status": "partial",
+    "branch": "feat/xml-argument-precedence",
+    "implementation_paths": [
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/config/src/ruleset/includes.rs"
+    ],
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "scope": "Plain-rule filesystem planning plus deferred XML argv selection and batch order; Config value application intercepted, no PHP loaded or native rules registered",
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796696844635343398-3131579",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796696862585702175-3132431",
+      "comparisons": 72,
+      "mismatches": 32
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796697038286206896-3137627",
+      "comparisons": 76,
+      "mismatches": 0
+    },
+    "supported_deferred_long_names": [
+      "colors",
+      "no-colors",
+      "cache",
+      "no-cache",
+      "report-width",
+      "tab-width",
+      "parallel",
+      "severity",
+      "error-severity",
+      "warning-severity",
+      "extensions"
+    ],
+    "supported_deferred_short_bytes": "psqvnwml",
+    "unsupported": [
+      "Config value validation/coercion and effective CLI/XML precedence",
+      "Executable, interactive, early-exit, unknown and traversal-changing arguments",
+      "Properties/arrays, rule overrides and exclusion semantics",
+      "Native registration, dispatch and sniff execution"
     ],
     "native_benchmark": null
   }

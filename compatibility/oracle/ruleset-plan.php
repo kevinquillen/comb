@@ -26,6 +26,17 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             if ($kind === 'description' && count($node->children()) === 0) {
                 continue;
             }
+            if ($kind === 'arg' && count($node->children()) === 0) {
+                $long = ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions'];
+                if (isset($node['name'])) {
+                    if (!in_array((string) $node['name'], $long, true)) {
+                        throw new RuntimeException('Argument is outside deferred plan scope');
+                    }
+                } elseif (strspn((string) $node['value'], 'psqvnwml') !== strlen((string) $node['value'])) {
+                    throw new RuntimeException('Short argument is outside deferred plan scope');
+                }
+                continue;
+            }
             if ($kind === 'config' && count($node->children()) === 0) {
                 if ((string) $node['name'] === 'fixture_value') {
                     continue;
@@ -96,6 +107,23 @@ function observePlan(string $workspace, string $mode): void
     define('PHP_CODESNIFFER_CBF', $mode === 'phpcbf');
     define('PHP_CODESNIFFER_VERBOSITY', 2);
     require '/work/.upstream/PHP_CodeSniffer/autoload.php';
+    /** Capture deferred argument calls; initialize only trusted constructor options. */
+    class DeferredArgumentConfig extends Config
+    {
+        public bool $capture = false;
+        public array $argumentBatches = [];
+
+        /** Observe raw selection without applying values, paths or process effects. */
+        public function setCommandLineValues(array $args)
+        {
+            if (!$this->capture) {
+                parent::setCommandLineValues($args);
+                return;
+            }
+            $caller = debug_backtrace(0, 2)[1];
+            $this->argumentBatches[] = ['cwd' => getcwd(), 'depth' => $caller['args'][1] ?? 0, 'argv_hex' => array_map('bin2hex', $args)];
+        }
+    }
     $stream = fopen('php://memory', 'w+');
     (new ReflectionProperty(StatusWriter::class, 'stream'))->setValue(null, $stream);
     $suite = json_decode(file_get_contents('/work/fixtures/ruleset-plan/cases.json'), true, flags: JSON_THROW_ON_ERROR);
@@ -103,7 +131,8 @@ function observePlan(string $workspace, string $mode): void
     foreach ($suite['cases'] as $case) {
         $base = $workspace . '/' . $case['id'];
         chdir($base);
-        $config = new Config(['--standard=PSR12']);
+        $config = new DeferredArgumentConfig(['--standard=PSR12']);
+        $config->capture = true;
         $roots = array_map(static fn($p) => $base . '/' . $p, $case['installed_paths']);
         $initial = $case['initial_paths'] ?? ($roots === [] ? null : implode(',', $roots));
         validatePlanFixture($base, $case['files'], $config, $initial);
@@ -131,7 +160,8 @@ function observePlan(string $workspace, string $mode): void
         $paths = array_map(static fn($p) => substr($p, strlen($base) + 1), $ruleset->paths);
         $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
         $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
-        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules];
+        $arguments = array_map(static fn($batch) => ['cwd' => $normalize($batch['cwd']), 'depth' => $batch['depth'], 'argv_hex' => $batch['argv_hex']], $config->argumentBatches);
+        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments];
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }
