@@ -11,12 +11,7 @@ pub enum ReportWidth {
     Columns(i64),
 }
 
-/// PHP array-key identity for ordered extension names.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub enum ExtensionKey {
-    Integer(i64),
-    Bytes(Vec<u8>),
-}
+pub use super::values::Key as ExtensionKey;
 
 /// Supported effective settings plus private first-value protection history.
 ///
@@ -443,11 +438,7 @@ fn extensions(value: &[u8]) -> Result<Vec<ExtensionKey>, Error> {
         {
             return Err(Error::Tokenizer(value.to_vec()));
         }
-        let number = std::str::from_utf8(name)
-            .ok()
-            .and_then(|s| s.parse::<i64>().ok())
-            .filter(|n| n.to_string().as_bytes() == name);
-        let key = number.map_or_else(|| ExtensionKey::Bytes(name.to_vec()), ExtensionKey::Integer);
+        let key = ExtensionKey::from_bytes(name);
         if seen.insert(key.clone()) {
             result.push(key);
         }
