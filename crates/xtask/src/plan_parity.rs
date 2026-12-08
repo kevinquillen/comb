@@ -135,7 +135,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":"Filesystem plan with rule exclusions, deferred arguments, properties and overrides; no file-pattern matching, native diagnostics or property binding",
+            "scope":"Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
             "xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),
@@ -252,7 +252,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
                         })
                         .collect::<Vec<_>>();
-                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.rule_settings),"overrides":override_snapshot(&plan.rule_settings)})
+                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.rule_settings),"overrides":override_snapshot(&plan.rule_settings),"patterns":pattern_snapshot(&plan.rule_settings.patterns)})
                 }
                 Err(error) => json!({"id":case.id,"error":error.to_string()}),
             };
@@ -324,6 +324,30 @@ fn override_snapshot(table: &comb_config::ruleset::rules::Table) -> Value {
         };
         json!({"code":code,"severity":t.severity.as_ref().map(|v|v.value),"type":t.message_type.as_ref().map(|v| match v.value {MessageType::Error=>"error",MessageType::Warning=>"warning"}),"message_hex":t.message.as_ref().map(|v|v.value.iter().map(|b|format!("{b:02x}")).collect::<String>())})
     }).collect::<Vec<_>>())
+}
+
+/// Preserve the mixed scalar/array shape of the actual public pattern getters.
+fn pattern_snapshot(table: &comb_config::ruleset::patterns::Table) -> Value {
+    use comb_config::ruleset::{
+        patterns::{Entry, Value as PatternValue},
+        properties::Key,
+    };
+    fn key(key: &Key) -> Value {
+        match key {
+            Key::Integer(i) => json!({"integer":i}),
+            Key::Bytes(b) => json!({"bytes":hex(b)}),
+        }
+    }
+    fn hex(bytes: &[u8]) -> String {
+        bytes.iter().map(|b| format!("{b:02x}")).collect()
+    }
+    fn entries(entries: &[Entry]) -> Value {
+        json!(entries.iter().map(|entry|json!({"key":key(&entry.key),"value":match &entry.value {
+            PatternValue::Global(kind)=>json!({"global":hex(&kind.value)}),
+            PatternValue::Rule(patterns)=>json!({"rule":patterns.iter().map(|p|json!({"key":key(&p.key),"type_hex":hex(&p.kind)})).collect::<Vec<_>>()})
+        }})).collect::<Vec<_>>())
+    }
+    json!({"ignore":entries(&table.ignore),"include":entries(&table.include)})
 }
 
 #[cfg(test)]

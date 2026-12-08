@@ -26,6 +26,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             if ($kind === 'description' && count($node->children()) === 0) {
                 continue;
             }
+            if ($kind === 'exclude-pattern' && count($node->children()) === 0) { continue; }
             if ($kind === 'arg' && count($node->children()) === 0) {
                 $long = ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions'];
                 if (isset($node['name'])) {
@@ -60,7 +61,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
                     }
                     continue;
                 }
-                if (in_array($group->getName(), ['severity', 'type', 'message'], true) && count($group->children()) === 0) { continue; }
+                if (in_array($group->getName(), ['severity', 'type', 'message', 'exclude-pattern', 'include-pattern'], true) && count($group->children()) === 0) { continue; }
                 if ($group->getName() !== 'properties') {
                     throw new RuntimeException('Rule operation is outside property probe');
                 }
@@ -158,6 +159,26 @@ function overrideSnapshot(Ruleset $ruleset): array
     return $result;
 }
 
+/** Observe actual getters without regex compilation or file filtering. */
+function patternSnapshot(Ruleset $ruleset): array
+{
+    $key = static fn($k) => is_int($k) ? ['integer' => $k] : ['bytes' => bin2hex($k)];
+    $encode = static function (array $entries) use ($key): array {
+        $result = [];
+        foreach ($entries as $k => $value) {
+            if (is_string($value)) { $value = ['global' => bin2hex($value)]; }
+            else {
+                $patterns = [];
+                foreach ($value as $pattern => $type) { $patterns[] = ['key' => $key($pattern), 'type_hex' => bin2hex($type)]; }
+                $value = ['rule' => $patterns];
+            }
+            $result[] = ['key' => $key($k), 'value' => $value];
+        }
+        return $result;
+    };
+    return ['ignore' => $encode($ruleset->getIgnorePatterns()), 'include' => $encode($ruleset->getIncludePatterns())];
+}
+
 /** Observe actual processing and debug rule order without sniff registration. */
 function observePlan(string $workspace, string $mode): void
 {
@@ -225,7 +246,7 @@ function observePlan(string $workspace, string $mode): void
         $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
         $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
         $arguments = array_map(static fn($batch) => ['cwd' => $normalize($batch['cwd']), 'depth' => $batch['depth'], 'argv_hex' => $batch['argv_hex']], $config->argumentBatches);
-        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset), 'overrides' => overrideSnapshot($ruleset)];
+        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset), 'overrides' => overrideSnapshot($ruleset), 'patterns' => patternSnapshot($ruleset)];
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }
