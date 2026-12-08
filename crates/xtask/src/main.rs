@@ -4,6 +4,7 @@ mod oracle;
 mod parity;
 mod plan_parity;
 mod reference_parity;
+mod settings_parity;
 mod xml_parity;
 
 use std::env;
@@ -110,11 +111,13 @@ fn run(arguments: &[String]) -> Result<()> {
         ["parity", "--suite", "reference-lookup", "--oracle-only"] => reference_parity::run(&root, true),
         ["parity", "--suite", "ruleset-plan"] => plan_parity::run(&root, false),
         ["parity", "--suite", "ruleset-plan", "--oracle-only"] => plan_parity::run(&root, true),
+        ["parity", "--suite", "argument-settings"] => settings_parity::run(&root, false),
+        ["parity", "--suite", "argument-settings", "--oracle-only"] => settings_parity::run(&root, true),
         ["parity", "--suite", "all"] => Err(Error::Blocked(
-            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, and ruleset-plan suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
+            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, and argument-settings suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
         )),
         ["parity", "--suite", suite] => Err(Error::Blocked(format!(
-            "parity suite '{suite}' is not implemented; available focused suites: cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan"
+            "parity suite '{suite}' is not implemented; available focused suites: cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings"
         ))),
         ["bench", ..] | ["package-test", ..] => Err(Error::Blocked(
             "this xtask command is not implemented; no benchmark or packaging gate has passed"
@@ -122,7 +125,7 @@ fn run(arguments: &[String]) -> Result<()> {
         )),
         [] | ["--help"] | ["-h"] => {
             println!(
-                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  inventory [--check]\n  coverage [--check]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  inventory [--check]\n  coverage [--check]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
             );
             Ok(())
         }
