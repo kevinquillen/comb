@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Sixty small original layouts run in both PHPCS modes for 120 observations. XML
+Ninety-eight small original layouts run in both PHPCS modes for 196 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
 
@@ -9,9 +9,10 @@ constructor. XML processing, lookup and own-directory expansion run normally;
 sniff registration and execution never run. Preflight checks every XML document,
 including inactive/unvisited branches, and admits only descriptions, raw fixture
 config data, installed_paths, plain references and the reviewed deferred-argument
-subset, plus property groups and array elements. Other rule children, executable
-directives, Internal.* operations and implicit four-part message filters are
-outside this probe. A rule with no ref remains skipped as upstream specifies.
+subset, property groups/array elements and severity/type/message overrides.
+Internal message references and implicit four-part message selection are admitted.
+Exclusions, patterns, other rule children and executable directives remain outside
+this probe. A rule with no ref remains skipped as upstream specifies.
 Named targets are checked against every admitted path setting to prevent a
 bundled or external standard escaping the disposable fixture.
 
@@ -53,10 +54,21 @@ preserve order and distinguish PHP integer keys from raw byte strings in JSON.
 One reviewed legacy comma-array case compares the exact blocking library message;
 expected errors must be present and singular. Other oracle failures stop the suite.
 
+Override cases compare signed severities, validated error/warning types and raw
+message bytes, distinguishing absent fields from empty messages. They cover PHP
+numeric prefixes, decimal/exponent conversion and integer bounds; lowercase type
+conversion without trimming; first-child/mode behavior; included-rule precedence;
+and shared target ordering when properties and overrides are interleaved. Actual
+processRuleset applies the implicit 0/5 severity changes for four-part references,
+including previously selected and own-directory sniffs. Internal message codes
+select no PHP files. Four additional reviewed invalid-type cases compare exact
+blocking messages, including lowercase/whitespace handling. Expected errors must
+still be singular; this is not full CLI error aggregation or emitted diagnostics.
+
 Native tests additionally cover append overflow with rollback, unsupported scalar
 extension and inline name[] binding, raw-byte trimming and the operation budget.
-Property applications are transactional, with 100,000 cumulative assignments and
-element operations per table. Sniff schema checks, class-default array merging,
+Explicit rule-setting applications are transactional, with 100,000 cumulative
+override/property assignments and element operations per shared table. Sniff schema checks, class-default array merging,
 inline name[] binding, full CLI error aggregation/rendering and native sniff
 execution remain pending. Extending a scalar fails explicitly rather than
 reproducing PHP warnings or partial mutation. XML bytes retain the original
@@ -66,7 +78,8 @@ Native tests additionally cover source origins, per-rule new-sniff differences,
 unsupported operations, missing-reference errors and cycles. These are not claims
 of complete property binding, override or CLI error parity. Directory/read/selection
 bounds fail the whole plan rather than returning partial work. The plan retains
-original XML bytes and is not an executable native rule registry.
+original XML bytes and is not an executable native rule registry. Plan.rule_settings
+holds the unified table; properties::Table remains an alias of rules::Table.
 
 Run cargo xtask parity --suite ruleset-plan, optionally with --oracle-only, after
 pinned oracle setup on Linux. Raw workspaces/process captures remain ignored in
