@@ -59,9 +59,9 @@ impl Array {
     /// # Errors
     ///
     /// Returns AppendOverflow after an INT_MAX key; leaves the array unchanged.
-    pub fn append(&mut self, value: Value) -> Result<(), super::properties::Error> {
+    pub fn append(&mut self, value: Value) -> Result<(), super::rules::Error> {
         if self.exhausted {
-            return Err(super::properties::Error::AppendOverflow);
+            return Err(super::rules::Error::AppendOverflow);
         }
         self.insert(Key::Integer(self.next.unwrap_or(0)), value);
         Ok(())
@@ -86,5 +86,78 @@ pub(super) fn scalar(bytes: &[u8]) -> Value {
         Value::Boolean(false)
     } else {
         Value::Bytes(bytes.to_vec())
+    }
+}
+
+/// Parse PHP's numeric string prefix using exact integer magnitude before float conversion.
+pub(super) fn integer(value: &[u8]) -> i64 {
+    let mut i = 0;
+    while i < value.len() && matches!(value[i], b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c) {
+        i += 1;
+    }
+    let start = i;
+    let negative = value.get(i) == Some(&b'-');
+    if matches!(value.get(i), Some(b'+' | b'-')) {
+        i += 1;
+    }
+    let digits = i;
+    while value.get(i).is_some_and(u8::is_ascii_digit) {
+        i += 1;
+    }
+    let mut has_digits = i > digits;
+    let mut floating = false;
+    if value.get(i) == Some(&b'.') {
+        floating = true;
+        i += 1;
+        let fraction = i;
+        while value.get(i).is_some_and(u8::is_ascii_digit) {
+            i += 1;
+        }
+        has_digits |= i > fraction;
+    }
+    if !has_digits {
+        return 0;
+    }
+    if matches!(value.get(i), Some(b'e' | b'E')) {
+        let before = i;
+        i += 1;
+        if matches!(value.get(i), Some(b'+' | b'-')) {
+            i += 1;
+        }
+        let exponent = i;
+        while value.get(i).is_some_and(u8::is_ascii_digit) {
+            i += 1;
+        }
+        if i == exponent {
+            i = before;
+        } else {
+            floating = true;
+        }
+    }
+    if floating {
+        let number = std::str::from_utf8(&value[start..i])
+            .ok()
+            .and_then(|s| s.parse::<f64>().ok())
+            .unwrap_or(0.0);
+        return if number.is_finite() { number as i64 } else { 0 };
+    }
+    let limit = if negative {
+        i64::MAX as u64 + 1
+    } else {
+        i64::MAX as u64
+    };
+    let magnitude = value[digits..i].iter().fold(0_u64, |n, b| {
+        n.saturating_mul(10)
+            .saturating_add(u64::from(*b - b'0'))
+            .min(limit)
+    });
+    if negative {
+        if magnitude == limit {
+            i64::MIN
+        } else {
+            -(magnitude as i64)
+        }
+    } else {
+        magnitude as i64
     }
 }

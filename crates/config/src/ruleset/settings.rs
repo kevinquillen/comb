@@ -1,4 +1,5 @@
 //! Apply the reviewed argument subset without executing PHP or changing process state.
+use super::values::integer;
 use std::{
     collections::BTreeSet,
     path::{Path, PathBuf},
@@ -334,79 +335,6 @@ fn unsupported_long(name: &[u8]) -> bool {
             | b"suffix"
             | b"ignore-annotations"
     ) || name.starts_with(b"report-") && name != b"report-width"
-}
-
-/// Parse PHP's numeric string prefix using exact integer magnitude before float conversion.
-fn integer(value: &[u8]) -> i64 {
-    let mut i = 0;
-    while i < value.len() && matches!(value[i], b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c) {
-        i += 1;
-    }
-    let start = i;
-    let negative = value.get(i) == Some(&b'-');
-    if matches!(value.get(i), Some(b'+' | b'-')) {
-        i += 1;
-    }
-    let digits = i;
-    while value.get(i).is_some_and(u8::is_ascii_digit) {
-        i += 1;
-    }
-    let mut has_digits = i > digits;
-    let mut floating = false;
-    if value.get(i) == Some(&b'.') {
-        floating = true;
-        i += 1;
-        let fraction = i;
-        while value.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-        }
-        has_digits |= i > fraction;
-    }
-    if !has_digits {
-        return 0;
-    }
-    if matches!(value.get(i), Some(b'e' | b'E')) {
-        let before = i;
-        i += 1;
-        if matches!(value.get(i), Some(b'+' | b'-')) {
-            i += 1;
-        }
-        let exponent = i;
-        while value.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-        }
-        if i == exponent {
-            i = before;
-        } else {
-            floating = true;
-        }
-    }
-    if floating {
-        let number = std::str::from_utf8(&value[start..i])
-            .ok()
-            .and_then(|s| s.parse::<f64>().ok())
-            .unwrap_or(0.0);
-        return if number.is_finite() { number as i64 } else { 0 };
-    }
-    let limit = if negative {
-        i64::MAX as u64 + 1
-    } else {
-        i64::MAX as u64
-    };
-    let magnitude = value[digits..i].iter().fold(0_u64, |n, b| {
-        n.saturating_mul(10)
-            .saturating_add(u64::from(*b - b'0'))
-            .min(limit)
-    });
-    if negative {
-        if magnitude == limit {
-            i64::MIN
-        } else {
-            -(magnitude as i64)
-        }
-    } else {
-        magnitude as i64
-    }
 }
 
 /// Reproduce Config's string report-width setter without querying a terminal.

@@ -12,6 +12,7 @@ pub mod arguments;
 pub mod includes;
 pub mod properties;
 pub mod references;
+pub mod rules;
 pub mod settings;
 pub mod standards;
 mod values;

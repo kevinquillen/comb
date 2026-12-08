@@ -23,7 +23,7 @@ fn scalar_properties_keep_numeric_strings_and_type_boolean_values() {
         None,
     )
     .unwrap();
-    let props = &plan.properties.targets[0].properties;
+    let props = &plan.rule_settings.targets[0].properties;
     assert_eq!(props[0].value, Value::Bytes(b"42".to_vec()));
     assert_eq!(props[1].value, Value::Boolean(true));
     assert_eq!(props[0].scope, Scope::Sniff);
@@ -81,7 +81,7 @@ fn unsupported_binding_and_mixed_extension_fail_closed() {
         properties::{Error, Table},
     };
     use std::path::Path;
-    let doc = parse(Path::new("root.xml"), b"<ruleset><rule ref='Fixture.Category.One'><properties><property name='items' value='scalar'/><property name='items' type='array' extend='true'><element value='item'/></property></properties></rule><rule ref='Fixture.Category.One'><properties><property name='items[]' value='item'/></properties></rule><rule ref='Fixture.Category.One'><severity>1</severity></rule></ruleset>").unwrap();
+    let doc = parse(Path::new("root.xml"), b"<ruleset><rule ref='Fixture.Category.One'><properties><property name='items' value='scalar'/><property name='items' type='array' extend='true'><element value='item'/></property></properties></rule><rule ref='Fixture.Category.One'><properties><property name='items[]' value='item'/></properties></rule><rule ref='Fixture.Category.One'><include-pattern>unsupported</include-pattern></rule></ruleset>").unwrap();
     let mut table = Table::default();
     assert!(matches!(
         table.apply(&doc.root.children[0], &[], Mode::Check),
