@@ -11735,7 +11735,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial XML/config traversal, filesystem planning with rule exclusions, deferred argv selection, properties and diagnostic overrides. No file-pattern matching, native diagnostics, sniff schemas/default binding, registration/execution or full CLI diagnostics.",
+      "reason": "Partial XML/config traversal, filesystem planning with rule exclusions, deferred argv selection, properties, overrides and raw global/per-rule pattern settings. No regex compilation/path matching, native diagnostics, property binding, registration/execution or full CLI diagnostics.",
       "status": "partial",
       "test_ids": [
         "xml-model/phpcs/empty",
@@ -12231,7 +12231,57 @@
         "ruleset-plan/phpcbf/exclude-lexical-alias",
         "ruleset-plan/phpcbf/exclude-missing-sniff",
         "ruleset-plan/phpcbf/exclude-empty-name",
-        "ruleset-plan/phpcbf/exclude-history"
+        "ruleset-plan/phpcbf/exclude-history",
+        "ruleset-plan/phpcs/pattern-globals",
+        "ruleset-plan/phpcs/pattern-global-empty",
+        "ruleset-plan/phpcs/pattern-rule-mixed",
+        "ruleset-plan/phpcs/pattern-duplicate-global",
+        "ruleset-plan/phpcs/pattern-duplicate-rule",
+        "ruleset-plan/phpcs/pattern-duplicate-include",
+        "ruleset-plan/phpcs/pattern-numeric-keys",
+        "ruleset-plan/phpcs/pattern-global-after-rule",
+        "ruleset-plan/phpcs/pattern-mode-global",
+        "ruleset-plan/phpcs/pattern-mode-rule",
+        "ruleset-plan/phpcs/pattern-rule-mode-parent",
+        "ruleset-plan/phpcs/pattern-category",
+        "ruleset-plan/phpcs/pattern-standard",
+        "ruleset-plan/phpcs/pattern-file",
+        "ruleset-plan/phpcs/pattern-message",
+        "ruleset-plan/phpcs/pattern-repeat-category",
+        "ruleset-plan/phpcs/pattern-postorder",
+        "ruleset-plan/phpcs/pattern-exclusion-xml",
+        "ruleset-plan/phpcs/pattern-excluded-sniff",
+        "ruleset-plan/phpcs/pattern-global-replaces-child",
+        "ruleset-plan/phpcs/pattern-global-shadows-rule",
+        "ruleset-plan/phpcs/pattern-type-raw",
+        "ruleset-plan/phpcs/pattern-regex-text-only",
+        "ruleset-plan/phpcs/pattern-decoded-bytes",
+        "ruleset-plan/phpcs/pattern-metadata-order",
+        "ruleset-plan/phpcbf/pattern-globals",
+        "ruleset-plan/phpcbf/pattern-global-empty",
+        "ruleset-plan/phpcbf/pattern-rule-mixed",
+        "ruleset-plan/phpcbf/pattern-duplicate-global",
+        "ruleset-plan/phpcbf/pattern-duplicate-rule",
+        "ruleset-plan/phpcbf/pattern-duplicate-include",
+        "ruleset-plan/phpcbf/pattern-numeric-keys",
+        "ruleset-plan/phpcbf/pattern-global-after-rule",
+        "ruleset-plan/phpcbf/pattern-mode-global",
+        "ruleset-plan/phpcbf/pattern-mode-rule",
+        "ruleset-plan/phpcbf/pattern-rule-mode-parent",
+        "ruleset-plan/phpcbf/pattern-category",
+        "ruleset-plan/phpcbf/pattern-standard",
+        "ruleset-plan/phpcbf/pattern-file",
+        "ruleset-plan/phpcbf/pattern-message",
+        "ruleset-plan/phpcbf/pattern-repeat-category",
+        "ruleset-plan/phpcbf/pattern-postorder",
+        "ruleset-plan/phpcbf/pattern-exclusion-xml",
+        "ruleset-plan/phpcbf/pattern-excluded-sniff",
+        "ruleset-plan/phpcbf/pattern-global-replaces-child",
+        "ruleset-plan/phpcbf/pattern-global-shadows-rule",
+        "ruleset-plan/phpcbf/pattern-type-raw",
+        "ruleset-plan/phpcbf/pattern-regex-text-only",
+        "ruleset-plan/phpcbf/pattern-decoded-bytes",
+        "ruleset-plan/phpcbf/pattern-metadata-order"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -25754,7 +25804,7 @@
       "mismatches": 0
     },
     "unsupported": [
-      "File patterns and executable directives",
+      "Pattern compilation/matching and executable directives",
       "Native registration/dispatch, diagnostic emission and complete CLI diagnostics"
     ],
     "native_benchmark": null,
@@ -25762,7 +25812,8 @@
       "m1_xml_arguments",
       "m1_rule_properties",
       "m1_rule_overrides",
-      "m1_rule_exclusions"
+      "m1_rule_exclusions",
+      "m1_file_pattern_settings"
     ]
   },
   "m1_xml_arguments": {
@@ -25802,7 +25853,7 @@
     "unsupported": [
       "Remaining Config options and complete CLI integration; reviewed value subset is available through settings::apply_plan",
       "Executable, interactive, early-exit, unknown and traversal-changing arguments",
-      "File patterns; rule metadata is extended by m1_rule_overrides",
+      "Pattern compilation/matching; rule metadata is extended by m1_rule_overrides",
       "Native registration, dispatch and sniff execution"
     ],
     "native_benchmark": null,
@@ -25834,7 +25885,7 @@
       "Persistent Config data and raw config assignments outside installed-path planning",
       "Unimplemented CLI options, home/archive/process-substitution cache paths",
       "Terminal auto-width discovery, full usage/error rendering and Config mutation after caught exceptions",
-      "File patterns, sniff property binding, native registration/dispatch and sniff execution"
+      "Pattern compilation/matching, sniff property binding, native registration/dispatch and sniff execution"
     ],
     "native_benchmark": null
   },
@@ -25867,7 +25918,7 @@
     "unsupported": [
       "Sniff property schemas, class-default array merging and native object binding",
       "Inline name[] binding and scalar-to-array extension",
-      "File patterns and executable operations",
+      "Pattern compilation/matching and executable operations",
       "Full CLI diagnostic aggregation/rendering and cross-platform PHP differential execution"
     ],
     "upstream_fixtures": [
@@ -25922,7 +25973,7 @@
     ],
     "unsupported": [
       "Native diagnostic lookup, filtering, emission, reports and CLI rendering",
-      "Global/per-rule file patterns and executable operations",
+      "Pattern compilation/matching and executable operations",
       "Sniff schemas, class-default property merging and native registration/dispatch",
       "Complete CLI error aggregation and cross-platform PHP differential execution"
     ],
@@ -25965,10 +26016,54 @@
       "Native planning returns the first error rather than complete upstream CLI aggregation"
     ],
     "unsupported": [
-      "Global/per-rule file patterns and native file selection",
+      "Pattern compilation/matching and native file selection",
       "Home/archive lookup contexts and executable extension operations",
       "Native sniff registry, property binding, diagnostic emission and full CLI integration",
       "Complete CLI diagnostic aggregation/rendering and cross-platform PHP comparisons"
+    ],
+    "native_benchmark": null,
+    "extended_by": "m1_file_pattern_settings"
+  },
+  "m1_file_pattern_settings": {
+    "status": "partial",
+    "branch": "feat/file-pattern-settings",
+    "implementation_paths": [
+      "crates/config/src/ruleset/patterns.rs",
+      "crates/config/src/ruleset/rules.rs",
+      "crates/config/src/ruleset/includes.rs"
+    ],
+    "suite": "fixtures/ruleset-plan/cases.json",
+    "scope": "Filesystem plan with raw pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+    "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796742697725930061-3482773",
+    "failing_native_baseline": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796742738293180053-3483682",
+      "comparisons": 298,
+      "mismatches": 49
+    },
+    "verified_native_result": {
+      "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796742887156691910-3488924",
+      "comparisons": 298,
+      "mismatches": 0
+    },
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/GetIgnorePatternsTest.php",
+      "tests/Core/Ruleset/GetIgnorePatternsTest.xml",
+      "tests/Core/Ruleset/GetIncludePatternsTest.php",
+      "tests/Core/Ruleset/GetIncludePatternsTest.xml"
+    ],
+    "limits": {
+      "shared_metadata_pattern_property_assignments_and_array_elements": 100000
+    },
+    "deviations": [
+      "A rule pattern targeting an existing global scalar fails explicitly rather than emulating PHP string-offset mutation",
+      "Failed application rolls back rather than retaining partial PHP metadata"
+    ],
+    "unsupported": [
+      "Regex transformation, compilation and PCRE syntax/error parity",
+      "Path matching, include/exclude match precedence, token listeners and diagnostic suppression",
+      "Native file selection, sniff property binding and CLI analysis",
+      "Rule pattern writes over an existing global scalar",
+      "Complete CLI diagnostics and cross-platform PHP differential execution"
     ],
     "native_benchmark": null
   }
