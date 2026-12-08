@@ -411,7 +411,7 @@ impl Settings {
 }
 
 /// Separate unimplemented real options from unknown-option validation failures.
-fn unsupported_long(name: &[u8]) -> bool {
+pub(super) fn unsupported_long(name: &[u8]) -> bool {
     matches!(
         name,
         b"help"
@@ -570,7 +570,12 @@ fn cache_path(value: &[u8], cwd: &Path) -> Result<PathBuf, Error> {
 /// Apply initial CLI tokens, then the ordered XML batches of a non-executable plan.
 ///
 /// Each batch uses its captured document cwd. The result contains only supported
-/// effective option settings; selected sniffs are still unregistered. Config-file
+/// effective option/input settings; selected sniffs are still unregistered.
+/// Before each batch, file defaults participate only if prior batches/CLI have
+/// no targets. They append after ordinary arguments in the same Config call.
+/// The eligibility check precedes this batch's file-list or stdin option effects.
+/// File mode flags are ignored as upstream specifies; their raw text is argv.
+/// Config-file
 /// loading, arbitrary CLI options and native analysis are separate missing gates.
 /// Raw config assignments retained by the plan are not interpreted by this API.
 ///
@@ -593,14 +598,17 @@ pub fn apply_plan(
 ) -> Result<Settings, Error> {
     let mut settings = Settings::default().apply(cli, cwd)?;
     for batch in &plan.arguments {
-        settings = settings.apply(
-            &batch
-                .arguments
-                .iter()
-                .map(|arg| arg.token.clone())
-                .collect::<Vec<_>>(),
-            &batch.cwd,
-        )?;
+        let mut tokens = batch
+            .arguments
+            .iter()
+            .map(|arg| arg.token.clone())
+            .collect::<Vec<_>>();
+        if settings.files.is_empty() {
+            tokens.extend(batch.file_defaults.iter().map(|file| file.token.clone()));
+        }
+        if !tokens.is_empty() {
+            settings = settings.apply(&tokens, &batch.cwd)?;
+        }
     }
     Ok(settings)
 }

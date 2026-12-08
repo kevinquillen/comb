@@ -60,7 +60,7 @@ fn unsupported_rule_semantics_and_executable_directives_never_return_a_plan() {
     let d = tempfile::tempdir().unwrap();
     let path = d.path().join("root.xml");
     for source in [
-        "<ruleset><file>unimplemented.php</file></ruleset>",
+        "<ruleset><ini name='memory_limit' value='256M'/></ruleset>",
         "<ruleset><arg name='bootstrap' value='unsafe.php'/></ruleset>",
         "<ruleset><autoload>unsafe.php</autoload></ruleset>",
     ] {

@@ -16,8 +16,9 @@ pub struct Resolution {
 /// sniff paths are canonical, with own sniffs before included sniffs. Upstream
 /// deduplicates lexical strings before canonicalization, so aliases can leave
 /// repeated canonical paths. History retains the paths used during lookup.
-/// Argument batches are deferred raw argv, ordered after each document's includes;
-/// their values are not applied or validated as effective CLI configuration.
+/// Argument batches retain raw argv plus conditional file defaults, ordered after
+/// each document's includes;
+/// their values/default eligibility are not applied as effective CLI configuration.
 /// Rule settings retain severity/type/message overrides, typed property values,
 /// declaration scope and array-extension policy;
 /// sniff schemas and class-default merging are not applied.
@@ -439,7 +440,18 @@ impl State {
         }
         let mut references = Vec::new();
         let mut global_patterns = Vec::new();
+        let mut file_defaults = Vec::new();
         for directive in &document.root.children {
+            if directive.kind == Kind::File {
+                if self.planning.is_none() || !super::arguments::file_supported(directive) {
+                    return Err(Error::Unsupported(path.clone()));
+                }
+                file_defaults.push(super::arguments::SelectedArgument {
+                    token: directive.text.decoded.clone(),
+                    origin: directive.origin.clone(),
+                });
+                continue;
+            }
             if !directive.applies_to(self.mode) {
                 continue;
             }
@@ -609,7 +621,7 @@ impl State {
             rule.expanded = expanded;
             rule.new_sniffs = new_sniffs;
         }
-        if !arguments.is_empty() {
+        if !arguments.is_empty() || !file_defaults.is_empty() {
             let planning = self
                 .planning
                 .as_mut()
@@ -618,6 +630,7 @@ impl State {
                 cwd: parent.to_path_buf(),
                 depth,
                 arguments,
+                file_defaults,
             });
         }
         if let Some(planning) = self.planning.as_mut() {
