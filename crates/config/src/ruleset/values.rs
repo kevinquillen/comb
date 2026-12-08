@@ -71,13 +71,7 @@ impl Array {
 /// Trim only PHP's default trim bytes, then coerce empty/boolean/null strings.
 /// Numeric strings, form feed and non-ASCII whitespace remain strings.
 pub(super) fn scalar(bytes: &[u8]) -> Value {
-    let trim = |b: &u8| matches!(*b, b' ' | b'\t' | b'\r' | b'\n' | 0 | 0x0b);
-    let start = bytes.iter().position(|b| !trim(b)).unwrap_or(bytes.len());
-    let end = bytes
-        .iter()
-        .rposition(|b| !trim(b))
-        .map_or(start, |i| i + 1);
-    let bytes = &bytes[start..end];
+    let bytes = trimmed(bytes);
     if bytes.is_empty() || bytes.eq_ignore_ascii_case(b"null") {
         Value::Null
     } else if bytes.eq_ignore_ascii_case(b"true") {
@@ -160,4 +154,15 @@ pub(super) fn integer(value: &[u8]) -> i64 {
     } else {
         magnitude as i64
     }
+}
+
+/// Borrow a string after PHP default trimming, including NUL but not form feed.
+pub(super) fn trimmed(bytes: &[u8]) -> &[u8] {
+    let trim = |b: &u8| matches!(*b, b' ' | b'\t' | b'\r' | b'\n' | 0 | 0x0b);
+    let start = bytes.iter().position(|b| !trim(b)).unwrap_or(bytes.len());
+    let end = bytes
+        .iter()
+        .rposition(|b| !trim(b))
+        .map_or(start, |i| i + 1);
+    &bytes[start..end]
 }

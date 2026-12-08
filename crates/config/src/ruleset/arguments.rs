@@ -125,6 +125,8 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"error-severity"
                 | b"warning-severity"
                 | b"extensions"
+                | b"file-list"
+                | b"stdin-path"
         )
     } else {
         directive

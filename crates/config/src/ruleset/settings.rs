@@ -20,9 +20,15 @@ pub use super::values::Key as ExtensionKey;
 /// parallel is a worker count clamped to at least one, and severities retain
 /// upstream's signed values. Extension keys preserve PHP integer/string identity
 /// and insertion order; their tokenizer is always PHP. Auto width is unresolved.
-/// This models clean Config defaults, not persistent configuration or an engine.
+/// File targets retain duplicates and physical paths. Stdin requests preserve any
+/// earlier targets and skip later target validation. Stdin path keeps a canonical
+/// existing path or a trimmed raw fallback. No stdin stream or source content is
+/// read. This models clean Config defaults, not persistent configuration or an engine.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    pub files: Vec<PathBuf>,
+    pub stdin: bool,
+    pub stdin_path: Option<PathBuf>,
     pub colors: bool,
     pub cache: bool,
     pub cache_file: Option<PathBuf>,
@@ -45,6 +51,9 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            files: Vec::new(),
+            stdin: false,
+            stdin_path: None,
             colors: false,
             cache: false,
             cache_file: None,
@@ -77,6 +86,9 @@ impl Default for Settings {
 #[derive(Debug)]
 pub enum Error {
     Unknown(Vec<u8>),
+    MissingInput(Vec<u8>),
+    MissingFileList(Vec<u8>),
+    FileListRead(std::io::Error),
     Tokenizer(Vec<u8>),
     CacheParent(Vec<u8>),
     CacheDirectory(PathBuf),
@@ -88,6 +100,17 @@ impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Unknown(v) => write!(f, "option \"{}\" not known", String::from_utf8_lossy(v)),
+            Self::MissingInput(v) => write!(
+                f,
+                "The file \"{}\" does not exist.",
+                String::from_utf8_lossy(v)
+            ),
+            Self::MissingFileList(v) => write!(
+                f,
+                "The specified file list \"{}\" does not exist",
+                String::from_utf8_lossy(v)
+            ),
+            Self::FileListRead(error) => write!(f, "cannot read input file list: {error}"),
             Self::Tokenizer(_) => f.write_str(
                 "Specifying the tokenizer to use for an extension is no longer supported.",
             ),
@@ -115,7 +138,14 @@ impl std::fmt::Display for Error {
         }
     }
 }
-impl std::error::Error for Error {}
+impl std::error::Error for Error {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::FileListRead(error) => Some(error),
+            _ => None,
+        }
+    }
+}
 
 impl Error {
     /// Return the pinned PHPCS process-error code for failed settings application.
@@ -133,13 +163,18 @@ impl Settings {
     /// Short verbosity/progress flags obey quiet mode, and timing remains sticky.
     /// Width auto stays symbolic and never invokes terminal/shell discovery.
     /// Cache options inspect paths but do not create a cache file or directory.
+    /// Positional paths and file-list lines append targets. Lists alone are read;
+    /// their relative entries use this batch's cwd, not the list's parent. A lone
+    /// dash requests stdin without clearing earlier files or reading the stream.
     /// Defaults represent clean upstream Config data without persistent overrides.
     ///
     /// # Errors
     ///
     /// Returns typed unknown/tokenizer/cache-path failures, unsupported operations,
     /// invalid cwd or resource limits. The receiver stays unchanged on any error.
-    /// Batches are limited to 100,000 tokens and 8 MiB of token bytes. Home/archive
+    /// Batches admit 100,000 tokens and 8 MiB combined argv/list bytes; states admit
+    /// 100,000 target paths. Missing paths/lists and list I/O failures are typed.
+    /// Lists must be regular files. Home/archive
     /// expansion, process substitution, arbitrary options and Config-file loading
     /// are unsupported; this is not the complete Config API or CLI renderer.
     pub fn apply(&self, args: &[Vec<u8>], cwd: &Path) -> Result<Self, Error> {
@@ -153,16 +188,20 @@ impl Settings {
             .iter()
             .try_fold(0_usize, |sum, arg| sum.checked_add(arg.len()))
             .ok_or(Error::Limit)?;
-        if args.len() > 100_000 || bytes > 8 * 1024 * 1024 {
+        if args.len() > 100_000 || bytes > 8 * 1024 * 1024 || self.files.len() > 100_000 {
             return Err(Error::Limit);
         }
         let mut next = self.clone();
+        let mut input_bytes = bytes;
         for arg in args {
             if arg.is_empty() || arg == b"--" {
                 continue;
             }
-            if let Some(long) = arg.strip_prefix(b"--") {
-                next.long(long, arg, &cwd)?;
+            if arg == b"-" {
+                next.stdin = true;
+                next.protected.insert("stdin");
+            } else if let Some(long) = arg.strip_prefix(b"--") {
+                next.long(long, arg, &cwd, &mut input_bytes)?;
             } else if arg.starts_with(b"-") && arg.len() > 1 {
                 for byte in &arg[1..] {
                     if *byte != b'-' {
@@ -170,7 +209,7 @@ impl Settings {
                     }
                 }
             } else {
-                return Err(Error::Unsupported(arg.clone()));
+                next.file_path(arg, &cwd)?;
             }
         }
         Ok(next)
@@ -225,8 +264,62 @@ impl Settings {
         Ok(())
     }
 
+    /// Append a physical file/directory without reading it; stdin skips later paths.
+    fn file_path(&mut self, value: &[u8], cwd: &Path) -> Result<(), Error> {
+        if self.stdin {
+            return Ok(());
+        }
+        let path = input_path(value, cwd)?.ok_or_else(|| Error::MissingInput(value.to_vec()))?;
+        if self.files.len() >= 100_000 {
+            return Err(Error::Limit);
+        }
+        self.files.push(path);
+        self.protected.insert("files");
+        Ok(())
+    }
+
+    /// Read one bounded regular list; LF entries use batch cwd and PHP trimming.
+    fn file_list(
+        &mut self,
+        value: &[u8],
+        cwd: &Path,
+        input_bytes: &mut usize,
+    ) -> Result<(), Error> {
+        use std::io::Read;
+        let path = input_path(value, cwd)?.ok_or_else(|| Error::MissingFileList(value.to_vec()))?;
+        if !path.is_file() {
+            return Err(Error::FileListRead(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "file list must be a regular file",
+            )));
+        }
+        let file = std::fs::File::open(path).map_err(Error::FileListRead)?;
+        let remaining = 8 * 1024 * 1024 - *input_bytes;
+        let mut bytes = Vec::new();
+        file.take(remaining as u64 + 1)
+            .read_to_end(&mut bytes)
+            .map_err(Error::FileListRead)?;
+        *input_bytes = input_bytes.checked_add(bytes.len()).ok_or(Error::Limit)?;
+        if *input_bytes > 8 * 1024 * 1024 {
+            return Err(Error::Limit);
+        }
+        for line in bytes.split(|b| *b == b'\n') {
+            let line = super::values::trimmed(line);
+            if !line.is_empty() {
+                self.file_path(line, cwd)?;
+            }
+        }
+        Ok(())
+    }
+
     /// Apply recognized long syntax; ignored protected values are not validated again.
-    fn long(&mut self, long: &[u8], original: &[u8], cwd: &Path) -> Result<(), Error> {
+    fn long(
+        &mut self,
+        long: &[u8],
+        original: &[u8],
+        cwd: &Path,
+        input_bytes: &mut usize,
+    ) -> Result<(), Error> {
         match long {
             b"colors" | b"no-colors" => {
                 if self.protected.insert("colors") {
@@ -252,6 +345,15 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"file-list" => self.file_list(value, cwd, input_bytes)?,
+            b"stdin-path" => {
+                if self.protected.insert("stdinPath") {
+                    self.stdin_path = Some(
+                        input_path(value, cwd)?
+                            .unwrap_or(path_from_bytes(super::values::trimmed(value))?),
+                    );
+                }
+            }
             b"cache" => {
                 if (self.protected.contains("cache") && !self.cache)
                     || self.protected.contains("cacheFile")
@@ -322,8 +424,6 @@ fn unsupported_long(name: &[u8]) -> bool {
             | b"report-file"
             | b"filter"
             | b"generator"
-            | b"file-list"
-            | b"stdin-path"
             | b"config-set"
             | b"config-delete"
             | b"config-show"
@@ -387,6 +487,24 @@ fn path_from_bytes(value: &[u8]) -> Result<PathBuf, Error> {
             .map(PathBuf::from)
             .map_err(|_| Error::Unsupported(value.to_vec()))
     }
+}
+
+/// Resolve supported local paths using untrimmed bytes; callers choose fallback/errors.
+fn input_path(value: &[u8], cwd: &Path) -> Result<Option<PathBuf>, Error> {
+    if value.contains(&0)
+        || value.starts_with(b"~/")
+        || value.starts_with(b"/dev/fd")
+        || value.windows(3).any(|v| v == b"://")
+    {
+        return Err(Error::Unsupported(value.to_vec()));
+    }
+    let path = path_from_bytes(value)?;
+    let physical = if path.is_absolute() {
+        path
+    } else {
+        cwd.join(path)
+    };
+    Ok(physical.canonicalize().ok().filter(|p| p.exists()))
 }
 
 /// Preserve PHP dirname's final dot component while checking unresolved cache parents.
