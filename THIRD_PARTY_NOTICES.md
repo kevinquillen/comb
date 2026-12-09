@@ -56,3 +56,8 @@ Literal persistent configuration data in `crates/config/src/persistent.rs` follo
 the pinned Config string-valued array updates and `setConfigData` writer wrapper.
 It preserves var_export's emitted byte format without invoking PHP. The safe
 literal parser is original and deliberately rejects executable PHP syntax.
+
+Native persistent commands in `crates/cli/src/configuration.rs` translate the
+pinned Config command output, file selection and prepareConfigDataForDisplay
+behavior. Test installations contain unchanged disposable copies of Config.php;
+the original upstream checkout remains read-only.
