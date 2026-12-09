@@ -51,3 +51,8 @@ uses rustix 1.1.4, already present in the reviewed locked dependency inventory a
 now a direct Unix dependency with its event feature. No new registry version was
 introduced; license expressions and checksum reviews remain in
 [dependency-licenses.json](compatibility/oracle/dependency-licenses.json).
+
+Literal persistent configuration data in `crates/config/src/persistent.rs` follows
+the pinned Config string-valued array updates and `setConfigData` writer wrapper.
+It preserves var_export's emitted byte format without invoking PHP. The safe
+literal parser is original and deliberately rejects executable PHP syntax.
