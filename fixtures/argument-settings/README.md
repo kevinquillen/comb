@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-One hundred fifty-six compact cases run in both PHPCS modes for 312 observations. Each
+One hundred seventy compact cases run in both PHPCS modes for 340 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -113,3 +113,11 @@ No timing threshold or end-to-end timeout parity is claimed. Interactive termina
 Windows constructor bypass, delayed PHP writers and Runner's later blocking read
 remain outside this evidence. Nonterminal callers must select the capture phase
 explicitly; native CLI analysis still fails closed.
+
+Fourteen initial_config layouts verify restoration of modeled settings before CLI
+and later batches. The oracle resets static data to reviewed string pairs before
+constructing Config; native Settings::restore uses the same pairs. Cases cover
+severity/per-type/warning visibility precedence, PHP string booleans, numeric
+coercions, width forms, quiet/progress interaction and unprotected restored values
+being overridden by CLI or later batches. These observations do not claim restoration
+of standards/report selection/encoding, which are outside this Settings model.
