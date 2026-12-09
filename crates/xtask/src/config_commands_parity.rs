@@ -55,7 +55,18 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             return Err(Error::Invalid("invalid config command fixture".into()));
         }
         for step in &c.steps {
-            for arg in step {
+            let mut at = 0;
+            let mut terminal = false;
+            while at < step.len() {
+                let arg = &step[at];
+                if arg == "--runtime-set" {
+                    if at + 2 >= step.len() {
+                        terminal = true;
+                        break;
+                    }
+                    at += 3;
+                    continue;
+                }
                 if matches!(
                     arg.as_str(),
                     "--config-set"
@@ -66,6 +77,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--version"
                         | "--bogus"
                 ) {
+                    terminal = true;
                     break;
                 }
                 if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
@@ -73,19 +85,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 {
                     return Err(Error::Invalid("unsafe config command prefix".into()));
                 }
+                at += 1;
             }
-            if !step.iter().any(|arg| {
-                matches!(
-                    arg.as_str(),
-                    "--config-set" | "--config-delete" | "--config-show" | "--config-show=value"
-                )
-            }) {
+            if !terminal {
                 return Err(Error::Invalid(
-                    "fixture must terminate before native analysis".into(),
+                    "fixture must terminate before analysis".into(),
                 ));
             }
         }
     }
+
     oracle::verify(root)?;
     let dir = oracle::artifacts(root, "parity-config-commands")?;
     let workspace = dir.join("oracle-workspace");

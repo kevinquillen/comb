@@ -131,7 +131,9 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
             }
         }
         validateSettingsXml($base, $case['xml']);
-        (new ReflectionProperty(Config::class, 'configData'))->setValue(null, []);
+        $initial = [];
+        foreach ($case['initial_config'] ?? [] as [$key, $value]) { $initial[$key] = $value; }
+        (new ReflectionProperty(Config::class, 'configData'))->setValue(null, $initial);
         try {
             $config = new Config(array_merge(['--standard=PSR12'], $cli));
             foreach ($case['batches'] as $batch) {
