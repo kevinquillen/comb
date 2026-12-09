@@ -26,6 +26,8 @@ struct Suite {
 struct Case {
     id: String,
     cli: Vec<String>,
+    #[serde(default)]
+    stdin_hex: Option<String>,
     batches: Vec<Batch>,
     files: Vec<String>,
     #[serde(default)]
@@ -58,6 +60,11 @@ fn validate(suite: &Suite) -> Result<()> {
         if c.id.is_empty()
             || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&c.id)
+            || c.stdin_hex.as_ref().is_some_and(|hex| {
+                hex.len() % 2 != 0
+                    || hex.len() > 16 * 1024 * 1024
+                    || !hex.bytes().all(|byte| byte.is_ascii_hexdigit())
+            })
             || c.files.iter().chain(&c.directories).any(|p| !safe(p))
             || c.xml.keys().any(|p| !safe(p) || !p.ends_with(".xml"))
             || c.file_lists
@@ -125,17 +132,43 @@ fn native(
             None,
         )
         .map_err(|e| (16, e.to_string()))?;
-        return settings::apply_plan(&plan, &cli, base).map_err(|e| (e.exit_code(), e.to_string()));
+        let initial = initialize(c, &cli, base)?;
+        return settings::apply_plan_from(&plan, &initial)
+            .map_err(|e| (e.exit_code(), e.to_string()));
     }
-    let mut state = Settings::default()
-        .apply(&cli, base)
-        .map_err(|e| (e.exit_code(), e.to_string()))?;
+    let mut state = initialize(c, &cli, base)?;
     for batch in &c.batches {
         state = state
             .apply(&tokens(&batch.args), &base.join(&batch.cwd))
             .map_err(|e| (e.exit_code(), e.to_string()))?;
     }
     Ok(state)
+}
+
+/// Apply CLI validation before constructor-time stdin, ahead of later XML/batches.
+fn initialize(
+    c: &Case,
+    cli: &[Vec<u8>],
+    base: &Path,
+) -> std::result::Result<Settings, (u8, String)> {
+    let state = Settings::default()
+        .apply(cli, base)
+        .map_err(|e| (e.exit_code(), e.to_string()))?;
+    if c.stdin_hex.is_none() {
+        return Ok(state);
+    }
+    #[cfg(unix)]
+    {
+        state
+            .read_nonterminal_stdin(
+                fs::File::open(base.join("stdin.bin")).map_err(|e| (16, e.to_string()))?,
+            )
+            .map_err(|e| (16, e.to_string()))
+    }
+    #[cfg(not(unix))]
+    {
+        Err((16, "live stdin parity requires Unix".into()))
+    }
 }
 
 /// Compare supported Config values and first-line/exit-code validation outcomes.
@@ -200,6 +233,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 };
                 fs::write(path, contents.replace("@CASE@", &target_base))?;
             }
+            if let Some(hex) = &c.stdin_hex {
+                let bytes = (0..hex.len())
+                    .step_by(2)
+                    .map(|at| {
+                        u8::from_str_radix(&hex[at..at + 2], 16)
+                            .map_err(|e| Error::Invalid(e.to_string()))
+                    })
+                    .collect::<Result<Vec<_>>>()?;
+                fs::write(base.join("stdin.bin"), bytes)?;
+            }
             for (name, source) in &c.xml {
                 let path = base.join(name);
                 fs::create_dir_all(
@@ -218,7 +261,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(
-            &json!({"scope":"Supported Config/input-target settings and CLI/XML batches; closed stdin, no stdin content, source scanning or full CLI rendering","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
+            &json!({"scope":"Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
         )?,
     )?;
     let mut results = Vec::new();
@@ -252,7 +295,13 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 .remove("raw_error");
             let base = workspace.join(&c.id).canonicalize()?;
             let actual = match native(c, &base, root, mode) {
-                Ok(s) => json!({"id":c.id,"state":state(&s,&base)}),
+                Ok(s) => {
+                    let mut value = state(&s, &base);
+                    if c.stdin_hex.is_some() {
+                        value["stdinContentHex"] = json!(s.stdin_content.as_deref().map(hex));
+                    }
+                    json!({"id":c.id,"state":value})
+                }
                 Err((code, e)) => {
                     json!({"id":c.id,"error":{"code":code,"first_line":e.replace(&base.to_string_lossy().to_string(),"@CASE@")}})
                 }
