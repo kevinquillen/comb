@@ -309,3 +309,55 @@ impl Parser<'_> {
         Err(self.error())
     }
 }
+
+/// Per-run configuration data with first-runtime-value protection.
+/// Runtime changes do not restore already initialized settings or write files.
+/// A later unprotected persistent write serializes all current data, including
+/// runtime values, matching Config's temporary-data behavior.
+///
+/// ```
+/// use comb_config::persistent::{Data, Runtime};
+/// let mut state = Runtime::new(Data::default());
+/// assert!(state.set_runtime(b"key", b"first")?);
+/// assert!(!state.set(b"key", Some(b"later"))?);
+/// assert_eq!(state.data().get(b"key"), Some(b"first".as_slice()));
+/// # Ok::<(), comb_config::persistent::Error>(())
+/// ```
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Runtime {
+    data: Data,
+    protected: std::collections::BTreeSet<Vec<u8>>,
+}
+impl Runtime {
+    /// Start a fresh protection history over loaded literal configuration data.
+    pub fn new(data: Data) -> Self {
+        Self {
+            data,
+            protected: Default::default(),
+        }
+    }
+    /// Borrow current data, including runtime values that a later write serializes.
+    pub fn data(&self) -> &Data {
+        &self.data
+    }
+    /// Set/delete temporary data unless a runtime value protects the key.
+    ///
+    /// # Errors
+    /// Propagates data resource limits without changing protection or data.
+    pub fn set(&mut self, key: &[u8], value: Option<&[u8]>) -> Result<bool, Error> {
+        if self.protected.contains(key) {
+            return Ok(false);
+        }
+        self.data.set(key, value)?;
+        Ok(true)
+    }
+    /// Apply --runtime-set: the first value wins and blocks later mutations.
+    ///
+    /// # Errors
+    /// Propagates data resource limits; a failed new key is not protected.
+    pub fn set_runtime(&mut self, key: &[u8], value: &[u8]) -> Result<bool, Error> {
+        let changed = self.set(key, Some(value))?;
+        self.protected.insert(key.to_vec());
+        Ok(changed)
+    }
+}

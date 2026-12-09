@@ -61,3 +61,8 @@ Native persistent commands in `crates/cli/src/configuration.rs` translate the
 pinned Config command output, file selection and prepareConfigDataForDisplay
 behavior. Test installations contain unchanged disposable copies of Config.php;
 the original upstream checkout remains read-only.
+
+Restored modeled settings and runtime protection translate the same pinned
+Config::restoreDefaults, runtime-set dispatch and setConfigData protection rules.
+Native informational presentation now consumes supported literal configuration;
+configuration PHP is never included or executed.

@@ -29,7 +29,8 @@ pub use super::values::Key as ExtensionKey;
 /// earlier targets and skip later target validation. Stdin path keeps a canonical
 /// existing path or a trimmed raw fallback. Ordinary argv application reads no
 /// stdin; the explicit Unix nonterminal capture method fills stdin_content before
-/// XML application. This models clean Config defaults, not persistent data or an engine.
+/// XML application. Restored literal data initializes modeled fields; remaining
+/// configuration layers and the analysis engine are separate.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
     pub files: Vec<PathBuf>,
@@ -163,6 +164,55 @@ impl Error {
 }
 
 impl Settings {
+    /// Restore modeled defaults from literal configuration before applying argv.
+    /// The original data retains standards, report selection and encoding, which
+    /// belong to other configuration layers. Restored values are not CLI-protected.
+    /// Severity applies before per-type severities, then false show_warnings sets
+    /// warning severity to zero. PHP string booleans treat only empty/"0" as false.
+    /// Numeric casts, worker clamping and width coercion reuse the argv semantics.
+    /// This does not modify data, apply runtime overrides or load any file.
+    pub fn restore(data: &crate::persistent::Data) -> Self {
+        let mut settings = Self::default();
+        if let Some(v) = data.get(b"tab_width") {
+            settings.tab_width = integer(v);
+        }
+        if let Some(v) = data.get(b"severity") {
+            settings.error_severity = integer(v);
+            settings.warning_severity = integer(v);
+        }
+        if let Some(v) = data.get(b"error_severity") {
+            settings.error_severity = integer(v);
+        }
+        if let Some(v) = data.get(b"warning_severity") {
+            settings.warning_severity = integer(v);
+        }
+        let boolean = |v: &[u8]| !v.is_empty() && v != b"0";
+        if let Some(v) = data.get(b"show_warnings")
+            && !boolean(v)
+        {
+            settings.warning_severity = 0;
+        }
+        if let Some(v) = data.get(b"report_width") {
+            settings.report_width = width(v);
+        }
+        if let Some(v) = data.get(b"show_progress") {
+            settings.show_progress = boolean(v);
+        }
+        if let Some(v) = data.get(b"quiet") {
+            settings.quiet = boolean(v);
+        }
+        if let Some(v) = data.get(b"colors") {
+            settings.colors = boolean(v);
+        }
+        if let Some(v) = data.get(b"cache") {
+            settings.cache = boolean(v);
+        }
+        if let Some(v) = data.get(b"parallel") {
+            settings.parallel = integer(v).max(1);
+        }
+        settings
+    }
+
     /// Apply one argv batch transactionally with explicit cwd and no source writes.
     ///
     /// Settings returned by an earlier call retain Config's protected-option

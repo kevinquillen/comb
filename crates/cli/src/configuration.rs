@@ -1,32 +1,83 @@
 //! Package-local persistent commands; arbitrary configuration PHP never executes.
 use super::{Command, Output, eol, error};
-use comb_config::{Action, persistent::Data};
+use comb_config::{
+    Action, Presentation, ReportWidth,
+    persistent::{Data, Runtime},
+    ruleset::settings::Settings,
+};
 use std::{cmp::Ordering, fs, io::Read, path::Path};
 
 const LIMIT: usize = 8 * 1024 * 1024;
 
-/// Execute the first config command reached through the supported CLI prefix.
-/// Other terminal actions remain with the ordinary parser and cannot mutate files.
-pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Option<Output> {
-    for (at, arg) in args.iter().enumerate() {
-        if !matches!(
-            arg.as_slice(),
-            b"--config-set" | b"--config-delete" | b"--config-show"
+/// Initialize literal data/defaults, then process runtime and terminal requests.
+/// Runtime values protect data without reapplying constructor defaults.
+pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output {
+    execute_inner(command, args, path).unwrap_or_else(|message| Output {
+        stdout: Vec::new(),
+        stderr: message,
+        exit_code: 16,
+    })
+}
+
+/// Preserve argv indexes while blanking consumed runtime parameter tokens.
+/// Classify each ordinary token before reaching later runtime effects, then render
+/// the supported prefix once with restored presentation and first-value history.
+fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
+    let (data, exists) = load(path)?;
+    let settings = Settings::restore(&data);
+    let presentation = Presentation {
+        colors: settings.colors,
+        width: match settings.report_width {
+            comb_config::ruleset::settings::ReportWidth::Auto => ReportWidth::Auto,
+            comb_config::ruleset::settings::ReportWidth::Columns(n) => {
+                ReportWidth::Columns(usize::try_from(n).unwrap_or(usize::MAX))
+            }
+        },
+    };
+    let mut state = Runtime::new(data);
+    let mut tokens = args.to_vec();
+    let mut at = 0;
+    while at < tokens.len() {
+        let kind = tokens[at].as_slice();
+        if matches!(
+            kind,
+            b"--runtime-set" | b"--config-set" | b"--config-delete" | b"--config-show"
         ) {
-            continue;
+            if kind == b"--runtime-set" {
+                if tokens.get(at + 2).is_none() {
+                    return Ok(error(
+                        command,
+                        b"ERROR: Setting a runtime config option requires a name and value",
+                        b"",
+                        b"",
+                    ));
+                }
+                state
+                    .set_runtime(&tokens[at + 1], &tokens[at + 2])
+                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+                tokens[at].clear();
+                tokens[at + 1].clear();
+                tokens[at + 2].clear();
+                at += 3;
+                continue;
+            }
+            return run(command, &tokens, at, path, state, exists);
         }
-        if comb_config::parse(&args[..at]).action != Action::Analysis {
-            return None;
+        if comb_config::parse(std::slice::from_ref(&tokens[at])).action != Action::Analysis {
+            break;
         }
-        return Some(
-            run(command, args, at, path).unwrap_or_else(|message| Output {
-                stdout: Vec::new(),
-                stderr: message,
-                exit_code: 16,
-            }),
-        );
+        at += 1;
     }
-    None
+    let invocation = comb_config::parse_with_presentation(&tokens, presentation);
+    let width = if invocation.action == Action::Help
+        && invocation.presentation.width == ReportWidth::Auto
+    {
+        super::automatic_width()
+    } else {
+        80
+    };
+    super::execute_invocation(command, invocation, width)
+        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
 }
 
 /// Load only regular literal config files, with bounded reads before any write.
@@ -61,8 +112,14 @@ fn message(path: &Path, suffix: &str) -> Vec<u8> {
 }
 
 /// Match Config's immediate command output and preserve old-value bytes.
-fn run(command: Command, args: &[Vec<u8>], at: usize, path: &Path) -> Result<Output, Vec<u8>> {
-    let (mut data, exists) = load(path)?;
+fn run(
+    command: Command,
+    args: &[Vec<u8>],
+    at: usize,
+    path: &Path,
+    mut state: Runtime,
+    exists: bool,
+) -> Result<Output, Vec<u8>> {
     let kind = args[at].as_slice();
     if kind == b"--config-set" && args.get(at + 2).is_none() {
         return Ok(error(
@@ -80,39 +137,41 @@ fn run(command: Command, args: &[Vec<u8>], at: usize, path: &Path) -> Result<Out
             b"",
         ));
     }
-    let mut output = b"Using config file: ".to_vec();
-    if exists || kind == b"--config-set" {
-        output.extend_from_slice(path.as_os_str().as_encoded_bytes());
-    }
-    output.extend_from_slice(format!("{0}{0}", eol()).as_bytes());
+    let mut output = Vec::new();
+    let mut visible = exists;
     if kind == b"--config-show" {
-        output.extend(display(&data)?);
+        output.extend(display(state.data())?);
     } else {
         let key = &args[at + 1];
-        let old = data.get(key).map(<[u8]>::to_vec);
+        let old = state.data().get(key).map(<[u8]>::to_vec);
         if kind == b"--config-set" || old.is_some() {
             let value = if kind == b"--config-set" {
                 Some(args[at + 2].as_slice())
             } else {
                 None
             };
-            data.set(key, value)
-                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-            let bytes = data
-                .encode()
-                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-            fs::write(path, bytes).map_err(|e| {
-                let mut error = message(
-                    path,
-                    if e.kind() == std::io::ErrorKind::PermissionDenied {
-                        "is not writable"
-                    } else {
-                        "could not be written"
-                    },
-                );
-                error.extend_from_slice(eol().as_bytes());
-                error
-            })?;
+            if state
+                .set(key, value)
+                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?
+            {
+                let bytes = state
+                    .data()
+                    .encode()
+                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+                fs::write(path, bytes).map_err(|e| {
+                    let mut error = message(
+                        path,
+                        if e.kind() == std::io::ErrorKind::PermissionDenied {
+                            "is not writable"
+                        } else {
+                            "could not be written"
+                        },
+                    );
+                    error.extend_from_slice(eol().as_bytes());
+                    error
+                })?;
+                visible = true;
+            }
         }
         output.extend_from_slice(b"Config value \"");
         output.extend_from_slice(key);
@@ -133,8 +192,14 @@ fn run(command: Command, args: &[Vec<u8>], at: usize, path: &Path) -> Result<Out
         }
         output.extend_from_slice(eol().as_bytes());
     }
+    let mut header = b"Using config file: ".to_vec();
+    if visible {
+        header.extend_from_slice(path.as_os_str().as_encoded_bytes());
+    }
+    header.extend_from_slice(format!("{0}{0}", eol()).as_bytes());
+    header.extend(output);
     Ok(Output {
-        stdout: output,
+        stdout: header,
         stderr: Vec::new(),
         exit_code: 0,
     })

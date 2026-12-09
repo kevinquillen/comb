@@ -66,3 +66,46 @@ fn limits_leave_data_unchanged_and_truncated_documents_fail() {
         Some(b"value".as_slice())
     );
 }
+
+#[test]
+fn runtime_protection_is_first_wins_and_failed_values_do_not_protect_a_key() {
+    use comb_config::persistent::Runtime;
+    let mut runtime = Runtime::new(Data::default());
+    assert!(runtime.set_runtime(b"key", b"first").unwrap());
+    assert!(!runtime.set_runtime(b"key", b"second").unwrap());
+    assert!(!runtime.set(b"key", None).unwrap());
+    assert_eq!(runtime.data().get(b"key"), Some(b"first".as_slice()));
+    assert_eq!(
+        runtime.set_runtime(b"large", &vec![b'x'; 8 * 1024 * 1024]),
+        Err(Error::Limit)
+    );
+    assert!(runtime.set(b"large", Some(b"small")).unwrap());
+    assert_eq!(runtime.data().get(b"large"), Some(b"small".as_slice()));
+}
+
+#[test]
+fn restored_defaults_are_not_first_value_protected() {
+    use comb_config::ruleset::settings::Settings;
+    let mut data = Data::default();
+    for (key, value) in [
+        (b"severity".as_slice(), b"7".as_slice()),
+        (b"warning_severity", b"9"),
+        (b"show_warnings", b"0"),
+        (b"colors", b"00"),
+    ] {
+        data.set(key, Some(value)).unwrap();
+    }
+    let state = Settings::restore(&data);
+    assert_eq!(state.error_severity, 7);
+    assert_eq!(state.warning_severity, 0);
+    assert!(state.colors);
+    let d = tempfile::tempdir().unwrap();
+    let changed = state
+        .apply(
+            &[b"--warning-severity=4".to_vec(), b"--no-colors".to_vec()],
+            d.path(),
+        )
+        .unwrap();
+    assert_eq!(changed.warning_severity, 4);
+    assert!(!changed.colors);
+}

@@ -302,7 +302,7 @@ fn execute_invocation(
         }
         Action::UnknownOption(option) => Ok(error(command, b"ERROR: option \"", &option, b"\" not known")),
         Action::Unsupported(option) => Ok(error(command, b"ERROR: Native support for \"", &option, b"\" is not implemented.")),
-        Action::Analysis => Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports help and version requests only.", b"", b"")),
+        Action::Analysis => Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b"")),
     }
 }
 
@@ -334,9 +334,9 @@ fn automatic_width() -> usize {
 
 /// Run native entry-point I/O and return upstream's process-error code on failure.
 ///
-/// Package-local config commands load/write only the supported literal data
-/// format. Other requests still reject existing persistent configuration until
-/// restored defaults are integrated. Arbitrary PHP configuration never executes.
+/// Supported literal data restores informational presentation before argv parsing.
+/// Runtime overrides protect data without executing PHP or reapplying defaults.
+/// Configuration commands persist only literal data; analysis remains disabled.
 pub fn main_entry(command: Command) -> ExitCode {
     let executable = match std::env::current_exe() {
         Ok(path) => path,
@@ -356,22 +356,8 @@ pub fn main_entry(command: Command) -> ExitCode {
         .skip(1)
         .map(|argument| argument.as_encoded_bytes().to_vec())
         .collect::<Vec<_>>();
-    if let Some(path) = &configured
-        && let Some(output) = configuration::execute(command, &arguments, path)
-    {
-        return write_output(output);
-    }
     if let Some(path) = configured {
-        match path.try_exists() {
-            Ok(false) => (),
-            _ => {
-                let _ = writeln!(
-                    io::stderr().lock(),
-                    "ERROR: Native persistent configuration is not implemented."
-                );
-                return ExitCode::from(16);
-            }
-        }
+        return write_output(configuration::execute(command, &arguments, &path));
     }
     let invocation = comb_config::parse(&arguments);
     let width = if invocation.action == Action::Help

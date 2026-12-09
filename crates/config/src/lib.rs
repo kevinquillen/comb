@@ -148,12 +148,22 @@ fn unsupported_long(argument: &[u8]) -> bool {
 /// the model. Recognized operations outside this slice terminate as unsupported;
 /// they are not ignored in order to make help or version appear compatible.
 pub fn parse(arguments: &[Vec<u8>]) -> Invocation {
-    let mut invocation = Invocation {
-        configuration: Configuration::default(),
-        presentation: Presentation {
+    parse_with_presentation(
+        arguments,
+        Presentation {
             colors: false,
             width: ReportWidth::Auto,
         },
+    )
+}
+
+/// Parse the supported prefix over restored presentation defaults.
+/// CLI colors/width still use first-value precedence; restored values do not
+/// count as command-line overrides. No config file or terminal is read here.
+pub fn parse_with_presentation(arguments: &[Vec<u8>], presentation: Presentation) -> Invocation {
+    let mut invocation = Invocation {
+        configuration: Configuration::default(),
+        presentation,
         action: Action::Analysis,
     };
     let mut colors_set = false;
