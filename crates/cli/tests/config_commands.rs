@@ -97,3 +97,82 @@ fn oversized_existing_config_is_rejected_before_writing() {
     assert_eq!(output.status.code(), Some(16));
     assert_eq!(fs::read(root.join("CodeSniffer.conf")).unwrap(), source);
 }
+
+#[test]
+fn stored_presentation_is_used_by_help_and_cli_can_override_it() {
+    let (_d, root, bin) = package();
+    let mut data = comb_config::persistent::Data::default();
+    data.set(b"colors", Some(b"1")).unwrap();
+    data.set(b"report_width", Some(b"60")).unwrap();
+    fs::write(root.join("CodeSniffer.conf"), data.encode().unwrap()).unwrap();
+    for (args, expected) in [
+        (
+            vec!["--help"],
+            vec![
+                b"--colors".to_vec(),
+                b"--report-width=60".to_vec(),
+                b"--help".to_vec(),
+            ],
+        ),
+        (
+            vec!["--no-colors", "--report-width=80", "--help"],
+            vec![
+                b"--no-colors".to_vec(),
+                b"--report-width=80".to_vec(),
+                b"--help".to_vec(),
+            ],
+        ),
+    ] {
+        let output = Command::new(&bin)
+            .args(args)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(0));
+        assert_eq!(
+            output.stdout,
+            comb_cli::execute(comb_cli::Command::Phpcs, &expected, 80)
+                .unwrap()
+                .stdout
+        );
+    }
+}
+
+#[test]
+fn runtime_values_are_first_wins_and_persist_only_when_an_unprotected_key_is_written() {
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .args([
+            "--runtime-set",
+            "key",
+            "first",
+            "--runtime-set",
+            "key",
+            "second",
+            "--config-set",
+            "key",
+            "third",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0));
+    assert!(String::from_utf8_lossy(&output.stdout).contains("old value was \"first\""));
+    assert!(!root.join("CodeSniffer.conf").exists());
+    let output = Command::new(&bin)
+        .args([
+            "--runtime-set",
+            "key",
+            "first",
+            "--config-set",
+            "other",
+            "value",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0));
+    let data =
+        comb_config::persistent::Data::parse(&fs::read(root.join("CodeSniffer.conf")).unwrap())
+            .unwrap();
+    assert_eq!(data.get(b"key"), Some(b"first".as_slice()));
+    assert_eq!(data.get(b"other"), Some(b"value".as_slice()));
+}

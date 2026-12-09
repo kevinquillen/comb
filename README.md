@@ -25,7 +25,7 @@ Version output identifies the upstream compatibility target, not complete PHPCS
 support. Help retains upstream descriptions of the target CLI; other listed
 features remain unimplemented and return explicit errors. Native persistent
 config commands are available as described below. Analysis, fixing, full standard/
-XML integration, restored defaults and bootstrap scripts remain pending.
+XML integration, complete default/startup composition and bootstrap scripts remain pending.
 Executable PHP configuration is rejected without execution.
 
 The configuration library also implements project XML selection from already
@@ -49,7 +49,8 @@ selection. Rule exclusions now filter sniff selections or set message severity,
 including the side effects of referenced exclusion rulesets. Global and per-rule
 pattern declarations now retain their raw maps, modes and replacement order. Regex
 compilation/path matching, sniff property validation, class-default merging,
-persistent config loading, remaining options and native execution remain pending.
+complete persistent-default/startup integration, remaining options and native execution
+remain pending.
 The settings API also selects positional/list targets and records stdin requests
 and paths. It reads bounded file lists and offers explicit Unix stdin capture,
 while target source files remain unread;
@@ -197,7 +198,7 @@ including byte-exact serialization against the pinned Config writer format.
 The native data API reads only literal string-valued arrays and rejects executable
 PHP, interpolation and unsupported values. The codec has no filesystem effects;
 native file operations/commands are covered below. Runtime protection and restored
-default integration remain pending. See [ADR 0021](docs/adr/0021-literal-persistent-config-data.md).
+presentation are integrated for the supported native prefix. See [ADR 0021](docs/adr/0021-literal-persistent-config-data.md).
 
 Native `phpcs` and `phpcbf` now support `--config-set NAME VALUE`,
 `--config-delete NAME` and `--config-show` through the supported informational
@@ -206,5 +207,13 @@ literal data; `cargo run --bin phpcs -- --config-set report_width 120` persists 
 The Cargo development layout uses `target/CodeSniffer.conf`; a packaged executable
 under `bin/` uses its package root. Commands preserve raw value bytes, exact writer
 format and immediate exit behavior without PHP. Existing persistent configuration
-is accepted by these commands; other requests still fail closed until restored
-defaults are integrated. See [ADR 0022](docs/adr/0022-native-config-commands.md).
+also supplies stored colors/report width to help/version requests. Full analysis
+startup remains unavailable. See [ADR 0022](docs/adr/0022-native-config-commands.md).
+
+`--runtime-set NAME VALUE` now updates per-run configuration data and protects its
+first value against later runtime/set/delete attempts. Runtime changes leave the
+already restored presentation in place. An unprotected config write serializes
+all current data, including runtime values. The settings library also restores
+its modeled defaults before CLI/XML batches without marking them CLI-protected.
+Standard/report/encoding restoration and full startup composition remain separate
+work. See [ADR 0023](docs/adr/0023-runtime-config-defaults.md).

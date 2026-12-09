@@ -1936,6 +1936,374 @@
         "root.xml": "<ruleset><arg name=\"severity\" value=\"8\"/><file>missing.php</file></ruleset>"
       },
       "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stored-all",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          "4"
+        ],
+        [
+          "severity",
+          "7"
+        ],
+        [
+          "error_severity",
+          "8"
+        ],
+        [
+          "warning_severity",
+          "9"
+        ],
+        [
+          "show_warnings",
+          "1"
+        ],
+        [
+          "report_width",
+          "060"
+        ],
+        [
+          "show_progress",
+          "1"
+        ],
+        [
+          "quiet",
+          "1"
+        ],
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "cache",
+          "1"
+        ],
+        [
+          "parallel",
+          "8"
+        ]
+      ]
+    },
+    {
+      "id": "stored-warning-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "warning_severity",
+          "9"
+        ],
+        [
+          "show_warnings",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "stored-warning-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "severity",
+          "7"
+        ],
+        [
+          "show_warnings",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "stored-boolean-double-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          "00"
+        ],
+        [
+          "cache",
+          "00"
+        ],
+        [
+          "quiet",
+          "00"
+        ],
+        [
+          "show_progress",
+          "00"
+        ],
+        [
+          "show_warnings",
+          "00"
+        ]
+      ]
+    },
+    {
+      "id": "stored-boolean-words",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          "false"
+        ],
+        [
+          "cache",
+          "false"
+        ],
+        [
+          "quiet",
+          "false"
+        ],
+        [
+          "show_progress",
+          "false"
+        ]
+      ]
+    },
+    {
+      "id": "stored-numeric",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          " -2.5stuff"
+        ],
+        [
+          "parallel",
+          "0"
+        ],
+        [
+          "severity",
+          "1e2"
+        ],
+        [
+          "error_severity",
+          "-3"
+        ],
+        [
+          "warning_severity",
+          "abc"
+        ]
+      ]
+    },
+    {
+      "id": "stored-width-lf",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          "60\n"
+        ]
+      ]
+    },
+    {
+      "id": "stored-width-crlf",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          "60\r\n"
+        ]
+      ]
+    },
+    {
+      "id": "stored-width-auto",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          "auto"
+        ]
+      ]
+    },
+    {
+      "id": "stored-cli-overrides",
+      "cli": [
+        "--no-colors",
+        "--report-width=80",
+        "--parallel=2",
+        "--severity=4",
+        "--no-cache"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ],
+        [
+          "parallel",
+          "8"
+        ],
+        [
+          "severity",
+          "7"
+        ],
+        [
+          "cache",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "stored-cli-warning",
+      "cli": [
+        "-w"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_warnings",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "stored-cli-quiet",
+      "cli": [
+        "-vp"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "quiet",
+          "1"
+        ],
+        [
+          "show_progress",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "stored-later-batch",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--parallel=3",
+            "--no-colors"
+          ]
+        }
+      ],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "parallel",
+          "8"
+        ],
+        [
+          "colors",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "stored-zero-values",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          "0"
+        ],
+        [
+          "severity",
+          "0"
+        ],
+        [
+          "report_width",
+          "0"
+        ],
+        [
+          "parallel",
+          "-2"
+        ],
+        [
+          "quiet",
+          "0"
+        ],
+        [
+          "colors",
+          "0"
+        ],
+        [
+          "cache",
+          "0"
+        ]
+      ]
     }
   ]
 }

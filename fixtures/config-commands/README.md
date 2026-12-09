@@ -1,6 +1,6 @@
 # Native persistent configuration command fixtures
 
-Twenty-six reviewed transactions produce 86 observations across PHPCS and PHPCBF.
+The original 26 transactions produced 86 observations across PHPCS and PHPCBF.
 The runner places real native binaries in disposable package/bin directories and
 unchanged upstream Config.php copies in separate disposable installation roots.
 The oracle reads pinned source/tooling through a read-only mount and has one
@@ -31,3 +31,11 @@ Only regular literal files are loaded; read/data/encoding/display limits are 8 M
 Writes follow existing filesystem semantics, including symlinks, as upstream does.
 Encoding and validation finish before truncating a file. This is not an atomic or
 concurrent-write guarantee. No real user/installation config is touched by tests.
+
+Twenty-four additional transactions bring the suite to 50 transactions and 134
+observations. They verify stored help/version presentation, CLI override precedence,
+PHP string boolean/width conversion, runtime first-wins protection, protected
+set/delete behavior with and without an existing file, consumed flag-like values,
+missing runtime parameters and early exits. Runtime changes do not restore current
+presentation. An unprotected persistent write includes current runtime data, as
+the actual Config writer does. No fixture expansion occurred after passing.

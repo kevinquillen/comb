@@ -87,7 +87,7 @@ fn php_configuration_is_rejected_without_execution() {
     assert!(
         String::from_utf8(output.stderr)
             .unwrap()
-            .contains("persistent configuration is not implemented")
+            .contains("Native literal persistent configuration")
     );
     assert!(!package.join("executed").exists());
 }

@@ -28,6 +28,8 @@ struct Case {
     cli: Vec<String>,
     #[serde(default)]
     stdin_hex: Option<String>,
+    #[serde(default)]
+    initial_config: Option<Vec<(String, String)>>,
     batches: Vec<Batch>,
     files: Vec<String>,
     #[serde(default)]
@@ -151,7 +153,12 @@ fn initialize(
     cli: &[Vec<u8>],
     base: &Path,
 ) -> std::result::Result<Settings, (u8, String)> {
-    let state = Settings::default()
+    let mut data = comb_config::persistent::Data::default();
+    for (key, value) in c.initial_config.iter().flatten() {
+        data.set(key.as_bytes(), Some(value.as_bytes()))
+            .map_err(|e| (16, e.to_string()))?;
+    }
+    let state = Settings::restore(&data)
         .apply(cli, base)
         .map_err(|e| (e.exit_code(), e.to_string()))?;
     if c.stdin_hex.is_none() {

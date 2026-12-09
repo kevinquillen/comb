@@ -504,6 +504,447 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "runtime-show",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "first",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-first-wins",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "first",
+          "--runtime-set",
+          "key",
+          "second",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-protected-set",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "first",
+          "--config-set",
+          "key",
+          "third"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-protected-delete",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "first",
+          "--config-delete",
+          "key"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-other-write",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "first",
+          "--config-set",
+          "other",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-existing-set",
+      "initial": [
+        [
+          "key",
+          "stored"
+        ]
+      ],
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "temp",
+          "--config-set",
+          "key",
+          "next"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-existing-delete",
+      "initial": [
+        [
+          "key",
+          "stored"
+        ]
+      ],
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "temp",
+          "--config-delete",
+          "key"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "",
+          "",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-missing-name",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "runtime-missing-value",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "key"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "runtime-flag-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "--help",
+          "--version",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-help-first",
+      "initial": null,
+      "steps": [
+        [
+          "--help",
+          "--runtime-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-version-first",
+      "initial": null,
+      "steps": [
+        [
+          "--version",
+          "--runtime-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-does-not-restore",
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--runtime-set",
+          "colors",
+          "0",
+          "--runtime-set",
+          "report_width",
+          "100",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-presentation-override",
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--runtime-set",
+          "colors",
+          "1",
+          "--no-colors",
+          "--report-width=80",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "runtime-width-not-current",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "report_width",
+          "60",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-help",
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-version",
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-help-cli-override",
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--no-colors",
+          "--report-width=80",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-bool-zero",
+      "initial": [
+        [
+          "colors",
+          "0"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-bool-double-zero",
+      "initial": [
+        [
+          "colors",
+          "00"
+        ],
+        [
+          "report_width",
+          "60\n"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-invalid-width",
+      "initial": [
+        [
+          "report_width",
+          "not-a-number"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-auto-width",
+      "initial": [
+        [
+          "report_width",
+          "auto"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-unknown-standard-help",
+      "initial": [
+        [
+          "default_standard",
+          "Unknown"
+        ],
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "steps": [
+        [
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
     }
   ]
 }
