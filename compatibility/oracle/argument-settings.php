@@ -30,7 +30,7 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'bogus'], true)) {
+        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'bogus'], true)) {
             throw new RuntimeException('Unsafe settings option');
         }
         if (in_array($name, ['cache', 'file-list', 'stdin-path'], true) && str_contains($arg, '=')) {
@@ -135,7 +135,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
         foreach ($case['initial_config'] ?? [] as [$key, $value]) { $initial[$key] = $value; }
         (new ReflectionProperty(Config::class, 'configData'))->setValue(null, $initial);
         try {
-            $config = new Config(array_merge(['--standard=PSR12'], $cli));
+            $config = new Config(array_merge([($case['selection_state'] ?? false) ? '--standard=' : '--standard=PSR12'], $cli));
             foreach ($case['batches'] as $batch) {
                 chdir($base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
                 $config->setCommandLineValues(array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $batch['args']));
@@ -158,6 +158,11 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
             $state['files'] = array_map(static fn($path) => str_replace($base, '@CASE@', $path), $all['files']);
             $state['stdinPath'] = $all['stdinPath'] === null ? null : str_replace($base, '@CASE@', $all['stdinPath']);
             if (array_key_exists('stdin_hex', $case)) { $state['stdinContentHex'] = $all['stdinContent'] === null ? null : bin2hex($all['stdinContent']); }
+            if ($case['selection_state'] ?? false) {
+                $state['standardsHex'] = array_map('bin2hex', $all['standards']);
+                $state['encodingHex'] = bin2hex($all['encoding']);
+                $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
+            }
             $state['extensions'] = array_map(static fn($key) => is_int($key) ? ['integer' => $key] : ['bytes' => bin2hex($key)], array_keys($all['extensions']));
             $results[] = ['id' => $case['id'], 'state' => $state];
         } catch (DeepExitException $error) {

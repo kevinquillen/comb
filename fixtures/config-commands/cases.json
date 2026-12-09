@@ -945,6 +945,192 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "selection-version",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=Unknown,pSr12",
+          "--encoding=UTF-8",
+          "--report=json",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-help",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=",
+          "--encoding=",
+          "--report=PERFORMANCE",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-config",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=psr2",
+          "--report=json,xml",
+          "--encoding=UTF-8",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-set",
+      "initial": null,
+      "steps": [
+        [
+          "--encoding=FIRST",
+          "--encoding=SECOND",
+          "--report=json",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-runtime",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "default_standard",
+          "Unknown",
+          "--standard=psr12",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-early-help",
+      "initial": null,
+      "steps": [
+        [
+          "--help",
+          "--standard=Unknown",
+          "--encoding=bad"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-unknown-first",
+      "initial": null,
+      "steps": [
+        [
+          "--bogus",
+          "--standard=Unknown",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "selection-file-report-unsupported",
+      "initial": null,
+      "steps": [
+        [
+          "--report=json",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-defaults",
+      "initial": [
+        [
+          "default_standard",
+          "psr12,Unknown"
+        ],
+        [
+          "report_format",
+          "PERFORMANCE"
+        ],
+        [
+          "encoding",
+          "UTF-8"
+        ]
+      ],
+      "steps": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-repeated-standard",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=one",
+          "--standard=",
+          "--standard=two",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-first-report",
+      "initial": null,
+      "steps": [
+        [
+          "--report=PERFORMANCE",
+          "--report=json",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "selection-bare-encoding",
+      "initial": null,
+      "steps": [
+        [
+          "--encoding",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
     }
   ]
 }

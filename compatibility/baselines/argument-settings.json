@@ -694,6 +694,168 @@
         "phpcs": "7b1c1d145598cffc46f05a42e9810ff8d3299c35233fc8b7110e8304faff970e",
         "phpcbf": "f61e408b74f002daedc5e8819aa4ae2cb633130920309ef64c7a3fcf6fa68dd3"
       }
+    },
+    "parity-argument-settings-1796787033203151387-525022": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796787033203151387-525022",
+      "context": {
+        "adapter_sha256": "54946e6daa35788a8801561f06d878841100bda849626b549f337aaf1949ca57",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "fbd73b390a32ffdc6d9ff52595709d4595babb45bf5e5ebacc56ba55d4de306b",
+        "xtask_sha256": "02b29fe12195f9fff203d984b0e2d419bc0872f8d3f5df3565be2d9e8244ca9c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 380,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "8236eff192d28a616f37569f83a98fcd0d94f7f1d1576a3abf4ae4f35a9e243c",
+      "original_summary_sha256": "849043fab112ea59cd3af2c8217e66723771d93c2a759d110d721d413a8fd666",
+      "oracle_stdout_sha256": {
+        "phpcs": "03dce211a4e07297f35b35fa5261d006881f7e7ad3772b8ddacd8a3a5b0a9fc5",
+        "phpcbf": "ce76c6cc3ef7da602b6efa116352a29b9fa77cbd5c88468bfa0744ff7a28b2af"
+      },
+      "probe_note": "Historical probe forced PSR12, masking restored standards in two new cases. Corrected later by injecting an empty standard option; final evidence uses the corrected adapter."
+    },
+    "parity-argument-settings-1796787094621117128-527740": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796787094621117128-527740",
+      "context": {
+        "adapter_sha256": "54946e6daa35788a8801561f06d878841100bda849626b549f337aaf1949ca57",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "fbd73b390a32ffdc6d9ff52595709d4595babb45bf5e5ebacc56ba55d4de306b",
+        "xtask_sha256": "02b29fe12195f9fff203d984b0e2d419bc0872f8d3f5df3565be2d9e8244ca9c"
+      },
+      "result": {
+        "failures": 38,
+        "native_comparisons": 380,
+        "oracle_cases": 380,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/selection-stored",
+        "argument-settings/phpcs/selection-stored-comma-report",
+        "argument-settings/phpcs/selection-standards",
+        "argument-settings/phpcs/selection-standard-last",
+        "argument-settings/phpcs/selection-standard-empty",
+        "argument-settings/phpcs/selection-standard-trim",
+        "argument-settings/phpcs/selection-standard-default-empty",
+        "argument-settings/phpcs/selection-report-first",
+        "argument-settings/phpcs/selection-report-empty",
+        "argument-settings/phpcs/selection-report-case",
+        "argument-settings/phpcs/selection-report-sticky",
+        "argument-settings/phpcs/selection-report-no-trim",
+        "argument-settings/phpcs/selection-report-keys",
+        "argument-settings/phpcs/selection-report-zero-default",
+        "argument-settings/phpcs/selection-encoding-first",
+        "argument-settings/phpcs/selection-encoding-empty",
+        "argument-settings/phpcs/selection-encoding-bytes",
+        "argument-settings/phpcs/selection-encoding-late",
+        "argument-settings/phpcs/selection-late-standard",
+        "argument-settings/phpcbf/selection-stored",
+        "argument-settings/phpcbf/selection-stored-comma-report",
+        "argument-settings/phpcbf/selection-standards",
+        "argument-settings/phpcbf/selection-standard-last",
+        "argument-settings/phpcbf/selection-standard-empty",
+        "argument-settings/phpcbf/selection-standard-trim",
+        "argument-settings/phpcbf/selection-standard-default-empty",
+        "argument-settings/phpcbf/selection-report-first",
+        "argument-settings/phpcbf/selection-report-empty",
+        "argument-settings/phpcbf/selection-report-case",
+        "argument-settings/phpcbf/selection-report-sticky",
+        "argument-settings/phpcbf/selection-report-no-trim",
+        "argument-settings/phpcbf/selection-report-keys",
+        "argument-settings/phpcbf/selection-report-zero-default",
+        "argument-settings/phpcbf/selection-encoding-first",
+        "argument-settings/phpcbf/selection-encoding-empty",
+        "argument-settings/phpcbf/selection-encoding-bytes",
+        "argument-settings/phpcbf/selection-encoding-late",
+        "argument-settings/phpcbf/selection-late-standard"
+      ],
+      "original_context_sha256": "9e3df510865c1f0f111503fa2f216235835caab3211e4fc96345f9dd8375d8d4",
+      "original_summary_sha256": "91b10d5a15ae079fd4228b2c557198ce67590ad2f9e6ff2644e985c2e6a7f4ba",
+      "oracle_stdout_sha256": {
+        "phpcs": "03dce211a4e07297f35b35fa5261d006881f7e7ad3772b8ddacd8a3a5b0a9fc5",
+        "phpcbf": "ce76c6cc3ef7da602b6efa116352a29b9fa77cbd5c88468bfa0744ff7a28b2af"
+      },
+      "probe_note": "Historical probe forced PSR12, masking restored standards in two new cases. Corrected later by injecting an empty standard option; final evidence uses the corrected adapter."
+    },
+    "parity-argument-settings-1796787294450777467-536617": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796787294450777467-536617",
+      "context": {
+        "adapter_sha256": "54946e6daa35788a8801561f06d878841100bda849626b549f337aaf1949ca57",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "fbd73b390a32ffdc6d9ff52595709d4595babb45bf5e5ebacc56ba55d4de306b",
+        "xtask_sha256": "90e99701f5755129808c72e4aeedc1a5af078ba7a79d27cb5335c00677641310"
+      },
+      "result": {
+        "failures": 4,
+        "native_comparisons": 380,
+        "oracle_cases": 380,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/selection-stored",
+        "argument-settings/phpcs/selection-standard-default-empty",
+        "argument-settings/phpcbf/selection-stored",
+        "argument-settings/phpcbf/selection-standard-default-empty"
+      ],
+      "original_context_sha256": "477445ebf53d23856184a56c13774f16847ee7e7eed4cc0f6cde391c0d4ca21c",
+      "original_summary_sha256": "907551384b0371a323d7303dd0bdb43cffe6024e3776d3f2adb59777415792e4",
+      "oracle_stdout_sha256": {
+        "phpcs": "03dce211a4e07297f35b35fa5261d006881f7e7ad3772b8ddacd8a3a5b0a9fc5",
+        "phpcbf": "ce76c6cc3ef7da602b6efa116352a29b9fa77cbd5c88468bfa0744ff7a28b2af"
+      },
+      "probe_note": "Historical probe forced PSR12, masking restored standards in two new cases. Corrected later by injecting an empty standard option; final evidence uses the corrected adapter."
+    },
+    "parity-argument-settings-1796787395180065144-540697": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796787395180065144-540697",
+      "context": {
+        "adapter_sha256": "d20f87d47599af52cfec4d9f8a894b45d447593e1d3c4c373fdf895e2149bbb0",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "fbd73b390a32ffdc6d9ff52595709d4595babb45bf5e5ebacc56ba55d4de306b",
+        "xtask_sha256": "90e99701f5755129808c72e4aeedc1a5af078ba7a79d27cb5335c00677641310"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 380,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "e0eb8ec8a2e364b09c93f99d360f103b47026e7d4748417ad0f52648da08fd6f",
+      "original_summary_sha256": "849043fab112ea59cd3af2c8217e66723771d93c2a759d110d721d413a8fd666",
+      "oracle_stdout_sha256": {
+        "phpcs": "a3e503e472607ab6644035c79408c7cadbe82d0c298a383ef7ecd8bf5cbd5ff2",
+        "phpcbf": "8a9e510eaec5b45adcef485c6604a1b08678b84403e547e7bf241c093730934e"
+      }
+    },
+    "parity-argument-settings-1796817992188348302-1434438": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796817992188348302-1434438",
+      "context": {
+        "adapter_sha256": "d20f87d47599af52cfec4d9f8a894b45d447593e1d3c4c373fdf895e2149bbb0",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "fbd73b390a32ffdc6d9ff52595709d4595babb45bf5e5ebacc56ba55d4de306b",
+        "xtask_sha256": "3d246efde7c9d666201be1327acdf0145c753e5a2df7825833e34082c8c80942"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 380,
+        "oracle_cases": 380,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "42e48bcfdf53cb555e8d3220ff8c247af4c1bcd328c26f22fe97677ff3da6dc5",
+      "original_summary_sha256": "2809e46640fcd2b895774ec828d56238218b0e02223d89faecd94fdd75a5b3b2",
+      "oracle_stdout_sha256": {
+        "phpcs": "a3e503e472607ab6644035c79408c7cadbe82d0c298a383ef7ecd8bf5cbd5ff2",
+        "phpcbf": "8a9e510eaec5b45adcef485c6604a1b08678b84403e547e7bf241c093730934e"
+      }
     }
   }
 }
