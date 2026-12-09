@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial informational CLI, supported Config settings/input targets, standard selection and Unix nonterminal constructor stdin with XML continuation. No full native CLI integration, terminal input, Windows constructor transport, persistent data, complete diagnostics or analysis.",
+      "reason": "Partial informational CLI, supported Config settings/input targets, standard selection and Unix nonterminal constructor stdin with XML continuation. No full native CLI integration, terminal input, Windows constructor transport, persistent data, complete diagnostics or analysis. Literal persistent string-array parsing, ordered data updates/deletions and exact writer bytes are scoped separately; no persistent file execution/writes or config CLI integration.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -11035,7 +11035,29 @@
         "argument-settings/phpcs/stdin-xml-default-whitespace",
         "argument-settings/phpcbf/stdin-xml-default-whitespace",
         "argument-settings/phpcs/stdin-xml-flags-retained",
-        "argument-settings/phpcbf/stdin-xml-flags-retained"
+        "argument-settings/phpcbf/stdin-xml-flags-retained",
+        "persistent-data/empty",
+        "persistent-data/short-empty",
+        "persistent-data/add",
+        "persistent-data/update",
+        "persistent-data/delete",
+        "persistent-data/missing-delete",
+        "persistent-data/reinsert",
+        "persistent-data/duplicates",
+        "persistent-data/numeric-keys",
+        "persistent-data/empty-key",
+        "persistent-data/quotes",
+        "persistent-data/backslashes",
+        "persistent-data/nul",
+        "persistent-data/binary",
+        "persistent-data/newlines",
+        "persistent-data/unicode",
+        "persistent-data/whitespace",
+        "persistent-data/php-looking",
+        "persistent-data/slashes-quotes",
+        "persistent-data/short-values",
+        "persistent-data/null-delete-repeated",
+        "persistent-data/lexical-numbers"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -26604,6 +26626,63 @@
       "comparisons": 312,
       "mismatches": 0,
       "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796775519620861479-96181"
+    }
+  },
+  "m1_persistent_data": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_path": "crates/config/src/persistent.rs",
+    "suite": "fixtures/persistent-data/cases.json",
+    "test_ids": [
+      "persistent-data/empty",
+      "persistent-data/short-empty",
+      "persistent-data/add",
+      "persistent-data/update",
+      "persistent-data/delete",
+      "persistent-data/missing-delete",
+      "persistent-data/reinsert",
+      "persistent-data/duplicates",
+      "persistent-data/numeric-keys",
+      "persistent-data/empty-key",
+      "persistent-data/quotes",
+      "persistent-data/backslashes",
+      "persistent-data/nul",
+      "persistent-data/binary",
+      "persistent-data/newlines",
+      "persistent-data/unicode",
+      "persistent-data/whitespace",
+      "persistent-data/php-looking",
+      "persistent-data/slashes-quotes",
+      "persistent-data/short-values",
+      "persistent-data/null-delete-repeated",
+      "persistent-data/lexical-numbers"
+    ],
+    "scope": "Literal string-array data and exact pinned Config serialization; native never evaluates PHP. No filesystem loading/writes, autoloader side effects, runtime protection, Config defaults or CLI commands.",
+    "limits": [
+      "8 MiB source/decoded data/encoded output",
+      "100,000 keys and parsed entries, including duplicates"
+    ],
+    "unsupported": [
+      "executable PHP expressions and interpolation",
+      "comments, alternate assignments, implicit keys, scalar/nested values and noncanonical integer literals"
+    ],
+    "unimplemented": [
+      "persistent path discovery and safe file I/O",
+      "runtime-set protection",
+      "restored-default integration",
+      "config-set/delete/show CLI commands and diagnostics"
+    ],
+    "native_benchmark": null,
+    "oracle_only_baseline": "compatibility/baselines/persistent-data.json#/runs/parity-persistent-data-1796776185313096569-125914",
+    "failing_native_baseline": {
+      "comparisons": 22,
+      "mismatches": 22,
+      "summary": "compatibility/baselines/persistent-data.json#/runs/parity-persistent-data-1796776251155684378-127917"
+    },
+    "verified_native_result": {
+      "comparisons": 22,
+      "mismatches": 0,
+      "summary": "compatibility/baselines/persistent-data.json#/runs/parity-persistent-data-1796776366974378067-133631"
     }
   }
 }

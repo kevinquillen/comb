@@ -8,6 +8,7 @@ with PHP 8.5.12. Fixtures and selected unmodified oracle snapshots live under
 | Tracked record | Contents |
 | --- | --- |
 | [cli-info.json](cli-info.json) | Historical informational CLI counts, failures, suite and binary hashes |
+| [persistent-data.json](persistent-data.json) | Literal config data, exact writer bytes, failing baseline and provenance hashes |
 | [config-discovery.json](config-discovery.json) | Structural selection results, failing baseline, runner and adapter hashes |
 | [xml-model.json](xml-model.json) | Ordered unresolved XML input, mode predicates, malformed rejection, and failing baselines |
 | [xml-includes.json](xml-includes.json) | Local include traversal and raw config precedence, with failing baseline |
