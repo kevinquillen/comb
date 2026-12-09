@@ -111,12 +111,13 @@ PHP_EOL in the stored Linux screen output. Real Windows/macOS PHP differential
 runs and interactive terminal probes remain pending. CI retains parity evidence
 on success and failure. This initial suite is not the complete CLI/config suite.
 
-The separate `config-discovery` suite compares 40 structural library selections
+The separate `config-discovery` suite compares 61 structural library observations
 with upstream Config on disposable trees. It observes ordered standard names
 and fixture-relative selected paths, retaining raw oracle captures. It includes
 raw standard-option repetition, PHP trimming, comma splitting and casing against
-a supplied installed-name catalog. Native catalog enumeration and full CLI
-integration remain pending. Inputs, file bytes and symlinks are specified in the
+a supplied or natively enumerated installed-name catalog. Enumeration preserves
+per-root natural order, duplicate precedence and Generic handling. Full CLI
+integration remains pending. Inputs, file bytes and symlinks are specified in the
 [discovery fixtures](fixtures/config-discovery/README.md). XML interpretation,
 persistent config, unprivileged permissions, and platform parity remain pending.
 

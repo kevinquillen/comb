@@ -16,7 +16,7 @@ mod implementation {
     use std::fs;
     use std::path::{Component, Path};
 
-    use comb_config::discovery;
+    use comb_config::{discovery, ruleset::standards};
     use serde::Deserialize;
     use serde_json::{Value, json};
     use sha2::{Digest, Sha256};
@@ -45,6 +45,10 @@ mod implementation {
         standard_options: Option<Vec<String>>,
         #[serde(default)]
         installed_names: Vec<String>,
+        #[serde(default)]
+        catalog_roots: Option<Vec<String>>,
+        #[serde(default)]
+        include_generic: bool,
         files: BTreeMap<String, String>,
         directories: Vec<String>,
         symlinks: BTreeMap<String, String>,
@@ -75,7 +79,15 @@ mod implementation {
                     .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-')
                 || !ids.insert(&case.id)
                 || !relative(&case.cwd, true)
-                || (case.standard_options.is_none() && !case.installed_names.is_empty())
+                || (case.standard_options.is_none()
+                    && case.catalog_roots.is_none()
+                    && !case.installed_names.is_empty())
+                || case
+                    .catalog_roots
+                    .as_ref()
+                    .is_some_and(|roots| roots.iter().any(|p| !relative(p, false)))
+                || (case.include_generic
+                    && (case.catalog_roots.is_none() || case.standard_options.is_some()))
                 || case
                     .files
                     .keys()
@@ -190,12 +202,23 @@ mod implementation {
     }
 
     /// Observe native selection in-process without giving the native CLI PHP access.
-    fn native(base: &Path, case: &Case) -> Result<Value> {
+    fn native(root: &Path, base: &Path, case: &Case) -> Result<Value> {
         let defaults = case.defaults.iter().map(OsString::from).collect::<Vec<_>>();
         let explicit = case
             .explicit
             .as_ref()
             .map(|values| values.iter().map(OsString::from).collect::<Vec<_>>());
+        let enumerated = case
+            .catalog_roots
+            .as_ref()
+            .map(|roots| {
+                let roots = std::iter::once(root.join(".upstream/PHP_CodeSniffer/src/Standards"))
+                    .chain(roots.iter().map(|root| base.join(root)))
+                    .collect::<Vec<_>>();
+                standards::installed_names(&roots, case.include_generic)
+                    .map_err(|error| Error::Invalid(error.to_string()))
+            })
+            .transpose()?;
         let selection = if let Some(options) = &case.standard_options {
             let options = options
                 .iter()
@@ -205,13 +228,18 @@ mod implementation {
                         .into_bytes()
                 })
                 .collect::<Vec<_>>();
-            let catalog = case
+            let supplied = case
                 .installed_names
                 .iter()
                 .map(OsString::from)
                 .collect::<Vec<_>>();
-            discovery::select_standard_options(&base.join(&case.cwd), &defaults, &options, &catalog)
-                .map_err(|error| Error::Invalid(error.to_string()))?
+            discovery::select_standard_options(
+                &base.join(&case.cwd),
+                &defaults,
+                &options,
+                enumerated.as_deref().unwrap_or(&supplied),
+            )
+            .map_err(|error| Error::Invalid(error.to_string()))?
         } else {
             discovery::select(&base.join(&case.cwd), &defaults, explicit.as_deref())?
         };
@@ -228,8 +256,19 @@ mod implementation {
             standards.push(entry);
         }
         let mut result = json!({"id": case.id, "standards": standards});
-        if case.standard_options.is_some() {
-            result["installed_names"] = json!(case.installed_names);
+        if case.standard_options.is_some() || case.catalog_roots.is_some() {
+            result["installed_names"] = if let Some(names) = enumerated {
+                json!(
+                    names
+                        .iter()
+                        .map(|name| name.to_str().ok_or_else(|| Error::Invalid(
+                            "non-UTF-8 catalog is outside this fixture suite".into()
+                        )))
+                        .collect::<Result<Vec<_>>>()?
+                )
+            } else {
+                json!(case.installed_names)
+            };
         }
         Ok(result)
     }
@@ -272,7 +311,7 @@ mod implementation {
             .iter()
             .map(|case| {
                 let mut expected = json!({"id":case.id, "standards":case.expected});
-                if case.standard_options.is_some() {
+                if case.standard_options.is_some() || case.catalog_roots.is_some() {
                     expected["installed_names"] = json!(case.installed_names);
                 }
                 expected
@@ -311,7 +350,7 @@ mod implementation {
         let mut failures = 0;
         if !oracle_only {
             for (case, expected) in suite.cases.iter().zip(&observed) {
-                let actual = native(&workspace.join(&case.id), case)
+                let actual = native(root, &workspace.join(&case.id), case)
                     .unwrap_or_else(|error| json!({"id":case.id, "error":error.to_string()}));
                 let mismatch = actual != *expected;
                 failures += usize::from(mismatch);

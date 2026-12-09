@@ -10992,7 +10992,10 @@
         "config-discovery/options-absolute-path",
         "config-discovery/options-default-case",
         "config-discovery/options-no-options",
-        "config-discovery/options-no-project"
+        "config-discovery/options-no-project",
+        "config-discovery/catalog-case-collision",
+        "config-discovery/catalog-reverse-collision",
+        "config-discovery/catalog-unresolved-name"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -13444,7 +13447,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial whole-standard filesystem lookup and installed_paths preprocessing, including lexical basename fallback. Category/sniff selection is a separate Ruleset helper; standard listing/details, autoloaders, CLI normalization and archives remain pending.",
+      "reason": "Partial ordered installed-root preprocessing, whole-standard lookup and filesystem name enumeration with PHP-compatible C-locale natural ordering. No standard details/XML display-name parsing, class registration or native sniff execution.",
       "status": "partial",
       "test_ids": [
         "xml-includes/phpcs/named-collection",
@@ -13506,7 +13509,28 @@
         "xml-includes/phpcbf/paths-bare-cwd-root",
         "xml-includes/phpcbf/paths-shallower-after-deeper",
         "reference-lookup/phpcs/direct-root-trailing-dot/0",
-        "reference-lookup/phpcbf/direct-root-trailing-dot/0"
+        "reference-lookup/phpcbf/direct-root-trailing-dot/0",
+        "config-discovery/catalog-empty",
+        "config-discovery/catalog-missing-and-file",
+        "config-discovery/catalog-natural",
+        "config-discovery/catalog-zeros",
+        "config-discovery/catalog-leading-zeros",
+        "config-discovery/catalog-spaces",
+        "config-discovery/catalog-case-unicode",
+        "config-discovery/catalog-hidden",
+        "config-discovery/catalog-generic-child",
+        "config-discovery/catalog-generic-included",
+        "config-discovery/catalog-generic-direct",
+        "config-discovery/catalog-direct-shadow",
+        "config-discovery/catalog-root-order",
+        "config-discovery/catalog-duplicate",
+        "config-discovery/catalog-case-collision",
+        "config-discovery/catalog-reverse-collision",
+        "config-discovery/catalog-only-directory-children",
+        "config-discovery/catalog-symlinks",
+        "config-discovery/catalog-ruleset-link",
+        "config-discovery/catalog-direct-root-link",
+        "config-discovery/catalog-unresolved-name"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/Standards.php"
@@ -25795,7 +25819,7 @@
       "native macOS/Windows PHP comparisons"
     ],
     "unimplemented": [
-      "full CLI standard-option integration and installed-name enumeration",
+      "full CLI standard-option integration",
       "XML configuration resolution and semantic integration",
       "XML interpretation and ruleset resolution",
       "persistent PHP configuration",
@@ -26382,7 +26406,6 @@
       "100,000 names per selected split list"
     ],
     "unimplemented": [
-      "native installed-name catalog enumeration",
       "full CLI ordering and early-exit integration",
       "XML argument standard semantics",
       "persistent config loading",
@@ -26398,6 +26421,72 @@
       "comparisons": 40,
       "mismatches": 0,
       "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796758326210650042-3804465"
+    },
+    "extended_by": "m1_installed_name_enumeration"
+  },
+  "m1_installed_name_enumeration": {
+    "status": "partial",
+    "implementation_paths": [
+      "crates/config/src/ruleset/standards.rs",
+      "crates/config/src/ruleset/standards/natural.rs"
+    ],
+    "suite": "fixtures/config-discovery/cases.json",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "test_ids": [
+      "config-discovery/catalog-empty",
+      "config-discovery/catalog-missing-and-file",
+      "config-discovery/catalog-natural",
+      "config-discovery/catalog-zeros",
+      "config-discovery/catalog-leading-zeros",
+      "config-discovery/catalog-spaces",
+      "config-discovery/catalog-case-unicode",
+      "config-discovery/catalog-hidden",
+      "config-discovery/catalog-generic-child",
+      "config-discovery/catalog-generic-included",
+      "config-discovery/catalog-generic-direct",
+      "config-discovery/catalog-direct-shadow",
+      "config-discovery/catalog-root-order",
+      "config-discovery/catalog-duplicate",
+      "config-discovery/catalog-case-collision",
+      "config-discovery/catalog-reverse-collision",
+      "config-discovery/catalog-only-directory-children",
+      "config-discovery/catalog-symlinks",
+      "config-discovery/catalog-ruleset-link",
+      "config-discovery/catalog-direct-root-link",
+      "config-discovery/catalog-unresolved-name"
+    ],
+    "scope": "Ordered filesystem catalog and composition with separated standard options; no XML details, PHP execution or full CLI integration.",
+    "natural_order_reference": {
+      "url": "https://raw.githubusercontent.com/php/php-src/php-8.5.12/ext/standard/strnatcmp.c",
+      "sha256": "e14f21965b3924bc2231a1f638f990e1b2497b0e4fd51ec50f822837bed9bf68",
+      "locale": "C",
+      "license_notice": "compatibility/oracle/NATURAL-ORDER-LICENSE.txt"
+    },
+    "limits": [
+      "100,000 total roots and scanned entries",
+      "8 MiB total encoded root paths and scanned entry names"
+    ],
+    "unverified": [
+      "unprivileged directory-read failures",
+      "filesystem races",
+      "non-C locales",
+      "live macOS/Windows PHP differential execution"
+    ],
+    "unimplemented": [
+      "standard XML detail parsing",
+      "full native CLI integration",
+      "native sniff execution"
+    ],
+    "verified_native_result": {
+      "comparisons": 61,
+      "mismatches": 0,
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796768544480061273-4086259"
+    },
+    "oracle_only_baseline": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796768367923012384-4078449",
+    "failing_native_baseline": {
+      "comparisons": 61,
+      "mismatches": 21,
+      "summary": "compatibility/baselines/config-discovery.json#/runs/parity-config-discovery-1796768409629071031-4079855"
     }
   }
 }

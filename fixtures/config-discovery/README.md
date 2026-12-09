@@ -9,7 +9,8 @@ directories, relative symlinks, working directories and expected ordered
 selections. Eighteen additional cases supply separated raw `--standard=<value>`
 tokens with an ordered installed-name catalog. The oracle verifies that catalog
 against actual bundled Standards enumeration; the native selector takes it as
-input. No native enumeration or full CLI parsing is claimed. `@CASE@` in raw
+input. New `catalog_roots` cases enumerate that catalog natively from the bundled
+root plus ordered case-relative roots. Full CLI parsing remains pending. `@CASE@` in raw
 options expands to the disposable case root on each side. The CLI still rejects
 analysis and standard options outside the informational prefix.
 
@@ -45,3 +46,20 @@ PHP execution remain unverified. Portable library unit tests separately cover
 Unicode paths, invalid starting paths, and raw Unix standard bytes. Invalid
 UTF-8 filenames are tested when the filesystem permits them; macOS APFS rejects
 them with EILSEQ, in which case discovery must return an I/O error.
+
+Twenty-one catalog layouts bring the suite to 61 observations. Catalog cases
+observe actual Standards enumeration plus selection, with malformed XML markers,
+natural numeric/zero/whitespace ordering, case and Unicode names, hidden standards,
+Generic inclusion/exclusion and direct-root behavior, root order, exact duplicates,
+case collisions, marker directories and symlinks. `include_generic` is allowed
+only for catalog observations without raw standard options, since Config's
+standard setter always requests the default catalog excluding Generic children.
+
+The library requires absolute roots. The harness adds the bundled upstream root
+on both sides, then resolves reviewed fixture roots. It does not load standard
+details or sniff classes. Root paths and scanned entries share a 100,000-entry
+limit; their encoded path/name bytes share an 8 MiB limit. Directory enumeration
+errors fail explicitly. Missing roots and non-file markers follow upstream
+predicates. Natural sorting uses PHP 8.5.12's C-locale byte comparison and preserves
+filesystem iteration order for ties. Actual inaccessible-directory boundaries,
+filesystem races and non-C locales remain unverified.
