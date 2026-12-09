@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial native informational/config command integration, literal persistent data, runtime protection, restored presentation and modeled settings, ordered XML/input/standard-selection libraries. Full CLI/config startup, remaining properties/semantics, diagnostics and analysis remain pending.",
+      "reason": "Partial native informational/config/runtime integration plus modeled standard/report/encoding defaults and CLI selections, ordered XML/input settings and lookup libraries. Full constructor/project/XML integration, report destinations, diagnostics and analysis remain pending.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -11219,7 +11219,71 @@
         "argument-settings/phpcbf/stored-cli-warning",
         "argument-settings/phpcbf/stored-cli-quiet",
         "argument-settings/phpcbf/stored-later-batch",
-        "argument-settings/phpcbf/stored-zero-values"
+        "argument-settings/phpcbf/stored-zero-values",
+        "config-commands/phpcs/selection-version/0",
+        "config-commands/phpcs/selection-help/0",
+        "config-commands/phpcs/selection-config/0",
+        "config-commands/phpcs/selection-set/0",
+        "config-commands/phpcs/selection-runtime/0",
+        "config-commands/phpcs/selection-early-help/0",
+        "config-commands/phpcs/selection-unknown-first/0",
+        "config-commands/phpcs/selection-file-report-unsupported/0",
+        "config-commands/phpcs/selection-defaults/0",
+        "config-commands/phpcs/selection-repeated-standard/0",
+        "config-commands/phpcs/selection-first-report/0",
+        "config-commands/phpcs/selection-bare-encoding/0",
+        "config-commands/phpcbf/selection-version/0",
+        "config-commands/phpcbf/selection-help/0",
+        "config-commands/phpcbf/selection-config/0",
+        "config-commands/phpcbf/selection-set/0",
+        "config-commands/phpcbf/selection-runtime/0",
+        "config-commands/phpcbf/selection-early-help/0",
+        "config-commands/phpcbf/selection-unknown-first/0",
+        "config-commands/phpcbf/selection-file-report-unsupported/0",
+        "config-commands/phpcbf/selection-defaults/0",
+        "config-commands/phpcbf/selection-repeated-standard/0",
+        "config-commands/phpcbf/selection-first-report/0",
+        "config-commands/phpcbf/selection-bare-encoding/0",
+        "argument-settings/phpcs/selection-defaults",
+        "argument-settings/phpcs/selection-stored",
+        "argument-settings/phpcs/selection-stored-comma-report",
+        "argument-settings/phpcs/selection-standards",
+        "argument-settings/phpcs/selection-standard-last",
+        "argument-settings/phpcs/selection-standard-empty",
+        "argument-settings/phpcs/selection-standard-trim",
+        "argument-settings/phpcs/selection-standard-default-empty",
+        "argument-settings/phpcs/selection-report-first",
+        "argument-settings/phpcs/selection-report-empty",
+        "argument-settings/phpcs/selection-report-case",
+        "argument-settings/phpcs/selection-report-sticky",
+        "argument-settings/phpcs/selection-report-no-trim",
+        "argument-settings/phpcs/selection-report-keys",
+        "argument-settings/phpcs/selection-report-zero-default",
+        "argument-settings/phpcs/selection-encoding-first",
+        "argument-settings/phpcs/selection-encoding-empty",
+        "argument-settings/phpcs/selection-encoding-bytes",
+        "argument-settings/phpcs/selection-encoding-late",
+        "argument-settings/phpcs/selection-late-standard",
+        "argument-settings/phpcbf/selection-defaults",
+        "argument-settings/phpcbf/selection-stored",
+        "argument-settings/phpcbf/selection-stored-comma-report",
+        "argument-settings/phpcbf/selection-standards",
+        "argument-settings/phpcbf/selection-standard-last",
+        "argument-settings/phpcbf/selection-standard-empty",
+        "argument-settings/phpcbf/selection-standard-trim",
+        "argument-settings/phpcbf/selection-standard-default-empty",
+        "argument-settings/phpcbf/selection-report-first",
+        "argument-settings/phpcbf/selection-report-empty",
+        "argument-settings/phpcbf/selection-report-case",
+        "argument-settings/phpcbf/selection-report-sticky",
+        "argument-settings/phpcbf/selection-report-no-trim",
+        "argument-settings/phpcbf/selection-report-keys",
+        "argument-settings/phpcbf/selection-report-zero-default",
+        "argument-settings/phpcbf/selection-encoding-first",
+        "argument-settings/phpcbf/selection-encoding-empty",
+        "argument-settings/phpcbf/selection-encoding-bytes",
+        "argument-settings/phpcbf/selection-encoding-late",
+        "argument-settings/phpcbf/selection-late-standard"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -27087,7 +27151,7 @@
       "parallel"
     ],
     "unimplemented": [
-      "standards/report/encoding restoration in a complete startup model",
+      "complete constructor/project/XML startup",
       "runtime protection in XML config/installed-path traversal",
       "remaining CLI option and diagnostic integration",
       "native analysis"
@@ -27118,6 +27182,132 @@
           "comparisons": 340,
           "mismatches": 0,
           "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796780471475939606-318895"
+        }
+      }
+    },
+    "extended_by": "m1_selection_startup"
+  },
+  "m1_selection_startup": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/standards.rs",
+      "crates/config/src/discovery/options.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "suites": [
+      "fixtures/config-commands/cases.json",
+      "fixtures/argument-settings/cases.json"
+    ],
+    "test_ids": [
+      "config-commands/phpcs/selection-version/0",
+      "config-commands/phpcs/selection-help/0",
+      "config-commands/phpcs/selection-config/0",
+      "config-commands/phpcs/selection-set/0",
+      "config-commands/phpcs/selection-runtime/0",
+      "config-commands/phpcs/selection-early-help/0",
+      "config-commands/phpcs/selection-unknown-first/0",
+      "config-commands/phpcs/selection-file-report-unsupported/0",
+      "config-commands/phpcs/selection-defaults/0",
+      "config-commands/phpcs/selection-repeated-standard/0",
+      "config-commands/phpcs/selection-first-report/0",
+      "config-commands/phpcs/selection-bare-encoding/0",
+      "config-commands/phpcbf/selection-version/0",
+      "config-commands/phpcbf/selection-help/0",
+      "config-commands/phpcbf/selection-config/0",
+      "config-commands/phpcbf/selection-set/0",
+      "config-commands/phpcbf/selection-runtime/0",
+      "config-commands/phpcbf/selection-early-help/0",
+      "config-commands/phpcbf/selection-unknown-first/0",
+      "config-commands/phpcbf/selection-file-report-unsupported/0",
+      "config-commands/phpcbf/selection-defaults/0",
+      "config-commands/phpcbf/selection-repeated-standard/0",
+      "config-commands/phpcbf/selection-first-report/0",
+      "config-commands/phpcbf/selection-bare-encoding/0",
+      "argument-settings/phpcs/selection-defaults",
+      "argument-settings/phpcs/selection-stored",
+      "argument-settings/phpcs/selection-stored-comma-report",
+      "argument-settings/phpcs/selection-standards",
+      "argument-settings/phpcs/selection-standard-last",
+      "argument-settings/phpcs/selection-standard-empty",
+      "argument-settings/phpcs/selection-standard-trim",
+      "argument-settings/phpcs/selection-standard-default-empty",
+      "argument-settings/phpcs/selection-report-first",
+      "argument-settings/phpcs/selection-report-empty",
+      "argument-settings/phpcs/selection-report-case",
+      "argument-settings/phpcs/selection-report-sticky",
+      "argument-settings/phpcs/selection-report-no-trim",
+      "argument-settings/phpcs/selection-report-keys",
+      "argument-settings/phpcs/selection-report-zero-default",
+      "argument-settings/phpcs/selection-encoding-first",
+      "argument-settings/phpcs/selection-encoding-empty",
+      "argument-settings/phpcs/selection-encoding-bytes",
+      "argument-settings/phpcs/selection-encoding-late",
+      "argument-settings/phpcs/selection-late-standard",
+      "argument-settings/phpcbf/selection-defaults",
+      "argument-settings/phpcbf/selection-stored",
+      "argument-settings/phpcbf/selection-stored-comma-report",
+      "argument-settings/phpcbf/selection-standards",
+      "argument-settings/phpcbf/selection-standard-last",
+      "argument-settings/phpcbf/selection-standard-empty",
+      "argument-settings/phpcbf/selection-standard-trim",
+      "argument-settings/phpcbf/selection-standard-default-empty",
+      "argument-settings/phpcbf/selection-report-first",
+      "argument-settings/phpcbf/selection-report-empty",
+      "argument-settings/phpcbf/selection-report-case",
+      "argument-settings/phpcbf/selection-report-sticky",
+      "argument-settings/phpcbf/selection-report-no-trim",
+      "argument-settings/phpcbf/selection-report-keys",
+      "argument-settings/phpcbf/selection-report-zero-default",
+      "argument-settings/phpcbf/selection-encoding-first",
+      "argument-settings/phpcbf/selection-encoding-empty",
+      "argument-settings/phpcbf/selection-encoding-bytes",
+      "argument-settings/phpcbf/selection-encoding-late",
+      "argument-settings/phpcbf/selection-late-standard"
+    ],
+    "scope": "Restored/raw standard, null-destination report and encoding selections plus actual native informational prefix integration; no execution or complete startup claim.",
+    "limits": [
+      "100,000 split standards/report entries and catalog names",
+      "8 MiB existing argv/config/catalog byte bounds"
+    ],
+    "oracle_probe_correction": "New selection observations inject an empty standard option, preserving restored defaults. Historical forced-PSR12 baseline did not observe restored standards correctly.",
+    "unimplemented": [
+      "report-file/named report destinations and rendering",
+      "XML standard/report/encoding directives",
+      "complete project discovery/constructor assembly",
+      "native rules and analysis"
+    ],
+    "unverified": [
+      "root-level ruleset marker in empty installed-path special case",
+      "live platform PHP and unrepresentable non-Unix path byte behavior"
+    ],
+    "native_benchmark": null,
+    "evidence": {
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796787033206413886-525023",
+        "initial_native_baseline": {
+          "comparisons": 158,
+          "mismatches": 16,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796787094613302155-527741"
+        },
+        "verified_native_result": {
+          "comparisons": 158,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796817991826416214-1434437"
+        }
+      },
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796787395180065144-540697",
+        "initial_native_baseline": {
+          "comparisons": 380,
+          "mismatches": 38,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796787094621117128-527740"
+        },
+        "verified_native_result": {
+          "comparisons": 380,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796817992188348302-1434438"
         }
       }
     }

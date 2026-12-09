@@ -288,6 +288,104 @@
         "phpcs": "1434d66073247bbc548b57cbcb03ba5eea04a957cb16f9f1cf0cb106f87dde1a",
         "phpcbf": "91ca315935a5c3b1ec019cc68472892323ab46a0a31d7ea4cd50998d5f858cb8"
       }
+    },
+    "parity-config-commands-1796787033206413886-525023": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1796787033206413886-525023",
+      "context": {
+        "adapter_sha256": "4c4baba1064c9535473059463b966706f141aed663e2be63d4b16e22afa7447a",
+        "binary_sha256": {
+          "phpcbf": "262756a95bc3ef8ca74d55d0b56d0a09e6f12513f785dd4ee5563bba1a2d0593",
+          "phpcs": "66bd99842fd2f38b1d9a62326358135aaf95b929cda59d40d999fad9781194eb"
+        },
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "suite_sha256": "6ec40b4e5c4183ba3fc98c8782814d34be2e680c53ed55de6de5c4679fb42c44",
+        "xtask_sha256": "02b29fe12195f9fff203d984b0e2d419bc0872f8d3f5df3565be2d9e8244ca9c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 158,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "a45115bbb76fe1d298ffebcfe209a52108080661d44274126651967f7b7886c5",
+      "original_summary_sha256": "c4079a452fec60660c06ae51068ca7595d07041854f9c02f96129974728d0259",
+      "oracle_stdout_sha256": {
+        "phpcs": "28df0fbbaaafa81059088bc9f9c4853b83eb9e94e9eaf58fa672dbb34faa48de",
+        "phpcbf": "160f721fb78e6ea2b74cf8ec0c7dd9b789a25b3601d81b81b77541a9119cbdd0"
+      }
+    },
+    "parity-config-commands-1796787094613302155-527741": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1796787094613302155-527741",
+      "context": {
+        "adapter_sha256": "4c4baba1064c9535473059463b966706f141aed663e2be63d4b16e22afa7447a",
+        "binary_sha256": {
+          "phpcbf": "262756a95bc3ef8ca74d55d0b56d0a09e6f12513f785dd4ee5563bba1a2d0593",
+          "phpcs": "66bd99842fd2f38b1d9a62326358135aaf95b929cda59d40d999fad9781194eb"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "suite_sha256": "6ec40b4e5c4183ba3fc98c8782814d34be2e680c53ed55de6de5c4679fb42c44",
+        "xtask_sha256": "02b29fe12195f9fff203d984b0e2d419bc0872f8d3f5df3565be2d9e8244ca9c"
+      },
+      "result": {
+        "failures": 16,
+        "native_comparisons": 158,
+        "oracle_cases": 158,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/selection-version/0",
+        "phpcs/selection-help/0",
+        "phpcs/selection-config/0",
+        "phpcs/selection-set/0",
+        "phpcs/selection-runtime/0",
+        "phpcs/selection-file-report-unsupported/0",
+        "phpcs/selection-repeated-standard/0",
+        "phpcs/selection-first-report/0",
+        "phpcbf/selection-version/0",
+        "phpcbf/selection-help/0",
+        "phpcbf/selection-config/0",
+        "phpcbf/selection-set/0",
+        "phpcbf/selection-runtime/0",
+        "phpcbf/selection-file-report-unsupported/0",
+        "phpcbf/selection-repeated-standard/0",
+        "phpcbf/selection-first-report/0"
+      ],
+      "original_context_sha256": "07dbec834dfb8c58e82bcba829a09918b9e33ac8ce7a6db7903ccd90b03382f4",
+      "original_summary_sha256": "65abdb2dd1fcaedc7a153f533fe0870545c0f069ea8a1c23d28e0c2a79dd4fb3",
+      "oracle_stdout_sha256": {
+        "phpcs": "28df0fbbaaafa81059088bc9f9c4853b83eb9e94e9eaf58fa672dbb34faa48de",
+        "phpcbf": "160f721fb78e6ea2b74cf8ec0c7dd9b789a25b3601d81b81b77541a9119cbdd0"
+      }
+    },
+    "parity-config-commands-1796817991826416214-1434437": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1796817991826416214-1434437",
+      "context": {
+        "adapter_sha256": "4c4baba1064c9535473059463b966706f141aed663e2be63d4b16e22afa7447a",
+        "binary_sha256": {
+          "phpcbf": "183452e8bf0cf454c0d323cb72e8880e1f68ab952cb1934ebb0b2d5b20775754",
+          "phpcs": "5f21f0ecd2414c4cb531fca2192bb254e2679d6ba9b3eccfe5445b9095539539"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "suite_sha256": "6ec40b4e5c4183ba3fc98c8782814d34be2e680c53ed55de6de5c4679fb42c44",
+        "xtask_sha256": "3d246efde7c9d666201be1327acdf0145c753e5a2df7825833e34082c8c80942"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 158,
+        "oracle_cases": 158,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "679cb38da187c829db04f0ec45636f66e6143140faf733795de4793c1a23a077",
+      "original_summary_sha256": "cbd09b0a4771ba75b20570623afd46f7e0146e2cdb89c3b6bce1e75649562e5c",
+      "oracle_stdout_sha256": {
+        "phpcs": "28df0fbbaaafa81059088bc9f9c4853b83eb9e94e9eaf58fa672dbb34faa48de",
+        "phpcbf": "160f721fb78e6ea2b74cf8ec0c7dd9b789a25b3601d81b81b77541a9119cbdd0"
+      }
     }
   }
 }

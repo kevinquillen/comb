@@ -30,6 +30,8 @@ struct Case {
     stdin_hex: Option<String>,
     #[serde(default)]
     initial_config: Option<Vec<(String, String)>>,
+    #[serde(default)]
+    selection_state: bool,
     batches: Vec<Batch>,
     files: Vec<String>,
     #[serde(default)]
@@ -134,11 +136,11 @@ fn native(
             None,
         )
         .map_err(|e| (16, e.to_string()))?;
-        let initial = initialize(c, &cli, base)?;
+        let initial = initialize(c, &cli, base, root)?;
         return settings::apply_plan_from(&plan, &initial)
             .map_err(|e| (e.exit_code(), e.to_string()));
     }
-    let mut state = initialize(c, &cli, base)?;
+    let mut state = initialize(c, &cli, base, root)?;
     for batch in &c.batches {
         state = state
             .apply(&tokens(&batch.args), &base.join(&batch.cwd))
@@ -152,13 +154,20 @@ fn initialize(
     c: &Case,
     cli: &[Vec<u8>],
     base: &Path,
+    root: &Path,
 ) -> std::result::Result<Settings, (u8, String)> {
     let mut data = comb_config::persistent::Data::default();
     for (key, value) in c.initial_config.iter().flatten() {
         data.set(key.as_bytes(), Some(value.as_bytes()))
             .map_err(|e| (16, e.to_string()))?;
     }
-    let state = Settings::restore(&data)
+    let names = comb_config::ruleset::standards::installed_names(
+        &[root.join(".upstream/PHP_CodeSniffer/src/Standards")],
+        false,
+    )
+    .map_err(|e| (16, e.to_string()))?;
+    let state = Settings::restore_selection(&data, &names)
+        .map_err(|e| (16, e.to_string()))?
         .apply(cli, base)
         .map_err(|e| (e.exit_code(), e.to_string()))?;
     if c.stdin_hex.is_none() {
@@ -304,6 +313,20 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok(s) => {
                     let mut value = state(&s, &base);
+                    if c.selection_state {
+                        value["standardsHex"] =
+                            json!(s.standards.iter().map(|v| hex(v)).collect::<Vec<_>>());
+                        value["encodingHex"] = json!(hex(&s.encoding));
+                        value["reports"] = json!(
+                            s.reports
+                                .iter()
+                                .map(|(key, _)| match key {
+                                    ExtensionKey::Integer(v) => json!({"integer":v}),
+                                    ExtensionKey::Bytes(v) => json!({"bytes":hex(v)}),
+                                })
+                                .collect::<Vec<_>>()
+                        );
+                    }
                     if c.stdin_hex.is_some() {
                         value["stdinContentHex"] = json!(s.stdin_content.as_deref().map(hex));
                     }

@@ -1,4 +1,3 @@
-use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::path::Path;
 
@@ -92,16 +91,11 @@ pub fn select_standard_options(
     if count > MAX_ENTRIES || bytes > MAX_BYTES {
         return Err(OptionError::Limit);
     }
-    let mut catalog = BTreeMap::new();
-    for name in installed_names {
-        catalog
-            .entry(name.as_encoded_bytes().to_ascii_lowercase())
-            .or_insert(name);
-    }
+    let catalog = crate::ruleset::standards::name_map(installed_names);
     let canonical = |name: OsString| {
         catalog
             .get(&name.as_encoded_bytes().to_ascii_lowercase())
-            .map_or(name, |canonical| (*canonical).clone())
+            .map_or(name, |canonical| (*canonical).to_os_string())
     };
     let mut current = defaults.iter().cloned().map(&canonical).collect::<Vec<_>>();
     for option in options {

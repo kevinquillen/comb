@@ -176,3 +176,37 @@ fn runtime_values_are_first_wins_and_persist_only_when_an_unprotected_key_is_wri
     assert_eq!(data.get(b"key"), Some(b"first".as_slice()));
     assert_eq!(data.get(b"other"), Some(b"value".as_slice()));
 }
+
+#[test]
+fn selection_options_can_precede_information_and_config_commands() {
+    let (_d, root, bin) = package();
+    for args in [
+        vec![
+            "--standard=Unknown,psr12",
+            "--encoding=UTF-8",
+            "--report=json",
+            "--version",
+        ],
+        vec![
+            "--standard=",
+            "--report=PERFORMANCE",
+            "--config-set",
+            "key",
+            "value",
+        ],
+    ] {
+        let output = Command::new(&bin)
+            .args(args)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(output.stderr.is_empty());
+    }
+    assert!(root.join("CodeSniffer.conf").is_file());
+}

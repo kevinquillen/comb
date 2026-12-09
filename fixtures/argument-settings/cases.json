@@ -2304,6 +2304,295 @@
           "0"
         ]
       ]
+    },
+    {
+      "id": "selection-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-stored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "initial_config": [
+        [
+          "default_standard",
+          "psr2,Unknown,psr12"
+        ],
+        [
+          "report_format",
+          "PERFORMANCE"
+        ],
+        [
+          "encoding",
+          "UTF-8"
+        ]
+      ]
+    },
+    {
+      "id": "selection-stored-comma-report",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "initial_config": [
+        [
+          "report_format",
+          "json,xml"
+        ]
+      ]
+    },
+    {
+      "id": "selection-standards",
+      "cli": [
+        "--standard=pSr12, sQUIZ,Generic,,psr2"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-standard-last",
+      "cli": [
+        "--standard=psr1",
+        "--standard=psr2"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-standard-empty",
+      "cli": [
+        "--standard=psr1",
+        "--standard="
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-standard-trim",
+      "cli": [
+        "--standard= \tpsr1,psr2 \r\n"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-standard-default-empty",
+      "cli": [
+        "--standard="
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "initial_config": [
+        [
+          "default_standard",
+          "psr2"
+        ]
+      ]
+    },
+    {
+      "id": "selection-report-first",
+      "cli": [
+        "--report=json,xml,json",
+        "--report=full"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-report-empty",
+      "cli": [
+        "--report="
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-report-case",
+      "cli": [
+        "--report=JSON,json,PERFORMANCE"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-report-sticky",
+      "cli": [
+        "--report=json"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ]
+      ]
+    },
+    {
+      "id": "selection-report-no-trim",
+      "cli": [
+        "--report= performance,full"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-report-keys",
+      "cli": [
+        "--report=0,01,-1,+1,1,0"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-report-zero-default",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "initial_config": [
+        [
+          "report_format",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "selection-encoding-first",
+      "cli": [
+        "--encoding=UTF-8",
+        "--encoding=ASCII"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-encoding-empty",
+      "cli": [
+        "--encoding=",
+        "--encoding=UTF-8"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-encoding-bytes",
+      "cli": [
+        "--encoding=PhÄr"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-encoding-late",
+      "cli": [
+        "--encoding=UTF-8"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--encoding=ASCII"
+          ]
+        }
+      ],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
+    },
+    {
+      "id": "selection-late-standard",
+      "cli": [
+        "--standard=psr1"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--standard=psr2"
+          ]
+        }
+      ],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "selection_state": true
     }
   ]
 }

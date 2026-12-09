@@ -66,3 +66,8 @@ Restored modeled settings and runtime protection translate the same pinned
 Config::restoreDefaults, runtime-set dispatch and setConfigData protection rules.
 Native informational presentation now consumes supported literal configuration;
 configuration PHP is never included or executed.
+
+Standard/report/encoding selection in the shared settings model follows the
+pinned Config setters, restored defaults and processLongArgument ordering. Raw
+installed-path entry resolution shares the existing pinned Standards algorithm.
+No report implementation or selected standard PHP is loaded natively.

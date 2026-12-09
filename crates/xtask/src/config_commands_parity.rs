@@ -76,12 +76,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--help"
                         | "--version"
                         | "--bogus"
+                        | "--encoding"
                 ) {
                     terminal = true;
                     break;
                 }
                 if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
                     && !arg.starts_with("--report-width=")
+                    && !arg.starts_with("--standard=")
+                    && !arg.starts_with("--report=")
+                    && !arg.starts_with("--encoding=")
                 {
                     return Err(Error::Invalid("unsafe config command prefix".into()));
                 }
