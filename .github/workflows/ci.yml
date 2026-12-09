@@ -96,6 +96,8 @@ jobs:
         run: cargo xtask parity --suite argument-settings
       - name: Compare literal persistent configuration data
         run: cargo xtask parity --suite persistent-data
+      - name: Compare native persistent configuration commands
+        run: cargo xtask parity --suite config-commands
       - name: Archive raw oracle evidence
         if: always()
         run: |

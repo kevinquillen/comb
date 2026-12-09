@@ -1,0 +1,509 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {
+      "id": "missing-show",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "missing-delete",
+      "steps": [
+        [
+          "--config-delete",
+          "absent"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "steps": [
+        [
+          "--config-set",
+          "report_width",
+          "120"
+        ],
+        [
+          "--config-show"
+        ],
+        [
+          "--config-set",
+          "report_width",
+          "80"
+        ],
+        [
+          "--config-delete",
+          "report_width"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "existing-empty",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "ordered-updates",
+      "steps": [
+        [
+          "--config-set",
+          "b",
+          "new"
+        ],
+        [
+          "--config-show"
+        ],
+        [
+          "--config-delete",
+          "a"
+        ],
+        [
+          "--config-set",
+          "a",
+          "last"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "b",
+          "two"
+        ],
+        [
+          "a",
+          "one"
+        ]
+      ],
+      "expected_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "empty-value",
+      "steps": [
+        [
+          "--config-set",
+          "key",
+          ""
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "empty-key",
+      "steps": [
+        [
+          "--config-set",
+          "",
+          "value"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "quotes-backslashes",
+      "steps": [
+        [
+          "--config-set",
+          "quote'",
+          "a'\\b"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "unicode",
+      "steps": [
+        [
+          "--config-set",
+          "café",
+          "Phär"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "numeric-keys",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "10",
+          "ten"
+        ],
+        [
+          "2",
+          "two"
+        ],
+        [
+          "01",
+          "one"
+        ],
+        [
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "numeric-formats",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "1e2",
+          "hundred"
+        ],
+        [
+          "+2",
+          "two"
+        ],
+        [
+          "-1",
+          "minus"
+        ],
+        [
+          "3.2",
+          "fraction"
+        ],
+        [
+          " a",
+          "space"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "aligned",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "z",
+          "last"
+        ],
+        [
+          "long_key",
+          "first"
+        ],
+        [
+          "a",
+          "one"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "missing-set-name",
+      "steps": [
+        [
+          "--config-set"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "missing-set-value",
+      "steps": [
+        [
+          "--config-set",
+          "key"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "missing-delete-name",
+      "steps": [
+        [
+          "--config-delete"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "flags-as-data",
+      "steps": [
+        [
+          "--config-set",
+          "--help",
+          "--version"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "extra-args",
+      "steps": [
+        [
+          "--config-set",
+          "key",
+          "value",
+          "--bogus"
+        ],
+        [
+          "--config-show",
+          "--bogus"
+        ],
+        [
+          "--config-delete",
+          "key",
+          "--bogus"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "help-first",
+      "steps": [
+        [
+          "--help",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "version-first",
+      "steps": [
+        [
+          "--version",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "unknown-first",
+      "steps": [
+        [
+          "--bogus",
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "command-first",
+      "steps": [
+        [
+          "--config-set",
+          "key",
+          "value",
+          "--help"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-prefix",
+      "steps": [
+        [
+          "--colors",
+          "--report-width=60",
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "report_width",
+          "80"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "ignored-prefix",
+      "steps": [
+        [
+          "",
+          "--",
+          "--config-set",
+          "key",
+          "value"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "nonexact-option",
+      "steps": [
+        [
+          "--config-show=value"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "existing-absent-delete",
+      "steps": [
+        [
+          "--config-delete",
+          "absent"
+        ]
+      ],
+      "initial": [
+        [
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "stored-colors",
+      "steps": [
+        [
+          "--config-show"
+        ]
+      ],
+      "initial": [
+        [
+          "colors",
+          "1"
+        ],
+        [
+          "show_warnings",
+          "0"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    }
+  ]
+}

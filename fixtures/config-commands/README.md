@@ -1,0 +1,33 @@
+# Native persistent configuration command fixtures
+
+Twenty-six reviewed transactions produce 86 observations across PHPCS and PHPCBF.
+The runner places real native binaries in disposable package/bin directories and
+unchanged upstream Config.php copies in separate disposable installation roots.
+The oracle reads pinned source/tooling through a read-only mount and has one
+writable mount containing only its disposable installations, never host executable
+aliases. Each PHP child loads its copied Config and runs the pinned Runner so
+normal stdout/stderr and exit routing are observed. Nothing analyzes source.
+
+Initial literal data comes from the previously verified codec. Each fresh command
+process reads the file left by the prior step. After every step, both sides compare
+raw stdout, stderr, exit code and exact CodeSniffer.conf bytes, including absence.
+Only the known package root is represented as @CASE@ in observed output; arbitrary
+output/content is not normalized. Reviewed expected exit codes are checked before
+native comparisons. Prefix preflight admits only reviewed terminal/presentation
+options; mutation parameters remain inert data. Copies of Config.php are checked
+for changes and unexpected top-level files fail. Raw captures remain ignored.
+
+Cases cover missing/empty/existing files, add/update/delete/show lifecycles,
+replacement/reinsertion order, absent deletion without file creation, byte-aligned
+and numeric key sorting, quotes/backslashes, Unicode, empty keys/values, flag-like
+parameters, missing arguments, ignored suffixes and early exits before mutation.
+Native tests additionally verify no-PHP execution, executable/oversized config
+rejection without writes, and explicit directory-write failure. Unit/process tests
+run on configured platforms; live oracle comparisons are Linux, C locale, closed
+stdin. Unprivileged permission errors, concurrent writers, partial write failures,
+exhaustive numeric sorting and live macOS/Windows PHP comparisons remain unverified.
+
+Only regular literal files are loaded; read/data/encoding/display limits are 8 MiB.
+Writes follow existing filesystem semantics, including symlinks, as upstream does.
+Encoding and validation finish before truncating a file. This is not an atomic or
+concurrent-write guarantee. No real user/installation config is touched by tests.

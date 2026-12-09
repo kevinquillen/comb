@@ -1019,3 +1019,49 @@ pub(crate) fn persistent_data(root: &Path, artifacts: &Path) -> Result<process::
         Duration::from_secs(15),
     )
 }
+
+/// Run config commands against disposable Config source copies with one writable mount.
+pub(crate) fn config_commands(
+    root: &Path,
+    workspace: &Path,
+    mode: &str,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    if !matches!(mode, "phpcs" | "phpcbf") {
+        return Err(Error::Invalid("invalid config command mode".into()));
+    }
+    let lock = load(root)?;
+    record(
+        Command::new("docker")
+            .args([
+                "run",
+                "--rm",
+                "--init",
+                "--network",
+                "none",
+                "--security-opt",
+                "label=disable",
+                "--volume",
+            ])
+            .arg(format!("{}:/work:ro", root.display()))
+            .arg("--volume")
+            .arg(format!("{}:/fixtures:rw", workspace.display()))
+            .args([
+                "--workdir",
+                "/tmp",
+                "--env",
+                "LC_ALL=C",
+                "--env",
+                "LANG=C",
+                "--env",
+                "TERM=dumb",
+                "--entrypoint",
+                "php",
+                &lock.runtime.image,
+            ])
+            .arg("/work/compatibility/oracle/config-commands.php")
+            .arg(mode),
+        artifacts,
+        Duration::from_secs(60),
+    )
+}

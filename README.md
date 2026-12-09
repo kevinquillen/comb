@@ -23,9 +23,10 @@ and unknown-option errors. Ordered argument processing follows the pinned
 upstream, including early help/version exits and first-value precedence.
 Version output identifies the upstream compatibility target, not complete PHPCS
 support. Help retains upstream descriptions of the target CLI; other listed
-features are still unimplemented and return explicit errors. Analysis, fixing,
-standard resolution, XML/persistent settings, and bootstrap scripts are pending.
-Package-level PHP configuration is rejected without execution.
+features remain unimplemented and return explicit errors. Native persistent
+config commands are available as described below. Analysis, fixing, full standard/
+XML integration, restored defaults and bootstrap scripts remain pending.
+Executable PHP configuration is rejected without execution.
 
 The configuration library also implements project XML selection from already
 processed standard options. It preserves upstream filename/ancestor precedence,
@@ -93,6 +94,7 @@ cargo xtask parity --suite reference-lookup
 cargo xtask parity --suite ruleset-plan
 cargo xtask parity --suite argument-settings
 cargo xtask parity --suite persistent-data
+cargo xtask parity --suite config-commands
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -193,5 +195,16 @@ See [the compatibility coverage](compatibility/COVERAGE.md),
 The `persistent-data` suite verifies 22 literal CodeSniffer.conf data cases,
 including byte-exact serialization against the pinned Config writer format.
 The native data API reads only literal string-valued arrays and rejects executable
-PHP, interpolation and unsupported values. File loading/writes, runtime protection
-and CLI commands remain pending. See [ADR 0021](docs/adr/0021-literal-persistent-config-data.md).
+PHP, interpolation and unsupported values. The codec has no filesystem effects;
+native file operations/commands are covered below. Runtime protection and restored
+default integration remain pending. See [ADR 0021](docs/adr/0021-literal-persistent-config-data.md).
+
+Native `phpcs` and `phpcbf` now support `--config-set NAME VALUE`,
+`--config-delete NAME` and `--config-show` through the supported informational
+prefix. For example, `cargo run --bin phpcs -- --config-show` displays stored
+literal data; `cargo run --bin phpcs -- --config-set report_width 120` persists it.
+The Cargo development layout uses `target/CodeSniffer.conf`; a packaged executable
+under `bin/` uses its package root. Commands preserve raw value bytes, exact writer
+format and immediate exit behavior without PHP. Existing persistent configuration
+is accepted by these commands; other requests still fail closed until restored
+defaults are integrated. See [ADR 0022](docs/adr/0022-native-config-commands.md).

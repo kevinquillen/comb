@@ -1,3 +1,5 @@
+mod configuration;
+
 use std::fmt;
 use std::io::{self, IsTerminal, Write};
 use std::process::{Command as ProcessCommand, ExitCode, Stdio};
@@ -332,8 +334,9 @@ fn automatic_width() -> usize {
 
 /// Run native entry-point I/O and return upstream's process-error code on failure.
 ///
-/// Package-level PHP configuration is not supported yet: its presence causes a
-/// clear error instead of executing it or silently ignoring existing settings.
+/// Package-local config commands load/write only the supported literal data
+/// format. Other requests still reject existing persistent configuration until
+/// restored defaults are integrated. Arbitrary PHP configuration never executes.
 pub fn main_entry(command: Command) -> ExitCode {
     let executable = match std::env::current_exe() {
         Ok(path) => path,
@@ -349,6 +352,15 @@ pub fn main_entry(command: Command) -> ExitCode {
         .parent()
         .and_then(std::path::Path::parent)
         .map(|root| root.join("CodeSniffer.conf"));
+    let arguments = std::env::args_os()
+        .skip(1)
+        .map(|argument| argument.as_encoded_bytes().to_vec())
+        .collect::<Vec<_>>();
+    if let Some(path) = &configured
+        && let Some(output) = configuration::execute(command, &arguments, path)
+    {
+        return write_output(output);
+    }
     if let Some(path) = configured {
         match path.try_exists() {
             Ok(false) => (),
@@ -361,10 +373,6 @@ pub fn main_entry(command: Command) -> ExitCode {
             }
         }
     }
-    let arguments = std::env::args_os()
-        .skip(1)
-        .map(|argument| argument.as_encoded_bytes().to_vec())
-        .collect::<Vec<_>>();
     let invocation = comb_config::parse(&arguments);
     let width = if invocation.action == Action::Help
         && invocation.presentation.width == ReportWidth::Auto
@@ -380,6 +388,11 @@ pub fn main_entry(command: Command) -> ExitCode {
             return ExitCode::from(16);
         }
     };
+    write_output(output)
+}
+
+/// Emit separate raw streams and preserve command exit status on output failure.
+fn write_output(output: Output) -> ExitCode {
     if io::stdout().lock().write_all(&output.stdout).is_err()
         || io::stderr().lock().write_all(&output.stderr).is_err()
     {
