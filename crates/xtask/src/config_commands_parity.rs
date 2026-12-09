@@ -1,0 +1,234 @@
+use crate::{Error, Result, oracle};
+use comb_config::persistent::Data;
+use comb_xtask::process;
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{collections::BTreeSet, fs, path::Path, process::Command, time::Duration};
+
+/// Reviewed CLI transactions, always within disposable package installations.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Suite {
+    upstream_commit: String,
+    cases: Vec<Case>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    id: String,
+    initial: Option<Vec<(String, String)>>,
+    steps: Vec<Vec<String>>,
+    expected_codes: Vec<i32>,
+}
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Compare actual binaries and exact output/status/files with isolated pinned Config.
+///
+/// # Errors
+/// Rejects unsafe fixtures, pin drift, unexpected source changes and mismatches.
+pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
+    if std::env::consts::OS != "linux" {
+        return Err(Error::Blocked(
+            "config command parity requires Linux Docker".into(),
+        ));
+    }
+    let bytes = fs::read(root.join("fixtures/config-commands/cases.json"))?;
+    let suite: Suite = serde_json::from_slice(&bytes)?;
+    let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
+    if suite.upstream_commit != lock["upstream"]["commit"] || suite.cases.is_empty() {
+        return Err(Error::Invalid("invalid config command suite pin".into()));
+    }
+    let mut ids = BTreeSet::new();
+    for c in &suite.cases {
+        if c.id.is_empty()
+            || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+            || !ids.insert(&c.id)
+            || c.steps.is_empty()
+            || c.expected_codes.len() != c.steps.len()
+            || c.steps
+                .iter()
+                .any(|s| s.is_empty() || s.iter().any(|s| s.contains('\0')))
+        {
+            return Err(Error::Invalid("invalid config command fixture".into()));
+        }
+        for step in &c.steps {
+            for arg in step {
+                if matches!(
+                    arg.as_str(),
+                    "--config-set"
+                        | "--config-delete"
+                        | "--config-show"
+                        | "--config-show=value"
+                        | "--help"
+                        | "--version"
+                        | "--bogus"
+                ) {
+                    break;
+                }
+                if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
+                    && !arg.starts_with("--report-width=")
+                {
+                    return Err(Error::Invalid("unsafe config command prefix".into()));
+                }
+            }
+            if !step.iter().any(|arg| {
+                matches!(
+                    arg.as_str(),
+                    "--config-set" | "--config-delete" | "--config-show" | "--config-show=value"
+                )
+            }) {
+                return Err(Error::Invalid(
+                    "fixture must terminate before native analysis".into(),
+                ));
+            }
+        }
+    }
+    oracle::verify(root)?;
+    let dir = oracle::artifacts(root, "parity-config-commands")?;
+    let workspace = dir.join("oracle-workspace");
+    let config_source = fs::read(root.join(".upstream/PHP_CodeSniffer/src/Config.php"))?;
+    let bin_parent = std::env::current_exe()?
+        .parent()
+        .ok_or_else(|| Error::Invalid("missing binary parent".into()))?
+        .to_path_buf();
+    for tool in ["phpcs", "phpcbf"] {
+        for c in &suite.cases {
+            for base in [
+                workspace.join(tool).join(&c.id),
+                dir.join("native").join(tool).join(&c.id),
+            ] {
+                fs::create_dir_all(base.join("src"))?;
+                if !base.starts_with(&workspace) {
+                    fs::create_dir_all(base.join("bin"))?;
+                }
+                fs::write(base.join("src/Config.php"), &config_source)?;
+                if !base.starts_with(&workspace) {
+                    fs::hard_link(bin_parent.join(tool), base.join("bin").join(tool))?;
+                }
+                if let Some(entries) = &c.initial {
+                    let mut data = Data::default();
+                    for (k, v) in entries {
+                        data.set(k.as_bytes(), Some(v.as_bytes()))
+                            .map_err(|e| Error::Invalid(e.to_string()))?;
+                    }
+                    fs::write(
+                        base.join("CodeSniffer.conf"),
+                        data.encode().map_err(|e| Error::Invalid(e.to_string()))?,
+                    )?;
+                }
+            }
+        }
+    }
+    fs::write(dir.join("suite.json"), &bytes)?;
+    fs::write(
+        dir.join("context.json"),
+        serde_json::to_vec_pretty(
+            &json!({"upstream_lock":lock,"oracle_only":oracle_only,"scope":"Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config","suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/config-commands.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),"binary_sha256":{"phpcs":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcs"))?)),"phpcbf":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcbf"))?))}}),
+        )?,
+    )?;
+    let mut results = Vec::new();
+    let mut failures = 0;
+    let mut count = 0;
+    for tool in ["phpcs", "phpcbf"] {
+        let capture = oracle::config_commands(root, &workspace, tool, &dir.join(tool))?;
+        if capture.exit_code != Some(0)
+            || capture.timed_out
+            || !fs::read(dir.join(tool).join("stderr.bin"))?.is_empty()
+        {
+            return Err(Error::Blocked(format!(
+                "config command oracle failed; artifacts: {}",
+                dir.display()
+            )));
+        }
+        let observed: Vec<Value> =
+            serde_json::from_slice(&fs::read(dir.join(tool).join("stdout.bin"))?)?;
+        let expected_count: usize = suite.cases.iter().map(|c| c.steps.len()).sum();
+        if observed.len() != expected_count {
+            return Err(Error::Blocked("config command oracle count differs".into()));
+        }
+        count += observed.len();
+        let mut position = 0;
+        for c in &suite.cases {
+            let base = dir.join("native").join(tool).join(&c.id);
+            for (step, args) in c.steps.iter().enumerate() {
+                let expected = &observed[position];
+                position += 1;
+                if expected["id"] != format!("{}/{step}", c.id) {
+                    return Err(Error::Blocked("config command identity differs".into()));
+                }
+                if expected["code"] != c.expected_codes[step] {
+                    return Err(Error::Blocked(format!(
+                        "unexpected oracle exit for {} step {step}; artifacts: {}",
+                        c.id,
+                        dir.display()
+                    )));
+                }
+                if oracle_only {
+                    continue;
+                }
+                let path = dir
+                    .join("captures")
+                    .join(tool)
+                    .join(&c.id)
+                    .join(step.to_string());
+                let capture = process::capture(
+                    Command::new(base.join("bin").join(tool))
+                        .args(args)
+                        .current_dir(&base)
+                        .env("LC_ALL", "C")
+                        .env("LANG", "C")
+                        .env("TERM", "dumb"),
+                    &path,
+                    Duration::from_secs(10),
+                )?;
+                let normalize = |stream: &str| -> Result<String> {
+                    Ok(hex(&fs::read(path.join(stream))?)
+                        .replace(&hex(base.as_os_str().as_encoded_bytes()), &hex(b"@CASE@")))
+                };
+                let file = base.join("CodeSniffer.conf");
+                let actual = json!({"id":format!("{}/{step}",c.id),"stdout":normalize("stdout.bin")?,"stderr":normalize("stderr.bin")?,"code":capture.exit_code,"file":if file.is_file(){Some(hex(&fs::read(file)?))}else{None}});
+                let mismatch = capture.timed_out || actual != *expected;
+                failures += usize::from(mismatch);
+                results.push(json!({"id":format!("{tool}/{}/{step}",c.id),"mismatch":mismatch,"actual":actual}));
+            }
+        }
+    }
+    for tool in ["phpcs", "phpcbf"] {
+        for c in &suite.cases {
+            for base in [
+                workspace.join(tool).join(&c.id),
+                dir.join("native").join(tool).join(&c.id),
+            ] {
+                if fs::read(base.join("src/Config.php"))? != config_source {
+                    return Err(Error::Blocked("copied upstream source changed".into()));
+                }
+                for entry in fs::read_dir(&base)? {
+                    let name = entry?.file_name();
+                    if name != "src" && name != "bin" && name != "CodeSniffer.conf" {
+                        return Err(Error::Blocked(
+                            "unexpected config command file mutation".into(),
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    fs::write(
+        dir.join("summary.json"),
+        serde_json::to_vec_pretty(
+            &json!({"oracle_only":oracle_only,"oracle_cases":count,"native_comparisons":results.len(),"failures":failures,"results":results}),
+        )?,
+    )?;
+    println!(
+        "Config commands: {count} oracle observations, {} native comparisons, {failures} mismatches; artifacts: {}",
+        results.len(),
+        dir.display()
+    );
+    if failures != 0 {
+        return Err(Error::Blocked("config command mismatches".into()));
+    }
+    Ok(())
+}
