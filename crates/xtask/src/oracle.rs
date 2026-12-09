@@ -1008,3 +1008,14 @@ pub fn bench(root: &Path, workers: u32, runs: u32) -> Result<()> {
     );
     Ok(())
 }
+
+/// Observe literal configuration data and exact Config serialization without file writes.
+pub(crate) fn persistent_data(root: &Path, artifacts: &Path) -> Result<process::Capture> {
+    let lock = load(root)?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/persistent-data.php"),
+        artifacts,
+        Duration::from_secs(15),
+    )
+}
