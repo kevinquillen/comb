@@ -26,6 +26,8 @@ function observeDiscovery(string $suitePath, string $workspace): void
         if (chdir($base . '/' . $case['cwd']) === false) {
             throw new RuntimeException('Cannot enter fixture working directory');
         }
+        $roots = array_map(static fn($p) => $base . '/' . $p, $case['catalog_roots'] ?? []);
+        $settings->setConfigData('installed_paths', $roots === [] ? null : implode(',', $roots), true);
         $settings->setConfigData('default_standard', implode(',', $case['defaults']), true);
         $args = $case['explicit'] === null ? ['--'] : ['--standard=' . implode(',', $case['explicit'])];
         if (array_key_exists('standard_options', $case)) {
@@ -46,8 +48,8 @@ function observeDiscovery(string $suitePath, string $workspace): void
             }
         }
         $result = ['id' => $case['id'], 'standards' => $standards];
-        if (array_key_exists('standard_options', $case)) {
-            $result['installed_names'] = array_values(Standards::getInstalledStandards());
+        if (array_key_exists('standard_options', $case) || array_key_exists('catalog_roots', $case)) {
+            $result['installed_names'] = array_values(Standards::getInstalledStandards($case['include_generic'] ?? false));
         }
         $results[] = $result;
     }

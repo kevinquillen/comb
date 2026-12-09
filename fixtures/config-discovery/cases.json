@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Structural standard selection, including separated raw standard options and supplied installed-name catalogs; no full CLI, native enumeration, XML interpretation or analysis claim.",
+  "scope": "Structural project/standard selection and installed-name filesystem enumeration; no full CLI, XML interpretation, details parsing or native analysis claim.",
   "cases": [
     {
       "id": "default-psr12",
@@ -999,6 +999,732 @@
         {
           "name": "PSR2"
         }
+      ]
+    },
+    {
+      "id": "catalog-empty",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {},
+      "directories": [
+        "empty"
+      ],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "empty"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ]
+    },
+    {
+      "id": "catalog-missing-and-file",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "file": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "missing",
+        "file"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ]
+    },
+    {
+      "id": "catalog-natural",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Rule10/ruleset.xml": "<invalid XML\n",
+        "vendor/Rule2/ruleset.xml": "<invalid XML\n",
+        "vendor/Rule1/ruleset.xml": "<invalid XML\n",
+        "vendor/Rule100/ruleset.xml": "<invalid XML\n",
+        "vendor/Rule12/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Rule1",
+        "Rule2",
+        "Rule10",
+        "Rule12",
+        "Rule100"
+      ]
+    },
+    {
+      "id": "catalog-zeros",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/A10/ruleset.xml": "<invalid XML\n",
+        "vendor/A02/ruleset.xml": "<invalid XML\n",
+        "vendor/A2/ruleset.xml": "<invalid XML\n",
+        "vendor/A001/ruleset.xml": "<invalid XML\n",
+        "vendor/A0/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "A0",
+        "A001",
+        "A02",
+        "A2",
+        "A10"
+      ]
+    },
+    {
+      "id": "catalog-leading-zeros",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/0002/ruleset.xml": "<invalid XML\n",
+        "vendor/010/ruleset.xml": "<invalid XML\n",
+        "vendor/1/ruleset.xml": "<invalid XML\n",
+        "vendor/20/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "1",
+        "0002",
+        "010",
+        "20"
+      ]
+    },
+    {
+      "id": "catalog-spaces",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/X 10/ruleset.xml": "<invalid XML\n",
+        "vendor/X\t2/ruleset.xml": "<invalid XML\n",
+        "vendor/X1/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "X1",
+        "X\t2",
+        "X 10"
+      ]
+    },
+    {
+      "id": "catalog-case-unicode",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/zeta/ruleset.xml": "<invalid XML\n",
+        "vendor/Alpha/ruleset.xml": "<invalid XML\n",
+        "vendor/Phär/ruleset.xml": "<invalid XML\n",
+        "vendor/École/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Alpha",
+        "Phär",
+        "zeta",
+        "École"
+      ]
+    },
+    {
+      "id": "catalog-hidden",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/.Hidden/ruleset.xml": "<invalid XML\n",
+        "vendor/Visible/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        ".Hidden",
+        "Visible"
+      ]
+    },
+    {
+      "id": "catalog-generic-child",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Generic/ruleset.xml": "<invalid XML\n",
+        "vendor/generic/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "generic"
+      ]
+    },
+    {
+      "id": "catalog-generic-included",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Generic/ruleset.xml": "<invalid XML\n",
+        "vendor/Other/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": true,
+      "installed_names": [
+        "Generic",
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Other"
+      ]
+    },
+    {
+      "id": "catalog-generic-direct",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Generic/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor/Generic"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Generic"
+      ]
+    },
+    {
+      "id": "catalog-direct-shadow",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Outer/ruleset.xml": "<invalid XML\n",
+        "vendor/Outer/Inner/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor/Outer"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Outer"
+      ]
+    },
+    {
+      "id": "catalog-root-order",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "first/Zed/ruleset.xml": "<invalid XML\n",
+        "second/Able/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "first",
+        "second"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Zed",
+        "Able"
+      ]
+    },
+    {
+      "id": "catalog-duplicate",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "first/Fixture/ruleset.xml": "<invalid XML\n",
+        "second/Fixture/ruleset.xml": "<invalid XML\n",
+        "second/PSR12/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "first",
+        "second",
+        "first"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Fixture"
+      ]
+    },
+    {
+      "id": "catalog-case-collision",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "first/case/ruleset.xml": "<invalid XML\n",
+        "second/Case/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "case"
+        }
+      ],
+      "catalog_roots": [
+        "first",
+        "second"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "case",
+        "Case"
+      ],
+      "standard_options": [
+        "--standard=CASE"
+      ]
+    },
+    {
+      "id": "catalog-reverse-collision",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "first/case/ruleset.xml": "<invalid XML\n",
+        "second/Case/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "Case"
+        }
+      ],
+      "catalog_roots": [
+        "second",
+        "first"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Case",
+        "case"
+      ],
+      "standard_options": [
+        "--standard=CASE"
+      ]
+    },
+    {
+      "id": "catalog-only-directory-children",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/plain": "<invalid XML\n",
+        "vendor/Empty/not-ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [
+        "vendor/RulesetDirectory/ruleset.xml"
+      ],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend"
+      ]
+    },
+    {
+      "id": "catalog-symlinks",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Real/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {
+        "vendor/Alias": "Real",
+        "vendor/Broken": "missing"
+      },
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Alias",
+        "Real"
+      ]
+    },
+    {
+      "id": "catalog-ruleset-link",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Linked/target.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {
+        "vendor/Linked/ruleset.xml": "target.xml"
+      },
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Linked"
+      ]
+    },
+    {
+      "id": "catalog-direct-root-link",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "actual/Real/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {
+        "Linked": "actual/Real"
+      },
+      "expected": [
+        {
+          "name": "PSR12"
+        }
+      ],
+      "catalog_roots": [
+        "Linked"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Linked"
+      ]
+    },
+    {
+      "id": "catalog-unresolved-name",
+      "cwd": ".",
+      "defaults": [
+        "PSR12"
+      ],
+      "explicit": null,
+      "files": {
+        "vendor/Valid/ruleset.xml": "<invalid XML\n"
+      },
+      "directories": [],
+      "symlinks": {},
+      "expected": [
+        {
+          "name": "Valid"
+        },
+        {
+          "name": "UNKNOWN"
+        },
+        {
+          "name": "./Valid"
+        }
+      ],
+      "catalog_roots": [
+        "vendor"
+      ],
+      "include_generic": false,
+      "installed_names": [
+        "PEAR",
+        "PSR1",
+        "PSR2",
+        "PSR12",
+        "Squiz",
+        "Zend",
+        "Valid"
+      ],
+      "standard_options": [
+        "--standard=valid,UNKNOWN,./Valid"
       ]
     }
   ]
