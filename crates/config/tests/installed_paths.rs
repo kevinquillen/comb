@@ -196,3 +196,18 @@ fn empty_root_before_a_valid_root_does_not_fail_lookup_context_validation() {
     .unwrap();
     assert_eq!(result.documents.len(), 2);
 }
+
+#[cfg(unix)]
+#[test]
+fn split_entries_preserve_non_utf8_names_without_creating_invalid_paths() {
+    use std::os::unix::ffi::OsStringExt;
+    let d = tempfile::tempdir().unwrap();
+    let raw = std::path::PathBuf::from(std::ffi::OsString::from_vec(b"vendor\xff".to_vec()));
+    let roots = comb_config::ruleset::standards::installed_path_entries(
+        d.path(),
+        &[raw.clone(), std::path::PathBuf::new()],
+    )
+    .unwrap();
+    assert_eq!(roots[1], raw);
+    assert!(roots[2].as_os_str().is_empty());
+}

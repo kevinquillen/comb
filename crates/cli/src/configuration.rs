@@ -24,7 +24,8 @@ pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output
 /// the supported prefix once with restored presentation and first-value history.
 fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
     let (data, exists) = load(path)?;
-    let settings = Settings::restore(&data);
+    let mut settings = Settings::restore_selection(&data, &standard_names(&data, path)?)
+        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
     let presentation = Presentation {
         colors: settings.colors,
         width: match settings.report_width {
@@ -63,6 +64,28 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             }
             return run(command, &tokens, at, path, state, exists);
         }
+        if kind.starts_with(b"--standard=")
+            || kind.starts_with(b"--report=")
+            || kind.starts_with(b"--encoding=")
+        {
+            if kind.starts_with(b"--standard=")
+                && kind[11..]
+                    .iter()
+                    .any(|b| !matches!(b, b' ' | b'\t' | b'\r' | b'\n' | 0 | 11))
+            {
+                settings = settings
+                    .with_standard_catalog(&standard_names(state.data(), path)?)
+                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            }
+            let cwd =
+                std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            settings = settings
+                .apply(std::slice::from_ref(&tokens[at]), &cwd)
+                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            tokens[at].clear();
+            at += 1;
+            continue;
+        }
         if comb_config::parse(std::slice::from_ref(&tokens[at])).action != Action::Analysis {
             break;
         }
@@ -77,6 +100,52 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         80
     };
     super::execute_invocation(command, invocation, width)
+        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
+}
+
+/// Enumerate actual package/configured roots for standard casing without loading XML.
+fn standard_names(data: &Data, path: &Path) -> Result<Vec<std::ffi::OsString>, Vec<u8>> {
+    let installation = path
+        .parent()
+        .ok_or_else(|| b"ERROR: Cannot locate package root".to_vec())?;
+    let mut entries = Vec::new();
+    if let Some(value) = data.get(b"installed_paths") {
+        for item in value.split(|b| *b == b',') {
+            if entries.len() == 100_000 {
+                return Err(b"ERROR: Installed path entry limit exceeded".to_vec());
+            }
+            #[cfg(unix)]
+            {
+                use std::os::unix::ffi::OsStringExt;
+                entries.push(std::path::PathBuf::from(std::ffi::OsString::from_vec(
+                    item.to_vec(),
+                )));
+            }
+            #[cfg(not(unix))]
+            {
+                entries.push(std::path::PathBuf::from(
+                    std::str::from_utf8(item).map_err(|_| {
+                        b"ERROR: Installed path bytes cannot be represented on this platform"
+                            .to_vec()
+                    })?,
+                ));
+            }
+        }
+    }
+    let roots = comb_config::ruleset::standards::installed_path_entries(installation, &entries)
+        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+    let cwd = std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+    let roots = roots
+        .into_iter()
+        .map(|root| {
+            if root.is_absolute() || root.as_os_str().is_empty() {
+                root
+            } else {
+                cwd.join(root)
+            }
+        })
+        .collect::<Vec<_>>();
+    comb_config::ruleset::standards::installed_names(&roots, false)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
 }
 

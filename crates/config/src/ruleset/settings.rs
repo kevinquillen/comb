@@ -33,6 +33,10 @@ pub use super::values::Key as ExtensionKey;
 /// configuration layers and the analysis engine are separate.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    pub standards: Vec<Vec<u8>>,
+    pub reports: Vec<(ExtensionKey, Option<PathBuf>)>,
+    pub encoding: Vec<u8>,
+    standard_names: std::collections::BTreeMap<Vec<u8>, Vec<u8>>,
     pub files: Vec<PathBuf>,
     pub stdin: bool,
     pub stdin_content: Option<Vec<u8>>,
@@ -59,6 +63,10 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            standards: vec![b"PSR12".to_vec()],
+            reports: vec![(ExtensionKey::Bytes(b"full".to_vec()), None)],
+            encoding: b"utf-8".to_vec(),
+            standard_names: Default::default(),
             files: Vec::new(),
             stdin: false,
             stdin_content: None,
@@ -164,6 +172,80 @@ impl Error {
 }
 
 impl Settings {
+    /// Restore modeled defaults plus selections using a supplied ordered name catalog.
+    ///
+    /// Default standards split without trimming and use the first ASCII case match.
+    /// Report format remains one key, preserving PHP integer/string identity and
+    /// original case. Performance report selection enables sticky timing. Encoding
+    /// folds ASCII case without validation or transcoding. No selected XML/report
+    /// implementation or source file is read or executed.
+    ///
+    /// # Errors
+    /// Returns resource errors without producing a partial settings state.
+    /// Standard lists and catalogs are bounded to 100,000 entries; catalog names
+    /// admit 8 MiB total bytes. Unknown names and raw encoding bytes are retained.
+    pub fn restore_selection(
+        data: &crate::persistent::Data,
+        names: &[std::ffi::OsString],
+    ) -> Result<Self, Error> {
+        let mut settings = Self::restore(data).with_standard_catalog(names)?;
+        if let Some(value) = data.get(b"default_standard") {
+            settings.set_standards(value)?;
+        } else {
+            settings.set_standards(b"PSR12")?;
+        }
+        if let Some(value) = data.get(b"report_format") {
+            settings.reports = vec![(ExtensionKey::from_bytes(value), None)];
+            settings.report_timing();
+        }
+        if let Some(value) = data.get(b"encoding") {
+            settings.encoding = value.to_ascii_lowercase();
+        }
+        Ok(settings)
+    }
+
+    /// Update the catalog for future standard assignments without changing current names.
+    ///
+    /// # Errors
+    /// Rejects catalogs above 100,000 names or 8 MiB of encoded name bytes.
+    pub fn with_standard_catalog(mut self, names: &[std::ffi::OsString]) -> Result<Self, Error> {
+        let bytes = names
+            .iter()
+            .map(|name| name.as_encoded_bytes().len())
+            .fold(0usize, usize::saturating_add);
+        if names.len() > 100_000 || bytes > 8 * 1024 * 1024 {
+            return Err(Error::Limit);
+        }
+        self.standard_names = super::standards::name_map(names)
+            .into_iter()
+            .map(|(key, name)| (key, name.as_encoded_bytes().to_vec()))
+            .collect();
+        Ok(self)
+    }
+
+    /// Assign split standards without trimming individual entries or reading paths.
+    fn set_standards(&mut self, value: &[u8]) -> Result<(), Error> {
+        let mut names = Vec::new();
+        for name in value.split(|b| *b == b',') {
+            if names.len() == 100_000 {
+                return Err(Error::Limit);
+            }
+            names.push(
+                self.standard_names
+                    .get(&name.to_ascii_lowercase())
+                    .cloned()
+                    .unwrap_or_else(|| name.to_vec()),
+            );
+        }
+        self.standards = names;
+        Ok(())
+    }
+
+    /// Performance report selection enables timing even after later report replacement.
+    fn report_timing(&mut self) {
+        if self.reports.iter().any(|(key,_)|matches!(key,ExtensionKey::Bytes(name) if name.eq_ignore_ascii_case(b"performance"))) {self.track_time=true;}
+    }
+
     /// Restore modeled defaults from literal configuration before applying argv.
     /// The original data retains standards, report selection and encoding, which
     /// belong to other configuration layers. Restored values are not CLI-protected.
@@ -246,7 +328,12 @@ impl Settings {
             .iter()
             .try_fold(0_usize, |sum, arg| sum.checked_add(arg.len()))
             .ok_or(Error::Limit)?;
-        if args.len() > 100_000 || bytes > 8 * 1024 * 1024 || self.files.len() > 100_000 {
+        if args.len() > 100_000
+            || bytes > 8 * 1024 * 1024
+            || self.files.len() > 100_000
+            || self.standards.len() > 100_000
+            || self.reports.len() > 100_000
+        {
             return Err(Error::Limit);
         }
         let mut next = self.clone();
@@ -394,6 +481,9 @@ impl Settings {
             _ => (),
         }
         let Some(eq) = long.iter().position(|b| *b == b'=') else {
+            if matches!(long, b"standard" | b"report" | b"encoding") {
+                return Err(Error::Unknown(original.to_vec()));
+            }
             return if unsupported_long(long) {
                 Err(Error::Unsupported(original.to_vec()))
             } else {
@@ -403,6 +493,35 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"standard" => {
+                let value = super::values::trimmed(value);
+                if !value.is_empty() {
+                    self.set_standards(value)?;
+                }
+                self.protected.insert("standards");
+            }
+            b"encoding" => {
+                if self.protected.insert("encoding") {
+                    self.encoding = value.to_ascii_lowercase();
+                }
+            }
+            b"report" => {
+                if self.protected.insert("reports") {
+                    let mut reports = Vec::new();
+                    let mut seen = BTreeSet::new();
+                    for (count, name) in value.split(|b| *b == b',').enumerate() {
+                        if count == 100_000 {
+                            return Err(Error::Limit);
+                        }
+                        let key = ExtensionKey::from_bytes(name);
+                        if seen.insert(key.clone()) {
+                            reports.push((key, None));
+                        }
+                    }
+                    self.reports = reports;
+                    self.report_timing();
+                }
+            }
             b"file-list" => self.file_list(value, cwd, input_bytes)?,
             b"stdin-path" => {
                 if self.protected.insert("stdinPath") {

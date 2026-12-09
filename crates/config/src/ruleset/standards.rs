@@ -48,19 +48,34 @@ pub fn installed_paths(
     installation: &Path,
     config: Option<&str>,
 ) -> Result<Vec<PathBuf>, RelativeRoot> {
+    let entries = config
+        .map(|value| value.split(',').map(PathBuf::from).collect::<Vec<_>>())
+        .unwrap_or_default();
+    installed_path_entries(installation, &entries)
+}
+
+/// Resolve already split installed-path entries, preserving raw OS spelling/order.
+/// Bundled roots come first; only dot-prefixed entries are canonicalized against
+/// installation and omitted when unresolved. Empty/bare entries remain lexical.
+/// No XML or PHP is loaded. This is the raw-path counterpart of [`installed_paths`].
+///
+/// # Errors
+/// Returns RelativeRoot when installation is not absolute.
+pub fn installed_path_entries(
+    installation: &Path,
+    entries: &[PathBuf],
+) -> Result<Vec<PathBuf>, RelativeRoot> {
     if !installation.is_absolute() {
         return Err(RelativeRoot(installation.to_path_buf()));
     }
     let mut roots = vec![installation.join("src/Standards")];
-    if let Some(config) = config {
-        for entry in config.split(',') {
-            if entry.starts_with('.') {
-                if let Ok(path) = installation.join(entry).canonicalize() {
-                    roots.push(path);
-                }
-            } else {
-                roots.push(PathBuf::from(entry));
+    for entry in entries {
+        if entry.as_os_str().as_encoded_bytes().first() == Some(&b'.') {
+            if let Ok(path) = installation.join(entry).canonicalize() {
+                roots.push(path);
             }
+        } else {
+            roots.push(entry.clone());
         }
     }
     Ok(roots)
@@ -185,7 +200,9 @@ impl std::error::Error for EnumerationError {
 /// A direct root named `Generic` still contributes. Missing/non-directory roots
 /// and broken links contribute nothing. Dot/hidden standard names are included.
 /// Root paths are not canonicalized. Relative settings must be resolved by the
-/// caller before this boundary. No XML, PHP, sniff registration or analysis runs.
+/// caller before this boundary. The literal empty installed-path entry is also
+/// accepted: its marker is /ruleset.xml and it is never enumerated as cwd/root.
+/// No XML, PHP, sniff registration or analysis runs.
 ///
 /// ```
 /// use comb_config::ruleset::standards::installed_names;
@@ -218,7 +235,7 @@ pub fn installed_names(
         return Err(EnumerationError::Limit);
     }
     for root in roots {
-        if !root.is_absolute() {
+        if !root.is_absolute() && !root.as_os_str().is_empty() {
             return Err(EnumerationError::RelativeRoot(RelativeRoot(root.clone())));
         }
     }
@@ -226,7 +243,7 @@ pub fn installed_names(
     let mut seen = std::collections::BTreeSet::new();
     let mut entries = roots.len();
     for root in roots {
-        let candidates = if root.join("ruleset.xml").is_file() {
+        let candidates = if append(root, OsStr::new("ruleset.xml")).is_file() {
             vec![direct_name(root)?]
         } else if root.is_dir() {
             let mut candidates = Vec::new();
@@ -273,4 +290,16 @@ fn direct_name(root: &Path) -> Result<std::ffi::OsString, EnumerationError> {
             .map(std::ffi::OsString::from)
             .map_err(|_| EnumerationError::Encoding)
     }
+}
+
+/// Build first-match ASCII case identity while retaining borrowed OS spelling.
+pub(crate) fn name_map(
+    names: &[std::ffi::OsString],
+) -> std::collections::BTreeMap<Vec<u8>, &std::ffi::OsStr> {
+    let mut map = std::collections::BTreeMap::new();
+    for name in names {
+        map.entry(name.as_encoded_bytes().to_ascii_lowercase())
+            .or_insert(name.as_os_str());
+    }
+    map
 }
