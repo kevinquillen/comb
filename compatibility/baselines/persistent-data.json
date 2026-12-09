@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Literal string-array data parsing, ordered updates and byte-exact serialization; no Config file execution, disk I/O, runtime protection or CLI parity.",
+  "runs": {
+    "parity-persistent-data-1796776185313096569-125914": {
+      "raw_artifacts": ".artifacts/parity-persistent-data-1796776185313096569-125914",
+      "context": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": true,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "35eb0a36fa32d7a18bfaca34b5de46b3e1e783b6ed49fe96579cf400a9b95ff6"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 22,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "c0d3a2568f36c3f8ccb00d4784d7d8d4b478caa4d0c9dbb378a0b3bc84c31669",
+      "original_summary_sha256": "4f8c012ce78cbbc30247feea3d17f1cb483a7835dd7b58ca3f608acbc1b6f645",
+      "oracle_stdout_sha256": "5abe7cc83760733a51c66908774a1b1c564d143f4a3651a5c73de24dac012cc2",
+      "oracle_exit_code": 0,
+      "timed_out": false
+    },
+    "parity-persistent-data-1796776251155684378-127917": {
+      "raw_artifacts": ".artifacts/parity-persistent-data-1796776251155684378-127917",
+      "context": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": false,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "35eb0a36fa32d7a18bfaca34b5de46b3e1e783b6ed49fe96579cf400a9b95ff6"
+      },
+      "result": {
+        "failures": 22,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "empty",
+        "short-empty",
+        "add",
+        "update",
+        "delete",
+        "missing-delete",
+        "reinsert",
+        "duplicates",
+        "numeric-keys",
+        "empty-key",
+        "quotes",
+        "backslashes",
+        "nul",
+        "binary",
+        "newlines",
+        "unicode",
+        "whitespace",
+        "php-looking",
+        "slashes-quotes",
+        "short-values",
+        "null-delete-repeated",
+        "lexical-numbers"
+      ],
+      "original_context_sha256": "e11e63ac3a4a89d3c19dc2ee0c8fdb132ad0440ae0d953679ae32e4882ea9606",
+      "original_summary_sha256": "a844fd73f359adc1dc9c738967bb61520369995577e13b96e438f9d2e800d2dd",
+      "oracle_stdout_sha256": "5abe7cc83760733a51c66908774a1b1c564d143f4a3651a5c73de24dac012cc2",
+      "oracle_exit_code": 0,
+      "timed_out": false
+    },
+    "parity-persistent-data-1796776366974378067-133631": {
+      "raw_artifacts": ".artifacts/parity-persistent-data-1796776366974378067-133631",
+      "context": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": false,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "02e00945e505d5fa1c2f9f543d5273cd0680cd85410eee78fdb0f8134c811817"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "73480c48b124f50b17ea26ecf7d924e43e095aaba0701f42663c414273aa5c48",
+      "original_summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7",
+      "oracle_stdout_sha256": "5abe7cc83760733a51c66908774a1b1c564d143f4a3651a5c73de24dac012cc2",
+      "oracle_exit_code": 0,
+      "timed_out": false
+    }
+  }
+}

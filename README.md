@@ -92,6 +92,7 @@ cargo xtask parity --suite xml-includes
 cargo xtask parity --suite reference-lookup
 cargo xtask parity --suite ruleset-plan
 cargo xtask parity --suite argument-settings
+cargo xtask parity --suite persistent-data
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
@@ -188,3 +189,9 @@ gate. No release or publishing pipeline exists.
 See [the compatibility coverage](compatibility/COVERAGE.md),
 [baseline notes](compatibility/baselines/README.md), and
 [the oracle decision](docs/adr/0001-pinned-oracle.md).
+
+The `persistent-data` suite verifies 22 literal CodeSniffer.conf data cases,
+including byte-exact serialization against the pinned Config writer format.
+The native data API reads only literal string-valued arrays and rejects executable
+PHP, interpolation and unsupported values. File loading/writes, runtime protection
+and CLI commands remain pending. See [ADR 0021](docs/adr/0021-literal-persistent-config-data.md).

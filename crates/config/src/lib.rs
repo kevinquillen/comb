@@ -2,6 +2,7 @@ use std::ops::Range;
 use std::path::PathBuf;
 
 pub mod discovery;
+pub mod persistent;
 pub mod ruleset;
 
 /// Location and relative-path base of an ordered configuration argument.
