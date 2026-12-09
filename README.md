@@ -215,5 +215,13 @@ first value against later runtime/set/delete attempts. Runtime changes leave the
 already restored presentation in place. An unprotected config write serializes
 all current data, including runtime values. The settings library also restores
 its modeled defaults before CLI/XML batches without marking them CLI-protected.
-Standard/report/encoding restoration and full startup composition remain separate
+Selection restoration is now modeled; full startup composition remains separate
 work. See [ADR 0023](docs/adr/0023-runtime-config-defaults.md).
+
+Native informational/configuration requests now accept `--standard=...`,
+`--report=...` and `--encoding=...` before their terminal action. The shared
+settings model restores and retains these selections, including standard casing
+from actual installed roots, report key order and sticky performance timing.
+Unknown selections remain data until later execution validation. Report files,
+XML selection directives and analysis remain unsupported. See
+[ADR 0024](docs/adr/0024-standard-report-encoding-startup.md).

@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-One hundred seventy compact cases run in both PHPCS modes for 340 observations. Each
+One hundred ninety compact cases run in both PHPCS modes for 380 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -121,3 +121,19 @@ severity/per-type/warning visibility precedence, PHP string booleans, numeric
 coercions, width forms, quiet/progress interaction and unprotected restored values
 being overridden by CLI or later batches. These observations do not claim restoration
 of standards/report selection/encoding, which are outside this Settings model.
+
+Twenty selection_state layouts add standard/report/encoding observations. Only
+these export raw standard/encoding bytes and ordered report key identities.
+They use an injected empty standard option to suppress project discovery while
+retaining the restored standard list. The original observer's forced PSR12 option
+masked two restored-standard cases; correcting that setup exposed their actual
+Config values without changing native behavior or weakening comparisons. Earlier
+baseline records retain the original adapter hash and are historical, not final
+restoration evidence.
+
+Native restore_selection receives the actual pinned installed-name catalog.
+Cases verify last nonempty standard selection, no per-entry trimming, empty names,
+unknown names, first-report and encoding protection, integer/string report keys,
+ASCII encoding folding and sticky performance timing. Report destinations remain
+null; no file output, rendering, project discovery or XML selection directives
+are claimed by this observation contract.

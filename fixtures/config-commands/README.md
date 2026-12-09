@@ -39,3 +39,12 @@ set/delete behavior with and without an existing file, consumed flag-like values
 missing runtime parameters and early exits. Runtime changes do not restore current
 presentation. An unprotected persistent write includes current runtime data, as
 the actual Config writer does. No fixture expansion occurred after passing.
+
+Twelve selection-prefix transactions expand the suite to 62 transactions and
+158 observations. Standard/report/encoding values can precede help, version or
+config commands without triggering analysis, report output or XML loading. Early
+exits and runtime/config ordering remain intact. Native standard catalogs come
+from actual package/configured roots; this does not claim bundled standards have
+been packaged or implemented. Raw Unix configured path entries are preserved;
+unrepresentable raw paths fail explicitly on other platforms. Empty installed-path
+entries keep PHP's root-marker spelling without enumerating cwd or the root.
