@@ -50,7 +50,8 @@ pattern declarations now retain their raw maps, modes and replacement order. Reg
 compilation/path matching, sniff property validation, class-default merging,
 persistent config loading, remaining options and native execution remain pending.
 The settings API also selects positional/list targets and records stdin requests
-and paths. It reads bounded file lists, but not target source or stdin content;
+and paths. It reads bounded file lists and offers explicit Unix stdin capture,
+while target source files remain unread;
 these capabilities are not yet wired into native analysis. XML file defaults are
 retained as conditional batch inputs and applied only when earlier CLI/nested
 batches have no file targets, before the current batch changes that state.
@@ -127,6 +128,13 @@ unresolved values and malformed-input rejection, not include resolution, propert
 coercion, execution, or XML CLI diagnostics. See the
 [XML input fixtures](fixtures/xml-model/README.md) for scope and explicit limits.
 
+Unix library callers can now capture nonterminal stdin after CLI settings and
+before XML batches, preserving meaningful raw bytes. Capture uses the existing
+pinned rustix crate for readiness waits and fails explicitly above 8 MiB.
+Interactive terminal handling, Windows constructor probing, the later engine read
+and native CLI integration remain pending. See
+[ADR 0020](docs/adr/0020-constructor-stdin-content.md).
+
 The focused `xml-includes` suite compares 74 observations of local/named
 traversal, installed roots and controlled config precedence using the real
 upstream ruleset processor. See
@@ -142,7 +150,7 @@ ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 272 supported Config outcomes, including
+The `argument-settings` suite compares 312 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.

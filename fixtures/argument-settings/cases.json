@@ -317,7 +317,7 @@
     {
       "id": "numeric-nonnumeric",
       "cli": [
-        "--tab-width=caf\u00e9"
+        "--tab-width=café"
       ],
       "batches": [],
       "files": [],
@@ -1585,12 +1585,12 @@
       "cli": [],
       "batches": [],
       "files": [
-        "caf\u00e9.php",
+        "café.php",
         "a&b.php"
       ],
       "directories": [],
       "xml": {
-        "root.xml": "<ruleset><file><![CDATA[caf\u00e9.php]]></file><file>a&amp;b.php</file></ruleset>"
+        "root.xml": "<ruleset><file><![CDATA[café.php]]></file><file>a&amp;b.php</file></ruleset>"
       }
     },
     {
@@ -1696,6 +1696,246 @@
       "xml": {
         "root.xml": "<ruleset><file>missing.php</file></ruleset>"
       }
+    },
+    {
+      "id": "stdin-implicit",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-explicit",
+      "cli": [
+        "-"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": ""
+    },
+    {
+      "id": "stdin-empty-explicit",
+      "cli": [
+        "-"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": ""
+    },
+    {
+      "id": "stdin-whitespace",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "20090d0a0b00"
+    },
+    {
+      "id": "stdin-whitespace-explicit",
+      "cli": [
+        "-"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "20090d0a0b00"
+    },
+    {
+      "id": "stdin-form-feed",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "0c"
+    },
+    {
+      "id": "stdin-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "30"
+    },
+    {
+      "id": "stdin-binary",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "20003c3f7068700d0aff00200a"
+    },
+    {
+      "id": "stdin-no-final-newline",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f706870"
+    },
+    {
+      "id": "stdin-many-lines",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "6f6e650d0a74776f0a74687265650d"
+    },
+    {
+      "id": "stdin-earlier-files",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-late-path-skipped",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "missing.php"
+          ]
+        }
+      ],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-empty-late-path-error",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "missing.php"
+          ]
+        }
+      ],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": ""
+    },
+    {
+      "id": "stdin-cli-error-first",
+      "cli": [
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-path-retained",
+      "cli": [
+        "--stdin-path=logical.php"
+      ],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {},
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-xml-default-skipped",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>missing.php</file></ruleset>"
+      },
+      "stdin_hex": "3c3f7068700a"
+    },
+    {
+      "id": "stdin-xml-default-empty",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "file_lists": {},
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file></ruleset>"
+      },
+      "stdin_hex": ""
+    },
+    {
+      "id": "stdin-xml-default-whitespace",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "file_lists": {},
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file></ruleset>"
+      },
+      "stdin_hex": "20090a00"
+    },
+    {
+      "id": "stdin-xml-flags-retained",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "file_lists": {},
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"severity\" value=\"8\"/><file>missing.php</file></ruleset>"
+      },
+      "stdin_hex": "3c3f7068700a"
     }
   ]
 }

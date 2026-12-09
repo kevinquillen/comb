@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-One hundred thirty-six compact cases run in both PHPCS modes for 272 observations. Each
+One hundred fifty-six compact cases run in both PHPCS modes for 312 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -67,7 +67,7 @@ Native and oracle trees are generated separately from the same templates so
 are equivalent relocated inputs, not rewrites of user data. Both trees are
 fingerprinted before and after execution; only case roots are normalized in output.
 Oracle preflight confines every admitted path/list entry to its disposable case.
-No actual stdin bytes are supplied: this suite does not test stream consumption,
+The original cases supply no stdin bytes and do not test stream consumption,
 implicit piped-input detection or source scanning. Native Unix tests separately
 cover raw path bytes and symlinks; Windows invalid-byte paths are unsupported.
 Symlink tests use valid filenames on every Unix host. When macOS rejects creation
@@ -93,3 +93,23 @@ Run cargo xtask parity --suite argument-settings, optionally with --oracle-only,
 after pinned oracle setup. Raw captures and generated workspaces stay ignored in
 .artifacts/. The suite does not establish persistent Config-file loading,
 arbitrary option support, terminal auto-width discovery or native analysis.
+
+Twenty stdin layouts expand the suite to 312 observations across PHPCS and PHPCBF.
+For these cases the adapter starts a trusted child running the same probe with
+an EOF-terminated regular file on stdin. The real Config constructor reads it
+before subsequent batches or XML processing. `stdin_hex` encodes arbitrary bytes;
+it is validated before fixture generation. Only these cases add stdinContentHex
+to the structural state. The parent retains raw child observations and rejects
+nonzero child status, stderr, unexpected counts or identities. All case trees
+remain read-only to the oracle; source snippets are data and never executed.
+
+Native observations open the equivalent input file after CLI validation, capture
+it through the Unix API, then resume XML/batch application. Cases cover implicit
+and explicit input, trim bytes including NUL/VT versus form feed, zero, invalid
+UTF-8, CRLF, missing final newline, earlier file preservation, later file skipping,
+validation order, stdin path and XML defaults/settings. Separate native Unix socket
+tests cover idle readiness timeout, buffered lines, EOF, read errors and limits.
+No timing threshold or end-to-end timeout parity is claimed. Interactive terminals,
+Windows constructor bypass, delayed PHP writers and Runner's later blocking read
+remain outside this evidence. Nonterminal callers must select the capture phase
+explicitly; native CLI analysis still fails closed.

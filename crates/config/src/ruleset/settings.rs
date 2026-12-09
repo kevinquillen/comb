@@ -1,5 +1,10 @@
 //! Apply the reviewed argument subset without executing PHP or changing process state.
 use super::values::integer;
+
+#[cfg(unix)]
+mod input;
+#[cfg(unix)]
+pub use input::StdinError;
 use std::{
     collections::BTreeSet,
     path::{Path, PathBuf},
@@ -22,12 +27,14 @@ pub use super::values::Key as ExtensionKey;
 /// and insertion order; their tokenizer is always PHP. Auto width is unresolved.
 /// File targets retain duplicates and physical paths. Stdin requests preserve any
 /// earlier targets and skip later target validation. Stdin path keeps a canonical
-/// existing path or a trimmed raw fallback. No stdin stream or source content is
-/// read. This models clean Config defaults, not persistent configuration or an engine.
+/// existing path or a trimmed raw fallback. Ordinary argv application reads no
+/// stdin; the explicit Unix nonterminal capture method fills stdin_content before
+/// XML application. This models clean Config defaults, not persistent data or an engine.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
     pub files: Vec<PathBuf>,
     pub stdin: bool,
+    pub stdin_content: Option<Vec<u8>>,
     pub stdin_path: Option<PathBuf>,
     pub colors: bool,
     pub cache: bool,
@@ -53,6 +60,7 @@ impl Default for Settings {
         Self {
             files: Vec::new(),
             stdin: false,
+            stdin_content: None,
             stdin_path: None,
             colors: false,
             cache: false,
@@ -596,7 +604,25 @@ pub fn apply_plan(
     cli: &[Vec<u8>],
     cwd: &Path,
 ) -> Result<Settings, Error> {
-    let mut settings = Settings::default().apply(cli, cwd)?;
+    let settings = Settings::default().apply(cli, cwd)?;
+    apply_plan_from(plan, &settings)
+}
+
+/// Apply XML batches to initialized settings, including captured constructor stdin.
+///
+/// Preserve private first-value protection and any earlier files/content. This is
+/// the continuation after CLI application and optional constructor input capture;
+/// it does not probe/read stdin again. Batch order and file-default eligibility
+/// are identical to [`apply_plan`]. The initial settings remain unchanged on error.
+///
+/// # Errors
+///
+/// Returns the same transactional batch failures as [`Settings::apply`].
+pub fn apply_plan_from(
+    plan: &super::includes::Plan,
+    initial: &Settings,
+) -> Result<Settings, Error> {
+    let mut settings = initial.clone();
     for batch in &plan.arguments {
         let mut tokens = batch
             .arguments

@@ -44,3 +44,10 @@ translates `Standards::getInstalledStandards` from the pinned PHPCS source.
 PHP 8.5.12's case-sensitive `strnatcmp` algorithm, originally copyright (C) 2000
 Martin Pool and modified for PHP by Andrei Zmievski. Its permissive license notice
 is retained in [NATURAL-ORDER-LICENSE.txt](compatibility/oracle/NATURAL-ORDER-LICENSE.txt).
+
+Unix constructor-time stdin capture in `crates/config/src/ruleset/settings/input.rs`
+translates the pinned `Config::__construct` content-selection behavior. Readiness
+uses rustix 1.1.4, already present in the reviewed locked dependency inventory and
+now a direct Unix dependency with its event feature. No new registry version was
+introduced; license expressions and checksum reviews remain in
+[dependency-licenses.json](compatibility/oracle/dependency-licenses.json).

@@ -95,7 +95,7 @@ function validateSettingsXml(string $base, array $files): void
 }
 
 /** Apply the real Config parser to safe argv batches and optional plain XML. */
-function observeSettings(string $workspace, string $mode): void
+function observeSettings(string $workspace, string $mode, ?string $onlyCase = null): void
 {
     define('PHP_CODESNIFFER_CBF', $mode === 'phpcbf');
     define('PHP_CODESNIFFER_VERBOSITY', 0);
@@ -104,6 +104,22 @@ function observeSettings(string $workspace, string $mode): void
     $results = [];
     foreach ($suite['cases'] as $case) {
         $base = $workspace . '/' . $case['id'];
+        if ($onlyCase !== null && $case['id'] !== $onlyCase) { continue; }
+        if ($onlyCase === null && array_key_exists('stdin_hex', $case)) {
+            $pipes = [];
+            $child = proc_open([PHP_BINARY, __FILE__, $workspace, $mode, $case['id']],
+                [0 => ['file', $base . '/stdin.bin', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            if (!is_resource($child)) { throw new RuntimeException('Cannot start stdin probe'); }
+            $stdout = stream_get_contents($pipes[1]);
+            $stderr = stream_get_contents($pipes[2]);
+            fclose($pipes[1]); fclose($pipes[2]);
+            $status = proc_close($child);
+            if ($status !== 0 || $stderr !== '') { throw new RuntimeException('Stdin probe failed: ' . $stderr); }
+            $observation = json_decode($stdout, true, flags: JSON_THROW_ON_ERROR);
+            if (count($observation) !== 1 || $observation[0]['id'] !== $case['id']) { throw new RuntimeException('Unexpected stdin probe result'); }
+            $results[] = $observation[0];
+            continue;
+        }
         chdir($base);
         $cli = array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $case['cli']);
         foreach ($cli as $arg) {
@@ -139,6 +155,7 @@ function observeSettings(string $workspace, string $mode): void
             $state['cacheFile'] = $state['cacheFile'] === null ? null : str_replace($base, '@CASE@', $state['cacheFile']);
             $state['files'] = array_map(static fn($path) => str_replace($base, '@CASE@', $path), $all['files']);
             $state['stdinPath'] = $all['stdinPath'] === null ? null : str_replace($base, '@CASE@', $all['stdinPath']);
+            if (array_key_exists('stdin_hex', $case)) { $state['stdinContentHex'] = $all['stdinContent'] === null ? null : bin2hex($all['stdinContent']); }
             $state['extensions'] = array_map(static fn($key) => is_int($key) ? ['integer' => $key] : ['bytes' => bin2hex($key)], array_keys($all['extensions']));
             $results[] = ['id' => $case['id'], 'state' => $state];
         } catch (DeepExitException $error) {
@@ -152,4 +169,4 @@ function observeSettings(string $workspace, string $mode): void
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }
-observeSettings($argv[1], $argv[2]);
+observeSettings($argv[1], $argv[2], $argv[3] ?? null);
