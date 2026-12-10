@@ -97,3 +97,9 @@ Standards::isInstalledStandard/getInstalledStandardPath, and Ruleset constructor
 path resolution/name concatenation/processRuleset sequencing. The oracle uses the
 real constructor with a trusted interception immediately before registerSniffs;
 native loading never registers autoload paths, loads sniff PHP or executes rules.
+
+Sniff-selection parsing and diagnostics translate pinned Config::parseSniffCodes
+and processLongArgument behavior. Pre-registration selection metadata follows the
+Ruleset constructor's initial snapshot, cache clearing and lowercase class-key
+mapping. This models restrictions/exclusions without loading or executing PHP
+sniffs. The existing upstream BSD-3-Clause attribution applies to these translations.

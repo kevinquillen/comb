@@ -77,6 +77,30 @@ fn implicit_stdin_is_captured_before_xml_file_default_validation() {
     assert!(output.stdout.is_empty());
 }
 
+#[cfg(unix)]
+#[test]
+fn sniff_code_diagnostics_preserve_raw_argument_bytes_before_terminal_requests() {
+    use std::os::unix::ffi::OsStringExt;
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .arg(std::ffi::OsString::from_vec(b"--sniffs=Bad\xff".to_vec()))
+        .arg("--version")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let problem = b"* Standard codes are not supported: Bad\xff";
+    assert_eq!(output.status.code(), Some(16));
+    assert!(
+        output
+            .stderr
+            .windows(problem.len())
+            .any(|bytes| bytes == problem)
+    );
+    assert!(output.stdout.is_empty());
+}
+
 #[test]
 fn config_commands_persist_across_real_processes_without_php() {
     let (_d, root, bin) = package();

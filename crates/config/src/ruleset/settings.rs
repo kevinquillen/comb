@@ -1,5 +1,7 @@
 //! Apply the reviewed argument subset without executing PHP or changing process state.
 use super::values::integer;
+mod sniffs;
+pub use sniffs::SniffCodesError;
 
 #[cfg(unix)]
 mod input;
@@ -31,8 +33,12 @@ pub use super::values::Key as ExtensionKey;
 /// stdin; the explicit Unix nonterminal capture method fills stdin_content before
 /// XML application. Restored literal data initializes modeled fields; remaining
 /// configuration layers and the analysis engine are separate.
+/// Sniff/exclusion codes preserve first casing after syntax-only validation and
+/// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    pub sniffs: Vec<Vec<u8>>,
+    pub exclude: Vec<Vec<u8>>,
     pub standards: Vec<Vec<u8>>,
     pub reports: Vec<(ExtensionKey, Option<PathBuf>)>,
     pub encoding: Vec<u8>,
@@ -63,6 +69,8 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            sniffs: Vec::new(),
+            exclude: Vec::new(),
             standards: vec![b"PSR12".to_vec()],
             reports: vec![(ExtensionKey::Bytes(b"full".to_vec()), None)],
             encoding: b"utf-8".to_vec(),
@@ -102,6 +110,7 @@ impl Default for Settings {
 /// intact. Unsupported operations fail closed instead of invoking PHP or a shell.
 #[derive(Debug)]
 pub enum Error {
+    SniffCodes(SniffCodesError),
     Unknown(Vec<u8>),
     MissingInput(Vec<u8>),
     MissingFileList(Vec<u8>),
@@ -117,6 +126,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::SniffCodes(error) => error.fmt(f),
             Self::Unknown(v) => write!(f, "option \"{}\" not known", String::from_utf8_lossy(v)),
             Self::MissingInput(v) => write!(
                 f,
@@ -162,6 +172,7 @@ impl std::fmt::Display for Error {
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
+            Self::SniffCodes(error) => Some(error),
             Self::FileListRead(error) => Some(error),
             Self::StandardCatalog(error) => Some(error),
             _ => None,
@@ -351,6 +362,8 @@ impl Settings {
             || self.files.len() > 100_000
             || self.standards.len() > 100_000
             || self.reports.len() > 100_000
+            || self.sniffs.len() > 100_000
+            || self.exclude.len() > 100_000
         {
             return Err(Error::Limit);
         }
@@ -505,7 +518,10 @@ impl Settings {
             _ => (),
         }
         let Some(eq) = long.iter().position(|b| *b == b'=') else {
-            if matches!(long, b"standard" | b"report" | b"encoding") {
+            if matches!(
+                long,
+                b"standard" | b"report" | b"encoding" | b"sniffs" | b"exclude"
+            ) {
                 return Err(Error::Unknown(original.to_vec()));
             }
             return if unsupported_long(long) {
@@ -517,6 +533,22 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"sniffs" | b"exclude" => {
+                let key = if name == b"sniffs" {
+                    "sniffs"
+                } else {
+                    "exclude"
+                };
+                if !self.protected.contains(key) {
+                    let codes = sniffs::parse(value, key)?;
+                    if name == b"sniffs" {
+                        self.sniffs = codes;
+                    } else {
+                        self.exclude = codes;
+                    }
+                    self.protected.insert(key);
+                }
+            }
             b"standard" => {
                 let value = super::values::trimmed(value);
                 if !value.is_empty() {

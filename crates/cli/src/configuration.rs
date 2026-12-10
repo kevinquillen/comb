@@ -32,6 +32,9 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             .ok_or_else(|| b"ERROR: Cannot locate package root".to_vec())?;
         let initialized = match comb_config::startup::initialize(args, &cwd, installation, &data) {
             Ok(value) => value,
+            Err(comb_config::startup::Error::Settings(e)) => {
+                return Ok(settings_error(command, &e));
+            }
             Err(e) => return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b"")),
         };
         #[cfg(unix)]
@@ -61,6 +64,9 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             Command::Phpcbf => comb_config::ruleset::Mode::Fix,
         };
         if let Err(e) = comb_config::startup::load(&initialized, mode, installation, &cwd) {
+            if let comb_config::startup::LoadError::Settings(e) = &e {
+                return Ok(settings_error(command, e));
+            }
             return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
         }
         return Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b""));
@@ -108,6 +114,8 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         if kind.starts_with(b"--standard=")
             || kind.starts_with(b"--report=")
             || kind.starts_with(b"--encoding=")
+            || kind.starts_with(b"--sniffs=")
+            || kind.starts_with(b"--exclude=")
         {
             if kind.starts_with(b"--standard=")
                 && kind[11..]
@@ -120,9 +128,10 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             }
             let cwd =
                 std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-            settings = settings
-                .apply(std::slice::from_ref(&tokens[at]), &cwd)
-                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            settings = match settings.apply(std::slice::from_ref(&tokens[at]), &cwd) {
+                Ok(value) => value,
+                Err(e) => return Ok(settings_error(command, &e)),
+            };
             tokens[at].clear();
             at += 1;
             continue;
@@ -142,6 +151,17 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
     };
     super::execute_invocation(command, invocation, width)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
+}
+
+/// Preserve raw sniff diagnostic bytes while adding the selected command's usage.
+fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Error) -> Output {
+    if let comb_config::ruleset::settings::Error::SniffCodes(details) = failure {
+        let mut message = b"ERROR: ".to_vec();
+        message.extend_from_slice(&details.diagnostic(eol().as_bytes()));
+        error(command, &message, b"", b"")
+    } else {
+        error(command, format!("ERROR: {failure}").as_bytes(), b"", b"")
+    }
 }
 
 /// Identify requests that can reach constructor completion without a terminal action.

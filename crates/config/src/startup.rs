@@ -23,8 +23,54 @@ pub struct Startup {
 /// data. Settings include ordered XML args/file defaults over constructor state.
 #[derive(Debug)]
 pub struct Loaded {
+    pub registration: RegistrationSelection,
     pub selected: crate::ruleset::includes::SelectedPlan,
     pub settings: Settings,
+}
+
+/// Class-name keys passed to registration, without loading or executing rules.
+/// Initial CLI lists are snapshotted before XML. Final cache=true clears both
+/// lists, as upstream does. These keys do not filter the retained plan's file list.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RegistrationSelection {
+    pub restrictions: Vec<Vec<u8>>,
+    pub exclusions: Vec<Vec<u8>>,
+}
+impl RegistrationSelection {
+    /// Translate prepared sniff codes to ASCII-lowercase PHP class identities.
+    fn classes(codes: &[Vec<u8>]) -> Vec<Vec<u8>> {
+        let mut seen = std::collections::BTreeSet::new();
+        codes
+            .iter()
+            .map(|code| {
+                let parts = code.split(|b| *b == b'.').collect::<Vec<_>>();
+                let mut value = parts
+                    .first()
+                    .copied()
+                    .unwrap_or_default()
+                    .to_ascii_lowercase();
+                value.extend_from_slice(b"\\sniffs\\");
+                value.extend_from_slice(
+                    &parts
+                        .get(1)
+                        .copied()
+                        .unwrap_or_default()
+                        .to_ascii_lowercase(),
+                );
+                value.push(b'\\');
+                value.extend_from_slice(
+                    &parts
+                        .get(2)
+                        .copied()
+                        .unwrap_or_default()
+                        .to_ascii_lowercase(),
+                );
+                value.extend_from_slice(b"sniff");
+                value
+            })
+            .filter(|name| seen.insert(name.clone()))
+            .collect()
+    }
 }
 
 /// Failure while loading selected roots or applying their supported settings.
@@ -57,6 +103,8 @@ impl std::error::Error for LoadError {
 /// XML standard arguments do not redirect that queue. No selected PHP, autoload
 /// code, registry, listeners or analysis executes. A successful result is metadata,
 /// not proof that its selected sniffs can run natively.
+/// Registration restrictions snapshot constructor lists before XML; final cache
+/// state can clear them. XML-only lists remain settings without changing that snapshot.
 ///
 /// ```
 /// use comb_config::{persistent::Data, ruleset::Mode, startup};
@@ -88,7 +136,23 @@ pub fn load(
     .map_err(LoadError::Plan)?;
     let settings = settings::apply_plan_from(&selected.plan, &initial.settings)
         .map_err(LoadError::Settings)?;
-    Ok(Loaded { selected, settings })
+    let registration = RegistrationSelection {
+        restrictions: if settings.cache {
+            vec![]
+        } else {
+            RegistrationSelection::classes(&initial.settings.sniffs)
+        },
+        exclusions: if settings.cache {
+            vec![]
+        } else {
+            RegistrationSelection::classes(&initial.settings.exclude)
+        },
+    };
+    Ok(Loaded {
+        selected,
+        settings,
+        registration,
+    })
 }
 
 /// Failed supported construction; no partial settings/runtime or writes escape.
