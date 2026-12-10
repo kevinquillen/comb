@@ -1210,6 +1210,89 @@
       "expected_codes": [
         16
       ]
+    },
+    {
+      "id": "passive-version",
+      "initial": null,
+      "steps": [
+        [
+          "--ignore=one,two",
+          "--suffix=.fixed",
+          "--ignore-annotations",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "passive-base-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--basepath=",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "passive-base-error",
+      "initial": null,
+      "steps": [
+        [
+          "--basepath=missing",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "passive-first",
+      "initial": null,
+      "steps": [
+        [
+          "--basepath=",
+          "--basepath=missing",
+          "--suffix=",
+          "--suffix=later",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "passive-bare",
+      "initial": null,
+      "steps": [
+        [
+          "--suffix",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "passive-annotation-value",
+      "initial": null,
+      "steps": [
+        [
+          "--ignore-annotations=true",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
     }
   ]
 }

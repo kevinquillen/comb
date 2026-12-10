@@ -1243,6 +1243,85 @@
         "phpcs": "d56f997ef9478479d98168f9ef3c2a7782c36ce6d54786b44fcb2f3674da16d4",
         "phpcbf": "2d5881c5a5e32d995ef178b89a20a55f07a48ea96d14431fccb47bdd31aa6260"
       }
+    },
+    "parity-ruleset-plan-1796930215545170083-804836": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796930215545170083-804836",
+      "context": {
+        "adapter_sha256": "eb0e63d0c80a2a42191ceeab3e5391936a198ad2e110104bb6a1291184ed9e3b",
+        "oracle_only": true,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "acbd094aca627d9018eb9cab6e8233914aeb50956f5c995ea395ecbb7218fddf",
+        "xtask_sha256": "1a0749b14aad101d6036fac06d94e5043e372f7d6d2c9fcb6d598895305cc50c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 392,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "d7bba511b62516a02ea9dbb3f979aa773c8bfab7ab6de2a86b936113f76fcf31",
+      "original_summary_sha256": "d557fc3b89df24ce9607ab7b618f0734b62b1cfa4070c552c969ff1d980a34ef",
+      "oracle_stdout_sha256": {
+        "phpcs": "b2882222fae81f76e3b8416d477d00a947b29b5bfa546b994fbfb0852ffb9b27",
+        "phpcbf": "1877c918b5cfb59d37efe85d653fe71978a3622f996f2886f718f04ad6e35c2b"
+      }
+    },
+    "parity-ruleset-plan-1796930452618685961-813179": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796930452618685961-813179",
+      "context": {
+        "adapter_sha256": "eb0e63d0c80a2a42191ceeab3e5391936a198ad2e110104bb6a1291184ed9e3b",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "acbd094aca627d9018eb9cab6e8233914aeb50956f5c995ea395ecbb7218fddf",
+        "xtask_sha256": "1a0749b14aad101d6036fac06d94e5043e372f7d6d2c9fcb6d598895305cc50c"
+      },
+      "result": {
+        "failures": 6,
+        "native_comparisons": 392,
+        "oracle_cases": 392,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/passive-args",
+        "ruleset-plan/phpcs/passive-missing",
+        "ruleset-plan/phpcs/passive-modes",
+        "ruleset-plan/phpcbf/passive-args",
+        "ruleset-plan/phpcbf/passive-missing",
+        "ruleset-plan/phpcbf/passive-modes"
+      ],
+      "original_context_sha256": "bea9ade0ee6c88d22c03cd3b80de738cef2b56e7c5e5f5e7d85e681ce6403552",
+      "original_summary_sha256": "99cd3d9925c1a517210a6585e46083b23e141ddbf3661232a76567361f4c9bfe",
+      "oracle_stdout_sha256": {
+        "phpcs": "b2882222fae81f76e3b8416d477d00a947b29b5bfa546b994fbfb0852ffb9b27",
+        "phpcbf": "1877c918b5cfb59d37efe85d653fe71978a3622f996f2886f718f04ad6e35c2b"
+      }
+    },
+    "parity-ruleset-plan-1796931481017322247-855065": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1796931481017322247-855065",
+      "context": {
+        "adapter_sha256": "eb0e63d0c80a2a42191ceeab3e5391936a198ad2e110104bb6a1291184ed9e3b",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "acbd094aca627d9018eb9cab6e8233914aeb50956f5c995ea395ecbb7218fddf",
+        "xtask_sha256": "6f851a98582e7ca4196b34a08ec726740f4945b31d056cd3667beebf8a7f753e"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 392,
+        "oracle_cases": 392,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "e209e3a25d31dc884a37f38148b34ee92e29a3cde2e490e8b098fe0c49f39083",
+      "original_summary_sha256": "ae4513e31e1e4d4ebb6de683baf0d999f11d1217aeb248fd5c3734eb47475943",
+      "oracle_stdout_sha256": {
+        "phpcs": "b2882222fae81f76e3b8416d477d00a947b29b5bfa546b994fbfb0852ffb9b27",
+        "phpcbf": "1877c918b5cfb59d37efe85d653fe71978a3622f996f2886f718f04ad6e35c2b"
+      }
     }
   }
 }

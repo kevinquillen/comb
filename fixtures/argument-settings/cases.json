@@ -4094,6 +4094,419 @@
       "sniff_state": true,
       "constructor": true,
       "load_selected": true
+    },
+    {
+      "id": "passive-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-annotations",
+      "cli": [
+        "--ignore-annotations"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--ignore-annotations"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-annotations-value",
+      "cli": [
+        "--ignore-annotations=true"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-suffix",
+      "cli": [
+        "--suffix= .fixed \\x",
+        "--suffix=other"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-suffix-empty",
+      "cli": [
+        "--suffix="
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--suffix=.later"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-suffix-bare",
+      "cli": [
+        "--suffix"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore",
+      "cli": [
+        "--ignore= one , two,one,,0,01,-2,+3,ONE,\t\u000btrim\u000b\t,\fkeep\f"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-empty",
+      "cli": [
+        "--ignore="
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--ignore=later"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-bare",
+      "cli": [
+        "--ignore"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-zero",
+      "cli": [
+        "--ignore=left,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-one",
+      "cli": [
+        "--ignore=left\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-two",
+      "cli": [
+        "--ignore=left\\\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-three",
+      "cli": [
+        "--ignore=left\\\\\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-four",
+      "cli": [
+        "--ignore=left\\\\\\\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-five",
+      "cli": [
+        "--ignore=left\\\\\\\\\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-ignore-slashes-six",
+      "cli": [
+        "--ignore=left\\\\\\\\\\\\,right,last"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-empty",
+      "cli": [
+        "--basepath=",
+        "--basepath=missing"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-directory",
+      "cli": [
+        "--basepath=dir"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "dir"
+      ],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-missing",
+      "cli": [
+        "--basepath=missing"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-file",
+      "cli": [
+        "--basepath=found.php"
+      ],
+      "batches": [],
+      "files": [
+        "found.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-spaces",
+      "cli": [
+        "--basepath= space dir "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        " space dir "
+      ],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-child",
+      "cli": [
+        "--basepath=."
+      ],
+      "batches": [
+        {
+          "cwd": "child",
+          "args": [
+            "--basepath=missing"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "child"
+      ],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-late",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "child",
+          "args": [
+            "--basepath=."
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "child"
+      ],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-basepath-bare",
+      "cli": [
+        "--basepath"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true
+    },
+    {
+      "id": "passive-stored-ignored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "passive_state": true,
+      "initial_config": [
+        [
+          "basepath",
+          "stored"
+        ],
+        [
+          "suffix",
+          "stored"
+        ],
+        [
+          "annotations",
+          "stored"
+        ],
+        [
+          "ignored",
+          "stored"
+        ]
+      ]
+    },
+    {
+      "id": "passive-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='suffix' value='.parent'/><rule ref='./child.xml'/><arg name='ignore' value='parent'/></ruleset>",
+        "child.xml": "<ruleset><arg name='suffix' value='.child'/><arg name='ignore' value='child'/><arg name='ignore-annotations'/></ruleset>"
+      },
+      "passive_state": true
+    },
+    {
+      "id": "passive-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='suffix' value='.cs' phpcs-only='true'/><arg name='ignore' value='cbf' phpcbf-only='true'/><arg name='ignore-annotations' phpcs-only='true'/></ruleset>"
+      },
+      "passive_state": true
+    },
+    {
+      "id": "passive-xml-basepath",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "child"
+      ],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child/rules.xml'/></ruleset>",
+        "child/rules.xml": "<ruleset><arg name='basepath' value='.'/></ruleset>"
+      },
+      "passive_state": true
+    },
+    {
+      "id": "passive-file-options",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--suffix=.fixed</file><file>--ignore=one,two</file><file>--ignore-annotations</file><file>--basepath=</file></ruleset>"
+      },
+      "passive_state": true
+    },
+    {
+      "id": "passive-file-suppressed",
+      "cli": [
+        "existing.php"
+      ],
+      "batches": [],
+      "files": [
+        "existing.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--basepath=missing</file><file>--ignore-annotations</file></ruleset>"
+      },
+      "passive_state": true
+    },
+    {
+      "id": "passive-cli-protection",
+      "cli": [
+        "--suffix=",
+        "--ignore=",
+        "--basepath=",
+        "--ignore-annotations"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='suffix' value='.xml'/><arg name='ignore' value='xml'/><arg name='basepath' value='missing'/></ruleset>"
+      },
+      "passive_state": true
     }
   ]
 }

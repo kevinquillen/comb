@@ -77,6 +77,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--version"
                         | "--bogus"
                         | "--encoding"
+                        | "--suffix"
                 ) {
                     terminal = true;
                     break;
@@ -88,6 +89,15 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     && !arg.starts_with("--encoding=")
                     && !arg.starts_with("--sniffs=")
                     && !arg.starts_with("--exclude=")
+                    && !arg.starts_with("--ignore=")
+                    && !arg.starts_with("--suffix=")
+                    && !matches!(
+                        arg.as_str(),
+                        "--ignore-annotations"
+                            | "--ignore-annotations=true"
+                            | "--basepath="
+                            | "--basepath=missing"
+                    )
                 {
                     return Err(Error::Invalid("unsafe config command prefix".into()));
                 }
