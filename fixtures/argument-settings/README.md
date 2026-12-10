@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Two hundred thirty compact cases run in both PHPCS modes for 460 observations. Each
+Two hundred fifty compact cases run in both PHPCS modes for 500 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -162,3 +162,26 @@ fixtures, not edits to upstream data. The native observer restores CLI/input sta
 before planning, passes initial/runtime data into plan_with_runtime, and applies
 captured batch contexts through apply_plan_from. Names are metadata only: no
 selected standard XML, sniff or PHP code is loaded by the Config setter.
+
+Twenty constructor layouts omit the injected standard option and exercise the real
+Config constructor: restored defaults, CLI/runtime token order, current catalogs,
+project filename/ancestor precedence, explicit empty standard suppression, stdin
+capture after validation/discovery, and continuation into XML with protection intact.
+The empty argv case supplies one inert empty token to prevent Config falling back
+to the probe script's own argv. Project marker bytes are deliberately inert; no
+selected XML is parsed during construction. Tests needing XML continuation invoke
+actual processRuleset afterward through the existing safe probe.
+
+Constructor cwd is explicit and confined to each generated tree. Runtime CLI keys
+are reviewed and path values are preflighted. Standards that are absolute fixture
+paths normalize only their case-root prefix before hexadecimal export; other raw
+bytes remain unchanged. Native initialization returns settings and runtime together
+through stdin/XML phases. A strengthened continuation layout exposed the observer
+rebuilding runtime from loaded defaults; carrying the returned protected state fixed
+those two mode differences without weakening assertions. Earlier baseline captures
+retain their own fixture hashes; final evidence uses the strengthened layout.
+
+These cases cover the supported constructor subset, not arbitrary CLI options,
+interactive stdin, automatic terminal selection, full ruleset construction or native
+linting. Native process tests separately verify input validation before the explicit
+unavailable-analysis error with PHP absent; the processes stop before input capture.
