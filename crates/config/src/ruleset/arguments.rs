@@ -133,6 +133,8 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"extensions"
                 | b"file-list"
                 | b"stdin-path"
+                | b"report"
+                | b"encoding"
         )
     } else {
         directive
@@ -148,7 +150,7 @@ pub(super) fn file_supported(directive: &super::Directive) -> bool {
     let token = directive.text.decoded.as_slice();
     if let Some(long) = token.strip_prefix(b"--") {
         let name = long.split(|b| *b == b'=').next().unwrap_or_default();
-        !super::settings::unsupported_long(name)
+        matches!(name, b"report" | b"encoding") || !super::settings::unsupported_long(name)
     } else if token == b"-" || !token.starts_with(b"-") {
         true
     } else {

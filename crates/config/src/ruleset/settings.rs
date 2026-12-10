@@ -755,6 +755,8 @@ fn cache_path(value: &[u8], cwd: &Path) -> Result<PathBuf, Error> {
 /// Config-file
 /// loading, arbitrary CLI options and native analysis are separate missing gates.
 /// Raw config assignments retained by the plan are not interpreted by this API.
+/// Report keys and encoding selections share CLI precedence and retain raw bytes;
+/// they do not load reports, validate encodings or transcode source content.
 ///
 /// ```
 /// use comb_config::ruleset::settings::Settings;
