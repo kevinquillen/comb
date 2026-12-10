@@ -91,3 +91,9 @@ Supported startup construction composes the translated Config::restoreDefaults,
 setCommandLineValues/runtime-set ordering and constructor project discovery before
 its input phase. Existing standard enumeration and settings helpers are shared;
 PHP configuration, selected XML and sniff code are never evaluated natively.
+
+Ordered selected ruleset loading follows pinned Runner standard validation,
+Standards::isInstalledStandard/getInstalledStandardPath, and Ruleset constructor
+path resolution/name concatenation/processRuleset sequencing. The oracle uses the
+real constructor with a trusted interception immediately before registerSniffs;
+native loading never registers autoload paths, loads sniff PHP or executes rules.
