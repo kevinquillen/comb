@@ -71,3 +71,8 @@ Standard/report/encoding selection in the shared settings model follows the
 pinned Config setters, restored defaults and processLongArgument ordering. Raw
 installed-path entry resolution shares the existing pinned Standards algorithm.
 No report implementation or selected standard PHP is loaded natively.
+
+XML report/encoding argument admission uses the same translated Ruleset argument
+selection and Config application behavior. Differential cases cover the pinned
+Ruleset::processRuleset ordering and Config report/encoding precedence; no report
+class or sniff implementation is loaded or executed by native planning.

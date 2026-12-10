@@ -56,8 +56,11 @@ pub struct PlannedRule {
 /// entry points use explicit cwd; dot-prefixed installed paths use installation.
 /// Plain references, own-Sniffs discovery, raw config precedence, lookup history
 /// and a bounded subset of deferred XML arguments are modeled. Argument batches
-/// admit colors/cache toggles, report/tab width, parallel, severity, extensions
-/// and short p/s/q/v/n/w/m/l flags. Unknown, executable or traversal-affecting
+/// admit colors/cache toggles, report/tab width, parallel, severity, extensions,
+/// report selection, encoding and short p/s/q/v/n/w/m/l flags. Report/encoding
+/// values remain metadata: no report is loaded and no source is transcoded.
+/// Standard arguments still fail closed until catalog updates are integrated.
+/// Unknown, executable or traversal-affecting
 /// options and unsupported rule children fail explicitly. Raw global excludes and
 /// per-rule include/exclude patterns are collected without compilation or matching. Sniff exclusions filter lexical paths per document before
 /// canonicalization; four-part exclusions set message severity to zero. Exclusion
