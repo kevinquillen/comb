@@ -11331,7 +11331,39 @@
         "ruleset-plan/phpcbf/selection-arguments",
         "ruleset-plan/phpcbf/selection-parent-depth",
         "ruleset-plan/phpcbf/selection-empty-missing",
-        "ruleset-plan/phpcbf/selection-modes"
+        "ruleset-plan/phpcbf/selection-modes",
+        "ruleset-plan/phpcs/runtime-value",
+        "ruleset-plan/phpcs/runtime-empty-value",
+        "ruleset-plan/phpcs/runtime-first-value",
+        "ruleset-plan/phpcs/runtime-stored-overridable",
+        "ruleset-plan/phpcs/runtime-stored-retained",
+        "ruleset-plan/phpcs/runtime-stored-runtime",
+        "ruleset-plan/phpcs/runtime-depth",
+        "ruleset-plan/phpcs/runtime-modes",
+        "ruleset-plan/phpcs/runtime-repeated-xml",
+        "ruleset-plan/phpcs/runtime-paths",
+        "ruleset-plan/phpcs/runtime-paths-first",
+        "ruleset-plan/phpcs/runtime-paths-unprotected",
+        "ruleset-plan/phpcs/runtime-paths-empty",
+        "ruleset-plan/phpcs/runtime-paths-child",
+        "ruleset-plan/phpcs/runtime-independent-keys",
+        "ruleset-plan/phpcs/runtime-stored-paths-retained",
+        "ruleset-plan/phpcbf/runtime-value",
+        "ruleset-plan/phpcbf/runtime-empty-value",
+        "ruleset-plan/phpcbf/runtime-first-value",
+        "ruleset-plan/phpcbf/runtime-stored-overridable",
+        "ruleset-plan/phpcbf/runtime-stored-retained",
+        "ruleset-plan/phpcbf/runtime-stored-runtime",
+        "ruleset-plan/phpcbf/runtime-depth",
+        "ruleset-plan/phpcbf/runtime-modes",
+        "ruleset-plan/phpcbf/runtime-repeated-xml",
+        "ruleset-plan/phpcbf/runtime-paths",
+        "ruleset-plan/phpcbf/runtime-paths-first",
+        "ruleset-plan/phpcbf/runtime-paths-unprotected",
+        "ruleset-plan/phpcbf/runtime-paths-empty",
+        "ruleset-plan/phpcbf/runtime-paths-child",
+        "ruleset-plan/phpcbf/runtime-independent-keys",
+        "ruleset-plan/phpcbf/runtime-stored-paths-retained"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -12862,7 +12894,39 @@
         "ruleset-plan/phpcbf/selection-arguments",
         "ruleset-plan/phpcbf/selection-parent-depth",
         "ruleset-plan/phpcbf/selection-empty-missing",
-        "ruleset-plan/phpcbf/selection-modes"
+        "ruleset-plan/phpcbf/selection-modes",
+        "ruleset-plan/phpcs/runtime-value",
+        "ruleset-plan/phpcs/runtime-empty-value",
+        "ruleset-plan/phpcs/runtime-first-value",
+        "ruleset-plan/phpcs/runtime-stored-overridable",
+        "ruleset-plan/phpcs/runtime-stored-retained",
+        "ruleset-plan/phpcs/runtime-stored-runtime",
+        "ruleset-plan/phpcs/runtime-depth",
+        "ruleset-plan/phpcs/runtime-modes",
+        "ruleset-plan/phpcs/runtime-repeated-xml",
+        "ruleset-plan/phpcs/runtime-paths",
+        "ruleset-plan/phpcs/runtime-paths-first",
+        "ruleset-plan/phpcs/runtime-paths-unprotected",
+        "ruleset-plan/phpcs/runtime-paths-empty",
+        "ruleset-plan/phpcs/runtime-paths-child",
+        "ruleset-plan/phpcs/runtime-independent-keys",
+        "ruleset-plan/phpcs/runtime-stored-paths-retained",
+        "ruleset-plan/phpcbf/runtime-value",
+        "ruleset-plan/phpcbf/runtime-empty-value",
+        "ruleset-plan/phpcbf/runtime-first-value",
+        "ruleset-plan/phpcbf/runtime-stored-overridable",
+        "ruleset-plan/phpcbf/runtime-stored-retained",
+        "ruleset-plan/phpcbf/runtime-stored-runtime",
+        "ruleset-plan/phpcbf/runtime-depth",
+        "ruleset-plan/phpcbf/runtime-modes",
+        "ruleset-plan/phpcbf/runtime-repeated-xml",
+        "ruleset-plan/phpcbf/runtime-paths",
+        "ruleset-plan/phpcbf/runtime-paths-first",
+        "ruleset-plan/phpcbf/runtime-paths-unprotected",
+        "ruleset-plan/phpcbf/runtime-paths-empty",
+        "ruleset-plan/phpcbf/runtime-paths-child",
+        "ruleset-plan/phpcbf/runtime-independent-keys",
+        "ruleset-plan/phpcbf/runtime-stored-paths-retained"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -27250,7 +27314,6 @@
     ],
     "unimplemented": [
       "complete constructor/project/XML startup",
-      "runtime protection in XML config/installed-path traversal",
       "remaining CLI option and diagnostic integration",
       "native analysis"
     ],
@@ -27489,7 +27552,7 @@
     ],
     "unimplemented": [
       "XML standard arguments with catalog changes during traversal",
-      "Runtime config protection in XML traversal and complete startup/project assembly",
+      "Complete startup/project assembly and runtime-set XML arguments",
       "Report destinations, rendering, encoding validation/conversion and native linting"
     ],
     "evidence": {
@@ -27518,6 +27581,91 @@
           "mismatches": 0,
           "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796911905104897280-53493"
         }
+      }
+    },
+    "native_benchmark": null,
+    "extended_by": "m1_xml_runtime_protection"
+  },
+  "m1_xml_runtime_protection": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/persistent.rs"
+    ],
+    "upstream_sources": [
+      "src/Ruleset.php::processRuleset",
+      "src/Config.php::setConfigData",
+      "src/Config.php::processLongArgument"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Ruleset/ProcessRulesetConfigDirectivesTest.php",
+      "tests/Core/Ruleset/Fixtures/ProcessRulesetConfigDirectivesTest"
+    ],
+    "test_ids": [
+      "ruleset-plan/phpcs/runtime-value",
+      "ruleset-plan/phpcs/runtime-empty-value",
+      "ruleset-plan/phpcs/runtime-first-value",
+      "ruleset-plan/phpcs/runtime-stored-overridable",
+      "ruleset-plan/phpcs/runtime-stored-retained",
+      "ruleset-plan/phpcs/runtime-stored-runtime",
+      "ruleset-plan/phpcs/runtime-depth",
+      "ruleset-plan/phpcs/runtime-modes",
+      "ruleset-plan/phpcs/runtime-repeated-xml",
+      "ruleset-plan/phpcs/runtime-paths",
+      "ruleset-plan/phpcs/runtime-paths-first",
+      "ruleset-plan/phpcs/runtime-paths-unprotected",
+      "ruleset-plan/phpcs/runtime-paths-empty",
+      "ruleset-plan/phpcs/runtime-paths-child",
+      "ruleset-plan/phpcs/runtime-independent-keys",
+      "ruleset-plan/phpcs/runtime-stored-paths-retained",
+      "ruleset-plan/phpcbf/runtime-value",
+      "ruleset-plan/phpcbf/runtime-empty-value",
+      "ruleset-plan/phpcbf/runtime-first-value",
+      "ruleset-plan/phpcbf/runtime-stored-overridable",
+      "ruleset-plan/phpcbf/runtime-stored-retained",
+      "ruleset-plan/phpcbf/runtime-stored-runtime",
+      "ruleset-plan/phpcbf/runtime-depth",
+      "ruleset-plan/phpcbf/runtime-modes",
+      "ruleset-plan/phpcbf/runtime-repeated-xml",
+      "ruleset-plan/phpcbf/runtime-paths",
+      "ruleset-plan/phpcbf/runtime-paths-first",
+      "ruleset-plan/phpcbf/runtime-paths-unprotected",
+      "ruleset-plan/phpcbf/runtime-paths-empty",
+      "ruleset-plan/phpcbf/runtime-paths-child",
+      "ruleset-plan/phpcbf/runtime-independent-keys",
+      "ruleset-plan/phpcbf/runtime-stored-paths-retained"
+    ],
+    "scope": "Runtime snapshot/protection carried through XML config depth selection and installed-path reference traversal; source declarations and effective data retained separately.",
+    "observed_behavior": [
+      "First runtime value wins, including empty strings",
+      "Selected XML depth recorded even when runtime protection rejects the value",
+      "Only applied installed_paths assignments redirect later lookup",
+      "Stored defaults remain overridable; independent runtime keys do not block them",
+      "Final runtime data and protection retained without mutating the input snapshot"
+    ],
+    "limits": [
+      "8 MiB/100,000 effective config entries in addition to existing XML/reference limits",
+      "Installed-path settings require UTF-8 in this traversal API; unsupported bytes fail explicitly"
+    ],
+    "unimplemented": [
+      "XML standard selection with dynamic catalog updates",
+      "runtime-set inside XML arg/file tokens",
+      "Full CLI constructor/project/startup composition and remaining option diagnostics",
+      "Report destinations, rendering and native analysis"
+    ],
+    "oracle_probe": "Reviewed runtime key/path initialization delegated to actual Config before XML argument capture; static config resets per case and all runtime paths preflighted before protection.",
+    "evidence": {
+      "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796912741908408573-94792",
+      "initial_native_baseline": {
+        "comparisons": 338,
+        "mismatches": 30,
+        "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796912749566764164-95335"
+      },
+      "verified_native_result": {
+        "comparisons": 338,
+        "mismatches": 0,
+        "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796913020410123245-110543"
       }
     },
     "native_benchmark": null

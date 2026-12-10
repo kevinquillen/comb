@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred fifty-three small original layouts run in both PHPCS modes for 306
+One hundred sixty-nine small original layouts run in both PHPCS modes for 338
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -123,3 +123,26 @@ holds the unified table; properties::Table remains an alias of rules::Table.
 Run cargo xtask parity --suite ruleset-plan, optionally with --oracle-only, after
 pinned oracle setup on Linux. Raw workspaces/process captures remain ignored in
 .artifacts/. Only compact fixture definitions and reviewed summaries are tracked.
+
+Sixteen runtime layouts initialize reviewed fixture_value/installed_paths data and
+apply actual --runtime-set calls before XML traversal. The observer delegates
+only those trusted initialization calls to Config; XML argument calls remain
+capture-only. Static config data resets per case. Runtime installed paths receive
+the same confinement and named-target checks as XML and initial paths before any
+runtime protection is enabled. No custom option or extension code is admitted.
+
+Cases cover protected values (including empty), duplicate runtime assignments,
+stored values retained/overridden, independent keys, repeated XML configs, depth,
+mode filters and installed-path changes affecting later named references. XML path
+values use the existing installation-relative @REL@ placeholder for equivalent
+host/container layouts. An initial @CASE@ XML path attempt correctly failed the
+oracle confinement guard and was corrected before the successful baseline.
+
+Native comparisons use Plan.runtime for effective fixture values and installed
+roots. The depth-selected resolution.configs remain source declarations and may
+contain runtime-blocked values. Native tests verify that distinction, retained
+protection history, unsupported protected path values remaining inert, immutable
+input snapshots, data limits, unsupported path bytes and failed traversal rollback.
+Runtime config does not restore already initialized CLI settings or write files.
+XML standard/casing catalog updates, runtime-set inside XML arguments and complete
+constructor/startup assembly remain unsupported. No native linting is established.
