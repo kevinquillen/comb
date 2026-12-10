@@ -1469,6 +1469,137 @@
         "phpcs": "8e82720c4949fd3c40d66cfe4853fa472e75286a7daec65d410c99f9b803fe26",
         "phpcbf": "9f4d16ddc156aeda0234500778abde53a7b9933358a74850f50d0f7a44059c0e"
       }
+    },
+    "parity-argument-settings-1796930450203526493-812617": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796930450203526493-812617",
+      "context": {
+        "adapter_sha256": "6ee91e2e951c4efa52c5675207263aded553703e3ee4dd36e77b4ef5130e0248",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "538ffdc76c9fbd9d0500d05d94d8bc3b60faeb5b691e26245139e766bec2fe2b",
+        "xtask_sha256": "1a0749b14aad101d6036fac06d94e5043e372f7d6d2c9fcb6d598895305cc50c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 648,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "996c75d038e58ab70736e9bf7442795c1709068b9346e2fe87fb5cc3d49d952a",
+      "original_summary_sha256": "cdbeab52c7cac5dedd777ad7407679c8ebea4aef5340b6b3fb1aa22740cdf0e3",
+      "oracle_stdout_sha256": {
+        "phpcs": "7aef8ab4ef241dbade5282c174f46e52946a67d159ae10fa9806b4874eda67a3",
+        "phpcbf": "76f1b4fee4053fc3fe30e3fbbf9b73b2c3be8bccc611e0b47f311fab14f990f7"
+      }
+    },
+    "parity-argument-settings-1796930451358589938-812866": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796930451358589938-812866",
+      "context": {
+        "adapter_sha256": "6ee91e2e951c4efa52c5675207263aded553703e3ee4dd36e77b4ef5130e0248",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "538ffdc76c9fbd9d0500d05d94d8bc3b60faeb5b691e26245139e766bec2fe2b",
+        "xtask_sha256": "1a0749b14aad101d6036fac06d94e5043e372f7d6d2c9fcb6d598895305cc50c"
+      },
+      "result": {
+        "failures": 58,
+        "native_comparisons": 648,
+        "oracle_cases": 648,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/passive-annotations",
+        "argument-settings/phpcs/passive-annotations-value",
+        "argument-settings/phpcs/passive-suffix",
+        "argument-settings/phpcs/passive-suffix-empty",
+        "argument-settings/phpcs/passive-suffix-bare",
+        "argument-settings/phpcs/passive-ignore",
+        "argument-settings/phpcs/passive-ignore-empty",
+        "argument-settings/phpcs/passive-ignore-bare",
+        "argument-settings/phpcs/passive-ignore-slashes-zero",
+        "argument-settings/phpcs/passive-ignore-slashes-one",
+        "argument-settings/phpcs/passive-ignore-slashes-two",
+        "argument-settings/phpcs/passive-ignore-slashes-three",
+        "argument-settings/phpcs/passive-ignore-slashes-four",
+        "argument-settings/phpcs/passive-ignore-slashes-five",
+        "argument-settings/phpcs/passive-ignore-slashes-six",
+        "argument-settings/phpcs/passive-basepath-empty",
+        "argument-settings/phpcs/passive-basepath-directory",
+        "argument-settings/phpcs/passive-basepath-missing",
+        "argument-settings/phpcs/passive-basepath-file",
+        "argument-settings/phpcs/passive-basepath-spaces",
+        "argument-settings/phpcs/passive-basepath-child",
+        "argument-settings/phpcs/passive-basepath-late",
+        "argument-settings/phpcs/passive-basepath-bare",
+        "argument-settings/phpcs/passive-xml-depth",
+        "argument-settings/phpcs/passive-xml-modes",
+        "argument-settings/phpcs/passive-xml-basepath",
+        "argument-settings/phpcs/passive-file-options",
+        "argument-settings/phpcs/passive-file-suppressed",
+        "argument-settings/phpcs/passive-cli-protection",
+        "argument-settings/phpcbf/passive-annotations",
+        "argument-settings/phpcbf/passive-annotations-value",
+        "argument-settings/phpcbf/passive-suffix",
+        "argument-settings/phpcbf/passive-suffix-empty",
+        "argument-settings/phpcbf/passive-suffix-bare",
+        "argument-settings/phpcbf/passive-ignore",
+        "argument-settings/phpcbf/passive-ignore-empty",
+        "argument-settings/phpcbf/passive-ignore-bare",
+        "argument-settings/phpcbf/passive-ignore-slashes-zero",
+        "argument-settings/phpcbf/passive-ignore-slashes-one",
+        "argument-settings/phpcbf/passive-ignore-slashes-two",
+        "argument-settings/phpcbf/passive-ignore-slashes-three",
+        "argument-settings/phpcbf/passive-ignore-slashes-four",
+        "argument-settings/phpcbf/passive-ignore-slashes-five",
+        "argument-settings/phpcbf/passive-ignore-slashes-six",
+        "argument-settings/phpcbf/passive-basepath-empty",
+        "argument-settings/phpcbf/passive-basepath-directory",
+        "argument-settings/phpcbf/passive-basepath-missing",
+        "argument-settings/phpcbf/passive-basepath-file",
+        "argument-settings/phpcbf/passive-basepath-spaces",
+        "argument-settings/phpcbf/passive-basepath-child",
+        "argument-settings/phpcbf/passive-basepath-late",
+        "argument-settings/phpcbf/passive-basepath-bare",
+        "argument-settings/phpcbf/passive-xml-depth",
+        "argument-settings/phpcbf/passive-xml-modes",
+        "argument-settings/phpcbf/passive-xml-basepath",
+        "argument-settings/phpcbf/passive-file-options",
+        "argument-settings/phpcbf/passive-file-suppressed",
+        "argument-settings/phpcbf/passive-cli-protection"
+      ],
+      "original_context_sha256": "a51d057ab61983f9bfa2cd9ffbbdfa624a13d5688e8c625eedc4d3cbfceda464",
+      "original_summary_sha256": "3f471d22236865957e36a9dc71111a136c1bf11206a726e10e070fa763d9f0da",
+      "oracle_stdout_sha256": {
+        "phpcs": "7aef8ab4ef241dbade5282c174f46e52946a67d159ae10fa9806b4874eda67a3",
+        "phpcbf": "76f1b4fee4053fc3fe30e3fbbf9b73b2c3be8bccc611e0b47f311fab14f990f7"
+      }
+    },
+    "parity-argument-settings-1796931481531109522-855068": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796931481531109522-855068",
+      "context": {
+        "adapter_sha256": "6ee91e2e951c4efa52c5675207263aded553703e3ee4dd36e77b4ef5130e0248",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "538ffdc76c9fbd9d0500d05d94d8bc3b60faeb5b691e26245139e766bec2fe2b",
+        "xtask_sha256": "6f851a98582e7ca4196b34a08ec726740f4945b31d056cd3667beebf8a7f753e"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 648,
+        "oracle_cases": 648,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "542a8d8e68b5c262a1d8d0b92c28c24d7ceb97e020b60d59774e1bda8f5fbb50",
+      "original_summary_sha256": "08cc9c77de50f6b5d8bf84b2538176407ed71b13a8453a99459690729d9b0928",
+      "oracle_stdout_sha256": {
+        "phpcs": "7aef8ab4ef241dbade5282c174f46e52946a67d159ae10fa9806b4874eda67a3",
+        "phpcbf": "76f1b4fee4053fc3fe30e3fbbf9b73b2c3be8bccc611e0b47f311fab14f990f7"
+      }
     }
   }
 }

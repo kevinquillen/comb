@@ -363,7 +363,7 @@
     {
       "id": "args-raw-lexical-values",
       "files": {
-        "root.xml": "<ruleset><arg name='report-width' value=' 00120 '/><arg name='extensions' value='php,module'/><arg name='parallel' value='caf\u00e9&amp;value'/></ruleset>"
+        "root.xml": "<ruleset><arg name='report-width' value=' 00120 '/><arg name='extensions' value='php,module'/><arg name='parallel' value='café&amp;value'/></ruleset>"
       },
       "sniffs": [],
       "installed_paths": []
@@ -894,7 +894,7 @@
     {
       "id": "override-combined",
       "files": {
-        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><message>  text %s &amp; \u96ea&#10;next  </message><severity>6</severity><type>WaRnInG</type><properties><property name=\"enabled\" value=\"true\"/></properties></rule></ruleset>",
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><message>  text %s &amp; 雪&#10;next  </message><severity>6</severity><type>WaRnInG</type><properties><property name=\"enabled\" value=\"true\"/></properties></rule></ruleset>",
         "vendor/Fixture/ruleset.xml": "<ruleset/>"
       },
       "sniffs": [
@@ -1876,7 +1876,7 @@
     {
       "id": "pattern-decoded-bytes",
       "files": {
-        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude-pattern>  \u96ea &amp; /\\.[a-z]+$&#10;  </exclude-pattern><include-pattern>&lt;tag&gt;</include-pattern></rule><exclude-pattern>global&#9;pattern</exclude-pattern></ruleset>",
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category.One\"><exclude-pattern>  雪 &amp; /\\.[a-z]+$&#10;  </exclude-pattern><include-pattern>&lt;tag&gt;</include-pattern></rule><exclude-pattern>global&#9;pattern</exclude-pattern></ruleset>",
         "vendor/Fixture/ruleset.xml": "<ruleset/>"
       },
       "sniffs": [
@@ -2381,10 +2381,10 @@
       "id": "selected-unicode-path",
       "files": {
         "root.xml": "<ruleset/>",
-        "work space/caf\u00e9.xml": "<ruleset name='Caf\u00e9'/>"
+        "work space/café.xml": "<ruleset name='Café'/>"
       },
       "selected_standards": [
-        "work space/caf\u00e9.xml"
+        "work space/café.xml"
       ],
       "sniffs": [],
       "installed_paths": []
@@ -2490,6 +2490,30 @@
       "id": "sniff-modes",
       "files": {
         "root.xml": "<ruleset><arg name='sniffs' value='A.B.C' phpcs-only='true'/><arg name='exclude' value='X.Y.Z' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "passive-args",
+      "files": {
+        "root.xml": "<ruleset><arg name='ignore' value='one,two'/><arg name='suffix' value='.fixed'/><arg name='basepath' value='.'/><arg name='ignore-annotations'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "passive-missing",
+      "files": {
+        "root.xml": "<ruleset><arg name='ignore'/><arg name='suffix'/><arg name='basepath'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "passive-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='ignore-annotations' phpcs-only='true'/><arg name='suffix' value='.fixed' phpcbf-only='true'/></ruleset>"
       },
       "sniffs": [],
       "installed_paths": []

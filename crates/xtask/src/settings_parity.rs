@@ -35,6 +35,8 @@ struct Case {
     #[serde(default)]
     sniff_state: bool,
     #[serde(default)]
+    passive_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -396,6 +398,23 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.passive_state {
+                        value["annotations"] = json!(s.annotations);
+                        value["suffixHex"] = json!(hex(&s.suffix));
+                        value["basepath"] = json!(s.basepath.as_ref().map(|p| {
+                            p.to_string_lossy()
+                                .replace(&base.to_string_lossy().to_string(), "@CASE@")
+                        }));
+                        value["ignored"] = json!(
+                            s.ignored
+                                .iter()
+                                .map(|key| match key {
+                                    ExtensionKey::Integer(v) => json!({"integer":v}),
+                                    ExtensionKey::Bytes(v) => json!({"bytes":hex(v)}),
+                                })
+                                .collect::<Vec<_>>()
+                        );
+                    }
                     if c.sniff_state {
                         value["sniffsHex"] =
                             json!(s.sniffs.iter().map(|v| hex(v)).collect::<Vec<_>>());
