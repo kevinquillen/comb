@@ -28343,7 +28343,7 @@
         "verified_native_result": {
           "comparisons": 378,
           "mismatches": 0,
-          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796918138935685319-359910"
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796919383302518726-417189"
         }
       },
       "argument-settings": {
@@ -28356,7 +28356,7 @@
         "verified_native_result": {
           "comparisons": 520,
           "mismatches": 0,
-          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796918139012644013-359917"
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796919383304887979-417190"
         }
       }
     },
@@ -28370,6 +28370,16 @@
       "Full CLI installed-standard list/error rendering and raw invalid-byte diagnostic rendering",
       "Native autoload namespace binding and executable extension compatibility"
     ],
-    "native_benchmark": null
+    "native_benchmark": null,
+    "platform_notes": {
+      "macos_null_stdin": "poll may report an invalid event for /dev/null. A safely duplicated descriptor must match null character-device identity before treating it as EOF; other descriptors retain errors.",
+      "reference": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/poll.2.html",
+      "native_test": "crates/config/tests/stdin_content.rs::null_device_eof_preserves_implicit_and_explicit_request_state"
+    },
+    "native_config_regression": {
+      "comparisons": 158,
+      "mismatches": 0,
+      "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796919383147238755-417187"
+    }
   }
 }

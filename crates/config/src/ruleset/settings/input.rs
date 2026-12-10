@@ -34,7 +34,8 @@ impl Settings {
     /// Buffered lines do not require another descriptor wait. EOF or a readiness
     /// timeout ends capture. This mirrors the constructor's timeout between reads,
     /// not a deadline for a line: a writer that starts a line can block until its
-    /// newline or EOF. The reader is owned and closed on return.
+    /// newline or EOF. The reader is consumed and dropped on return; descriptor
+    /// ownership follows the supplied reader type.
     ///
     /// If PHP trim's byte set leaves meaningful data, set stdin and preserve all
     /// captured bytes, including surrounding whitespace, NUL and invalid UTF-8.
@@ -45,7 +46,9 @@ impl Settings {
     /// Config construction reaches its input phase. Terminal detection, explicit
     /// terminal reads, unavailable stdin, Windows constructor bypass and Runner's
     /// later blocking read are outside this Unix nonterminal boundary. No process
-    /// global stdin or terminal state is touched, and no source is analyzed.
+    /// global stdin selection or terminal detection occurs, and no source is analyzed.
+    /// On macOS, poll's invalid-event response for a verified null device is
+    /// treated as EOF; other invalid descriptors remain errors.
     ///
     /// # Errors
     ///
@@ -69,6 +72,10 @@ impl Settings {
                     break;
                 }
                 if fds[0].revents().contains(PollFlags::NVAL) {
+                    #[cfg(target_os = "macos")]
+                    if is_null_device(input.get_ref())? {
+                        break;
+                    }
                     return Err(StdinError::Io(io::Error::new(
                         io::ErrorKind::InvalidInput,
                         "invalid stdin descriptor",
@@ -98,4 +105,20 @@ impl Settings {
         next.protected.insert("stdinContent");
         Ok(next)
     }
+}
+
+/// Recognize macOS null-device EOF when poll cannot monitor device descriptors.
+/// Duplicating the borrowed descriptor validates it safely; device identity is
+/// checked against /dev/null without reading or treating other devices as ready.
+#[cfg(target_os = "macos")]
+fn is_null_device<R: AsFd>(input: &R) -> Result<bool, StdinError> {
+    use std::os::unix::fs::{FileTypeExt, MetadataExt};
+    let descriptor = input.as_fd().try_clone_to_owned().map_err(StdinError::Io)?;
+    let metadata = std::fs::File::from(descriptor)
+        .metadata()
+        .map_err(StdinError::Io)?;
+    let null = std::fs::metadata("/dev/null").map_err(StdinError::Io)?;
+    Ok(metadata.file_type().is_char_device()
+        && null.file_type().is_char_device()
+        && metadata.rdev() == null.rdev())
 }
