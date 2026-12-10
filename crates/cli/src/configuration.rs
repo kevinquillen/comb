@@ -116,6 +116,10 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             || kind.starts_with(b"--encoding=")
             || kind.starts_with(b"--sniffs=")
             || kind.starts_with(b"--exclude=")
+            || kind.starts_with(b"--ignore=")
+            || kind.starts_with(b"--suffix=")
+            || kind.starts_with(b"--basepath=")
+            || kind == b"--ignore-annotations"
         {
             if kind.starts_with(b"--standard=")
                 && kind[11..]
@@ -153,11 +157,19 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
 }
 
-/// Preserve raw sniff diagnostic bytes while adding the selected command's usage.
+/// Preserve raw sniff/basepath diagnostic bytes and add the selected command's usage.
 fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Error) -> Output {
     if let comb_config::ruleset::settings::Error::SniffCodes(details) = failure {
         let mut message = b"ERROR: ".to_vec();
         message.extend_from_slice(&details.diagnostic(eol().as_bytes()));
+        error(command, &message, b"", b"")
+    } else if let comb_config::ruleset::settings::Error::Basepath(path) = failure {
+        let message = [
+            b"ERROR: The specified basepath \"".as_slice(),
+            path,
+            b"\" points to a non-existent directory",
+        ]
+        .concat();
         error(command, &message, b"", b"")
     } else {
         error(command, format!("ERROR: {failure}").as_bytes(), b"", b"")

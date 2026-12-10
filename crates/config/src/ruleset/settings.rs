@@ -37,6 +37,14 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Whether the future engine should process phpcs annotations.
+    pub annotations: bool,
+    /// Raw suffix for future fixed-file output; no file is written here.
+    pub suffix: Vec<u8>,
+    /// Existing directory to strip in future reports, canonicalized when resolvable.
+    pub basepath: Option<PathBuf>,
+    /// Ordered PHP array keys for absolute ignore patterns; patterns remain inert.
+    pub ignored: Vec<ExtensionKey>,
     pub sniffs: Vec<Vec<u8>>,
     pub exclude: Vec<Vec<u8>>,
     pub standards: Vec<Vec<u8>>,
@@ -69,6 +77,10 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            annotations: true,
+            suffix: Vec::new(),
+            basepath: None,
+            ignored: Vec::new(),
             sniffs: Vec::new(),
             exclude: Vec::new(),
             standards: vec![b"PSR12".to_vec()],
@@ -117,6 +129,8 @@ pub enum Error {
     FileListRead(std::io::Error),
     StandardCatalog(super::standards::EnumerationError),
     Tokenizer(Vec<u8>),
+    /// A resolved file or raw fallback that does not name an existing directory.
+    Basepath(Vec<u8>),
     CacheParent(Vec<u8>),
     CacheDirectory(PathBuf),
     Unsupported(Vec<u8>),
@@ -144,6 +158,11 @@ impl std::fmt::Display for Error {
             }
             Self::Tokenizer(_) => f.write_str(
                 "Specifying the tokenizer to use for an extension is no longer supported.",
+            ),
+            Self::Basepath(v) => write!(
+                f,
+                "The specified basepath \"{}\" points to a non-existent directory",
+                String::from_utf8_lossy(v)
             ),
             Self::CacheParent(v) => write!(
                 f,
@@ -364,6 +383,7 @@ impl Settings {
             || self.reports.len() > 100_000
             || self.sniffs.len() > 100_000
             || self.exclude.len() > 100_000
+            || self.ignored.len() > 100_000
         {
             return Err(Error::Limit);
         }
@@ -503,6 +523,12 @@ impl Settings {
         input_bytes: &mut usize,
     ) -> Result<(), Error> {
         match long {
+            b"ignore-annotations" => {
+                if self.protected.insert("annotations") {
+                    self.annotations = false;
+                }
+                return Ok(());
+            }
             b"colors" | b"no-colors" => {
                 if self.protected.insert("colors") {
                     self.colors = long == b"colors";
@@ -520,7 +546,14 @@ impl Settings {
         let Some(eq) = long.iter().position(|b| *b == b'=') else {
             if matches!(
                 long,
-                b"standard" | b"report" | b"encoding" | b"sniffs" | b"exclude"
+                b"standard"
+                    | b"report"
+                    | b"encoding"
+                    | b"sniffs"
+                    | b"exclude"
+                    | b"ignore"
+                    | b"suffix"
+                    | b"basepath"
             ) {
                 return Err(Error::Unknown(original.to_vec()));
             }
@@ -533,6 +566,39 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"ignore-annotations" => return Err(Error::Unknown(original.to_vec())),
+            b"ignore" => {
+                if !self.protected.contains("ignored") {
+                    self.ignored = ignored_patterns(value)?;
+                    self.protected.insert("ignored");
+                }
+            }
+            b"suffix" => {
+                if self.protected.insert("suffix") {
+                    self.suffix = value.to_vec();
+                }
+            }
+            b"basepath" => {
+                if !self.protected.contains("basepath") {
+                    self.basepath = if value.is_empty() {
+                        None
+                    } else {
+                        let path = input_path(value, cwd)?.unwrap_or(path_from_bytes(value)?);
+                        let physical = if path.is_absolute() {
+                            path.clone()
+                        } else {
+                            cwd.join(&path)
+                        };
+                        if !physical.is_dir() {
+                            return Err(Error::Basepath(
+                                path.as_os_str().as_encoded_bytes().to_vec(),
+                            ));
+                        }
+                        Some(path)
+                    };
+                    self.protected.insert("basepath");
+                }
+            }
             b"sniffs" | b"exclude" => {
                 let key = if name == b"sniffs" {
                     "sniffs"
@@ -926,4 +992,41 @@ pub(crate) fn names_from_paths(
         resolved.push(root);
     }
     super::standards::installed_names(&resolved, false).map_err(Error::StandardCatalog)
+}
+
+/// Split only at commas preceded by zero or exactly two backslashes, matching
+/// the pinned PCRE lookbehinds rather than general even/odd escape handling.
+/// Trim with PHP defaults and preserve ordered PHP integer/string key identity.
+/// More than 100,000 split candidates returns a resource-limit error.
+fn ignored_patterns(value: &[u8]) -> Result<Vec<ExtensionKey>, Error> {
+    let mut result = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut start = 0;
+    let mut slashes = 0;
+    let mut count = 0;
+    for index in 0..=value.len() {
+        let end = index == value.len();
+        if end || (value[index] == b',' && matches!(slashes, 0 | 2)) {
+            count += 1;
+            if count > 100_000 {
+                return Err(Error::Limit);
+            }
+            let pattern = super::values::trimmed(&value[start..index]);
+            if !pattern.is_empty() {
+                let key = ExtensionKey::from_bytes(pattern);
+                if seen.insert(key.clone()) {
+                    result.push(key);
+                }
+            }
+            start = index + 1;
+        }
+        if !end {
+            slashes = if value[index] == b'\\' {
+                slashes + 1
+            } else {
+                0
+            };
+        }
+    }
+    Ok(result)
 }

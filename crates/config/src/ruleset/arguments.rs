@@ -152,6 +152,10 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"standard"
                 | b"sniffs"
                 | b"exclude"
+                | b"ignore"
+                | b"basepath"
+                | b"suffix"
+                | b"ignore-annotations"
         )
     } else {
         directive
@@ -169,7 +173,15 @@ pub(super) fn file_supported(directive: &super::Directive) -> bool {
         let name = long.split(|b| *b == b'=').next().unwrap_or_default();
         matches!(
             name,
-            b"report" | b"encoding" | b"standard" | b"sniffs" | b"exclude"
+            b"report"
+                | b"encoding"
+                | b"standard"
+                | b"sniffs"
+                | b"exclude"
+                | b"ignore"
+                | b"basepath"
+                | b"suffix"
+                | b"ignore-annotations"
         ) || !super::settings::unsupported_long(name)
     } else if token == b"-" || !token.starts_with(b"-") {
         true
