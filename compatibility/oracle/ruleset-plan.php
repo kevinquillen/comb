@@ -189,6 +189,7 @@ function observePlan(string $workspace, string $mode): void
     define('PHP_CODESNIFFER_CBF', $mode === 'phpcbf');
     define('PHP_CODESNIFFER_VERBOSITY', 2);
     require '/work/.upstream/PHP_CodeSniffer/autoload.php';
+    require_once __DIR__ . '/selected-rulesets.php';
     /** Capture deferred argument calls; initialize only trusted constructor options. */
     class DeferredArgumentConfig extends Config
     {
@@ -231,7 +232,17 @@ function observePlan(string $workspace, string $mode): void
         $class->getProperty('msgCache')->setValue($ruleset, $messages);
         ftruncate($stream, 0);
         rewind($stream);
-        $files = $ruleset->processRuleset($base . '/root.xml');
+        if (isset($case['selected_standards'])) {
+            $config->standards = array_map(static fn($v) => str_replace('@CASE@', $base, $v), $case['selected_standards']);
+            try { $capture = captureSelectedRulesets($config, $base); }
+            catch (\PHP_CodeSniffer\Exceptions\DeepExitException $error) {
+                if (($case['expect_error'] ?? false) !== true) { throw new RuntimeException('Unexpected selected-standard error'); }
+                $results[] = ['id' => $case['id'], 'raw_error' => $error->getMessage(), 'error' => substr(explode("\n", $error->getMessage())[0], 7)];
+                continue;
+            }
+            $ruleset = $capture->ruleset; $files = $capture->files;
+            $messages = $class->getProperty('msgCache')->getValue($ruleset);
+        } else { $files = $ruleset->processRuleset($base . '/root.xml'); }
         if ($messages->containsBlockingErrors()) {
             $errors = (new ReflectionProperty(MessageCollector::class, 'cache'))->getValue($messages);
             if (($case['expect_error'] ?? false) !== true || count($errors) !== 1 || $errors[0]['type'] !== MessageCollector::ERROR) {
@@ -255,7 +266,9 @@ function observePlan(string $workspace, string $mode): void
         $roots = array_map(static fn($p) => str_replace([$base, '/work/.upstream/PHP_CodeSniffer'], ['@CASE@', '@INSTALL@'], $p), Standards::getInstalledStandardPaths());
         $history = $class->getProperty('rulesetDirs')->getValue($ruleset);
         $arguments = array_map(static fn($batch) => ['cwd' => $normalize($batch['cwd']), 'depth' => $batch['depth'], 'argv_hex' => $batch['argv_hex']], $config->argumentBatches);
-        $results[] = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset), 'overrides' => overrideSnapshot($ruleset), 'patterns' => patternSnapshot($ruleset)];
+        $result = ['id' => $case['id'], 'paths' => $paths, 'value' => Config::getConfigData('fixture_value'), 'roots' => $roots, 'files' => array_map($normalize, $files), 'history' => array_map($normalize, $history), 'rules' => $rules, 'arguments' => $arguments, 'properties' => propertySnapshot($ruleset), 'overrides' => overrideSnapshot($ruleset), 'patterns' => patternSnapshot($ruleset)];
+        if (isset($case['selected_standards'])) { $result['name_hex'] = bin2hex($ruleset->name); }
+        $results[] = $result;
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";
 }

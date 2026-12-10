@@ -2230,6 +2230,236 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "selected-one",
+      "files": {
+        "root.xml": "<ruleset name='One'/>"
+      },
+      "selected_standards": [
+        "root.xml"
+      ],
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-ordered",
+      "files": {
+        "root.xml": "<ruleset name='First'><config name='fixture_value' value='first'/><arg name='parallel' value='2'/></ruleset>",
+        "second.xml": "<ruleset name='Second'><config name='fixture_value' value='second'/><arg name='parallel' value='8'/></ruleset>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "second.xml"
+      ],
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-repeated",
+      "files": {
+        "root.xml": "<ruleset name='Repeat'/>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "root.xml"
+      ],
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-directory",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "Choice/ruleset.xml": "<ruleset name='Directory' namespace='Fixture'/>"
+      },
+      "selected_standards": [
+        "./Choice"
+      ],
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-installed",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "vendor/Fixture/ruleset.xml": "<ruleset name='Installed'/>"
+      },
+      "selected_standards": [
+        "Fixture"
+      ],
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "selected-pre-resolved",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "first/Alpha/ruleset.xml": "<ruleset name='Alpha'><config name='installed_paths' value='@REL@/second'/><rule ref='Beta'/></ruleset>",
+        "first/Beta/ruleset.xml": "<ruleset name='Original Beta' />",
+        "second/Beta/ruleset.xml": "<ruleset name='Changed Beta' />"
+      },
+      "selected_standards": [
+        "Alpha",
+        "Beta"
+      ],
+      "sniffs": [
+        "first/Beta/Sniffs/Category/OneSniff.php",
+        "second/Beta/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "first"
+      ]
+    },
+    {
+      "id": "selected-history",
+      "files": {
+        "root.xml": "<ruleset name='Later'><rule ref='Fixture.Category.One'/></ruleset>",
+        "external/Fixture/ruleset.xml": "<ruleset name='Fixture'/>"
+      },
+      "selected_standards": [
+        "./external/Fixture",
+        "root.xml"
+      ],
+      "sniffs": [
+        "external/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-modes",
+      "files": {
+        "root.xml": "<ruleset name='First'><config name='fixture_value' value='check' phpcs-only='true'/></ruleset>",
+        "second.xml": "<ruleset name='Second'><config name='fixture_value' value='fix' phpcbf-only='true'/></ruleset>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "second.xml"
+      ],
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-properties",
+      "files": {
+        "root.xml": "<ruleset name='First'><rule ref='./shared/Fixture/Sniffs/Category/OneSniff.php'><properties><property name='value' value='first'/></properties></rule></ruleset>",
+        "second.xml": "<ruleset name='Second'><rule ref='./shared/Fixture/Sniffs/Category/OneSniff.php'><properties><property name='value' value='second'/></properties></rule></ruleset>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "second.xml"
+      ],
+      "sniffs": [
+        "shared/Fixture/Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-empty-names",
+      "files": {
+        "root.xml": "<ruleset name='One'/>",
+        "empty.xml": "<ruleset/>",
+        "last.xml": "<ruleset name='Last'/>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "empty.xml",
+        "last.xml"
+      ],
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-unicode-path",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "work space/caf\u00e9.xml": "<ruleset name='Caf\u00e9'/>"
+      },
+      "selected_standards": [
+        "work space/caf\u00e9.xml"
+      ],
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selected-missing",
+      "files": {
+        "root.xml": "<ruleset/>"
+      },
+      "selected_standards": [
+        "Missing"
+      ],
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true
+    },
+    {
+      "id": "selected-empty-entry",
+      "files": {
+        "root.xml": "<ruleset/>"
+      },
+      "selected_standards": [
+        ""
+      ],
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true
+    },
+    {
+      "id": "selected-missing-before-xml",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='changed'/></ruleset>"
+      },
+      "selected_standards": [
+        "root.xml",
+        "Missing"
+      ],
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true
+    },
+    {
+      "id": "selected-runtime-paths",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "first/Alpha/ruleset.xml": "<ruleset name='Alpha'><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/Beta/ruleset.xml": "<ruleset name='First Beta'/>",
+        "second/Beta/ruleset.xml": "<ruleset name='Second Beta'/>"
+      },
+      "selected_standards": [
+        "Alpha",
+        "Beta"
+      ],
+      "sniffs": [],
+      "installed_paths": [
+        "second"
+      ],
+      "runtime_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "selected-xml-dist",
+      "files": {
+        "root.xml": "<ruleset/>",
+        "project.xml.dist": "<ruleset name='Dist'/>"
+      },
+      "selected_standards": [
+        "project.xml.dist"
+      ],
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }
