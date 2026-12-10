@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-One hundred ninety compact cases run in both PHPCS modes for 380 observations. Each
+Two hundred ten compact cases run in both PHPCS modes for 420 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -119,8 +119,8 @@ and later batches. The oracle resets static data to reviewed string pairs before
 constructing Config; native Settings::restore uses the same pairs. Cases cover
 severity/per-type/warning visibility precedence, PHP string booleans, numeric
 coercions, width forms, quiet/progress interaction and unprotected restored values
-being overridden by CLI or later batches. These observations do not claim restoration
-of standards/report selection/encoding, which are outside this Settings model.
+being overridden by CLI or later batches. Those original observations do not export
+standard/report/encoding selections; the later selection_state cases cover these fields.
 
 Twenty selection_state layouts add standard/report/encoding observations. Only
 these export raw standard/encoding bytes and ordered report key identities.
@@ -135,5 +135,15 @@ Native restore_selection receives the actual pinned installed-name catalog.
 Cases verify last nonempty standard selection, no per-entry trimming, empty names,
 unknown names, first-report and encoding protection, integer/string report keys,
 ASCII encoding folding and sticky performance timing. Report destinations remain
-null; no file output, rendering, project discovery or XML selection directives
-are claimed by this observation contract.
+null; no file output, rendering or project discovery is claimed.
+
+Twenty XML selection layouts apply report/encoding through actual processRuleset,
+comparing CLI protection (including empty CLI values), unprotected stored defaults,
+equal-depth duplicates, parent and sibling depth selection, exclusion visits, mode
+filters and missing-value diagnostics. Conditional file defaults cover prior-file
+suppression, ignored mode flags and argument-before-file ordering. Child file
+defaults can protect a value before parent arguments, even when parent depth
+filters the corresponding child arg. Report keys, ASCII encoding folding, raw
+Unicode/whitespace and sticky performance timing remain observable. Native planning
+continues to reject XML standard arguments, report destinations and executable
+options. No catalog refresh, report loading or source transcoding is implied.

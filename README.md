@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 298 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 306 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 312 supported Config outcomes, including
+The `argument-settings` suite compares 420 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -222,6 +222,8 @@ Native informational/configuration requests now accept `--standard=...`,
 `--report=...` and `--encoding=...` before their terminal action. The shared
 settings model restores and retains these selections, including standard casing
 from actual installed roots, report key order and sticky performance timing.
-Unknown selections remain data until later execution validation. Report files,
-XML selection directives and analysis remain unsupported. See
-[ADR 0024](docs/adr/0024-standard-report-encoding-startup.md).
+Unknown selections remain data until later execution validation. The configuration
+library also applies XML report and encoding arguments and eligible file defaults
+with the same settings logic. Report files, XML standard selection and native
+analysis remain unsupported. See [ADR 0024](docs/adr/0024-standard-report-encoding-startup.md)
+and [ADR 0025](docs/adr/0025-xml-report-encoding-settings.md).
