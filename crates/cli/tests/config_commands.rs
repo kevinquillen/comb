@@ -18,6 +18,39 @@ fn package() -> (tempfile::TempDir, PathBuf, PathBuf) {
 }
 
 #[test]
+fn native_analysis_requests_validate_constructor_inputs_without_php_or_xml_execution() {
+    let (_d, root, bin) = package();
+    fs::write(root.join("phpcs.xml"), b"malformed XML is deferred").unwrap();
+    let output = Command::new(&bin)
+        .args(["--parallel=2", "missing.php"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    assert!(
+        String::from_utf8_lossy(&output.stderr)
+            .contains("The file \"missing.php\" does not exist.")
+    );
+    fs::write(root.join("one.php"), b"INERT").unwrap();
+    let output = Command::new(&bin)
+        .args(["--parallel=2", "one.php"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"));
+    assert!(output.stdout.is_empty());
+    assert_eq!(
+        fs::read(root.join("phpcs.xml")).unwrap(),
+        b"malformed XML is deferred"
+    );
+}
+
+#[test]
 fn config_commands_persist_across_real_processes_without_php() {
     let (_d, root, bin) = package();
     for args in [

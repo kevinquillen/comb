@@ -24,6 +24,17 @@ pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output
 /// the supported prefix once with restored presentation and first-value history.
 fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
     let (data, exists) = load(path)?;
+    if analysis_request(args) {
+        let cwd =
+            std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+        let installation = path
+            .parent()
+            .ok_or_else(|| b"ERROR: Cannot locate package root".to_vec())?;
+        if let Err(e) = comb_config::startup::initialize(args, &cwd, installation, &data) {
+            return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
+        }
+        return Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b""));
+    }
     let mut settings = Settings::restore_selection(&data, &standard_names(&data, path)?)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
     let presentation = Presentation {
@@ -101,6 +112,35 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
     };
     super::execute_invocation(command, invocation, width)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
+}
+
+/// Identify requests that can reach constructor completion without a terminal action.
+fn analysis_request(args: &[Vec<u8>]) -> bool {
+    if !matches!(
+        comb_config::parse(args).action,
+        Action::Analysis | Action::Unsupported(_)
+    ) {
+        return false;
+    }
+    let mut at = 0;
+    while at < args.len() {
+        let arg = args[at].as_slice();
+        if arg == b"--runtime-set" {
+            at += 3;
+            continue;
+        }
+        if matches!(
+            arg,
+            b"--help" | b"--version" | b"--config-set" | b"--config-delete" | b"--config-show"
+        ) || (arg.starts_with(b"-")
+            && !arg.starts_with(b"--")
+            && arg[1..].iter().any(|b| b"h?ieda".contains(b)))
+        {
+            return false;
+        }
+        at += 1;
+    }
+    true
 }
 
 /// Enumerate actual package/configured roots for standard casing without loading XML.

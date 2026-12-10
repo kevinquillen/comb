@@ -1,0 +1,155 @@
+//! Supported Config construction before ruleset loading or native analysis.
+use crate::{
+    discovery::{self, Source},
+    persistent::{Data, Runtime},
+    ruleset::settings::{self, Settings},
+};
+use std::path::Path;
+
+/// Initialized settings and runtime data after argv and project discovery.
+///
+/// The source records constructor selection, before later XML arguments. No
+/// selected XML or source content has been read. Callers may next capture chosen
+/// nonterminal stdin, then plan/apply XML. Runtime data does not reapply defaults.
+#[derive(Debug)]
+pub struct Startup {
+    pub settings: Settings,
+    pub runtime: Runtime,
+    pub source: Source,
+}
+
+/// Failed supported construction; no partial settings/runtime or writes escape.
+#[derive(Debug)]
+pub enum Error {
+    Settings(settings::Error),
+    Data(crate::persistent::Error),
+    Discovery(std::io::Error),
+    RuntimeArguments,
+}
+impl std::fmt::Display for Error {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Settings(e) => e.fmt(f),
+            Self::Data(e) => e.fmt(f),
+            Self::Discovery(e) => write!(f, "cannot discover project ruleset: {e}"),
+            Self::RuntimeArguments => {
+                f.write_str("Setting a runtime config option requires a name and value")
+            }
+        }
+    }
+}
+impl std::error::Error for Error {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Settings(e) => Some(e),
+            Self::Data(e) => Some(e),
+            Self::Discovery(e) => Some(e),
+            Self::RuntimeArguments => None,
+        }
+    }
+}
+
+/// Restore defaults, apply supported argv/runtime values, then discover project XML.
+///
+/// Paths use explicit absolute cwd/installation. Initial literal data is cloned.
+/// Runtime values protect their first assignment but do not restore settings that
+/// were initialized earlier. Each reached standard assignment uses the current
+/// runtime catalog. Even an empty standard option suppresses project discovery.
+/// Project selection checks names/metadata only; malformed XML is deferred.
+///
+/// Stdin capture follows successful construction: callers select the existing
+/// Settings::read_nonterminal_stdin boundary on Unix. This API never probes global
+/// stdin, changes cwd/environment, writes config or invokes PHP. Informational/
+/// persistent commands, unsupported options and executable extensions fail closed.
+/// It is not complete upstream Config/Runner support or native linting.
+///
+/// ```
+/// use comb_config::{discovery::Source, persistent::Data, startup};
+/// let directory = tempfile::tempdir()?;
+/// std::fs::write(directory.path().join("phpcs.xml"), b"not parsed yet")?;
+/// let result = startup::initialize(&[], directory.path(), directory.path(), &Data::default())?;
+/// assert_eq!(result.source, Source::Project);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+/// Returns typed settings, data, discovery or missing-runtime-parameter failures.
+/// Args are bounded to 100,000 tokens/8 MiB, with existing settings/catalog/data
+/// bounds also enforced. Unix path bytes remain raw; other platforms require UTF-8.
+pub fn initialize(
+    args: &[Vec<u8>],
+    cwd: &Path,
+    installation: &Path,
+    data: &Data,
+) -> Result<Startup, Error> {
+    let bytes = args
+        .iter()
+        .fold(0usize, |sum, arg| sum.saturating_add(arg.len()));
+    if args.len() > 100_000 || bytes > 8 * 1024 * 1024 {
+        return Err(Error::Settings(settings::Error::Limit));
+    }
+    if !cwd.is_absolute() || !cwd.is_dir() {
+        return Err(Error::Settings(settings::Error::Context(cwd.to_path_buf())));
+    }
+    let cwd = cwd.canonicalize().map_err(Error::Discovery)?;
+    let mut runtime = Runtime::new(data.clone());
+    let names = settings::names_from_paths(installation, &cwd, data.get(b"installed_paths"))
+        .map_err(Error::Settings)?;
+    let mut state = Settings::restore_selection(data, &names).map_err(Error::Settings)?;
+    let mut explicit = false;
+    let mut start = 0;
+    let mut at = 0;
+    loop {
+        if at == args.len() || args[at] == b"--runtime-set" {
+            let segment = &args[start..at];
+            explicit |= segment.iter().any(|arg| arg.starts_with(b"--standard="));
+            let catalog = |cwd: &Path| {
+                settings::names_from_paths(
+                    installation,
+                    cwd,
+                    runtime.data().get(b"installed_paths"),
+                )
+            };
+            state = state
+                .apply_with_catalog(segment, &cwd, Some(&catalog))
+                .map_err(Error::Settings)?;
+            if at == args.len() {
+                break;
+            }
+            let value = args.get(at + 2).ok_or(Error::RuntimeArguments)?;
+            runtime
+                .set_runtime(&args[at + 1], value)
+                .map_err(Error::Data)?;
+            at += 3;
+            start = at;
+        } else {
+            at += 1;
+        }
+    }
+    let defaults = state
+        .standards
+        .iter()
+        .map(|value| settings::path_from_bytes(value).map(std::path::PathBuf::into_os_string))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(Error::Settings)?;
+    let selection = discovery::select(&cwd, &defaults, explicit.then_some(defaults.as_slice()))
+        .map_err(Error::Discovery)?;
+    if selection.source == Source::Project {
+        let catalog =
+            settings::names_from_paths(installation, &cwd, runtime.data().get(b"installed_paths"))
+                .map_err(Error::Settings)?;
+        state = state
+            .with_standard_catalog(&catalog)
+            .map_err(Error::Settings)?;
+        state.standards = selection
+            .standards
+            .iter()
+            .map(|name| name.as_encoded_bytes().to_vec())
+            .collect();
+    }
+    Ok(Startup {
+        settings: state,
+        runtime,
+        source: selection.source,
+    })
+}
