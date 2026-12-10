@@ -154,7 +154,7 @@ ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 460 supported Config outcomes, including
+The `argument-settings` suite compares 500 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -241,4 +241,15 @@ XML standard arguments and eligible file-default options now share CLI name
 selection, including unknown names, last-nonempty standard precedence, and
 runtime-protected installed paths. Empty/suppressed options do not enumerate a
 catalog. Each batch retains its own path setting rather than using final config.
-See [ADR 0027](docs/adr/0027-xml-standard-catalog.md). Full startup composition is next.
+See [ADR 0027](docs/adr/0027-xml-standard-catalog.md). Supported constructor composition is described below.
+
+`startup::initialize` now composes loaded literal defaults, supported argv/runtime
+processing, current-catalog standard selection and project XML discovery. It returns
+settings, protected runtime data and selection source together. Callers can then
+capture selected nonterminal stdin and continue into XML planning/application.
+Native nonterminal analysis requests use this constructor to validate supported
+inputs before returning the explicit unavailable-analysis error; they stop before
+stdin capture or XML loading. Informational/config commands retain their existing
+terminal path. Remaining startup work includes selecting/loading the ordered
+rulesets and remaining options/diagnostics. See
+[ADR 0028](docs/adr/0028-supported-startup-construction.md).

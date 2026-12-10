@@ -10556,7 +10556,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial native informational/config/runtime integration plus modeled standard/report/encoding defaults and CLI selections, ordered XML/input settings and lookup libraries. Full constructor/project/XML integration, report destinations, diagnostics and analysis remain pending.",
+      "reason": "Supported Config construction composes restored defaults, ordered CLI/runtime values, catalogs and project discovery. Explicit stdin/XML continuation is tested. Native nonterminal requests validate inputs before unavailable analysis; remaining options/terminal behavior, ordered ruleset loading and execution remain pending.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version",
@@ -11411,7 +11411,47 @@
         "ruleset-plan/phpcbf/standard-arguments",
         "ruleset-plan/phpcbf/standard-empty-missing",
         "ruleset-plan/phpcbf/standard-depth",
-        "ruleset-plan/phpcbf/standard-modes"
+        "ruleset-plan/phpcbf/standard-modes",
+        "argument-settings/phpcs/constructor-defaults",
+        "argument-settings/phpcs/constructor-project-nearest",
+        "argument-settings/phpcs/constructor-project-priority",
+        "argument-settings/phpcs/constructor-project-dist",
+        "argument-settings/phpcs/constructor-explicit-standard",
+        "argument-settings/phpcs/constructor-explicit-empty",
+        "argument-settings/phpcs/constructor-stored-project",
+        "argument-settings/phpcs/constructor-stored-empty",
+        "argument-settings/phpcs/constructor-runtime-default",
+        "argument-settings/phpcs/constructor-runtime-severity",
+        "argument-settings/phpcs/constructor-runtime-catalog",
+        "argument-settings/phpcs/constructor-runtime-first",
+        "argument-settings/phpcs/constructor-runtime-later",
+        "argument-settings/phpcs/constructor-runtime-missing",
+        "argument-settings/phpcs/constructor-unknown-first",
+        "argument-settings/phpcs/constructor-file-before-discovery",
+        "argument-settings/phpcs/constructor-stdin-project",
+        "argument-settings/phpcs/constructor-stdin-explicit",
+        "argument-settings/phpcs/constructor-stdin-invalid-file",
+        "argument-settings/phpcs/constructor-xml-continuation",
+        "argument-settings/phpcbf/constructor-defaults",
+        "argument-settings/phpcbf/constructor-project-nearest",
+        "argument-settings/phpcbf/constructor-project-priority",
+        "argument-settings/phpcbf/constructor-project-dist",
+        "argument-settings/phpcbf/constructor-explicit-standard",
+        "argument-settings/phpcbf/constructor-explicit-empty",
+        "argument-settings/phpcbf/constructor-stored-project",
+        "argument-settings/phpcbf/constructor-stored-empty",
+        "argument-settings/phpcbf/constructor-runtime-default",
+        "argument-settings/phpcbf/constructor-runtime-severity",
+        "argument-settings/phpcbf/constructor-runtime-catalog",
+        "argument-settings/phpcbf/constructor-runtime-first",
+        "argument-settings/phpcbf/constructor-runtime-later",
+        "argument-settings/phpcbf/constructor-runtime-missing",
+        "argument-settings/phpcbf/constructor-unknown-first",
+        "argument-settings/phpcbf/constructor-file-before-discovery",
+        "argument-settings/phpcbf/constructor-stdin-project",
+        "argument-settings/phpcbf/constructor-stdin-explicit",
+        "argument-settings/phpcbf/constructor-stdin-invalid-file",
+        "argument-settings/phpcbf/constructor-xml-continuation"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -27931,6 +27971,109 @@
         }
       }
     },
+    "native_benchmark": null,
+    "extended_by": "m1_startup_composition"
+  },
+  "m1_startup_composition": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/startup.rs",
+      "crates/config/src/ruleset/settings.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::__construct",
+      "src/Config.php::restoreDefaults",
+      "src/Config.php::setCommandLineValues",
+      "src/Config.php::processLongArgument"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Config/IssueSquiz2675Test.php",
+      "tests/Core/Ruleset/ProcessRulesetCliArgsTest.php"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/constructor-defaults",
+      "argument-settings/phpcs/constructor-project-nearest",
+      "argument-settings/phpcs/constructor-project-priority",
+      "argument-settings/phpcs/constructor-project-dist",
+      "argument-settings/phpcs/constructor-explicit-standard",
+      "argument-settings/phpcs/constructor-explicit-empty",
+      "argument-settings/phpcs/constructor-stored-project",
+      "argument-settings/phpcs/constructor-stored-empty",
+      "argument-settings/phpcs/constructor-runtime-default",
+      "argument-settings/phpcs/constructor-runtime-severity",
+      "argument-settings/phpcs/constructor-runtime-catalog",
+      "argument-settings/phpcs/constructor-runtime-first",
+      "argument-settings/phpcs/constructor-runtime-later",
+      "argument-settings/phpcs/constructor-runtime-missing",
+      "argument-settings/phpcs/constructor-unknown-first",
+      "argument-settings/phpcs/constructor-file-before-discovery",
+      "argument-settings/phpcs/constructor-stdin-project",
+      "argument-settings/phpcs/constructor-stdin-explicit",
+      "argument-settings/phpcs/constructor-stdin-invalid-file",
+      "argument-settings/phpcs/constructor-xml-continuation",
+      "argument-settings/phpcbf/constructor-defaults",
+      "argument-settings/phpcbf/constructor-project-nearest",
+      "argument-settings/phpcbf/constructor-project-priority",
+      "argument-settings/phpcbf/constructor-project-dist",
+      "argument-settings/phpcbf/constructor-explicit-standard",
+      "argument-settings/phpcbf/constructor-explicit-empty",
+      "argument-settings/phpcbf/constructor-stored-project",
+      "argument-settings/phpcbf/constructor-stored-empty",
+      "argument-settings/phpcbf/constructor-runtime-default",
+      "argument-settings/phpcbf/constructor-runtime-severity",
+      "argument-settings/phpcbf/constructor-runtime-catalog",
+      "argument-settings/phpcbf/constructor-runtime-first",
+      "argument-settings/phpcbf/constructor-runtime-later",
+      "argument-settings/phpcbf/constructor-runtime-missing",
+      "argument-settings/phpcbf/constructor-unknown-first",
+      "argument-settings/phpcbf/constructor-file-before-discovery",
+      "argument-settings/phpcbf/constructor-stdin-project",
+      "argument-settings/phpcbf/constructor-stdin-explicit",
+      "argument-settings/phpcbf/constructor-stdin-invalid-file",
+      "argument-settings/phpcbf/constructor-xml-continuation"
+    ],
+    "scope": "Supported constructor pipeline over literal loaded data: defaults, argv/runtime, current catalogs, project discovery, and explicit stdin/XML continuation. Native nonterminal validation stops before capture/loading/analysis.",
+    "observed_behavior": [
+      "Even empty standard options suppress project discovery",
+      "Project filename and nearest-directory precedence; one project path even with commas",
+      "First runtime values protect data without restoring initialized settings or earlier names",
+      "Catalog refresh stays in reached argv order across runtime segments",
+      "Successful discovery precedes explicit nonterminal stdin capture in the probe",
+      "Returned runtime protection survives continuation into XML planning and settings"
+    ],
+    "limits": [
+      "100,000 argv tokens/8 MiB, plus existing settings/catalog/data limits",
+      "Raw Unix path bytes preserved by shared catalog helper; unrepresentable non-Unix tokens fail explicitly"
+    ],
+    "oracle_scope": "Constructor cases omit injected standards, use inert project markers, and preflight reviewed runtime CLI values. Only fixture-root path prefixes are normalized before raw standard-byte export.",
+    "evidence": {
+      "initial_constructor_oracle": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796915675193353589-228378",
+      "initial_constructor_baseline": {
+        "comparisons": 500,
+        "mismatches": 22,
+        "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796915732701763840-230555",
+        "note": "Initial fixture revision; continuation layout later strengthened."
+      },
+      "continuation_oracle": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796915871688977063-244247",
+      "continuation_handoff_baseline": {
+        "comparisons": 500,
+        "mismatches": 2,
+        "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796915871681474132-244246"
+      },
+      "verified_native_result": {
+        "comparisons": 500,
+        "mismatches": 0,
+        "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796916010318818408-254190"
+      }
+    },
+    "unimplemented": [
+      "Ordered selected ruleset loading and complete Ruleset/Runner construction",
+      "Remaining options, terminal requests and full CLI diagnostics",
+      "Automatic/interactive/global stdin and complete cross-platform input behavior",
+      "Report destinations, encoding conversion, native rules and analysis"
+    ],
     "native_benchmark": null
   }
 }
