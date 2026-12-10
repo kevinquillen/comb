@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Two hundred fifty compact cases run in both PHPCS modes for 500 observations. Each
+Two hundred sixty compact cases run in both PHPCS modes for 520 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -184,4 +184,15 @@ retain their own fixture hashes; final evidence uses the strengthened layout.
 These cases cover the supported constructor subset, not arbitrary CLI options,
 interactive stdin, automatic terminal selection, full ruleset construction or native
 linting. Native process tests separately verify input validation before the explicit
-unavailable-analysis error with PHP absent; the processes stop before input capture.
+unavailable-analysis error with PHP absent; the earlier process slice stopped before input capture. Selected-loading process
+tests now capture Unix nonterminal input before XML application.
+
+Ten load_selected layouts continue real Config construction and optional captured
+stdin through the actual Ruleset constructor, intercepted before registration by
+the shared selected-rulesets helper. Native observations call startup::load with
+the same initialized settings/runtime. Cases compare multiple/repeated roots,
+frozen root queues despite XML standard changes, runtime protection, automatic
+project discovery, named roots, document cwd/file defaults, implicit stdin and
+missing-standard errors. A successful load is configuration metadata, not a native
+sniff-execution result. Report output, full Runner and diagnostic-list rendering
+remain unclaimed. Both calling adapter and shared helper hashes are retained.
