@@ -8,9 +8,13 @@ use PHP_CodeSniffer\Util\Standards;
 use PHP_CodeSniffer\Util\Writers\StatusWriter;
 
 /** Validate all XML before processing any document, including inactive branches. */
-function validatePlanFixture(string $base, array $files, Config $config, ?string $initial): void
+function validatePlanFixture(string $base, array $files, Config $config, ?string $initial, array $runtime): void
 {
     $settings = [$initial];
+    foreach ($runtime as [$key, $value]) {
+        if (!in_array($key, ['fixture_value', 'installed_paths'], true)) { throw new RuntimeException('Unsupported runtime probe key'); }
+        if ($key === 'installed_paths') { $settings[] = $value; }
+    }
     $standards = [];
     foreach ($files as $name => $_source) {
         $source = file_get_contents($base . '/' . $name);
@@ -209,12 +213,17 @@ function observePlan(string $workspace, string $mode): void
     foreach ($suite['cases'] as $case) {
         $base = $workspace . '/' . $case['id'];
         chdir($base);
+        (new ReflectionProperty(Config::class, 'configData'))->setValue(null, []);
         $config = new DeferredArgumentConfig(['--standard=PSR12']);
         $config->capture = true;
         $roots = array_map(static fn($p) => $base . '/' . $p, $case['installed_paths']);
         $initial = $case['initial_paths'] ?? ($roots === [] ? null : implode(',', $roots));
-        validatePlanFixture($base, $case['files'], $config, $initial);
-        $config->setConfigData('fixture_value', null, true);
+        $runtime = array_map(static fn($pair) => [$pair[0], str_replace('@CASE@', $base, $pair[1])], $case['runtime_config'] ?? []);
+        validatePlanFixture($base, $case['files'], $config, $initial, $runtime);
+        $config->setConfigData('fixture_value', $case['initial_value'] ?? null, true);
+        $config->capture = false;
+        foreach ($runtime as [$key, $value]) { $config->setCommandLineValues(['--runtime-set', $key, $value]); }
+        $config->capture = true;
         $class = new ReflectionClass(Ruleset::class);
         $ruleset = $class->newInstanceWithoutConstructor();
         $class->getProperty('config')->setValue($ruleset, $config);
