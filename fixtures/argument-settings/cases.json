@@ -3124,6 +3124,345 @@
           ""
         ]
       ]
+    },
+    {
+      "id": "constructor-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "work"
+      ],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "work"
+    },
+    {
+      "id": "constructor-project-nearest",
+      "cli": [],
+      "batches": [],
+      "files": [
+        ".phpcs.xml",
+        "work/phpcs.xml.dist"
+      ],
+      "directories": [
+        "work/deeper"
+      ],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "work/deeper"
+    },
+    {
+      "id": "constructor-project-priority",
+      "cli": [],
+      "batches": [],
+      "files": [
+        ".phpcs.xml",
+        "phpcs.xml",
+        ".phpcs.xml.dist",
+        "phpcs.xml.dist"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-project-dist",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "phpcs.xml.dist"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-explicit-standard",
+      "cli": [
+        "--standard=psr2"
+      ],
+      "batches": [],
+      "files": [
+        ".phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-explicit-empty",
+      "cli": [
+        "--standard="
+      ],
+      "batches": [],
+      "files": [
+        ".phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-stored-project",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ]
+    },
+    {
+      "id": "constructor-stored-empty",
+      "cli": [
+        "--standard="
+      ],
+      "batches": [],
+      "files": [
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ]
+    },
+    {
+      "id": "constructor-runtime-default",
+      "cli": [
+        "--runtime-set",
+        "default_standard",
+        "PSR1"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-runtime-severity",
+      "cli": [
+        "--runtime-set",
+        "severity",
+        "9"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "initial_config": [
+        [
+          "severity",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "constructor-runtime-catalog",
+      "cli": [
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/vendor",
+        "--standard=style"
+      ],
+      "batches": [],
+      "files": [
+        "vendor/Style/ruleset.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-runtime-first",
+      "cli": [
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/first",
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/second",
+        "--standard=style"
+      ],
+      "batches": [],
+      "files": [
+        "first/Style/ruleset.xml",
+        "second/STYLE/ruleset.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-runtime-later",
+      "cli": [
+        "--standard=style",
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/second"
+      ],
+      "batches": [],
+      "files": [
+        "first/Style/ruleset.xml",
+        "second/STYLE/ruleset.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "constructor-runtime-missing",
+      "cli": [
+        "--runtime-set",
+        "severity"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-unknown-first",
+      "cli": [
+        "--bogus",
+        "--runtime-set",
+        "severity",
+        "9"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-file-before-discovery",
+      "cli": [
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
+    },
+    {
+      "id": "constructor-stdin-project",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "stdin_hex": "203c3f706870206563686f20313b0a"
+    },
+    {
+      "id": "constructor-stdin-explicit",
+      "cli": [
+        "--standard=PSR1",
+        "-"
+      ],
+      "batches": [],
+      "files": [
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "stdin_hex": "00ff0a"
+    },
+    {
+      "id": "constructor-stdin-invalid-file",
+      "cli": [
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "cwd": "",
+      "stdin_hex": "3c3f706870"
+    },
+    {
+      "id": "constructor-xml-continuation",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/first"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='encoding' value='ASCII'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "constructor": true,
+      "cwd": ""
     }
   ]
 }

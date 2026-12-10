@@ -54,6 +54,20 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
 }
 
+/** Preflight only reviewed constructor runtime data; no terminal or executable options. */
+function validateConstructorArgs(array $args, string $base, string $cwd, bool $constructor): void
+{
+    for ($i = 0; $i < count($args); $i++) {
+        if ($constructor && $args[$i] === '--runtime-set') {
+            if (!isset($args[$i + 2])) { return; }
+            $key = $args[$i + 1]; $value = $args[$i + 2];
+            if (!in_array($key, ['installed_paths', 'default_standard', 'severity', 'encoding'], true)) { throw new RuntimeException('Unsupported constructor runtime key'); }
+            if ($key === 'installed_paths') { validateSettingsInstalledPaths($value, $base); }
+            $i += 2;
+        } else { validateSettingsArg($args[$i], $base, $cwd); }
+    }
+}
+
 /** Keep every XML include/exclusion inside the reviewed disposable document tree. */
 function validateSettingsReference(string $ref, string $base, string $directory): void
 {
@@ -132,11 +146,11 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
             $results[] = $observation[0];
             continue;
         }
-        chdir($base);
+        $cwd = $base . (($case['cwd'] ?? '') === '' ? '' : '/' . $case['cwd']);
+        validateSettingsPath($cwd, $base, $base);
+        chdir($cwd);
         $cli = array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $case['cli']);
-        foreach ($cli as $arg) {
-            validateSettingsArg($arg, $base);
-        }
+        validateConstructorArgs($cli, $base, $cwd, $case['constructor'] ?? false);
         foreach ($case['batches'] as $batch) {
             foreach ($batch['args'] as $arg) {
                 validateSettingsArg(str_replace('@CASE@', $base, $arg), $base, $base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
@@ -155,7 +169,8 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
         }
         (new ReflectionProperty(Config::class, 'configData'))->setValue(null, $initial);
         try {
-            $config = new Config(array_merge([($case['selection_state'] ?? false) ? '--standard=' : '--standard=PSR12'], $cli));
+            $constructorArgs = ($case['constructor'] ?? false) ? ($cli === [] ? [''] : $cli) : array_merge([($case['selection_state'] ?? false) ? '--standard=' : '--standard=PSR12'], $cli);
+            $config = new Config($constructorArgs);
             foreach ($runtime as [$key, $value]) { $config->setCommandLineValues(['--runtime-set', $key, $value]); }
             foreach ($case['batches'] as $batch) {
                 chdir($base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
@@ -180,7 +195,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
             $state['stdinPath'] = $all['stdinPath'] === null ? null : str_replace($base, '@CASE@', $all['stdinPath']);
             if (array_key_exists('stdin_hex', $case)) { $state['stdinContentHex'] = $all['stdinContent'] === null ? null : bin2hex($all['stdinContent']); }
             if ($case['selection_state'] ?? false) {
-                $state['standardsHex'] = array_map('bin2hex', $all['standards']);
+                $state['standardsHex'] = array_map(static fn($v) => bin2hex(($v === $base || str_starts_with($v, $base . '/')) ? '@CASE@' . substr($v, strlen($base)) : $v), $all['standards']);
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
             }
