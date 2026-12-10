@@ -2460,6 +2460,39 @@
       ],
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "sniff-arguments",
+      "files": {
+        "root.xml": "<ruleset><arg name='sniffs' value='A.B.C'/><arg name='exclude' value='X.Y.Z'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "sniff-depth",
+      "files": {
+        "root.xml": "<ruleset><arg name='sniffs' value='A.B.C'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='sniffs' value='X.Y.Z'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "sniff-missing",
+      "files": {
+        "root.xml": "<ruleset><arg name='exclude'/><arg name='sniffs' value=''/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "sniff-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='sniffs' value='A.B.C' phpcs-only='true'/><arg name='exclude' value='X.Y.Z' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

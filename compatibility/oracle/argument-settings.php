@@ -30,7 +30,7 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'bogus'], true)) {
+        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'bogus'], true)) {
             throw new RuntimeException('Unsafe settings option');
         }
         if (in_array($name, ['cache', 'file-list', 'stdin-path'], true) && str_contains($arg, '=')) {
@@ -178,7 +178,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $config->setCommandLineValues(array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $batch['args']));
             }
             if ($case['load_selected'] ?? false) {
-                captureSelectedRulesets($config, $base);
+                $registration = captureSelectedRulesets($config, $base);
             } elseif ($case['xml'] !== []) {
                 chdir($base);
                 $class = new ReflectionClass(Ruleset::class);
@@ -202,6 +202,13 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
             }
+            if ($case['sniff_state'] ?? false) {
+                $state['sniffsHex'] = array_map('bin2hex', $all['sniffs']);
+                $state['excludeHex'] = array_map('bin2hex', $all['exclude']);
+                if ($case['load_selected'] ?? false) {
+                    $state['registration'] = ['restrictionsHex' => array_map('bin2hex', array_keys($registration->restrictions)), 'exclusionsHex' => array_map('bin2hex', array_keys($registration->exclusions))];
+                }
+            }
             $state['extensions'] = array_map(static fn($key) => is_int($key) ? ['integer' => $key] : ['bytes' => bin2hex($key)], array_keys($all['extensions']));
             $results[] = ['id' => $case['id'], 'state' => $state];
         } catch (DeepExitException $error) {
@@ -210,7 +217,9 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
             if (!str_starts_with($first, 'ERROR: ')) {
                 throw new RuntimeException('Unrecognized settings exception');
             }
-            $results[] = ['id' => $case['id'], 'error' => ['code' => $error->getCode(), 'first_line' => substr($first, 7)], 'raw_error' => $raw];
+            $observation = ['id' => $case['id'], 'error' => ['code' => $error->getCode(), 'first_line' => substr($first, 7)], 'raw_error' => $raw];
+            if (($case['sniff_state'] ?? false) && (str_starts_with($first, 'ERROR: The --sniffs option') || str_starts_with($first, 'ERROR: The --exclude option'))) { $observation['error']['diagnostic_hex'] = bin2hex(substr($raw, 7)); }
+            $results[] = $observation;
         }
     }
     echo json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";

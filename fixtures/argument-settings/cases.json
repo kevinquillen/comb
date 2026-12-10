@@ -3638,6 +3638,462 @@
       "constructor": true,
       "load_selected": true,
       "selection_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-valid",
+      "cli": [
+        "--sniffs= Std.Cat.One,std.cat.one,0,,.."
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-empty",
+      "cli": [
+        "--sniffs="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-whitespace",
+      "cli": [
+        "--sniffs= "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-category",
+      "cli": [
+        "--sniffs=Std.Cat"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-message",
+      "cli": [
+        "--sniffs=Std.Cat.One.Code"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-many-parts",
+      "cli": [
+        "--sniffs=Std.Cat.One.Code.More"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-mixed",
+      "cli": [
+        "--sniffs=STD.Cat.One,Std,Std.Cat, std.cat.one.Code ,Other.Cat.Two.Bad.More"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-first-protected",
+      "cli": [
+        "--sniffs=Std.Cat.One",
+        "--sniffs=bad"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-across-calls",
+      "cli": [
+        "--sniffs=Std.Cat.One"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--sniffs=Other.Cat.Two"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-sniffs-php-zero",
+      "cli": [
+        "--sniffs=0,,"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-valid",
+      "cli": [
+        "--exclude= Std.Cat.One,std.cat.one,0,,.."
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-empty",
+      "cli": [
+        "--exclude="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-whitespace",
+      "cli": [
+        "--exclude= "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-category",
+      "cli": [
+        "--exclude=Std.Cat"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-message",
+      "cli": [
+        "--exclude=Std.Cat.One.Code"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-many-parts",
+      "cli": [
+        "--exclude=Std.Cat.One.Code.More"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-mixed",
+      "cli": [
+        "--exclude=STD.Cat.One,Std,Std.Cat, std.cat.one.Code ,Other.Cat.Two.Bad.More"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-first-protected",
+      "cli": [
+        "--exclude=Std.Cat.One",
+        "--exclude=bad"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-across-calls",
+      "cli": [
+        "--exclude=Std.Cat.One"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--exclude=Other.Cat.Two"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-exclude-php-zero",
+      "cli": [
+        "--exclude=0,,"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='sniffs' value='Parent.Cat.One'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='sniffs' value='Child.Cat.Two'/><arg name='exclude' value='Child.Cat.Three'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-xml-siblings",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='sniffs' value='First.Cat.One'/></ruleset>",
+        "second.xml": "<ruleset><arg name='sniffs' value='Second.Cat.One'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='sniffs' value='Check.Cat.One' phpcs-only='true'/><arg name='sniffs' value='Fix.Cat.One' phpcbf-only='true'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-file-options",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--sniffs=Std.Cat.One</file><file>--exclude=Std.Cat.Two</file></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-file-suppressed",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--sniffs=</file><file>--exclude=Bad</file></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-file-error",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--exclude=Std.Cat.One.Code</file></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-cli-protection",
+      "cli": [
+        "--exclude=CLI.Cat.One"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='exclude' value='Bad'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-bare-missing",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='sniffs'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true
+    },
+    {
+      "id": "sniff-selection-loaded-snapshot",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--sniffs=CLI.Cat.One",
+        "--exclude=CLI.Cat.Two"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='sniffs' value='XML.Cat.Three'/><arg name='exclude' value='XML.Cat.Four'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true,
+      "constructor": true,
+      "load_selected": true
+    },
+    {
+      "id": "sniff-selection-loaded-xml-only",
+      "cli": [
+        "--standard=@CASE@/root.xml"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='sniffs' value='XML.Cat.One'/><arg name='exclude' value='XML.Cat.Two'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true,
+      "constructor": true,
+      "load_selected": true
+    },
+    {
+      "id": "sniff-selection-loaded-cache",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--sniffs=CLI.Cat.One"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='cache'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true,
+      "constructor": true,
+      "load_selected": true
+    },
+    {
+      "id": "sniff-selection-loaded-cache-off",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--sniffs=CLI.Cat.One"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='no-cache'/></ruleset>"
+      },
+      "selection_state": true,
+      "sniff_state": true,
+      "constructor": true,
+      "load_selected": true,
+      "initial_config": [
+        [
+          "cache",
+          "1"
+        ],
+        [
+          "sniffs",
+          "Ignored.Cat.One"
+        ]
+      ]
+    },
+    {
+      "id": "sniff-selection-loaded-class-collision",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--sniffs=A.B\\C.D,A.B.C\\D"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "sniff_state": true,
+      "constructor": true,
+      "load_selected": true
     }
   ]
 }

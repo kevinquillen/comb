@@ -1131,6 +1131,85 @@
       "expected_codes": [
         16
       ]
+    },
+    {
+      "id": "sniff-version",
+      "steps": [
+        [
+          "--sniffs=A.B.C",
+          "--version"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "sniff-help",
+      "steps": [
+        [
+          "--exclude=A.B.C",
+          "--help"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "sniff-error",
+      "steps": [
+        [
+          "--sniffs=A.B.C.Code",
+          "--version"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "sniff-first",
+      "steps": [
+        [
+          "--sniffs=A.B.C",
+          "--sniffs=Bad",
+          "--version"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "sniff-config",
+      "steps": [
+        [
+          "--exclude=A.B.C",
+          "--config-show"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "sniff-mixed-error",
+      "steps": [
+        [
+          "--exclude=Std,Std.Cat.One.Code,X.Y.Z",
+          "--version"
+        ]
+      ],
+      "initial": null,
+      "expected_codes": [
+        16
+      ]
     }
   ]
 }

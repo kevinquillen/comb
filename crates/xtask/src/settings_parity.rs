@@ -33,6 +33,8 @@ struct Case {
     #[serde(default)]
     selection_state: bool,
     #[serde(default)]
+    sniff_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -69,7 +71,8 @@ fn safe(path: &str) -> bool {
 fn validate(suite: &Suite) -> Result<()> {
     let mut ids = BTreeSet::new();
     for c in &suite.cases {
-        if (c.load_selected && !c.constructor)
+        if (c.sniff_state && !c.selection_state)
+            || (c.load_selected && !c.constructor)
             || (!c.cwd.is_empty() && (!c.constructor || !safe(&c.cwd)))
             || c.runtime_config
                 .iter()
@@ -134,7 +137,7 @@ fn native(
     base: &Path,
     root: &Path,
     mode: Mode,
-) -> std::result::Result<Settings, (u8, String)> {
+) -> std::result::Result<(Settings, Option<Value>), (u8, String)> {
     let tokens = |args: &[String]| {
         args.iter()
             .map(|arg| arg.replace("@CASE@", &base.to_string_lossy()).into_bytes())
@@ -149,7 +152,10 @@ fn native(
             &root.join(".upstream/PHP_CodeSniffer"),
             &base.join(&c.cwd),
         )
-        .map(|loaded| loaded.settings)
+        .map(|loaded| {
+            let registration = c.sniff_state.then(|| json!({"restrictionsHex":loaded.registration.restrictions.iter().map(|v|hex(v)).collect::<Vec<_>>(),"exclusionsHex":loaded.registration.exclusions.iter().map(|v|hex(v)).collect::<Vec<_>>()}));
+            (loaded.settings, registration)
+        })
         .map_err(|e| (16, e.to_string()));
     }
     let initial = initialized.settings;
@@ -172,6 +178,7 @@ fn native(
         )
         .map_err(|e| (16, e.to_string()))?;
         return settings::apply_plan_from(&plan, &initial)
+            .map(|s| (s, None))
             .map_err(|e| (e.exit_code(), e.to_string()));
     }
     let mut state = initial;
@@ -180,7 +187,7 @@ fn native(
             .apply(&tokens(&batch.args), &base.join(&batch.cwd))
             .map_err(|e| (e.exit_code(), e.to_string()))?;
     }
-    Ok(state)
+    Ok((state, None))
 }
 
 /// Restore reviewed literal data with equivalent host/container fixture paths.
@@ -387,8 +394,17 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 .remove("raw_error");
             let base = workspace.join(&c.id).canonicalize()?;
             let actual = match native(c, &base, root, mode) {
-                Ok(s) => {
+                Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.sniff_state {
+                        value["sniffsHex"] =
+                            json!(s.sniffs.iter().map(|v| hex(v)).collect::<Vec<_>>());
+                        value["excludeHex"] =
+                            json!(s.exclude.iter().map(|v| hex(v)).collect::<Vec<_>>());
+                    }
+                    if let Some(registration) = registration {
+                        value["registration"] = registration;
+                    }
                     if c.selection_state {
                         value["standardsHex"] = json!(
                             s.standards
@@ -422,7 +438,19 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     json!({"id":c.id,"state":value})
                 }
                 Err((code, e)) => {
-                    json!({"id":c.id,"error":{"code":code,"first_line":e.replace(&base.to_string_lossy().to_string(),"@CASE@")}})
+                    let message = e.replace(&base.to_string_lossy().to_string(), "@CASE@");
+                    let first = message.split('\n').next().unwrap_or_default();
+                    let mut value = json!({"id":c.id,"error":{"code":code,"first_line":first}});
+                    if c.sniff_state
+                        && (first.starts_with("The --sniffs option")
+                            || first.starts_with("The --exclude option"))
+                    {
+                        value["error"]["diagnostic_hex"] = json!(hex(format!(
+                            "{message}\n\nRun \"{tool} --help\" for usage information\n\n"
+                        )
+                        .as_bytes()));
+                    }
+                    value
                 }
             };
             let mismatch = actual != expected;
