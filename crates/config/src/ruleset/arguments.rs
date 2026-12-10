@@ -1,7 +1,7 @@
 //! Deferred XML argument selection; no CLI settings or process state are applied.
 use super::{Document, Kind, Mode, SettingName};
 use crate::Origin;
-use std::{collections::BTreeMap, path::PathBuf};
+use std::{collections::BTreeMap, path::PathBuf, sync::Arc};
 
 /// One source-aware argv token or conditional XML file token.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -16,12 +16,26 @@ pub struct SelectedArgument {
 /// raw file text: append all of them after arguments only when effective files are
 /// empty before this batch. Their mode flags do not apply, matching upstream.
 /// Use settings::apply_plan to evaluate eligibility with the initial CLI state.
+/// Standard context captures config after includes, sharing immutable path bytes.
+/// Names are enumerated only when a nonempty standard option is actually reached.
 #[derive(Debug)]
 pub struct ArgumentBatch {
+    pub standard_context: StandardContext,
     pub cwd: PathBuf,
     pub depth: usize,
     pub arguments: Vec<SelectedArgument>,
     pub file_defaults: Vec<SelectedArgument>,
+}
+
+/// Installation and installed-path data at a deferred XML batch's application phase.
+///
+/// Dot paths use installation; bare paths use the batch cwd when applied. Config
+/// text is shared across batches without copying large settings repeatedly. This
+/// is a config snapshot, not a filesystem snapshot or a loaded standard registry.
+#[derive(Clone, Debug)]
+pub struct StandardContext {
+    pub installation: PathBuf,
+    pub installed_paths: Option<Arc<str>>,
 }
 
 /// Per-plan depth history; equal-depth selections remain ordered duplicates.
@@ -135,6 +149,7 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"stdin-path"
                 | b"report"
                 | b"encoding"
+                | b"standard"
         )
     } else {
         directive
@@ -150,7 +165,8 @@ pub(super) fn file_supported(directive: &super::Directive) -> bool {
     let token = directive.text.decoded.as_slice();
     if let Some(long) = token.strip_prefix(b"--") {
         let name = long.split(|b| *b == b'=').next().unwrap_or_default();
-        matches!(name, b"report" | b"encoding") || !super::settings::unsupported_long(name)
+        matches!(name, b"report" | b"encoding" | b"standard")
+            || !super::settings::unsupported_long(name)
     } else if token == b"-" || !token.starts_with(b"-") {
         true
     } else {
