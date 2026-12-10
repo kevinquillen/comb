@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred sixty-nine small original layouts run in both PHPCS modes for 338
+One hundred seventy-three small original layouts run in both PHPCS modes for 346
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -34,7 +34,7 @@ distinct lexical inputs can yield repeated canonical paths. An XML file inside
 a Sniffs directory is inspected by preflight but not parsed by the real scanner.
 
 Argument cases capture Config::setCommandLineValues calls rather than applying
-them. The admitted long options also include file-list, stdin-path, report and encoding;
+them. The admitted long options also include file-list, stdin-path, report, encoding and standard;
 file targets and stdin content are not selected/read by this raw-plan probe.
 This capture-only probe still excludes XML file directives because their actual
 argv inclusion depends on applied Config state. The argument-settings suite
@@ -144,5 +144,10 @@ contain runtime-blocked values. Native tests verify that distinction, retained
 protection history, unsupported protected path values remaining inert, immutable
 input snapshots, data limits, unsupported path bytes and failed traversal rollback.
 Runtime config does not restore already initialized CLI settings or write files.
-XML standard/casing catalog updates, runtime-set inside XML arguments and complete
-constructor/startup assembly remain unsupported. No native linting is established.
+Runtime-set inside XML arguments and complete constructor/startup assembly remain
+unsupported. XML standard catalog application is covered by argument-settings. No native linting is established.
+
+Four standard-argument layouts extend raw token/depth/mode capture. The observer
+still intercepts XML Config calls, so this suite does not claim effective name
+casing or catalog application; argument-settings and native XML standard tests
+verify those values and per-batch installed-path snapshots.
