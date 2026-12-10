@@ -1900,6 +1900,39 @@
       "installed_paths": [
         "vendor"
       ]
+    },
+    {
+      "id": "selection-arguments",
+      "files": {
+        "root.xml": "<ruleset><arg name='report' value='json,performance'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selection-parent-depth",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><arg name='encoding' value='UTF-8'/></ruleset>",
+        "child.xml": "<ruleset><arg name='encoding' value='ASCII'/><arg name='report' value='performance'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selection-empty-missing",
+      "files": {
+        "root.xml": "<ruleset><arg name='report'/><arg name='encoding' value=''/><arg name='report' value='json'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "selection-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='report' value='json' phpcs-only='true'/><arg name='encoding' value='ASCII' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }
