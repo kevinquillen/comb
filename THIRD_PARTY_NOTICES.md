@@ -86,3 +86,8 @@ Deferred XML standard selection follows pinned Ruleset argument application,
 Config's standards setter and Standards::getInstalledStandards. Installed-path
 context is captured after includes, then enumerated with each Config call's cwd.
 The existing translated name ordering/casing code is shared with CLI selection.
+
+Supported startup construction composes the translated Config::restoreDefaults,
+setCommandLineValues/runtime-set ordering and constructor project discovery before
+its input phase. Existing standard enumeration and settings helpers are shared;
+PHP configuration, selected XML and sniff code are never evaluated natively.

@@ -176,6 +176,9 @@ impl Error {
     }
 }
 
+/// Lazy filesystem name provider shared by constructor and deferred XML batches.
+type Catalog<'a> = dyn Fn(&Path) -> Result<Vec<std::ffi::OsString>, Error> + 'a;
+
 impl Settings {
     /// Restore modeled defaults plus selections using a supplied ordered name catalog.
     ///
@@ -323,15 +326,15 @@ impl Settings {
     /// expansion, process substitution, arbitrary options and Config-file loading
     /// are unsupported; this is not the complete Config API or CLI renderer.
     pub fn apply(&self, args: &[Vec<u8>], cwd: &Path) -> Result<Self, Error> {
-        self.apply_with_context(args, cwd, None)
+        self.apply_with_catalog(args, cwd, None)
     }
 
     /// Apply argv transactionally, refreshing names only at reached standard assignments.
-    fn apply_with_context(
+    pub(crate) fn apply_with_catalog(
         &self,
         args: &[Vec<u8>],
         cwd: &Path,
-        context: Option<&super::arguments::StandardContext>,
+        catalog: Option<&Catalog<'_>>,
     ) -> Result<Self, Error> {
         if !cwd.is_absolute() || !cwd.is_dir() {
             return Err(Error::Context(cwd.to_path_buf()));
@@ -363,9 +366,9 @@ impl Settings {
             } else if let Some(long) = arg.strip_prefix(b"--") {
                 if let Some(value) = long.strip_prefix(b"standard=")
                     && !super::values::trimmed(value).is_empty()
-                    && let Some(context) = context
+                    && let Some(catalog) = catalog
                 {
-                    next = next.with_standard_catalog(&standard_names(context, &cwd)?)?;
+                    next = next.with_standard_catalog(&catalog(&cwd)?)?;
                 }
                 next.long(long, arg, &cwd, &mut input_bytes)?;
             } else if arg.starts_with(b"-") && arg.len() > 1 {
@@ -673,7 +676,7 @@ fn extensions(value: &[u8]) -> Result<Vec<ExtensionKey>, Error> {
 }
 
 /// Convert raw Unix path bytes directly; other platforms require valid UTF-8 tokens.
-fn path_from_bytes(value: &[u8]) -> Result<PathBuf, Error> {
+pub(crate) fn path_from_bytes(value: &[u8]) -> Result<PathBuf, Error> {
     #[cfg(unix)]
     {
         use std::os::unix::ffi::OsStringExt;
@@ -829,8 +832,8 @@ pub fn apply_plan_from(
             tokens.extend(batch.file_defaults.iter().map(|file| file.token.clone()));
         }
         if !tokens.is_empty() {
-            settings =
-                settings.apply_with_context(&tokens, &batch.cwd, Some(&batch.standard_context))?;
+            let catalog = |cwd: &Path| standard_names(&batch.standard_context, cwd);
+            settings = settings.apply_with_catalog(&tokens, &batch.cwd, Some(&catalog))?;
         }
     }
     Ok(settings)
@@ -841,18 +844,37 @@ fn standard_names(
     context: &super::arguments::StandardContext,
     cwd: &Path,
 ) -> Result<Vec<std::ffi::OsString>, Error> {
-    if context.installed_paths.as_ref().is_some_and(|paths| {
-        paths.len() > 8 * 1024 * 1024 || paths.split(',').take(100_001).count() > 100_000
+    names_from_paths(
+        &context.installation,
+        cwd,
+        context.installed_paths.as_deref().map(str::as_bytes),
+    )
+}
+
+/// Resolve raw config entries and enumerate names without parsing standard XML.
+pub(crate) fn names_from_paths(
+    installation: &Path,
+    cwd: &Path,
+    config: Option<&[u8]>,
+) -> Result<Vec<std::ffi::OsString>, Error> {
+    if config.is_some_and(|paths| {
+        paths.len() > 8 * 1024 * 1024 || paths.split(|b| *b == b',').take(100_001).count() > 100_000
     }) {
         return Err(Error::Limit);
     }
-    let roots = super::standards::installed_paths(
-        &context.installation,
-        context.installed_paths.as_deref(),
-    )
-    .map_err(|error| {
-        Error::StandardCatalog(super::standards::EnumerationError::RelativeRoot(error))
-    })?;
+    let entries = config
+        .map(|paths| {
+            paths
+                .split(|b| *b == b',')
+                .map(path_from_bytes)
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
+    let roots =
+        super::standards::installed_path_entries(installation, &entries).map_err(|error| {
+            Error::StandardCatalog(super::standards::EnumerationError::RelativeRoot(error))
+        })?;
     let mut resolved = Vec::with_capacity(roots.len());
     let mut bytes = 0usize;
     for root in roots {
