@@ -63,7 +63,7 @@ pub struct PlannedRule {
 /// admit colors/cache toggles, report/tab width, parallel, severity, extensions,
 /// report selection, encoding and short p/s/q/v/n/w/m/l flags. Report/encoding
 /// values remain metadata: no report is loaded and no source is transcoded.
-/// Standard arguments still fail closed until catalog updates are integrated.
+/// Standard arguments retain installed-path context for deferred name lookup.
 /// Unknown, executable or traversal-affecting
 /// options and unsupported rule children fail explicitly. Raw global excludes and
 /// per-rule include/exclude patterns are collected without compilation or matching. Sniff exclusions filter lexical paths per document before
@@ -276,7 +276,7 @@ struct State {
 struct Registry {
     installation: PathBuf,
     cwd: PathBuf,
-    setting: Option<String>,
+    setting: Option<std::sync::Arc<str>>,
 }
 /// Planner-only rule visits and history; selection is never executable registration.
 struct Planning {
@@ -306,7 +306,7 @@ impl State {
         state.registry = Some(Registry {
             installation: installation.to_path_buf(),
             cwd: cwd.to_path_buf(),
-            setting: installed_paths.map(str::to_owned),
+            setting: installed_paths.map(std::sync::Arc::from),
         });
         Ok(state)
     }
@@ -438,7 +438,7 @@ impl State {
         let value =
             std::str::from_utf8(value).map_err(|_| Error::Unsupported(source.to_path_buf()))?;
         if let Some(registry) = &mut self.registry {
-            registry.setting = Some(value.to_owned());
+            registry.setting = Some(value.into());
         }
         Ok(())
     }
@@ -691,11 +691,20 @@ impl State {
             rule.new_sniffs = new_sniffs;
         }
         if !arguments.is_empty() || !file_defaults.is_empty() {
+            let registry = self
+                .registry
+                .as_ref()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
+            let standard_context = super::arguments::StandardContext {
+                installation: registry.installation.clone(),
+                installed_paths: registry.setting.clone(),
+            };
             let planning = self
                 .planning
                 .as_mut()
                 .ok_or_else(|| Error::Unsupported(path.clone()))?;
             planning.arguments.push(super::arguments::ArgumentBatch {
+                standard_context,
                 cwd: parent.to_path_buf(),
                 depth,
                 arguments,

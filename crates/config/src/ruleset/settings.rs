@@ -106,6 +106,7 @@ pub enum Error {
     MissingInput(Vec<u8>),
     MissingFileList(Vec<u8>),
     FileListRead(std::io::Error),
+    StandardCatalog(super::standards::EnumerationError),
     Tokenizer(Vec<u8>),
     CacheParent(Vec<u8>),
     CacheDirectory(PathBuf),
@@ -128,6 +129,9 @@ impl std::fmt::Display for Error {
                 String::from_utf8_lossy(v)
             ),
             Self::FileListRead(error) => write!(f, "cannot read input file list: {error}"),
+            Self::StandardCatalog(error) => {
+                write!(f, "cannot enumerate installed standards: {error}")
+            }
             Self::Tokenizer(_) => f.write_str(
                 "Specifying the tokenizer to use for an extension is no longer supported.",
             ),
@@ -159,6 +163,7 @@ impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::FileListRead(error) => Some(error),
+            Self::StandardCatalog(error) => Some(error),
             _ => None,
         }
     }
@@ -318,6 +323,16 @@ impl Settings {
     /// expansion, process substitution, arbitrary options and Config-file loading
     /// are unsupported; this is not the complete Config API or CLI renderer.
     pub fn apply(&self, args: &[Vec<u8>], cwd: &Path) -> Result<Self, Error> {
+        self.apply_with_context(args, cwd, None)
+    }
+
+    /// Apply argv transactionally, refreshing names only at reached standard assignments.
+    fn apply_with_context(
+        &self,
+        args: &[Vec<u8>],
+        cwd: &Path,
+        context: Option<&super::arguments::StandardContext>,
+    ) -> Result<Self, Error> {
         if !cwd.is_absolute() || !cwd.is_dir() {
             return Err(Error::Context(cwd.to_path_buf()));
         }
@@ -346,6 +361,12 @@ impl Settings {
                 next.stdin = true;
                 next.protected.insert("stdin");
             } else if let Some(long) = arg.strip_prefix(b"--") {
+                if let Some(value) = long.strip_prefix(b"standard=")
+                    && !super::values::trimmed(value).is_empty()
+                    && let Some(context) = context
+                {
+                    next = next.with_standard_catalog(&standard_names(context, &cwd)?)?;
+                }
                 next.long(long, arg, &cwd, &mut input_bytes)?;
             } else if arg.starts_with(b"-") && arg.len() > 1 {
                 for byte in &arg[1..] {
@@ -785,6 +806,10 @@ pub fn apply_plan(
 /// the continuation after CLI application and optional constructor input capture;
 /// it does not probe/read stdin again. Batch order and file-default eligibility
 /// are identical to [`apply_plan`]. The initial settings remain unchanged on error.
+/// Each reached nonempty standard assignment enumerates names using that batch's
+/// captured installed paths and cwd. Suppressed file defaults, empty assignments
+/// and tokens after an earlier error do not probe the catalog. Config snapshots
+/// share immutable bytes; filesystem entries are read during application.
 ///
 /// # Errors
 ///
@@ -804,8 +829,47 @@ pub fn apply_plan_from(
             tokens.extend(batch.file_defaults.iter().map(|file| file.token.clone()));
         }
         if !tokens.is_empty() {
-            settings = settings.apply(&tokens, &batch.cwd)?;
+            settings =
+                settings.apply_with_context(&tokens, &batch.cwd, Some(&batch.standard_context))?;
         }
     }
     Ok(settings)
+}
+
+/// Enumerate a captured path setting with the cwd active during this Config call.
+fn standard_names(
+    context: &super::arguments::StandardContext,
+    cwd: &Path,
+) -> Result<Vec<std::ffi::OsString>, Error> {
+    if context.installed_paths.as_ref().is_some_and(|paths| {
+        paths.len() > 8 * 1024 * 1024 || paths.split(',').take(100_001).count() > 100_000
+    }) {
+        return Err(Error::Limit);
+    }
+    let roots = super::standards::installed_paths(
+        &context.installation,
+        context.installed_paths.as_deref(),
+    )
+    .map_err(|error| {
+        Error::StandardCatalog(super::standards::EnumerationError::RelativeRoot(error))
+    })?;
+    let mut resolved = Vec::with_capacity(roots.len());
+    let mut bytes = 0usize;
+    for root in roots {
+        let raw = root.as_os_str().as_encoded_bytes();
+        if raw.starts_with(b"~/") || raw.windows(3).any(|w| w == b"://") || raw.contains(&0) {
+            return Err(Error::Unsupported(raw.to_vec()));
+        }
+        let root = if root.is_absolute() || raw.is_empty() {
+            root
+        } else {
+            cwd.join(root)
+        };
+        bytes = bytes.saturating_add(root.as_os_str().as_encoded_bytes().len());
+        if bytes > 8 * 1024 * 1024 {
+            return Err(Error::Limit);
+        }
+        resolved.push(root);
+    }
+    super::standards::installed_names(&resolved, false).map_err(Error::StandardCatalog)
 }

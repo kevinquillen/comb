@@ -81,3 +81,8 @@ Runtime-protected XML configuration follows pinned Ruleset::processRuleset depth
 selection and Config::setConfigData protection. The planner carries the existing
 Runtime data model through includes and returns effective values separately from
 source declarations. No upstream PHP is executed in native planning.
+
+Deferred XML standard selection follows pinned Ruleset argument application,
+Config's standards setter and Standards::getInstalledStandards. Installed-path
+context is captured after includes, then enumerated with each Config call's cwd.
+The existing translated name ordering/casing code is shared with CLI selection.
