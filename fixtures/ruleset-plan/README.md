@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred eighty-nine small original layouts run in both PHPCS modes for 378
+One hundred ninety-three small original layouts run in both PHPCS modes for 386
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -176,3 +176,9 @@ plans retain namespace metadata without executing or registering it. Full Runner
 registration, native diagnostics, extension execution and analysis remain outside
 this evidence. Unix installed-marker symlink behavior has a separate pinned PHP
 probe and native regression: canonical lookup and Runner validity are distinct.
+
+Four sniff-argument layouts admit --sniffs and --exclude through the reviewed XML
+argument preflight. They compare raw tokens, depth selection, missing values and
+mode filters. This plan probe captures Config calls rather than applying those
+lists. Effective settings and pre-registration snapshots are compared by the
+argument-settings suite. Sniff implementation files are not filtered here.

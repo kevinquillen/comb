@@ -48,3 +48,10 @@ from actual package/configured roots; this does not claim bundled standards have
 been packaged or implemented. Raw Unix configured path entries are preserved;
 unrepresentable raw paths fail explicitly on other platforms. Empty installed-path
 entries keep PHP's root-marker spelling without enumerating cwd or the root.
+
+Six sniff-selection prefix transactions bring the suite to 68 transactions and
+170 observations. Both commands compare complete stdout/stderr, exit codes and
+persistent bytes when valid or malformed --sniffs/--exclude precede help, version
+or config requests. Cases include protected invalid later values and mixed error
+suggestions. No rule loading or filtering occurs. A separate native Unix process
+test preserves invalid UTF-8 argument bytes in the diagnostic with PHP unavailable.

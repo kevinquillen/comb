@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Two hundred sixty compact cases run in both PHPCS modes for 520 observations. Each
+Two hundred ninety-three compact cases run in both PHPCS modes for 586 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -81,8 +81,8 @@ not claimed PHP warning parity. Native tests cover rollback, resource boundaries
 protected ignored values and rejected home/archive/process-substitution contexts.
 
 Full upstream exception messages, including mode-specific usage text, remain in
-raw stdout captures. That usage rendering is not compared or claimed as native
-CLI parity. The observer rejects executable/interactive/early-exit options,
+raw stdout captures. The original cases do not compare that usage rendering. The sniff-selection
+cases below compare the complete diagnostic and mode-specific short usage. The observer rejects executable/interactive/early-exit options,
 external XML references and unsafe input/cache paths before actual Config calls. Files
 and directory layouts remain inside disposable case roots; snapshots detect file
 mutation in both generated trees. The native API returns no partial state on failure and never changes
@@ -196,3 +196,18 @@ project discovery, named roots, document cwd/file defaults, implicit stdin and
 missing-standard errors. A successful load is configuration metadata, not a native
 sniff-execution result. Report output, full Runner and diagnostic-list rendering
 remain unclaimed. Both calling adapter and shared helper hashes are retained.
+
+Thirty-three sniff-selection layouts cover --sniffs/--exclude parsing, PHP falsey
+filtering before trim, first-spelling deduplication, first-value protection,
+ordered errors and suggested prefixes. The sniff_state observer exports raw code
+hex and, for loaded construction, lowercase registration class keys. Error cases
+compare complete diagnostic hex including short usage in both command modes.
+XML depth, sibling/mode selection, conditional file defaults and CLI protection
+use actual Config application. Bare options retain upstream unknown-option errors.
+
+Constructor cases observe the initial CLI restriction/exclusion snapshot before
+XML, final cache-dependent clearing and collisions between canonical class keys.
+XML-only codes remain visible in settings without changing that initial snapshot.
+No listed code is checked for native availability, registered or executed. The
+full selected file plan remains intact. Native tests additionally cover raw
+invalid UTF-8 diagnostics, rollback and the 100,000-candidate resource limit.
