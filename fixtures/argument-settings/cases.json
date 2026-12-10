@@ -2593,6 +2593,256 @@
       "directories": [],
       "xml": {},
       "selection_state": true
+    },
+    {
+      "id": "xml-selection-values",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='json,PERFORMANCE'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-cli-protection",
+      "cli": [
+        "--report=full",
+        "--encoding=UTF-8"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='performance'/><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-empty-protection",
+      "cli": [
+        "--report=",
+        "--encoding="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='performance'/><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-stored-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='json'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true,
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ],
+        [
+          "encoding",
+          "ASCII"
+        ]
+      ]
+    },
+    {
+      "id": "xml-selection-duplicates",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='0,00,-1,json,json,JSON'/><arg name='report' value='performance'/><arg name='encoding' value='LATIN1'/><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-empty-values",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value=''/><arg name='encoding' value=''/><arg name='report' value='full'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-missing-report",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-missing-encoding",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='encoding'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='json' phpcs-only='true'/><arg name='report' value='performance' phpcbf-only='true'/><arg name='encoding' value='ASCII' phpcs-only='true'/><arg name='encoding' value='UTF-8' phpcbf-only='true'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-parent-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><arg name='report' value='json'/><arg name='encoding' value='UTF-8'/></ruleset>",
+        "child.xml": "<ruleset><arg name='report' value='performance'/><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-sibling-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='report' value='json'/><arg name='encoding' value='ASCII'/></ruleset>",
+        "second.xml": "<ruleset><arg name='report' value='performance'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-excluded-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child.xml'><exclude name='./excluded.xml'/></rule></ruleset>",
+        "child.xml": "<ruleset><arg name='report' value='json'/><arg name='encoding' value='ASCII'/></ruleset>",
+        "excluded.xml": "<ruleset><arg name='report' value='performance'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-values",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report=PERFORMANCE</file><file>--encoding=ASCII</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-suppressed",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report=PERFORMANCE</file><file>--encoding=ASCII</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-after-arguments",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report=performance</file><file>--encoding=ASCII</file><arg name='report' value='json'/><arg name='encoding' value='UTF-8'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-child-first",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='json'/><arg name='encoding' value='UTF-8'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><file>--report=PERFORMANCE</file><file>--encoding=ASCII</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-mode-ignored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file phpcbf-only='true'>--report=PERFORMANCE</file><file phpcs-only='true'>--encoding=ASCII</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-missing-report",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-file-missing-encoding-suppressed",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--encoding</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-selection-xml-bytes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report' value='Performance,performance, performance'/><arg name='encoding' value=' &#xC9;ASCII&#x9;'/></ruleset>"
+      },
+      "selection_state": true
     }
   ]
 }
