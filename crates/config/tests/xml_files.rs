@@ -79,7 +79,7 @@ fn strict_resolution_and_unimplemented_default_operations_fail_closed() {
     for token in [
         "--bootstrap=unsafe.php",
         "--runtime-set",
-        "--sniffs=Other",
+        "--ignore=Other",
         "-d",
     ] {
         fs::write(&root, format!("<ruleset><file>{token}</file></ruleset>")).unwrap();
