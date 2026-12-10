@@ -10,7 +10,7 @@ use PHP_CodeSniffer\Util\Standards;
 /** Retain the real constructor's state exactly at the registration boundary. */
 final class SelectedRulesetCapture extends RuntimeException
 {
-    public function __construct(public Ruleset $ruleset, public array $files)
+    public function __construct(public Ruleset $ruleset, public array $files, public array $restrictions, public array $exclusions)
     {
         parent::__construct('Stopped before sniff registration');
     }
@@ -21,7 +21,7 @@ final class SelectedRulesetProbe extends Ruleset
 {
     public function registerSniffs(array $files, array $restrictions, array $exclusions)
     {
-        throw new SelectedRulesetCapture($this, $files);
+        throw new SelectedRulesetCapture($this, $files, $restrictions, $exclusions);
     }
 }
 

@@ -1330,6 +1330,145 @@
         "phpcs": "f81605d74130f00c0ea9ab4ae39520552b5851a1d2e80ccf6f10724707a86b17",
         "phpcbf": "7e4ba0180baf43e44315abfb7e239adb883d8fde766bf25ae18ba68c8eaf2293"
       }
+    },
+    "parity-argument-settings-1796920777656067341-473964": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796920777656067341-473964",
+      "context": {
+        "adapter_sha256": "fdaacb4378a133cb8557f0493667fccd1df15b3b933bb0a881a19dfb4220b800",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "8d5d19a613378262fba49146b2c9065a17b8dd65ca47adfb6369be96a76e2007",
+        "xtask_sha256": "9bf2050326cb28b50764bfb92f77ff38e7108b310d475d28555f1e635ee5962c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 586,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "26faa4afbd7b7590d0a15caed84f4d9e0c3ff5be013303560a2d46d1808161c1",
+      "original_summary_sha256": "198eef451ead8cc09e9616a4b438c18aede19a979c57e785ce17e9fc57026bd2",
+      "oracle_stdout_sha256": {
+        "phpcs": "8e82720c4949fd3c40d66cfe4853fa472e75286a7daec65d410c99f9b803fe26",
+        "phpcbf": "9f4d16ddc156aeda0234500778abde53a7b9933358a74850f50d0f7a44059c0e"
+      }
+    },
+    "parity-argument-settings-1796920777657108115-473965": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796920777657108115-473965",
+      "context": {
+        "adapter_sha256": "fdaacb4378a133cb8557f0493667fccd1df15b3b933bb0a881a19dfb4220b800",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "8d5d19a613378262fba49146b2c9065a17b8dd65ca47adfb6369be96a76e2007",
+        "xtask_sha256": "9bf2050326cb28b50764bfb92f77ff38e7108b310d475d28555f1e635ee5962c"
+      },
+      "result": {
+        "failures": 66,
+        "native_comparisons": 586,
+        "oracle_cases": 586,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/sniff-selection-sniffs-valid",
+        "argument-settings/phpcs/sniff-selection-sniffs-empty",
+        "argument-settings/phpcs/sniff-selection-sniffs-whitespace",
+        "argument-settings/phpcs/sniff-selection-sniffs-category",
+        "argument-settings/phpcs/sniff-selection-sniffs-message",
+        "argument-settings/phpcs/sniff-selection-sniffs-many-parts",
+        "argument-settings/phpcs/sniff-selection-sniffs-mixed",
+        "argument-settings/phpcs/sniff-selection-sniffs-first-protected",
+        "argument-settings/phpcs/sniff-selection-sniffs-across-calls",
+        "argument-settings/phpcs/sniff-selection-sniffs-php-zero",
+        "argument-settings/phpcs/sniff-selection-exclude-valid",
+        "argument-settings/phpcs/sniff-selection-exclude-empty",
+        "argument-settings/phpcs/sniff-selection-exclude-whitespace",
+        "argument-settings/phpcs/sniff-selection-exclude-category",
+        "argument-settings/phpcs/sniff-selection-exclude-message",
+        "argument-settings/phpcs/sniff-selection-exclude-many-parts",
+        "argument-settings/phpcs/sniff-selection-exclude-mixed",
+        "argument-settings/phpcs/sniff-selection-exclude-first-protected",
+        "argument-settings/phpcs/sniff-selection-exclude-across-calls",
+        "argument-settings/phpcs/sniff-selection-exclude-php-zero",
+        "argument-settings/phpcs/sniff-selection-xml-depth",
+        "argument-settings/phpcs/sniff-selection-xml-siblings",
+        "argument-settings/phpcs/sniff-selection-xml-modes",
+        "argument-settings/phpcs/sniff-selection-file-options",
+        "argument-settings/phpcs/sniff-selection-file-suppressed",
+        "argument-settings/phpcs/sniff-selection-file-error",
+        "argument-settings/phpcs/sniff-selection-cli-protection",
+        "argument-settings/phpcs/sniff-selection-bare-missing",
+        "argument-settings/phpcs/sniff-selection-loaded-snapshot",
+        "argument-settings/phpcs/sniff-selection-loaded-xml-only",
+        "argument-settings/phpcs/sniff-selection-loaded-cache",
+        "argument-settings/phpcs/sniff-selection-loaded-cache-off",
+        "argument-settings/phpcs/sniff-selection-loaded-class-collision",
+        "argument-settings/phpcbf/sniff-selection-sniffs-valid",
+        "argument-settings/phpcbf/sniff-selection-sniffs-empty",
+        "argument-settings/phpcbf/sniff-selection-sniffs-whitespace",
+        "argument-settings/phpcbf/sniff-selection-sniffs-category",
+        "argument-settings/phpcbf/sniff-selection-sniffs-message",
+        "argument-settings/phpcbf/sniff-selection-sniffs-many-parts",
+        "argument-settings/phpcbf/sniff-selection-sniffs-mixed",
+        "argument-settings/phpcbf/sniff-selection-sniffs-first-protected",
+        "argument-settings/phpcbf/sniff-selection-sniffs-across-calls",
+        "argument-settings/phpcbf/sniff-selection-sniffs-php-zero",
+        "argument-settings/phpcbf/sniff-selection-exclude-valid",
+        "argument-settings/phpcbf/sniff-selection-exclude-empty",
+        "argument-settings/phpcbf/sniff-selection-exclude-whitespace",
+        "argument-settings/phpcbf/sniff-selection-exclude-category",
+        "argument-settings/phpcbf/sniff-selection-exclude-message",
+        "argument-settings/phpcbf/sniff-selection-exclude-many-parts",
+        "argument-settings/phpcbf/sniff-selection-exclude-mixed",
+        "argument-settings/phpcbf/sniff-selection-exclude-first-protected",
+        "argument-settings/phpcbf/sniff-selection-exclude-across-calls",
+        "argument-settings/phpcbf/sniff-selection-exclude-php-zero",
+        "argument-settings/phpcbf/sniff-selection-xml-depth",
+        "argument-settings/phpcbf/sniff-selection-xml-siblings",
+        "argument-settings/phpcbf/sniff-selection-xml-modes",
+        "argument-settings/phpcbf/sniff-selection-file-options",
+        "argument-settings/phpcbf/sniff-selection-file-suppressed",
+        "argument-settings/phpcbf/sniff-selection-file-error",
+        "argument-settings/phpcbf/sniff-selection-cli-protection",
+        "argument-settings/phpcbf/sniff-selection-bare-missing",
+        "argument-settings/phpcbf/sniff-selection-loaded-snapshot",
+        "argument-settings/phpcbf/sniff-selection-loaded-xml-only",
+        "argument-settings/phpcbf/sniff-selection-loaded-cache",
+        "argument-settings/phpcbf/sniff-selection-loaded-cache-off",
+        "argument-settings/phpcbf/sniff-selection-loaded-class-collision"
+      ],
+      "original_context_sha256": "a76b6a14f5ecf0300c5c2176ef9f7af82f7d9c9e5a43cbf5b615d038c0f75412",
+      "original_summary_sha256": "cecf55dacae1e9495109671c2b6d598f0a1545b6c7752e59dbbf289f5db0d0d6",
+      "oracle_stdout_sha256": {
+        "phpcs": "8e82720c4949fd3c40d66cfe4853fa472e75286a7daec65d410c99f9b803fe26",
+        "phpcbf": "9f4d16ddc156aeda0234500778abde53a7b9933358a74850f50d0f7a44059c0e"
+      }
+    },
+    "parity-argument-settings-1796929522492893511-767715": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796929522492893511-767715",
+      "context": {
+        "adapter_sha256": "fdaacb4378a133cb8557f0493667fccd1df15b3b933bb0a881a19dfb4220b800",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "8d5d19a613378262fba49146b2c9065a17b8dd65ca47adfb6369be96a76e2007",
+        "xtask_sha256": "b1d7e75a5f9afc14d55f883545212a3eee3cfd0aac114df50e621d89df3d8b9c"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 586,
+        "oracle_cases": 586,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "dfa30b2a5c534dd143cb6e11876e56c96fbad01562f7952ba88135b9e071237b",
+      "original_summary_sha256": "57df4e8247fdd6fca9614eec4f9a733889315a057a1c675cb599948cdf233976",
+      "oracle_stdout_sha256": {
+        "phpcs": "8e82720c4949fd3c40d66cfe4853fa472e75286a7daec65d410c99f9b803fe26",
+        "phpcbf": "9f4d16ddc156aeda0234500778abde53a7b9933358a74850f50d0f7a44059c0e"
+      }
     }
   }
 }

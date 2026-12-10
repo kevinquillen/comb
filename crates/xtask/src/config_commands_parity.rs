@@ -86,6 +86,8 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     && !arg.starts_with("--standard=")
                     && !arg.starts_with("--report=")
                     && !arg.starts_with("--encoding=")
+                    && !arg.starts_with("--sniffs=")
+                    && !arg.starts_with("--exclude=")
                 {
                     return Err(Error::Invalid("unsafe config command prefix".into()));
                 }
