@@ -1933,6 +1933,270 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "runtime-value",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-empty-value",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "runtime-first-value",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "first"
+        ],
+        [
+          "fixture_value",
+          "second"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-stored-overridable",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [],
+      "initial_value": "stored"
+    },
+    {
+      "id": "runtime-stored-retained",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [],
+      "initial_value": "stored"
+    },
+    {
+      "id": "runtime-stored-runtime",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ],
+      "initial_value": "stored"
+    },
+    {
+      "id": "runtime-depth",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='parent'/><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><config name='fixture_value' value='child'/></ruleset>",
+        "second.xml": "<ruleset><config name='fixture_value' value='sibling'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-modes",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='check' phpcs-only='true'/><config name='fixture_value' value='fix' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-repeated-xml",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='first'/><config name='fixture_value' value='last'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-paths",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/><rule ref='Fixture'/></ruleset>",
+        "first/Fixture/ruleset.xml": "<ruleset/>",
+        "second/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "second"
+      ],
+      "runtime_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-paths-first",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/><rule ref='Fixture'/></ruleset>",
+        "first/Fixture/ruleset.xml": "<ruleset/>",
+        "second/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ],
+        [
+          "installed_paths",
+          "@CASE@/second"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-paths-unprotected",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/><rule ref='Fixture'/></ruleset>",
+        "first/Fixture/ruleset.xml": "<ruleset/>",
+        "second/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "first"
+      ],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-paths-empty",
+      "files": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "installed_paths",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "runtime-paths-child",
+      "files": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><rule ref='Fixture'/></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@REL@/second'/></ruleset>",
+        "first/Fixture/ruleset.xml": "<ruleset/>",
+        "second/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-independent-keys",
+      "files": {
+        "root.xml": "<ruleset><config name='fixture_value' value='xml'/><config name='installed_paths' value='@REL@/second'/><rule ref='Fixture'/></ruleset>",
+        "first/Fixture/ruleset.xml": "<ruleset/>",
+        "second/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "first/Fixture/Sniffs/Category/OneSniff.php",
+        "second/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ],
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "runtime-stored-paths-retained",
+      "files": {
+        "root.xml": "<ruleset></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [
+        "first"
+      ],
+      "runtime_config": [
+        [
+          "fixture_value",
+          "cli"
+        ]
+      ]
     }
   ]
 }

@@ -27,6 +27,10 @@ struct Case {
     installed_paths: Vec<String>,
     #[serde(default)]
     initial_paths: Option<String>,
+    #[serde(default)]
+    runtime_config: Vec<(String, String)>,
+    #[serde(default)]
+    initial_value: Option<String>,
     sniffs: Vec<String>,
     #[serde(default)]
     expect_error: bool,
@@ -40,6 +44,10 @@ fn validate(suite: &Suite) -> Result<()> {
             || !case.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&case.id)
             || !case.files.contains_key("root.xml")
+            || case
+                .runtime_config
+                .iter()
+                .any(|(key, _)| !matches!(key.as_str(), "fixture_value" | "installed_paths"))
         {
             return Err(Error::Invalid("invalid include case".into()));
         }
@@ -192,12 +200,28 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         .replace("@REL@", &relative)
                 });
             let installation = root.join(".upstream/PHP_CodeSniffer");
-            let actual = match includes::plan(
+            let mut data = comb_config::persistent::Data::default();
+            if let Some(paths) = &initial {
+                data.set(b"installed_paths", Some(paths.as_bytes()))
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+            }
+            if let Some(value) = &case.initial_value {
+                data.set(b"fixture_value", Some(value.as_bytes()))
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+            }
+            let mut runtime = comb_config::persistent::Runtime::new(data);
+            for (key, value) in &case.runtime_config {
+                let value = value.replace("@CASE@", &base.to_string_lossy());
+                runtime
+                    .set_runtime(key.as_bytes(), value.as_bytes())
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+            }
+            let actual = match includes::plan_with_runtime(
                 &base.join("root.xml"),
                 mode,
                 &installation,
                 &base,
-                initial.as_deref(),
+                &runtime,
             ) {
                 Ok(plan) => {
                     let normalize = |p: &Path| {
@@ -224,24 +248,18 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .map_err(|e| Error::Invalid(e.to_string()))
                         })
                         .collect::<Result<Vec<_>>>()?;
-                    let value = resolution
-                        .configs
-                        .iter()
-                        .find(|c| c.name == b"fixture_value")
-                        .map(|c| {
-                            String::from_utf8(c.value.clone())
-                                .map_err(|e| Error::Invalid(e.to_string()))
-                        })
+                    let value = plan
+                        .runtime
+                        .data()
+                        .get(b"fixture_value")
+                        .map(|v| std::str::from_utf8(v).map_err(|e| Error::Invalid(e.to_string())))
                         .transpose()?;
-                    let setting = resolution
-                        .configs
-                        .iter()
-                        .find(|c| c.name == b"installed_paths")
-                        .map(|c| {
-                            std::str::from_utf8(&c.value).map_err(|e| Error::Invalid(e.to_string()))
-                        })
-                        .transpose()?
-                        .or(initial.as_deref());
+                    let setting = plan
+                        .runtime
+                        .data()
+                        .get(b"installed_paths")
+                        .map(|v| std::str::from_utf8(v).map_err(|e| Error::Invalid(e.to_string())))
+                        .transpose()?;
                     let roots = standards::installed_paths(&installation, setting)
                         .map_err(|e| Error::Invalid(e.to_string()))?;
                     let roots = roots
