@@ -2843,6 +2843,287 @@
         "root.xml": "<ruleset><arg name='report' value='Performance,performance, performance'/><arg name='encoding' value=' &#xC9;ASCII&#x9;'/></ruleset>"
       },
       "selection_state": true
+    },
+    {
+      "id": "xml-standard-bundled",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='psr12,psr2,Unknown,, psr1'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-last-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='psr1'/><arg name='standard' value='psr2'/><arg name='standard' value=' '/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-cli-overridden",
+      "cli": [
+        "--standard=PSR1"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='psr2'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-empty-preserves",
+      "cli": [
+        "--standard=PSR1"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value=''/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-missing-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='psr1' phpcs-only='true'/><arg name='standard' value='psr2' phpcbf-only='true'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-parent-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='psr1'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='standard' value='psr2'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-siblings",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><arg name='standard' value='psr1'/></ruleset>",
+        "second.xml": "<ruleset><arg name='standard' value='psr2'/></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-configured",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@CASE@/first'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-stored-catalog",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "xml-standard-child-change",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='style'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "xml-standard-sibling-snapshots",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./first.xml'/><rule ref='./second.xml'/></ruleset>",
+        "first.xml": "<ruleset><config name='installed_paths' value='@CASE@/first'/><arg name='standard' value='style'/></ruleset>",
+        "second.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-bare-child-cwd",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='vendor'/><rule ref='./sub/child.xml'/></ruleset>",
+        "sub/child.xml": "<ruleset><arg name='standard' value='style'/></ruleset>",
+        "vendor/Style/ruleset.xml": "<ruleset/>",
+        "sub/vendor/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-file-after-child",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child.xml'/><file>--standard=style</file></ruleset>",
+        "child.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='standard' value='psr1'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-file-suppressed",
+      "cli": [
+        "--standard=PSR1",
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--standard=psr2</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-file-missing-suppressed",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--standard</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-file-missing",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--standard</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-file-mode-ignored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file phpcbf-only='true'>--standard=psr2</file></ruleset>"
+      },
+      "selection_state": true
+    },
+    {
+      "id": "xml-standard-runtime-protected",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "runtime_config": [
+        [
+          "installed_paths",
+          "@CASE@/first"
+        ]
+      ]
+    },
+    {
+      "id": "xml-standard-runtime-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "selection_state": true,
+      "runtime_config": [
+        [
+          "installed_paths",
+          ""
+        ]
+      ]
     }
   ]
 }

@@ -32,6 +32,8 @@ struct Case {
     initial_config: Option<Vec<(String, String)>>,
     #[serde(default)]
     selection_state: bool,
+    #[serde(default)]
+    runtime_config: Vec<(String, String)>,
     batches: Vec<Batch>,
     files: Vec<String>,
     #[serde(default)]
@@ -61,7 +63,11 @@ fn safe(path: &str) -> bool {
 fn validate(suite: &Suite) -> Result<()> {
     let mut ids = BTreeSet::new();
     for c in &suite.cases {
-        if c.id.is_empty()
+        if c.runtime_config
+            .iter()
+            .any(|(key, _)| key != "installed_paths")
+            || (!c.runtime_config.is_empty() && c.xml.is_empty())
+            || c.id.is_empty()
             || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&c.id)
             || c.stdin_hex.as_ref().is_some_and(|hex| {
@@ -127,26 +133,51 @@ fn native(
             .collect::<Vec<_>>()
     };
     let cli = tokens(&c.cli);
+    let initial = initialize(c, &cli, base, root)?;
     if !c.xml.is_empty() {
-        let plan = includes::plan(
+        let mut runtime = comb_config::persistent::Runtime::new(initial_data(c, base)?);
+        for (key, value) in &c.runtime_config {
+            runtime
+                .set_runtime(
+                    key.as_bytes(),
+                    value.replace("@CASE@", &base.to_string_lossy()).as_bytes(),
+                )
+                .map_err(|e| (16, e.to_string()))?;
+        }
+        let plan = includes::plan_with_runtime(
             &base.join("root.xml"),
             mode,
             &root.join(".upstream/PHP_CodeSniffer"),
             base,
-            None,
+            &runtime,
         )
         .map_err(|e| (16, e.to_string()))?;
-        let initial = initialize(c, &cli, base, root)?;
         return settings::apply_plan_from(&plan, &initial)
             .map_err(|e| (e.exit_code(), e.to_string()));
     }
-    let mut state = initialize(c, &cli, base, root)?;
+    let mut state = initial;
     for batch in &c.batches {
         state = state
             .apply(&tokens(&batch.args), &base.join(&batch.cwd))
             .map_err(|e| (e.exit_code(), e.to_string()))?;
     }
     Ok(state)
+}
+
+/// Restore reviewed literal data with equivalent host/container fixture paths.
+fn initial_data(
+    c: &Case,
+    base: &Path,
+) -> std::result::Result<comb_config::persistent::Data, (u8, String)> {
+    let mut data = comb_config::persistent::Data::default();
+    for (key, value) in c.initial_config.iter().flatten() {
+        data.set(
+            key.as_bytes(),
+            Some(value.replace("@CASE@", &base.to_string_lossy()).as_bytes()),
+        )
+        .map_err(|e| (16, e.to_string()))?;
+    }
+    Ok(data)
 }
 
 /// Apply CLI validation before constructor-time stdin, ahead of later XML/batches.
@@ -156,16 +187,29 @@ fn initialize(
     base: &Path,
     root: &Path,
 ) -> std::result::Result<Settings, (u8, String)> {
-    let mut data = comb_config::persistent::Data::default();
-    for (key, value) in c.initial_config.iter().flatten() {
-        data.set(key.as_bytes(), Some(value.as_bytes()))
-            .map_err(|e| (16, e.to_string()))?;
-    }
-    let names = comb_config::ruleset::standards::installed_names(
-        &[root.join(".upstream/PHP_CodeSniffer/src/Standards")],
-        false,
+    let data = initial_data(c, base)?;
+    let paths = data
+        .get(b"installed_paths")
+        .map(std::str::from_utf8)
+        .transpose()
+        .map_err(|e| (16, e.to_string()))?;
+    let roots = comb_config::ruleset::standards::installed_paths(
+        &root.join(".upstream/PHP_CodeSniffer"),
+        paths,
     )
     .map_err(|e| (16, e.to_string()))?;
+    let roots = roots
+        .into_iter()
+        .map(|p| {
+            if p.is_absolute() || p.as_os_str().is_empty() {
+                p
+            } else {
+                base.join(p)
+            }
+        })
+        .collect::<Vec<_>>();
+    let names = comb_config::ruleset::standards::installed_names(&roots, false)
+        .map_err(|e| (16, e.to_string()))?;
     let state = Settings::restore_selection(&data, &names)
         .map_err(|e| (16, e.to_string()))?
         .apply(cli, base)
@@ -215,6 +259,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         for c in &suite.cases {
             let base = workspace.join(&c.id);
             fs::create_dir_all(&base)?;
+            let target_base = if in_container {
+                format!(
+                    "/work/{}",
+                    base.strip_prefix(root)
+                        .map_err(|e| Error::Invalid(e.to_string()))?
+                        .display()
+                )
+            } else {
+                base.to_string_lossy().into_owned()
+            };
             for path in c
                 .directories
                 .iter()
@@ -237,16 +291,6 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     path.parent()
                         .ok_or_else(|| Error::Invalid("missing list parent".into()))?,
                 )?;
-                let target_base = if in_container {
-                    format!(
-                        "/work/{}",
-                        base.strip_prefix(root)
-                            .map_err(|e| Error::Invalid(e.to_string()))?
-                            .display()
-                    )
-                } else {
-                    base.to_string_lossy().into_owned()
-                };
                 fs::write(path, contents.replace("@CASE@", &target_base))?;
             }
             if let Some(hex) = &c.stdin_hex {
@@ -265,7 +309,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     path.parent()
                         .ok_or_else(|| Error::Invalid("missing XML parent".into()))?,
                 )?;
-                fs::write(path, source)?;
+                fs::write(path, source.replace("@CASE@", &target_base))?;
             }
         }
     }

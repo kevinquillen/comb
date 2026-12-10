@@ -2197,6 +2197,39 @@
           "cli"
         ]
       ]
+    },
+    {
+      "id": "standard-arguments",
+      "files": {
+        "root.xml": "<ruleset><arg name='standard' value='psr2,Unknown,psr1'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "standard-empty-missing",
+      "files": {
+        "root.xml": "<ruleset><arg name='standard'/><arg name='standard' value=''/><arg name='standard' value='psr1'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "standard-depth",
+      "files": {
+        "root.xml": "<ruleset><arg name='standard' value='psr1'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='standard' value='psr2'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "standard-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='standard' value='psr1' phpcs-only='true'/><arg name='standard' value='psr2' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

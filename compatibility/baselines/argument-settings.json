@@ -966,6 +966,116 @@
         "phpcs": "26b84ddee1ea7ac5b5a130edfbd80a0d0d96c8fd8b7e2a485607ebcf7a5c4718",
         "phpcbf": "0fe4d13f31cca89e11d262fbfe736a330ad4b18bfbed33ce299b24d1d4c01ba2"
       }
+    },
+    "parity-argument-settings-1796913769338099513-147621": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796913769338099513-147621",
+      "context": {
+        "adapter_sha256": "871d6c832711b6e9a8e74c834a78fa8a01616d3c2566d0390063124580c1ce1d",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "b0d75d696c47cf026f98866a92715d903d0198e869973d2d2b515da97b43d1aa",
+        "xtask_sha256": "58d9fc80161319e762935c360116349e5593d7a3c23ba038682a80629ceb14d6"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 460,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "f8e77af02c9bf9117e1dc70dec8aafdae9009567db7459a399f103f798b18251",
+      "original_summary_sha256": "fa5c173e2cf574b69e58550bbce1ab8bc2d2f3372c6d391af298b2353ff3fe51",
+      "oracle_stdout_sha256": {
+        "phpcs": "37608a290f222a1f0a8e09f3a5099dbdf80bcca836541245924e2ff9767eb80c",
+        "phpcbf": "1278d8e9b4cc1c37b28c18485d17253b385bf7fff032be32f2d91284e6a06742"
+      }
+    },
+    "parity-argument-settings-1796913780123749930-148847": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796913780123749930-148847",
+      "context": {
+        "adapter_sha256": "871d6c832711b6e9a8e74c834a78fa8a01616d3c2566d0390063124580c1ce1d",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "b0d75d696c47cf026f98866a92715d903d0198e869973d2d2b515da97b43d1aa",
+        "xtask_sha256": "58d9fc80161319e762935c360116349e5593d7a3c23ba038682a80629ceb14d6"
+      },
+      "result": {
+        "failures": 40,
+        "native_comparisons": 460,
+        "oracle_cases": 460,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/xml-standard-bundled",
+        "argument-settings/phpcs/xml-standard-last-value",
+        "argument-settings/phpcs/xml-standard-cli-overridden",
+        "argument-settings/phpcs/xml-standard-empty-preserves",
+        "argument-settings/phpcs/xml-standard-missing-value",
+        "argument-settings/phpcs/xml-standard-modes",
+        "argument-settings/phpcs/xml-standard-parent-depth",
+        "argument-settings/phpcs/xml-standard-siblings",
+        "argument-settings/phpcs/xml-standard-configured",
+        "argument-settings/phpcs/xml-standard-stored-catalog",
+        "argument-settings/phpcs/xml-standard-child-change",
+        "argument-settings/phpcs/xml-standard-sibling-snapshots",
+        "argument-settings/phpcs/xml-standard-bare-child-cwd",
+        "argument-settings/phpcs/xml-standard-file-after-child",
+        "argument-settings/phpcs/xml-standard-file-suppressed",
+        "argument-settings/phpcs/xml-standard-file-missing-suppressed",
+        "argument-settings/phpcs/xml-standard-file-missing",
+        "argument-settings/phpcs/xml-standard-file-mode-ignored",
+        "argument-settings/phpcs/xml-standard-runtime-protected",
+        "argument-settings/phpcs/xml-standard-runtime-empty",
+        "argument-settings/phpcbf/xml-standard-bundled",
+        "argument-settings/phpcbf/xml-standard-last-value",
+        "argument-settings/phpcbf/xml-standard-cli-overridden",
+        "argument-settings/phpcbf/xml-standard-empty-preserves",
+        "argument-settings/phpcbf/xml-standard-missing-value",
+        "argument-settings/phpcbf/xml-standard-modes",
+        "argument-settings/phpcbf/xml-standard-parent-depth",
+        "argument-settings/phpcbf/xml-standard-siblings",
+        "argument-settings/phpcbf/xml-standard-configured",
+        "argument-settings/phpcbf/xml-standard-stored-catalog",
+        "argument-settings/phpcbf/xml-standard-child-change",
+        "argument-settings/phpcbf/xml-standard-sibling-snapshots",
+        "argument-settings/phpcbf/xml-standard-bare-child-cwd",
+        "argument-settings/phpcbf/xml-standard-file-after-child",
+        "argument-settings/phpcbf/xml-standard-file-suppressed",
+        "argument-settings/phpcbf/xml-standard-file-missing-suppressed",
+        "argument-settings/phpcbf/xml-standard-file-missing",
+        "argument-settings/phpcbf/xml-standard-file-mode-ignored",
+        "argument-settings/phpcbf/xml-standard-runtime-protected",
+        "argument-settings/phpcbf/xml-standard-runtime-empty"
+      ],
+      "original_context_sha256": "95c393001d1d60617fb24e7a0db6258efc2a9262c7496cec3a43b3688d07450c",
+      "original_summary_sha256": "309a5e5d561b0c30a0a2ae9dbc8f4e5451a7466e3bbcd373cf1ebcb3622c1907",
+      "oracle_stdout_sha256": {
+        "phpcs": "37608a290f222a1f0a8e09f3a5099dbdf80bcca836541245924e2ff9767eb80c",
+        "phpcbf": "1278d8e9b4cc1c37b28c18485d17253b385bf7fff032be32f2d91284e6a06742"
+      }
+    },
+    "parity-argument-settings-1796913999438333366-165038": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796913999438333366-165038",
+      "context": {
+        "adapter_sha256": "871d6c832711b6e9a8e74c834a78fa8a01616d3c2566d0390063124580c1ce1d",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "suite_sha256": "b0d75d696c47cf026f98866a92715d903d0198e869973d2d2b515da97b43d1aa",
+        "xtask_sha256": "1d94c1d296b44e55a215ac928a0ddb35cda3521ae3c8e7f183cb740b8a4cf1a0"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 460,
+        "oracle_cases": 460,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "8d9a5a8a00b45e97a164e34352900f867547467aa4779903544d8e6405ce67db",
+      "original_summary_sha256": "d51cb2ec06baf33c5481ef75380cd46be4d85e045f6998ade430737d610ed374",
+      "oracle_stdout_sha256": {
+        "phpcs": "37608a290f222a1f0a8e09f3a5099dbdf80bcca836541245924e2ff9767eb80c",
+        "phpcbf": "1278d8e9b4cc1c37b28c18485d17253b385bf7fff032be32f2d91284e6a06742"
+      }
     }
   }
 }
