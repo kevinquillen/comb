@@ -294,3 +294,29 @@ fn selection_options_can_precede_information_and_config_commands() {
     }
     assert!(root.join("CodeSniffer.conf").is_file());
 }
+
+#[cfg(unix)]
+#[test]
+fn basepath_errors_preserve_raw_bytes_before_terminal_requests_without_php() {
+    use std::os::unix::ffi::OsStringExt;
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .arg(std::ffi::OsString::from_vec(
+            b"--basepath=missing\xff".to_vec(),
+        ))
+        .arg("--version")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    let problem = b"The specified basepath \"missing\xff\" points to a non-existent directory";
+    assert!(
+        output
+            .stderr
+            .windows(problem.len())
+            .any(|bytes| bytes == problem)
+    );
+    assert!(output.stdout.is_empty());
+}

@@ -103,3 +103,9 @@ and processLongArgument behavior. Pre-registration selection metadata follows th
 Ruleset constructor's initial snapshot, cache clearing and lowercase class-key
 mapping. This models restrictions/exclusions without loading or executing PHP
 sniffs. The existing upstream BSD-3-Clause attribution applies to these translations.
+
+Passive ignore/basepath/suffix/annotation settings translate pinned Config's
+processLongArgument branches and Ruleset's deferred argument application. The
+ignore-list splitter follows the actual PCRE lookbehinds, including long backslash
+runs. These translations store configuration only and retain the existing upstream
+BSD-3-Clause attribution; native regex/annotation/report/fixer execution is pending.
