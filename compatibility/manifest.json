@@ -27033,7 +27033,11 @@
       "encoding",
       "standard",
       "sniffs",
-      "exclude"
+      "exclude",
+      "ignore",
+      "basepath",
+      "suffix",
+      "ignore-annotations"
     ],
     "supported_deferred_short_bytes": "psqvnwml",
     "unsupported": [
@@ -28718,6 +28722,164 @@
     "unimplemented": [
       "Native registry, rule availability validation, applying restriction/exclusion filters, listeners and analysis",
       "Remaining CLI/config options and effects, report destinations and complete M1 audit"
+    ],
+    "native_benchmark": null
+  },
+  "m1_passive_analysis_settings": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processLongArgument",
+      "src/Config.php::restoreDefaults",
+      "src/Ruleset.php::processRuleset"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/passive-defaults",
+      "argument-settings/phpcs/passive-annotations",
+      "argument-settings/phpcs/passive-annotations-value",
+      "argument-settings/phpcs/passive-suffix",
+      "argument-settings/phpcs/passive-suffix-empty",
+      "argument-settings/phpcs/passive-suffix-bare",
+      "argument-settings/phpcs/passive-ignore",
+      "argument-settings/phpcs/passive-ignore-empty",
+      "argument-settings/phpcs/passive-ignore-bare",
+      "argument-settings/phpcs/passive-ignore-slashes-zero",
+      "argument-settings/phpcs/passive-ignore-slashes-one",
+      "argument-settings/phpcs/passive-ignore-slashes-two",
+      "argument-settings/phpcs/passive-ignore-slashes-three",
+      "argument-settings/phpcs/passive-ignore-slashes-four",
+      "argument-settings/phpcs/passive-ignore-slashes-five",
+      "argument-settings/phpcs/passive-ignore-slashes-six",
+      "argument-settings/phpcs/passive-basepath-empty",
+      "argument-settings/phpcs/passive-basepath-directory",
+      "argument-settings/phpcs/passive-basepath-missing",
+      "argument-settings/phpcs/passive-basepath-file",
+      "argument-settings/phpcs/passive-basepath-spaces",
+      "argument-settings/phpcs/passive-basepath-child",
+      "argument-settings/phpcs/passive-basepath-late",
+      "argument-settings/phpcs/passive-basepath-bare",
+      "argument-settings/phpcs/passive-stored-ignored",
+      "argument-settings/phpcs/passive-xml-depth",
+      "argument-settings/phpcs/passive-xml-modes",
+      "argument-settings/phpcs/passive-xml-basepath",
+      "argument-settings/phpcs/passive-file-options",
+      "argument-settings/phpcs/passive-file-suppressed",
+      "argument-settings/phpcs/passive-cli-protection",
+      "argument-settings/phpcbf/passive-defaults",
+      "argument-settings/phpcbf/passive-annotations",
+      "argument-settings/phpcbf/passive-annotations-value",
+      "argument-settings/phpcbf/passive-suffix",
+      "argument-settings/phpcbf/passive-suffix-empty",
+      "argument-settings/phpcbf/passive-suffix-bare",
+      "argument-settings/phpcbf/passive-ignore",
+      "argument-settings/phpcbf/passive-ignore-empty",
+      "argument-settings/phpcbf/passive-ignore-bare",
+      "argument-settings/phpcbf/passive-ignore-slashes-zero",
+      "argument-settings/phpcbf/passive-ignore-slashes-one",
+      "argument-settings/phpcbf/passive-ignore-slashes-two",
+      "argument-settings/phpcbf/passive-ignore-slashes-three",
+      "argument-settings/phpcbf/passive-ignore-slashes-four",
+      "argument-settings/phpcbf/passive-ignore-slashes-five",
+      "argument-settings/phpcbf/passive-ignore-slashes-six",
+      "argument-settings/phpcbf/passive-basepath-empty",
+      "argument-settings/phpcbf/passive-basepath-directory",
+      "argument-settings/phpcbf/passive-basepath-missing",
+      "argument-settings/phpcbf/passive-basepath-file",
+      "argument-settings/phpcbf/passive-basepath-spaces",
+      "argument-settings/phpcbf/passive-basepath-child",
+      "argument-settings/phpcbf/passive-basepath-late",
+      "argument-settings/phpcbf/passive-basepath-bare",
+      "argument-settings/phpcbf/passive-stored-ignored",
+      "argument-settings/phpcbf/passive-xml-depth",
+      "argument-settings/phpcbf/passive-xml-modes",
+      "argument-settings/phpcbf/passive-xml-basepath",
+      "argument-settings/phpcbf/passive-file-options",
+      "argument-settings/phpcbf/passive-file-suppressed",
+      "argument-settings/phpcbf/passive-cli-protection",
+      "ruleset-plan/phpcs/passive-args",
+      "ruleset-plan/phpcs/passive-missing",
+      "ruleset-plan/phpcs/passive-modes",
+      "ruleset-plan/phpcbf/passive-args",
+      "ruleset-plan/phpcbf/passive-missing",
+      "ruleset-plan/phpcbf/passive-modes",
+      "config-commands/phpcs/passive-version",
+      "config-commands/phpcs/passive-base-empty",
+      "config-commands/phpcs/passive-base-error",
+      "config-commands/phpcs/passive-first",
+      "config-commands/phpcs/passive-bare",
+      "config-commands/phpcs/passive-annotation-value",
+      "config-commands/phpcbf/passive-version",
+      "config-commands/phpcbf/passive-base-empty",
+      "config-commands/phpcbf/passive-base-error",
+      "config-commands/phpcbf/passive-first",
+      "config-commands/phpcbf/passive-bare",
+      "config-commands/phpcbf/passive-annotation-value"
+    ],
+    "scope": "Configuration values only: ignore-pattern keys, basepath, suffix and annotation enablement through supported CLI/XML and conditional file defaults. No engine, report or fixer behavior.",
+    "observed_behavior": [
+      "First reached value protects later calls, including empty values",
+      "Ignore-list split matches pinned PCRE zero/exactly-two-backslash lookbehinds; longer runs do not split",
+      "PHP trim and integer/string key identity, insertion order and deduplication; every pattern value is absolute",
+      "Basepath empty is null; other values resolve at batch cwd and must name existing directories",
+      "Suffix bytes remain untrimmed; ignore-annotations has no accepted value form",
+      "Literal config keys do not restore these four fields",
+      "XML depth/modes and conditional defaults preserve upstream ordering"
+    ],
+    "limits": [
+      "Existing 8 MiB argv bound; at most 100,000 split ignore candidates",
+      "Unsupported special path contexts fail explicitly; transactionality retains original settings on error"
+    ],
+    "oracle_scope": "Actual pinned Config calls and existing trusted Ruleset metadata probes. New state fields are exported only for passive_state layouts. Patterns and suffixes remain inert. Basepath probes stay within disposable trees. Native raw invalid-byte diagnostics and symlink canonicalization have separate Unix regressions.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796930450203526493-812617",
+        "initial_native_baseline": {
+          "comparisons": 648,
+          "mismatches": 58,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796930451358589938-812866"
+        },
+        "verified_native_result": {
+          "comparisons": 648,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796931481531109522-855068"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796930215545170083-804836",
+        "initial_native_baseline": {
+          "comparisons": 392,
+          "mismatches": 6,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796930452618685961-813179"
+        },
+        "verified_native_result": {
+          "comparisons": 392,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796931481017322247-855065"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796930216680942763-805050",
+        "initial_native_baseline": {
+          "comparisons": 182,
+          "mismatches": 8,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796930453861599318-813563"
+        },
+        "verified_native_result": {
+          "comparisons": 182,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796931481296846518-855066"
+        }
+      }
+    },
+    "unimplemented": [
+      "Ignore regex compilation/matching and file filtering",
+      "Annotation processing, report path stripping and fixed-file output",
+      "Report destinations and remaining CLI/config effects plus final M1 audit"
     ],
     "native_benchmark": null
   }

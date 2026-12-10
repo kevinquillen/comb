@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred ninety-three small original layouts run in both PHPCS modes for 386
+One hundred ninety-six small original layouts run in both PHPCS modes for 392
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -182,3 +182,8 @@ argument preflight. They compare raw tokens, depth selection, missing values and
 mode filters. This plan probe captures Config calls rather than applying those
 lists. Effective settings and pre-registration snapshots are compared by the
 argument-settings suite. Sniff implementation files are not filtered here.
+
+Three passive-argument layouts capture ignore/basepath/suffix/ignore-annotations
+XML tokens, missing values and mode filters. This observer intercepts Config calls;
+argument-settings separately verifies effective values. Pattern matching, report
+path stripping, annotation processing and fixed-file output remain unimplemented.
