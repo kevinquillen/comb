@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Two hundred ten compact cases run in both PHPCS modes for 420 observations. Each
+Two hundred thirty compact cases run in both PHPCS modes for 460 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -145,5 +145,20 @@ suppression, ignored mode flags and argument-before-file ordering. Child file
 defaults can protect a value before parent arguments, even when parent depth
 filters the corresponding child arg. Report keys, ASCII encoding folding, raw
 Unicode/whitespace and sticky performance timing remain observable. Native planning
-continues to reject XML standard arguments, report destinations and executable
-options. No catalog refresh, report loading or source transcoding is implied.
+continues to reject report destinations and executable options. The later standard
+cases add catalog refresh; no report loading or source transcoding is implied.
+
+Twenty XML standard layouts exercise actual Config standard assignments after
+Ruleset includes. Cases cover bundled/custom names, initial versus XML installed
+paths, child/sibling changes, batch cwd for bare roots, mode/depth filtering,
+CLI overrides, empty/missing values, file-default suppression and runtime protection.
+The adapter admits only installed_paths config/runtime additions, checking every
+path before runtime protection or XML processing. Installation-relative dot paths
+remain outside this live settings probe; native tests cover them independently.
+
+Native and oracle XML files now expand @CASE@ to their own generated roots, as
+file lists already do. Both trees are fingerprinted. These are equivalent original
+fixtures, not edits to upstream data. The native observer restores CLI/input state
+before planning, passes initial/runtime data into plan_with_runtime, and applies
+captured batch contexts through apply_plan_from. Names are metadata only: no
+selected standard XML, sniff or PHP code is loaded by the Config setter.

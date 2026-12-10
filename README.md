@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 338 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 346 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 420 supported Config outcomes, including
+The `argument-settings` suite compares 460 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -224,8 +224,9 @@ settings model restores and retains these selections, including standard casing
 from actual installed roots, report key order and sticky performance timing.
 Unknown selections remain data until later execution validation. The configuration
 library also applies XML report and encoding arguments and eligible file defaults
-with the same settings logic. Report files, XML standard selection and native
-analysis remain unsupported. See [ADR 0024](docs/adr/0024-standard-report-encoding-startup.md)
+with the same settings logic. XML standard selection also captures installed-path
+context after includes and resolves names lazily from each batch cwd. Report files
+and native analysis remain unsupported. See [ADR 0024](docs/adr/0024-standard-report-encoding-startup.md)
 and [ADR 0025](docs/adr/0025-xml-report-encoding-settings.md).
 
 The configuration planner accepts a loaded `Runtime` snapshot through
@@ -235,3 +236,9 @@ actual final data and protection history; `resolution.configs` retains the
 XML declarations selected by depth, including blocked ones. This library API
 preserves input state and writes no config file. Complete CLI/project startup
 composition remains pending. See [ADR 0026](docs/adr/0026-xml-runtime-protection.md).
+
+XML standard arguments and eligible file-default options now share CLI name
+selection, including unknown names, last-nonempty standard precedence, and
+runtime-protected installed paths. Empty/suppressed options do not enumerate a
+catalog. Each batch retains its own path setting rather than using final config.
+See [ADR 0027](docs/adr/0027-xml-standard-catalog.md). Full startup composition is next.
