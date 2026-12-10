@@ -76,3 +76,8 @@ XML report/encoding argument admission uses the same translated Ruleset argument
 selection and Config application behavior. Differential cases cover the pinned
 Ruleset::processRuleset ordering and Config report/encoding precedence; no report
 class or sniff implementation is loaded or executed by native planning.
+
+Runtime-protected XML configuration follows pinned Ruleset::processRuleset depth
+selection and Config::setConfigData protection. The planner carries the existing
+Runtime data model through includes and returns effective values separately from
+source declarations. No upstream PHP is executed in native planning.

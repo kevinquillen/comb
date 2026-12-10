@@ -1,8 +1,11 @@
 //! Local ruleset include traversal; standard/sniff execution is not implemented.
 use super::{Document, Mode};
+use crate::persistent::{Data, Runtime};
 use std::path::{Path, PathBuf};
 
-/// Ordered visits and raw assignments, without changing process configuration.
+/// Ordered visits and depth-selected XML assignments, without process mutation.
+/// Runtime protection can reject selected assignments; a plan's runtime data
+/// records the values actually applied rather than replacing their XML provenance.
 #[derive(Debug)]
 pub struct Resolution {
     pub documents: Vec<Document>,
@@ -24,6 +27,7 @@ pub struct Resolution {
 /// sniff schemas and class-default merging are not applied.
 #[derive(Debug)]
 pub struct Plan {
+    pub runtime: Runtime,
     pub resolution: Resolution,
     pub sniffs: Vec<PathBuf>,
     pub rules: Vec<PlannedRule>,
@@ -86,7 +90,8 @@ pub struct PlannedRule {
 /// or a typed reference-selection error. Bounds are 64 active documents, 256
 /// visits, 16 MiB of XML and 100,000 cumulative own/rule/exclusion path selections
 /// before deduplication. Directory expansion has its own bounded traversal. Any failure
-/// returns no partial plan. This API does not establish executable rule support.
+/// returns no partial plan. Configuration data is bounded to 8 MiB and 100,000
+/// entries. This API does not establish executable rule support.
 pub fn plan(
     path: &Path,
     mode: Mode,
@@ -94,7 +99,55 @@ pub fn plan(
     cwd: &Path,
     installed_paths: Option<&str>,
 ) -> Result<Plan, Error> {
+    let mut data = Data::default();
+    if let Some(paths) = installed_paths {
+        data.set(b"installed_paths", Some(paths.as_bytes()))
+            .map_err(Error::Config)?;
+    }
+    plan_with_runtime(path, mode, installation, cwd, &Runtime::new(data))
+}
+
+/// Plan XML over a snapshot of loaded/runtime configuration, retaining protection.
+///
+/// Initial data and first-runtime-value history are cloned and never mutated.
+/// Depth-selected XML configs remain in `resolution.configs` even when protected;
+/// `runtime` holds the actual final values and protection history. Only applied
+/// installed_paths changes affect subsequent reference lookup. XML configs do not
+/// restore initialized CLI settings, write config files or execute PHP.
+///
+/// ```
+/// use comb_config::{persistent::Runtime, ruleset::{includes, Mode}};
+/// let directory = tempfile::tempdir()?;
+/// let root = directory.path().join("ruleset.xml");
+/// std::fs::write(&root, b"<ruleset><config name='key' value='xml'/></ruleset>")?;
+/// let mut runtime = Runtime::default();
+/// runtime.set_runtime(b"key", b"cli")?;
+/// let plan = includes::plan_with_runtime(&root, Mode::Check,
+///     directory.path(), directory.path(), &runtime)?;
+/// assert_eq!(plan.runtime.data().get(b"key"), Some(b"cli".as_slice()));
+/// assert_eq!(plan.resolution.configs[0].value, b"xml");
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+/// Returns the traversal failures and limits of [`plan`], or a configuration data
+/// limit (8 MiB and 100,000 entries). Installed paths must be UTF-8 in this API;
+/// unsupported bytes fail explicitly. Failure returns no partial plan or runtime.
+pub fn plan_with_runtime(
+    path: &Path,
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    runtime: &Runtime,
+) -> Result<Plan, Error> {
+    let installed_paths = runtime
+        .data()
+        .get(b"installed_paths")
+        .map(std::str::from_utf8)
+        .transpose()
+        .map_err(|_| Error::Unsupported(path.to_path_buf()))?;
     let mut state = State::configured(mode, installation, cwd, installed_paths)?;
+    state.runtime = runtime.clone();
     state.planning = Some(Planning {
         rules: Vec::new(),
         history: Vec::new(),
@@ -111,6 +164,7 @@ pub fn plan(
     let sniffs = state.visit(&path, 0)?;
     let planning = state.planning.ok_or(Error::Unsupported(path))?;
     Ok(Plan {
+        runtime: state.runtime,
         resolution: state.result,
         sniffs,
         rules: planning.rules,
@@ -120,7 +174,8 @@ pub fn plan(
     })
 }
 
-/// One effective config value, retaining its source and upstream traversal depth.
+/// One depth-selected XML declaration, retaining source and traversal depth.
+/// Runtime protection may prevent its value from entering the plan's runtime data.
 #[derive(Debug)]
 pub struct Assignment {
     pub name: Vec<u8>,
@@ -141,7 +196,8 @@ pub struct Assignment {
 /// # Errors
 ///
 /// Returns typed I/O/XML errors, cycles, unsupported operations, or limits.
-/// Limits are 64 active documents, 256 visits, and 16 MiB cumulative input.
+/// Limits are 64 active documents, 256 visits, 16 MiB cumulative input, and
+/// 8 MiB/100,000 entries of effective configuration data.
 /// No partial resolution is returned after failure.
 pub fn resolve(path: &Path, mode: Mode) -> Result<Resolution, Error> {
     resolve_with_standards(path, mode, &[])
@@ -207,6 +263,7 @@ pub fn resolve_with_standards(
 
 /// Per-call traversal state; repeated off-stack documents are not deduplicated.
 struct State {
+    runtime: Runtime,
     result: Resolution,
     active: Vec<PathBuf>,
     bytes: u64,
@@ -307,6 +364,7 @@ impl State {
     /// Initialize an isolated traversal with fixed roots unless a registry is supplied.
     fn new(mode: Mode, standards: Vec<PathBuf>) -> Self {
         Self {
+            runtime: Runtime::default(),
             result: Resolution {
                 documents: Vec::new(),
                 configs: Vec::new(),
@@ -381,6 +439,18 @@ impl State {
             std::str::from_utf8(value).map_err(|_| Error::Unsupported(source.to_path_buf()))?;
         if let Some(registry) = &mut self.registry {
             registry.setting = Some(value.to_owned());
+        }
+        Ok(())
+    }
+
+    /// Apply a depth-selected declaration only when runtime protection permits it.
+    fn apply_config(&mut self, assignment: &Assignment, source: &Path) -> Result<(), Error> {
+        let applied = self
+            .runtime
+            .set(&assignment.name, Some(&assignment.value))
+            .map_err(Error::Config)?;
+        if applied && assignment.name == b"installed_paths" {
+            self.apply_paths(&assignment.value, source)?;
         }
         Ok(())
     }
@@ -484,15 +554,11 @@ impl State {
                         .position(|old| old.name == assignment.name)
                     {
                         if self.result.configs[index].depth >= depth {
-                            if assignment.name == b"installed_paths" {
-                                self.apply_paths(&assignment.value, &path)?;
-                            }
+                            self.apply_config(&assignment, &path)?;
                             self.result.configs[index] = assignment;
                         }
                     } else {
-                        if assignment.name == b"installed_paths" {
-                            self.apply_paths(&assignment.value, &path)?;
-                        }
+                        self.apply_config(&assignment, &path)?;
                         self.result.configs.push(assignment);
                     }
                 }
@@ -671,6 +737,7 @@ impl State {
 /// Distinguish filesystem, parsing, cycles, unsupported operations, and limits.
 #[derive(Debug)]
 pub enum Error {
+    Config(crate::persistent::Error),
     Io(std::io::Error),
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
@@ -683,6 +750,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::Config(error) => write!(f, "cannot apply ruleset config: {error}"),
             Self::Io(error) => write!(f, "cannot read included ruleset: {error}"),
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
@@ -701,6 +769,7 @@ impl std::fmt::Display for Error {
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
+            Self::Config(error) => Some(error),
             Self::Io(error) => Some(error),
             Self::Xml(error) => Some(error),
             Self::Lookup(error) => Some(error),
