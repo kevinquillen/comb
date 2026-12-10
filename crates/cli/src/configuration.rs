@@ -30,7 +30,37 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         let installation = path
             .parent()
             .ok_or_else(|| b"ERROR: Cannot locate package root".to_vec())?;
-        if let Err(e) = comb_config::startup::initialize(args, &cwd, installation, &data) {
+        let initialized = match comb_config::startup::initialize(args, &cwd, installation, &data) {
+            Ok(value) => value,
+            Err(e) => return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b"")),
+        };
+        #[cfg(unix)]
+        let initialized = {
+            let mut initialized = initialized;
+            use std::io::IsTerminal;
+            let input = std::io::stdin();
+            if !input.is_terminal() {
+                initialized.settings = match initialized.settings.read_nonterminal_stdin(input) {
+                    Ok(value) => value,
+                    Err(e) => {
+                        return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
+                    }
+                };
+            } else if initialized.settings.stdin {
+                return Ok(error(
+                    command,
+                    b"ERROR: Native interactive stdin capture is not implemented.",
+                    b"",
+                    b"",
+                ));
+            }
+            initialized
+        };
+        let mode = match command {
+            Command::Phpcs => comb_config::ruleset::Mode::Check,
+            Command::Phpcbf => comb_config::ruleset::Mode::Fix,
+        };
+        if let Err(e) = comb_config::startup::load(&initialized, mode, installation, &cwd) {
             return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
         }
         return Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b""));

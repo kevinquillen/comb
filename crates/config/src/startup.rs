@@ -18,6 +18,79 @@ pub struct Startup {
     pub source: Source,
 }
 
+/// Supported loaded configuration; selected sniff files are still unregistered.
+/// The selected plan retains root order, XML provenance, metadata and final runtime
+/// data. Settings include ordered XML args/file defaults over constructor state.
+#[derive(Debug)]
+pub struct Loaded {
+    pub selected: crate::ruleset::includes::SelectedPlan,
+    pub settings: Settings,
+}
+
+/// Failure while loading selected roots or applying their supported settings.
+#[derive(Debug)]
+pub enum LoadError {
+    Plan(crate::ruleset::includes::Error),
+    Settings(settings::Error),
+}
+impl std::fmt::Display for LoadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Plan(e) => e.fmt(f),
+            Self::Settings(e) => e.fmt(f),
+        }
+    }
+}
+impl std::error::Error for LoadError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Plan(e) => Some(e),
+            Self::Settings(e) => Some(e),
+        }
+    }
+}
+
+/// Load the constructor-selected roots and apply their ordered configuration.
+///
+/// Call after any explicitly selected stdin capture. Initial settings/runtime and
+/// the original standard queue stay unchanged. All top-level XML is resolved first;
+/// XML standard arguments do not redirect that queue. No selected PHP, autoload
+/// code, registry, listeners or analysis executes. A successful result is metadata,
+/// not proof that its selected sniffs can run natively.
+///
+/// ```
+/// use comb_config::{persistent::Data, ruleset::Mode, startup};
+/// let directory = tempfile::tempdir()?;
+/// std::fs::write(directory.path().join("phpcs.xml"), b"<ruleset name='Project'/>")?;
+/// let initial = startup::initialize(&[], directory.path(), directory.path(), &Data::default())?;
+/// let loaded = startup::load(&initial, Mode::Check, directory.path(), directory.path())?;
+/// assert_eq!(loaded.selected.name, b"Project");
+/// assert!(loaded.selected.plan.sniffs.is_empty());
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+/// Propagates selected-root validation, traversal and settings errors without a
+/// partial result. Existing cumulative plan/input/catalog resource bounds apply.
+pub fn load(
+    initial: &Startup,
+    mode: crate::ruleset::Mode,
+    installation: &Path,
+    cwd: &Path,
+) -> Result<Loaded, LoadError> {
+    let selected = crate::ruleset::includes::plan_selected(
+        &initial.settings.standards,
+        mode,
+        installation,
+        cwd,
+        &initial.runtime,
+    )
+    .map_err(LoadError::Plan)?;
+    let settings = settings::apply_plan_from(&selected.plan, &initial.settings)
+        .map_err(LoadError::Settings)?;
+    Ok(Loaded { selected, settings })
+}
+
 /// Failed supported construction; no partial settings/runtime or writes escape.
 #[derive(Debug)]
 pub enum Error {

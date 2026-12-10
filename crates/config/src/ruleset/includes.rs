@@ -140,37 +140,129 @@ pub fn plan_with_runtime(
     cwd: &Path,
     runtime: &Runtime,
 ) -> Result<Plan, Error> {
-    let installed_paths = runtime
-        .data()
-        .get(b"installed_paths")
-        .map(std::str::from_utf8)
-        .transpose()
-        .map_err(|_| Error::Unsupported(path.to_path_buf()))?;
-    let mut state = State::configured(mode, installation, cwd, installed_paths)?;
-    state.runtime = runtime.clone();
-    state.planning = Some(Planning {
-        rules: Vec::new(),
-        history: Vec::new(),
-        selections: 0,
-        argument_selector: super::arguments::Selector::default(),
-        arguments: Vec::new(),
-        rule_settings: super::rules::Table::default(),
-    });
+    let mut state = State::planner(mode, installation, cwd, runtime, path)?;
     let path = if path.is_absolute() {
         path.to_path_buf()
     } else {
         cwd.join(path)
     };
     let sniffs = state.visit(&path, 0)?;
-    let planning = state.planning.ok_or(Error::Unsupported(path))?;
-    Ok(Plan {
-        runtime: state.runtime,
-        resolution: state.result,
-        sniffs,
-        rules: planning.rules,
-        history: planning.history,
-        arguments: planning.arguments,
-        rule_settings: planning.rule_settings,
+    state.finish(sniffs, path)
+}
+
+/// Selected root paths and display name alongside their shared ordered plan.
+/// Paths are resolved before XML changes config, retaining duplicates. Name bytes
+/// follow upstream concatenation of top-level ruleset names, not included names.
+#[derive(Debug)]
+pub struct SelectedPlan {
+    pub paths: Vec<PathBuf>,
+    pub name: Vec<u8>,
+    pub plan: Plan,
+}
+
+/// Resolve selected standards first, then process all XML roots in order.
+///
+/// Installed whole standards take priority over cwd-relative paths. Explicit XML
+/// files (including .xml.dist) and directories with ruleset.xml qualify. Root
+/// validation/resolution completes before any XML is read, matching Runner and
+/// Ruleset construction. Later XML installed_paths changes affect references,
+/// never the already selected root queue. Repeated roots remain repeated visits.
+/// Config/depth/argument/property/history state and resource budgets are shared.
+/// Top-level sniff arrays concatenate without an extra global deduplication.
+/// No autoloader, sniff registration, listener population or PHP execution occurs.
+/// Validation preserves upstream's case-sensitive ruleset.xml substring check on
+/// canonical installed paths. A marker symlink can therefore need cwd fallback
+/// validation while construction still selects the installed target.
+///
+/// # Errors
+/// Returns typed missing-standard, XML/traversal/config or resource errors with
+/// no partial result and no mutation of input runtime. Roots admit 256 entries
+/// and 8 MiB combined selection bytes; existing cumulative plan bounds still apply.
+/// Empty selections and unsupported home/archive/fd contexts fail explicitly.
+/// Runtime installed_paths still requires UTF-8 in this traversal API.
+pub fn plan_selected(
+    standards: &[Vec<u8>],
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    runtime: &Runtime,
+) -> Result<SelectedPlan, Error> {
+    if standards.is_empty() {
+        return Err(Error::NoStandards);
+    }
+    let bytes = standards
+        .iter()
+        .fold(0usize, |sum, value| sum.saturating_add(value.len()));
+    if standards.len() > 256 || bytes > 8 * 1024 * 1024 {
+        return Err(Error::Limit);
+    }
+    let mut state = State::planner(mode, installation, cwd, runtime, cwd)?;
+    let roots = state.roots()?;
+    let mut paths = Vec::with_capacity(standards.len());
+    for value in standards {
+        if value.starts_with(b"~/")
+            || value.starts_with(b"/dev/fd")
+            || value.windows(3).any(|w| w == b"://")
+            || value.contains(&0)
+        {
+            return Err(Error::Unsupported(
+                super::settings::path_from_bytes(value)
+                    .map_err(|_| Error::Unsupported(cwd.to_path_buf()))?,
+            ));
+        }
+        let raw = super::settings::path_from_bytes(value)
+            .map_err(|_| Error::Unsupported(cwd.to_path_buf()))?;
+        let installed = super::standards::locate(raw.as_os_str(), &roots).map_err(Error::Lookup)?;
+        if let Some(path) = &installed
+            && path
+                .as_os_str()
+                .as_encoded_bytes()
+                .windows(b"ruleset.xml".len())
+                .any(|part| part == b"ruleset.xml")
+        {
+            paths.push(path.clone());
+            continue;
+        }
+        let path = if raw.is_absolute() {
+            raw
+        } else {
+            cwd.join(raw)
+        };
+        let path = path
+            .canonicalize()
+            .map_err(|_| Error::MissingStandard(value.clone()))?;
+        let lower = path.as_os_str().as_encoded_bytes().to_ascii_lowercase();
+        if path.is_file() && (lower.ends_with(b".xml") || lower.ends_with(b".xml.dist")) {
+            paths.push(installed.unwrap_or(path));
+        } else if path.join("ruleset.xml").is_file() {
+            paths.push(
+                installed.unwrap_or(path.join("ruleset.xml").canonicalize().map_err(Error::Io)?),
+            );
+        } else {
+            return Err(Error::MissingStandard(value.clone()));
+        }
+    }
+    let mut sniffs = Vec::new();
+    let mut name = Vec::new();
+    for path in &paths {
+        let first_document = state.result.documents.len();
+        sniffs.extend(state.visit(path, 0)?);
+        if !name.is_empty() {
+            name.extend_from_slice(b", ");
+        }
+        if let Some(value) = state
+            .result
+            .documents
+            .get(first_document)
+            .and_then(|doc| doc.root.setting(super::SettingName::Name))
+        {
+            name.extend_from_slice(&value.decoded);
+        }
+    }
+    Ok(SelectedPlan {
+        paths,
+        name,
+        plan: state.finish(sniffs, cwd.to_path_buf())?,
     })
 }
 
@@ -288,6 +380,47 @@ struct Planning {
     rule_settings: super::rules::Table,
 }
 impl State {
+    /// Initialize one shared config/depth/history context for all selected roots.
+    fn planner(
+        mode: Mode,
+        installation: &Path,
+        cwd: &Path,
+        runtime: &Runtime,
+        path: &Path,
+    ) -> Result<Self, Error> {
+        let installed_paths = runtime
+            .data()
+            .get(b"installed_paths")
+            .map(std::str::from_utf8)
+            .transpose()
+            .map_err(|_| Error::Unsupported(path.to_path_buf()))?;
+        let mut state = Self::configured(mode, installation, cwd, installed_paths)?;
+        state.runtime = runtime.clone();
+        state.planning = Some(Planning {
+            rules: Vec::new(),
+            history: Vec::new(),
+            selections: 0,
+            argument_selector: super::arguments::Selector::default(),
+            arguments: Vec::new(),
+            rule_settings: super::rules::Table::default(),
+        });
+        Ok(state)
+    }
+
+    /// Return one completed plan; no partially traversed state escapes errors.
+    fn finish(self, sniffs: Vec<PathBuf>, source: PathBuf) -> Result<Plan, Error> {
+        let planning = self.planning.ok_or(Error::Unsupported(source))?;
+        Ok(Plan {
+            runtime: self.runtime,
+            resolution: self.result,
+            sniffs,
+            rules: planning.rules,
+            history: planning.history,
+            arguments: planning.arguments,
+            rule_settings: planning.rule_settings,
+        })
+    }
+
     /// Construct isolated installation context shared by strict resolution and planning.
     fn configured(
         mode: Mode,
@@ -746,6 +879,8 @@ impl State {
 /// Distinguish filesystem, parsing, cycles, unsupported operations, and limits.
 #[derive(Debug)]
 pub enum Error {
+    MissingStandard(Vec<u8>),
+    NoStandards,
     Config(crate::persistent::Error),
     Io(std::io::Error),
     Xml(super::Error),
@@ -759,6 +894,12 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::MissingStandard(value) => write!(
+                f,
+                "the \"{}\" coding standard is not installed.",
+                String::from_utf8_lossy(value)
+            ),
+            Self::NoStandards => f.write_str("no coding standards were selected"),
             Self::Config(error) => write!(f, "cannot apply ruleset config: {error}"),
             Self::Io(error) => write!(f, "cannot read included ruleset: {error}"),
             Self::Xml(error) => write!(f, "{error}"),

@@ -18,7 +18,7 @@ fn package() -> (tempfile::TempDir, PathBuf, PathBuf) {
 }
 
 #[test]
-fn native_analysis_requests_validate_constructor_inputs_without_php_or_xml_execution() {
+fn native_requests_load_xml_after_validation_without_php_execution() {
     let (_d, root, bin) = package();
     fs::write(root.join("phpcs.xml"), b"malformed XML is deferred").unwrap();
     let output = Command::new(&bin)
@@ -34,6 +34,7 @@ fn native_analysis_requests_validate_constructor_inputs_without_php_or_xml_execu
             .contains("The file \"missing.php\" does not exist.")
     );
     fs::write(root.join("one.php"), b"INERT").unwrap();
+    fs::write(root.join("phpcs.xml"), b"<ruleset/>").unwrap();
     let output = Command::new(&bin)
         .args(["--parallel=2", "one.php"])
         .current_dir(&root)
@@ -44,10 +45,32 @@ fn native_analysis_requests_validate_constructor_inputs_without_php_or_xml_execu
     assert_eq!(output.status.code(), Some(16));
     assert!(String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"));
     assert!(output.stdout.is_empty());
-    assert_eq!(
-        fs::read(root.join("phpcs.xml")).unwrap(),
-        b"malformed XML is deferred"
-    );
+    assert_eq!(fs::read(root.join("phpcs.xml")).unwrap(), b"<ruleset/>");
+}
+
+#[cfg(unix)]
+#[test]
+fn implicit_stdin_is_captured_before_xml_file_default_validation() {
+    use std::io::Write;
+    let (_d, root, bin) = package();
+    fs::write(
+        root.join("phpcs.xml"),
+        b"<ruleset><file>missing.php</file></ruleset>",
+    )
+    .unwrap();
+    let mut child = Command::new(&bin)
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child.stdin.take().unwrap().write_all(b"<?php\n").unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"));
+    assert!(output.stdout.is_empty());
 }
 
 #[test]
