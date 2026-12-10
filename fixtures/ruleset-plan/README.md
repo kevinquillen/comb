@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred forty-nine small original layouts run in both PHPCS modes for 298
+One hundred fifty-three small original layouts run in both PHPCS modes for 306
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -34,7 +34,7 @@ distinct lexical inputs can yield repeated canonical paths. An XML file inside
 a Sniffs directory is inspected by preflight but not parsed by the real scanner.
 
 Argument cases capture Config::setCommandLineValues calls rather than applying
-them. The admitted long options now also include file-list and stdin-path;
+them. The admitted long options also include file-list, stdin-path, report and encoding;
 file targets and stdin content are not selected/read by this raw-plan probe.
 This capture-only probe still excludes XML file directives because their actual
 argv inclusion depends on applied Config state. The argument-settings suite

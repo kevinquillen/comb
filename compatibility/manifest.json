@@ -11283,7 +11283,55 @@
         "argument-settings/phpcbf/selection-encoding-empty",
         "argument-settings/phpcbf/selection-encoding-bytes",
         "argument-settings/phpcbf/selection-encoding-late",
-        "argument-settings/phpcbf/selection-late-standard"
+        "argument-settings/phpcbf/selection-late-standard",
+        "argument-settings/phpcs/xml-selection-values",
+        "argument-settings/phpcs/xml-selection-cli-protection",
+        "argument-settings/phpcs/xml-selection-empty-protection",
+        "argument-settings/phpcs/xml-selection-stored-defaults",
+        "argument-settings/phpcs/xml-selection-duplicates",
+        "argument-settings/phpcs/xml-selection-empty-values",
+        "argument-settings/phpcs/xml-selection-missing-report",
+        "argument-settings/phpcs/xml-selection-missing-encoding",
+        "argument-settings/phpcs/xml-selection-modes",
+        "argument-settings/phpcs/xml-selection-parent-depth",
+        "argument-settings/phpcs/xml-selection-sibling-depth",
+        "argument-settings/phpcs/xml-selection-excluded-depth",
+        "argument-settings/phpcs/xml-selection-file-values",
+        "argument-settings/phpcs/xml-selection-file-suppressed",
+        "argument-settings/phpcs/xml-selection-file-after-arguments",
+        "argument-settings/phpcs/xml-selection-file-child-first",
+        "argument-settings/phpcs/xml-selection-file-mode-ignored",
+        "argument-settings/phpcs/xml-selection-file-missing-report",
+        "argument-settings/phpcs/xml-selection-file-missing-encoding-suppressed",
+        "argument-settings/phpcs/xml-selection-xml-bytes",
+        "argument-settings/phpcbf/xml-selection-values",
+        "argument-settings/phpcbf/xml-selection-cli-protection",
+        "argument-settings/phpcbf/xml-selection-empty-protection",
+        "argument-settings/phpcbf/xml-selection-stored-defaults",
+        "argument-settings/phpcbf/xml-selection-duplicates",
+        "argument-settings/phpcbf/xml-selection-empty-values",
+        "argument-settings/phpcbf/xml-selection-missing-report",
+        "argument-settings/phpcbf/xml-selection-missing-encoding",
+        "argument-settings/phpcbf/xml-selection-modes",
+        "argument-settings/phpcbf/xml-selection-parent-depth",
+        "argument-settings/phpcbf/xml-selection-sibling-depth",
+        "argument-settings/phpcbf/xml-selection-excluded-depth",
+        "argument-settings/phpcbf/xml-selection-file-values",
+        "argument-settings/phpcbf/xml-selection-file-suppressed",
+        "argument-settings/phpcbf/xml-selection-file-after-arguments",
+        "argument-settings/phpcbf/xml-selection-file-child-first",
+        "argument-settings/phpcbf/xml-selection-file-mode-ignored",
+        "argument-settings/phpcbf/xml-selection-file-missing-report",
+        "argument-settings/phpcbf/xml-selection-file-missing-encoding-suppressed",
+        "argument-settings/phpcbf/xml-selection-xml-bytes",
+        "ruleset-plan/phpcs/selection-arguments",
+        "ruleset-plan/phpcs/selection-parent-depth",
+        "ruleset-plan/phpcs/selection-empty-missing",
+        "ruleset-plan/phpcs/selection-modes",
+        "ruleset-plan/phpcbf/selection-arguments",
+        "ruleset-plan/phpcbf/selection-parent-depth",
+        "ruleset-plan/phpcbf/selection-empty-missing",
+        "ruleset-plan/phpcbf/selection-modes"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Config.php"
@@ -12766,7 +12814,55 @@
         "argument-settings/phpcbf/xml-files-double-dash-child",
         "argument-settings/phpcbf/xml-files-excluded-document",
         "argument-settings/phpcbf/xml-files-file-option",
-        "argument-settings/phpcbf/xml-files-missing"
+        "argument-settings/phpcbf/xml-files-missing",
+        "argument-settings/phpcs/xml-selection-values",
+        "argument-settings/phpcs/xml-selection-cli-protection",
+        "argument-settings/phpcs/xml-selection-empty-protection",
+        "argument-settings/phpcs/xml-selection-stored-defaults",
+        "argument-settings/phpcs/xml-selection-duplicates",
+        "argument-settings/phpcs/xml-selection-empty-values",
+        "argument-settings/phpcs/xml-selection-missing-report",
+        "argument-settings/phpcs/xml-selection-missing-encoding",
+        "argument-settings/phpcs/xml-selection-modes",
+        "argument-settings/phpcs/xml-selection-parent-depth",
+        "argument-settings/phpcs/xml-selection-sibling-depth",
+        "argument-settings/phpcs/xml-selection-excluded-depth",
+        "argument-settings/phpcs/xml-selection-file-values",
+        "argument-settings/phpcs/xml-selection-file-suppressed",
+        "argument-settings/phpcs/xml-selection-file-after-arguments",
+        "argument-settings/phpcs/xml-selection-file-child-first",
+        "argument-settings/phpcs/xml-selection-file-mode-ignored",
+        "argument-settings/phpcs/xml-selection-file-missing-report",
+        "argument-settings/phpcs/xml-selection-file-missing-encoding-suppressed",
+        "argument-settings/phpcs/xml-selection-xml-bytes",
+        "argument-settings/phpcbf/xml-selection-values",
+        "argument-settings/phpcbf/xml-selection-cli-protection",
+        "argument-settings/phpcbf/xml-selection-empty-protection",
+        "argument-settings/phpcbf/xml-selection-stored-defaults",
+        "argument-settings/phpcbf/xml-selection-duplicates",
+        "argument-settings/phpcbf/xml-selection-empty-values",
+        "argument-settings/phpcbf/xml-selection-missing-report",
+        "argument-settings/phpcbf/xml-selection-missing-encoding",
+        "argument-settings/phpcbf/xml-selection-modes",
+        "argument-settings/phpcbf/xml-selection-parent-depth",
+        "argument-settings/phpcbf/xml-selection-sibling-depth",
+        "argument-settings/phpcbf/xml-selection-excluded-depth",
+        "argument-settings/phpcbf/xml-selection-file-values",
+        "argument-settings/phpcbf/xml-selection-file-suppressed",
+        "argument-settings/phpcbf/xml-selection-file-after-arguments",
+        "argument-settings/phpcbf/xml-selection-file-child-first",
+        "argument-settings/phpcbf/xml-selection-file-mode-ignored",
+        "argument-settings/phpcbf/xml-selection-file-missing-report",
+        "argument-settings/phpcbf/xml-selection-file-missing-encoding-suppressed",
+        "argument-settings/phpcbf/xml-selection-xml-bytes",
+        "ruleset-plan/phpcs/selection-arguments",
+        "ruleset-plan/phpcs/selection-parent-depth",
+        "ruleset-plan/phpcs/selection-empty-missing",
+        "ruleset-plan/phpcs/selection-modes",
+        "ruleset-plan/phpcbf/selection-arguments",
+        "ruleset-plan/phpcbf/selection-parent-depth",
+        "ruleset-plan/phpcbf/selection-empty-missing",
+        "ruleset-plan/phpcbf/selection-modes"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Ruleset.php"
@@ -26356,7 +26452,9 @@
       "warning-severity",
       "extensions",
       "file-list",
-      "stdin-path"
+      "stdin-path",
+      "report",
+      "encoding"
     ],
     "supported_deferred_short_bytes": "psqvnwml",
     "unsupported": [
@@ -27274,7 +27372,7 @@
     "oracle_probe_correction": "New selection observations inject an empty standard option, preserving restored defaults. Historical forced-PSR12 baseline did not observe restored standards correctly.",
     "unimplemented": [
       "report-file/named report destinations and rendering",
-      "XML standard/report/encoding directives",
+      "XML standard directives and dynamic catalog updates",
       "complete project discovery/constructor assembly",
       "native rules and analysis"
     ],
@@ -27310,6 +27408,118 @@
           "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796817992188348302-1434438"
         }
       }
-    }
+    },
+    "extended_by": "m1_xml_report_encoding"
+  },
+  "m1_xml_report_encoding": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/settings.rs"
+    ],
+    "upstream_sources": [
+      "src/Ruleset.php::processRuleset",
+      "src/Config.php::processLongArgument",
+      "src/Config.php::__set"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Config/ReportArgsTest.php",
+      "tests/Core/Ruleset/ProcessRulesetShouldProcessElementTest.php",
+      "tests/Core/Ruleset/ProcessRulesetShouldProcessElementTest.xml"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/xml-selection-values",
+      "argument-settings/phpcs/xml-selection-cli-protection",
+      "argument-settings/phpcs/xml-selection-empty-protection",
+      "argument-settings/phpcs/xml-selection-stored-defaults",
+      "argument-settings/phpcs/xml-selection-duplicates",
+      "argument-settings/phpcs/xml-selection-empty-values",
+      "argument-settings/phpcs/xml-selection-missing-report",
+      "argument-settings/phpcs/xml-selection-missing-encoding",
+      "argument-settings/phpcs/xml-selection-modes",
+      "argument-settings/phpcs/xml-selection-parent-depth",
+      "argument-settings/phpcs/xml-selection-sibling-depth",
+      "argument-settings/phpcs/xml-selection-excluded-depth",
+      "argument-settings/phpcs/xml-selection-file-values",
+      "argument-settings/phpcs/xml-selection-file-suppressed",
+      "argument-settings/phpcs/xml-selection-file-after-arguments",
+      "argument-settings/phpcs/xml-selection-file-child-first",
+      "argument-settings/phpcs/xml-selection-file-mode-ignored",
+      "argument-settings/phpcs/xml-selection-file-missing-report",
+      "argument-settings/phpcs/xml-selection-file-missing-encoding-suppressed",
+      "argument-settings/phpcs/xml-selection-xml-bytes",
+      "argument-settings/phpcbf/xml-selection-values",
+      "argument-settings/phpcbf/xml-selection-cli-protection",
+      "argument-settings/phpcbf/xml-selection-empty-protection",
+      "argument-settings/phpcbf/xml-selection-stored-defaults",
+      "argument-settings/phpcbf/xml-selection-duplicates",
+      "argument-settings/phpcbf/xml-selection-empty-values",
+      "argument-settings/phpcbf/xml-selection-missing-report",
+      "argument-settings/phpcbf/xml-selection-missing-encoding",
+      "argument-settings/phpcbf/xml-selection-modes",
+      "argument-settings/phpcbf/xml-selection-parent-depth",
+      "argument-settings/phpcbf/xml-selection-sibling-depth",
+      "argument-settings/phpcbf/xml-selection-excluded-depth",
+      "argument-settings/phpcbf/xml-selection-file-values",
+      "argument-settings/phpcbf/xml-selection-file-suppressed",
+      "argument-settings/phpcbf/xml-selection-file-after-arguments",
+      "argument-settings/phpcbf/xml-selection-file-child-first",
+      "argument-settings/phpcbf/xml-selection-file-mode-ignored",
+      "argument-settings/phpcbf/xml-selection-file-missing-report",
+      "argument-settings/phpcbf/xml-selection-file-missing-encoding-suppressed",
+      "argument-settings/phpcbf/xml-selection-xml-bytes",
+      "ruleset-plan/phpcs/selection-arguments",
+      "ruleset-plan/phpcs/selection-parent-depth",
+      "ruleset-plan/phpcs/selection-empty-missing",
+      "ruleset-plan/phpcs/selection-modes",
+      "ruleset-plan/phpcbf/selection-arguments",
+      "ruleset-plan/phpcbf/selection-parent-depth",
+      "ruleset-plan/phpcbf/selection-empty-missing",
+      "ruleset-plan/phpcbf/selection-modes"
+    ],
+    "scope": "Deferred XML report/encoding arguments and conditional file-default tokens share CLI settings application; metadata only, no report loading or source transcoding.",
+    "observed_behavior": [
+      "CLI first-value protection including empty values; restored defaults are not protected",
+      "Parent argument depth filtering before includes; child batches apply before parent",
+      "Eligible file defaults append after ordinary arguments and bypass argument-depth selection",
+      "Mode filtering, equal-depth duplicates, sibling/exclusion ordering, raw bytes, PHP report key identity and sticky timing",
+      "Missing values produce exact Config first-line errors; file errors remain conditional"
+    ],
+    "unimplemented": [
+      "XML standard arguments with catalog changes during traversal",
+      "Runtime config protection in XML traversal and complete startup/project assembly",
+      "Report destinations, rendering, encoding validation/conversion and native linting"
+    ],
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796911726146370789-39161",
+        "initial_native_baseline": {
+          "comparisons": 420,
+          "mismatches": 40,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796911761926700427-42329"
+        },
+        "verified_native_result": {
+          "comparisons": 420,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796911905431459749-53492"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796911726154426111-39160",
+        "initial_native_baseline": {
+          "comparisons": 306,
+          "mismatches": 8,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796911761942487032-42328"
+        },
+        "verified_native_result": {
+          "comparisons": 306,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796911905104897280-53493"
+        }
+      }
+    },
+    "native_benchmark": null
   }
 }
