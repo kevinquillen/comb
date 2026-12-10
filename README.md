@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 346 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 378 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 500 supported Config outcomes, including
+The `argument-settings` suite compares 520 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -248,8 +248,18 @@ processing, current-catalog standard selection and project XML discovery. It ret
 settings, protected runtime data and selection source together. Callers can then
 capture selected nonterminal stdin and continue into XML planning/application.
 Native nonterminal analysis requests use this constructor to validate supported
-inputs before returning the explicit unavailable-analysis error; they stop before
-stdin capture or XML loading. Informational/config commands retain their existing
-terminal path. Remaining startup work includes selecting/loading the ordered
-rulesets and remaining options/diagnostics. See
+inputs, capture Unix nonterminal stdin, and load supported selected XML before
+returning the explicit unavailable-analysis error. Informational/config commands retain their existing
+terminal path. Remaining startup work includes remaining options/diagnostics and registry execution. See
 [ADR 0028](docs/adr/0028-supported-startup-construction.md).
+
+`startup::load` resolves the complete selected standard queue before reading XML,
+then processes those roots in order with shared config, depth/history, metadata and
+resource budgets. It returns root paths, concatenated display names, the plan and
+applied settings. XML standard arguments cannot redirect the already selected queue.
+No autoload code, sniff registration or analysis runs; unsupported directives fail
+explicitly. Missing standards report validation errors. The development/package
+layout still needs actual XML in its configured installed paths or an explicit
+project/path selection; bundled runtime standards are not packaged yet, and there
+is no automatic use of the oracle checkout. See
+[ADR 0029](docs/adr/0029-ordered-selected-rulesets.md).

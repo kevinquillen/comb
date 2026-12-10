@@ -1,12 +1,12 @@
 # Ordered ruleset plan fixtures
 
-One hundred seventy-three small original layouts run in both PHPCS modes for 346
+One hundred eighty-nine small original layouts run in both PHPCS modes for 378
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
 
-The oracle calls actual processRuleset on an object created without its
-constructor. XML processing, lookup and own-directory expansion run normally;
+Original cases call actual processRuleset on an object created without its
+constructor; selected-root cases use the intercepted real constructor described below. XML processing, lookup and own-directory expansion run normally;
 sniff registration and execution never run. Preflight checks every XML document,
 including inactive/unvisited branches, and admits only descriptions, raw fixture
 config data, installed_paths, plain references and the reviewed deferred-argument
@@ -151,3 +151,28 @@ Four standard-argument layouts extend raw token/depth/mode capture. The observer
 still intercepts XML Config calls, so this suite does not claim effective name
 casing or catalog application; argument-settings and native XML standard tests
 verify those values and per-batch installed-path snapshots.
+
+Sixteen selected_standards layouts use the real Ruleset constructor through a
+trusted subclass whose registerSniffs immediately throws a capture exception.
+Constructor path resolution, display-name concatenation and XML traversal run;
+registration/listener population and sniff loading do not. Existing cases retain
+their direct processRuleset boundary. Both probes preflight every XML file and
+confine every selected target before construction. Missing selections run actual
+Runner::init only after proving it will fail its initial standard validation, so
+its first diagnostic and full captured exception come from upstream.
+
+Cases compare selected files across top-level roots, repetition, directories,
+installed names, XML.dist, Unicode/spaces, display names (including empty names),
+shared config/depth/history/properties, runtime protection and pre-resolved roots.
+One root can change installed_paths for a nested reference without redirecting the
+already resolved later root. Top-level sniff arrays concatenate without global
+deduplication, matching the pre-registration boundary. Native tests independently
+cover all-root validation before malformed XML, immutable input, cycles and bounds.
+
+The shared trusted helper is compatibility/oracle/selected-rulesets.php; its hash
+is retained separately from each calling adapter. Constructor autoload search-path
+registration happens only in the PHP oracle; no sniff source is loaded. Native
+plans retain namespace metadata without executing or registering it. Full Runner,
+registration, native diagnostics, extension execution and analysis remain outside
+this evidence. Unix installed-marker symlink behavior has a separate pinned PHP
+probe and native regression: canonical lookup and Runner validity are distinct.
