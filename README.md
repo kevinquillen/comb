@@ -149,7 +149,7 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 306 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 338 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
@@ -227,3 +227,11 @@ library also applies XML report and encoding arguments and eligible file default
 with the same settings logic. Report files, XML standard selection and native
 analysis remain unsupported. See [ADR 0024](docs/adr/0024-standard-report-encoding-startup.md)
 and [ADR 0025](docs/adr/0025-xml-report-encoding-settings.md).
+
+The configuration planner accepts a loaded `Runtime` snapshot through
+`includes::plan_with_runtime`. Runtime-protected keys block XML config changes,
+including installed paths used by later references. `Plan.runtime` retains the
+actual final data and protection history; `resolution.configs` retains the
+XML declarations selected by depth, including blocked ones. This library API
+preserves input state and writes no config file. Complete CLI/project startup
+composition remains pending. See [ADR 0026](docs/adr/0026-xml-runtime-protection.md).
