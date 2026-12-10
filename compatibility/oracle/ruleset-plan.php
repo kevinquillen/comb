@@ -32,7 +32,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             }
             if ($kind === 'exclude-pattern' && count($node->children()) === 0) { continue; }
             if ($kind === 'arg' && count($node->children()) === 0) {
-                $long = ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'report', 'encoding'];
+                $long = ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'report', 'encoding', 'standard'];
                 if (isset($node['name'])) {
                     if (!in_array((string) $node['name'], $long, true)) {
                         throw new RuntimeException('Argument is outside deferred plan scope');

@@ -63,6 +63,16 @@ function validateSettingsReference(string $ref, string $base, string $directory)
     }
 }
 
+/** Confine catalog probes to inert fixture paths; installation-relative paths are separate. */
+function validateSettingsInstalledPaths(string $value, string $base): void
+{
+    foreach (explode(',', $value) as $entry) {
+        if ($entry === '') { continue; }
+        if (str_starts_with($entry, '.')) { throw new RuntimeException('Installation-relative settings paths are outside this probe'); }
+        validateSettingsPath($entry, $base, $base);
+    }
+}
+
 /** Validate every XML document before invoking actual ruleset processing. */
 function validateSettingsXml(string $base, array $files): void
 {
@@ -89,6 +99,8 @@ function validateSettingsXml(string $base, array $files): void
                 validateSettingsArg($arg, $base, $directory);
             } elseif ($node->getName() === 'file') {
                 validateSettingsArg((string) $node, $base, $directory);
+            } elseif ($node->getName() === 'config' && (string) $node['name'] === 'installed_paths') {
+                validateSettingsInstalledPaths((string) $node['value'], $base);
             } else { throw new RuntimeException('Unsupported settings XML directive'); }
         }
     }
@@ -132,10 +144,19 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
         }
         validateSettingsXml($base, $case['xml']);
         $initial = [];
-        foreach ($case['initial_config'] ?? [] as [$key, $value]) { $initial[$key] = $value; }
+        foreach ($case['initial_config'] ?? [] as [$key, $value]) {
+            $initial[$key] = str_replace('@CASE@', $base, $value);
+            if ($key === 'installed_paths') { validateSettingsInstalledPaths($initial[$key], $base); }
+        }
+        $runtime = array_map(static fn($pair) => [$pair[0], str_replace('@CASE@', $base, $pair[1])], $case['runtime_config'] ?? []);
+        foreach ($runtime as [$key, $value]) {
+            if ($key !== 'installed_paths') { throw new RuntimeException('Unsupported settings runtime key'); }
+            validateSettingsInstalledPaths($value, $base);
+        }
         (new ReflectionProperty(Config::class, 'configData'))->setValue(null, $initial);
         try {
             $config = new Config(array_merge([($case['selection_state'] ?? false) ? '--standard=' : '--standard=PSR12'], $cli));
+            foreach ($runtime as [$key, $value]) { $config->setCommandLineValues(['--runtime-set', $key, $value]); }
             foreach ($case['batches'] as $batch) {
                 chdir($base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
                 $config->setCommandLineValues(array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $batch['args']));
