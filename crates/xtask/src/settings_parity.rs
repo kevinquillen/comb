@@ -35,6 +35,8 @@ struct Case {
     #[serde(default)]
     constructor: bool,
     #[serde(default)]
+    load_selected: bool,
+    #[serde(default)]
     cwd: String,
     #[serde(default)]
     runtime_config: Vec<(String, String)>,
@@ -67,7 +69,8 @@ fn safe(path: &str) -> bool {
 fn validate(suite: &Suite) -> Result<()> {
     let mut ids = BTreeSet::new();
     for c in &suite.cases {
-        if (!c.cwd.is_empty() && (!c.constructor || !safe(&c.cwd)))
+        if (c.load_selected && !c.constructor)
+            || (!c.cwd.is_empty() && (!c.constructor || !safe(&c.cwd)))
             || c.runtime_config
                 .iter()
                 .any(|(key, _)| key != "installed_paths")
@@ -139,6 +142,16 @@ fn native(
     };
     let cli = tokens(&c.cli);
     let initialized = initialize(c, &cli, base, root)?;
+    if c.load_selected {
+        return comb_config::startup::load(
+            &initialized,
+            mode,
+            &root.join(".upstream/PHP_CodeSniffer"),
+            &base.join(&c.cwd),
+        )
+        .map(|loaded| loaded.settings)
+        .map_err(|e| (16, e.to_string()));
+    }
     let initial = initialized.settings;
     if !c.xml.is_empty() {
         let mut runtime = initialized.runtime;
@@ -340,7 +353,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(
-            &json!({"scope":"Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
+            &json!({"selected_adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/selected-rulesets.php"))?)),"scope":"Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim","upstream_lock":lock,"oracle_only":oracle_only,"suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/argument-settings.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?))}),
         )?,
     )?;
     let mut results = Vec::new();

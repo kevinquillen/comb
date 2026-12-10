@@ -28,6 +28,8 @@ struct Case {
     #[serde(default)]
     initial_paths: Option<String>,
     #[serde(default)]
+    selected_standards: Option<Vec<String>>,
+    #[serde(default)]
     runtime_config: Vec<(String, String)>,
     #[serde(default)]
     initial_value: Option<String>,
@@ -44,6 +46,10 @@ fn validate(suite: &Suite) -> Result<()> {
             || !case.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&case.id)
             || !case.files.contains_key("root.xml")
+            || case
+                .selected_standards
+                .as_ref()
+                .is_some_and(|s| s.is_empty())
             || case
                 .runtime_config
                 .iter()
@@ -74,7 +80,8 @@ fn validate(suite: &Suite) -> Result<()> {
         for path in case.files.keys() {
             if path.is_empty()
                 || path.contains(['\\', ':', '\0'])
-                || !path.ends_with(".xml")
+                || !(path.to_ascii_lowercase().ends_with(".xml")
+                    || path.to_ascii_lowercase().ends_with(".xml.dist"))
                 || !Path::new(path)
                     .components()
                     .all(|c| matches!(c, Component::Normal(_)))
@@ -143,6 +150,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
+            "selected_adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/selected-rulesets.php"))?)),
             "scope":"Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
             "upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&bytes)),
@@ -169,13 +177,17 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         if expected.len() != suite.cases.len() {
             return Err(Error::Blocked("oracle include case count differs".into()));
         }
-        for (case, expected) in suite.cases.iter().zip(expected) {
+        for (case, mut expected) in suite.cases.iter().zip(expected) {
             if expected["id"] != case.id {
                 return Err(Error::Blocked("oracle include identity differs".into()));
             }
             if oracle_only {
                 continue;
             }
+            expected
+                .as_object_mut()
+                .ok_or_else(|| Error::Invalid("invalid plan observation".into()))?
+                .remove("raw_error");
             let base = workspace.join(&case.id).canonicalize()?;
             let relative = format!(
                 "../../{}",
@@ -216,14 +228,25 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     .set_runtime(key.as_bytes(), value.as_bytes())
                     .map_err(|e| Error::Invalid(e.to_string()))?;
             }
-            let actual = match includes::plan_with_runtime(
-                &base.join("root.xml"),
-                mode,
-                &installation,
-                &base,
-                &runtime,
-            ) {
-                Ok(plan) => {
+            let planned = if let Some(standards) = &case.selected_standards {
+                let standards = standards
+                    .iter()
+                    .map(|v| v.replace("@CASE@", &base.to_string_lossy()).into_bytes())
+                    .collect::<Vec<_>>();
+                includes::plan_selected(&standards, mode, &installation, &base, &runtime)
+                    .map(|selected| (selected.plan, Some(selected.name)))
+            } else {
+                includes::plan_with_runtime(
+                    &base.join("root.xml"),
+                    mode,
+                    &installation,
+                    &base,
+                    &runtime,
+                )
+                .map(|plan| (plan, None))
+            };
+            let actual = match planned {
+                Ok((plan, name)) => {
                     let normalize = |p: &Path| {
                         p.to_string_lossy()
                             .replace(&base.to_string_lossy().to_string(), "@CASE@")
@@ -270,7 +293,12 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                                 .replace(&installation.to_string_lossy().to_string(), "@INSTALL@")
                         })
                         .collect::<Vec<_>>();
-                    json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.rule_settings),"overrides":override_snapshot(&plan.rule_settings),"patterns":pattern_snapshot(&plan.rule_settings.patterns)})
+                    let mut value = json!({"id":case.id,"paths":paths,"value":value,"roots":roots,"files":files,"history":history,"rules":rules,"arguments":arguments,"properties":property_snapshot(&plan.rule_settings),"overrides":override_snapshot(&plan.rule_settings),"patterns":pattern_snapshot(&plan.rule_settings.patterns)});
+                    if let Some(name) = name {
+                        value["name_hex"] =
+                            json!(name.iter().map(|b| format!("{b:02x}")).collect::<String>());
+                    }
+                    value
                 }
                 Err(error) => json!({"id":case.id,"error":error.to_string()}),
             };

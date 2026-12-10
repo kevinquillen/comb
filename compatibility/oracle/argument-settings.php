@@ -126,6 +126,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
     define('PHP_CODESNIFFER_CBF', $mode === 'phpcbf');
     define('PHP_CODESNIFFER_VERBOSITY', 0);
     require '/work/.upstream/PHP_CodeSniffer/autoload.php';
+    require_once __DIR__ . '/selected-rulesets.php';
     $suite = json_decode(file_get_contents('/work/fixtures/argument-settings/cases.json'), true, flags: JSON_THROW_ON_ERROR);
     $results = [];
     foreach ($suite['cases'] as $case) {
@@ -176,7 +177,9 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 chdir($base . ($batch['cwd'] === '' ? '' : '/' . $batch['cwd']));
                 $config->setCommandLineValues(array_map(static fn($arg) => str_replace('@CASE@', $base, $arg), $batch['args']));
             }
-            if ($case['xml'] !== []) {
+            if ($case['load_selected'] ?? false) {
+                captureSelectedRulesets($config, $base);
+            } elseif ($case['xml'] !== []) {
                 chdir($base);
                 $class = new ReflectionClass(Ruleset::class);
                 $ruleset = $class->newInstanceWithoutConstructor();

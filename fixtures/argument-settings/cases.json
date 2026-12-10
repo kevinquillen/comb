@@ -3463,6 +3463,181 @@
       "selection_state": true,
       "constructor": true,
       "cwd": ""
+    },
+    {
+      "id": "loaded-one",
+      "cli": [
+        "--standard=@CASE@/root.xml"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='encoding' value='ASCII'/><file>one.php</file></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-ordered",
+      "cli": [
+        "--standard=@CASE@/root.xml,@CASE@/second.xml"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='parallel' value='2'/><arg name='severity' value='3'/></ruleset>",
+        "second.xml": "<ruleset><arg name='parallel' value='8'/><arg name='severity' value='9'/></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-repeated",
+      "cli": [
+        "--standard=@CASE@/root.xml,@CASE@/root.xml"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value='v'/><file>one.php</file></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-frozen-list",
+      "cli": [
+        "--standard=@CASE@/root.xml,@CASE@/second.xml"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='standard' value='Unknown'/></ruleset>",
+        "second.xml": "<ruleset><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-runtime",
+      "cli": [
+        "--standard=@CASE@/root.xml",
+        "--runtime-set",
+        "installed_paths",
+        "@CASE@/first"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><config name='installed_paths' value='@CASE@/second'/><arg name='standard' value='style'/></ruleset>",
+        "first/Style/ruleset.xml": "<ruleset/>",
+        "second/STYLE/ruleset.xml": "<ruleset/>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-project",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset/>",
+        "phpcs.xml": "<ruleset><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-stdin",
+      "cli": [
+        "--standard=@CASE@/root.xml"
+      ],
+      "batches": [],
+      "files": [
+        "one.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>one.php</file></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true,
+      "stdin_hex": "203c3f7068700a"
+    },
+    {
+      "id": "loaded-missing",
+      "cli": [
+        "--standard=Missing"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset/>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
+    },
+    {
+      "id": "loaded-named",
+      "cli": [
+        "--standard=Fixture"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset/>",
+        "vendor/Fixture/ruleset.xml": "<ruleset><arg name='encoding' value='ASCII'/></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true,
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/vendor"
+        ]
+      ]
+    },
+    {
+      "id": "loaded-file-cwd",
+      "cli": [
+        "--standard=@CASE@/sub/first.xml,@CASE@/second.xml"
+      ],
+      "batches": [],
+      "files": [
+        "sub/one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset/>",
+        "sub/first.xml": "<ruleset><file>one.php</file></ruleset>",
+        "second.xml": "<ruleset><file>two.php</file></ruleset>"
+      },
+      "constructor": true,
+      "load_selected": true,
+      "selection_state": true
     }
   ]
 }
