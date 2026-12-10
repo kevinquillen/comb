@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Two hundred ninety-three compact cases run in both PHPCS modes for 586 observations. Each
+Three hundred twenty-four compact cases run in both PHPCS modes for 648 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -211,3 +211,18 @@ XML-only codes remain visible in settings without changing that initial snapshot
 No listed code is checked for native availability, registered or executed. The
 full selected file plan remains intact. Native tests additionally cover raw
 invalid UTF-8 diagnostics, rollback and the 100,000-candidate resource limit.
+
+Thirty-one passive_state layouts observe annotations, raw suffix hex, basepath and
+ordered ignore-pattern key identities. They compare zero through six backslashes
+before commas against the actual pinned PCRE, PHP trimming and integer/string
+keys, duplicates, empty/protected values, missing value syntax and ignored literal
+config keys. Basepath cases cover existing directories/files, missing paths,
+spaces, late batch cwd and null protection. Path probes remain fixture-confined.
+XML cases cover depth, mode flags, child cwd, conditional defaults and suppression.
+
+Patterns are stored with upstream's absolute kind; no regex compilation or file
+filtering runs. Annotations are not processed, suffixes do not create fixed files,
+and basepath is not applied to report rendering. Native tests additionally cover
+symlinks, raw invalid bytes, transactionality and split-candidate limits. Complete
+basepath diagnostics are compared by config-commands; these settings observations
+compare their first line. Special filesystem contexts remain explicit native errors.

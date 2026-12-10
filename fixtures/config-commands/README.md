@@ -55,3 +55,11 @@ persistent bytes when valid or malformed --sniffs/--exclude precede help, versio
 or config requests. Cases include protected invalid later values and mixed error
 suggestions. No rule loading or filtering occurs. A separate native Unix process
 test preserves invalid UTF-8 argument bytes in the diagnostic with PHP unavailable.
+
+Six passive-option transactions bring the suite to 74 transactions and 182
+observations. Valid ignore/suffix/annotation prefixes, empty/protected basepaths,
+missing basepaths and malformed value syntax precede terminal requests. Complete
+stdout/stderr, exit codes and config bytes are compared in both modes. Basepath
+preflight admits only the reviewed empty and fixture-relative missing spellings;
+other filesystem contexts are outside this command corpus. A native Unix process
+regression separately verifies raw invalid-byte basepath diagnostics without PHP.
