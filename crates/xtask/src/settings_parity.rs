@@ -33,6 +33,10 @@ struct Case {
     #[serde(default)]
     selection_state: bool,
     #[serde(default)]
+    constructor: bool,
+    #[serde(default)]
+    cwd: String,
+    #[serde(default)]
     runtime_config: Vec<(String, String)>,
     batches: Vec<Batch>,
     files: Vec<String>,
@@ -63,9 +67,10 @@ fn safe(path: &str) -> bool {
 fn validate(suite: &Suite) -> Result<()> {
     let mut ids = BTreeSet::new();
     for c in &suite.cases {
-        if c.runtime_config
-            .iter()
-            .any(|(key, _)| key != "installed_paths")
+        if (!c.cwd.is_empty() && (!c.constructor || !safe(&c.cwd)))
+            || c.runtime_config
+                .iter()
+                .any(|(key, _)| key != "installed_paths")
             || (!c.runtime_config.is_empty() && c.xml.is_empty())
             || c.id.is_empty()
             || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
@@ -133,9 +138,10 @@ fn native(
             .collect::<Vec<_>>()
     };
     let cli = tokens(&c.cli);
-    let initial = initialize(c, &cli, base, root)?;
+    let initialized = initialize(c, &cli, base, root)?;
+    let initial = initialized.settings;
     if !c.xml.is_empty() {
-        let mut runtime = comb_config::persistent::Runtime::new(initial_data(c, base)?);
+        let mut runtime = initialized.runtime;
         for (key, value) in &c.runtime_config {
             runtime
                 .set_runtime(
@@ -186,44 +192,57 @@ fn initialize(
     cli: &[Vec<u8>],
     base: &Path,
     root: &Path,
-) -> std::result::Result<Settings, (u8, String)> {
+) -> std::result::Result<comb_config::startup::Startup, (u8, String)> {
     let data = initial_data(c, base)?;
-    let paths = data
-        .get(b"installed_paths")
-        .map(std::str::from_utf8)
-        .transpose()
+    let cwd = base.join(&c.cwd);
+    let mut initialized = if c.constructor {
+        comb_config::startup::initialize(cli, &cwd, &root.join(".upstream/PHP_CodeSniffer"), &data)
+            .map_err(|e| (16, e.to_string()))?
+    } else {
+        let paths = data
+            .get(b"installed_paths")
+            .map(std::str::from_utf8)
+            .transpose()
+            .map_err(|e| (16, e.to_string()))?;
+        let roots = comb_config::ruleset::standards::installed_paths(
+            &root.join(".upstream/PHP_CodeSniffer"),
+            paths,
+        )
         .map_err(|e| (16, e.to_string()))?;
-    let roots = comb_config::ruleset::standards::installed_paths(
-        &root.join(".upstream/PHP_CodeSniffer"),
-        paths,
-    )
-    .map_err(|e| (16, e.to_string()))?;
-    let roots = roots
-        .into_iter()
-        .map(|p| {
-            if p.is_absolute() || p.as_os_str().is_empty() {
-                p
-            } else {
-                base.join(p)
-            }
-        })
-        .collect::<Vec<_>>();
-    let names = comb_config::ruleset::standards::installed_names(&roots, false)
-        .map_err(|e| (16, e.to_string()))?;
-    let state = Settings::restore_selection(&data, &names)
-        .map_err(|e| (16, e.to_string()))?
-        .apply(cli, base)
-        .map_err(|e| (e.exit_code(), e.to_string()))?;
+        let roots = roots
+            .into_iter()
+            .map(|p| {
+                if p.is_absolute() || p.as_os_str().is_empty() {
+                    p
+                } else {
+                    base.join(p)
+                }
+            })
+            .collect::<Vec<_>>();
+        let names = comb_config::ruleset::standards::installed_names(&roots, false)
+            .map_err(|e| (16, e.to_string()))?;
+        let settings = Settings::restore_selection(&data, &names)
+            .map_err(|e| (16, e.to_string()))?
+            .apply(cli, &cwd)
+            .map_err(|e| (e.exit_code(), e.to_string()))?;
+        comb_config::startup::Startup {
+            settings,
+            runtime: comb_config::persistent::Runtime::new(data),
+            source: comb_config::discovery::Source::CommandLine,
+        }
+    };
     if c.stdin_hex.is_none() {
-        return Ok(state);
+        return Ok(initialized);
     }
     #[cfg(unix)]
     {
-        state
+        initialized.settings = initialized
+            .settings
             .read_nonterminal_stdin(
                 fs::File::open(base.join("stdin.bin")).map_err(|e| (16, e.to_string()))?,
             )
-            .map_err(|e| (16, e.to_string()))
+            .map_err(|e| (16, e.to_string()))?;
+        Ok(initialized)
     }
     #[cfg(not(unix))]
     {
@@ -358,8 +377,21 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 Ok(s) => {
                     let mut value = state(&s, &base);
                     if c.selection_state {
-                        value["standardsHex"] =
-                            json!(s.standards.iter().map(|v| hex(v)).collect::<Vec<_>>());
+                        value["standardsHex"] = json!(
+                            s.standards
+                                .iter()
+                                .map(|v| {
+                                    let base = base.as_os_str().as_encoded_bytes();
+                                    if let Some(rest) = v.strip_prefix(base)
+                                        && (rest.is_empty() || rest.starts_with(b"/"))
+                                    {
+                                        hex(&[b"@CASE@".as_slice(), rest].concat())
+                                    } else {
+                                        hex(v)
+                                    }
+                                })
+                                .collect::<Vec<_>>()
+                        );
                         value["encodingHex"] = json!(hex(&s.encoding));
                         value["reports"] = json!(
                             s.reports
