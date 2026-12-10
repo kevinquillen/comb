@@ -66,3 +66,17 @@ fn read_errors_and_limits_do_not_return_partial_state() {
     ));
     assert_eq!(initial, Settings::default());
 }
+
+#[test]
+fn null_device_eof_preserves_implicit_and_explicit_request_state() {
+    let d = tempfile::tempdir().unwrap();
+    let explicit = Settings::default()
+        .apply(&[b"-".to_vec()], d.path())
+        .unwrap();
+    for initial in [Settings::default(), explicit] {
+        let state = initial
+            .read_nonterminal_stdin(std::fs::File::open("/dev/null").unwrap())
+            .expect("null-device stdin must reach EOF without a descriptor error");
+        assert_eq!(state, initial);
+    }
+}

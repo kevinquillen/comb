@@ -1306,6 +1306,30 @@
         "phpcs": "f81605d74130f00c0ea9ab4ae39520552b5851a1d2e80ccf6f10724707a86b17",
         "phpcbf": "7e4ba0180baf43e44315abfb7e239adb883d8fde766bf25ae18ba68c8eaf2293"
       }
+    },
+    "parity-argument-settings-1796919383304887979-417190": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796919383304887979-417190",
+      "context": {
+        "adapter_sha256": "badc5585b009fecaac5bb4964958545549c69a12f835b2ef1a2c2c45400b9c51",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c6cb1949a23e010c694ab9e0771d712cb7abfa91191cb79954e2e90e59edaa0d",
+        "suite_sha256": "bb5d610ea1b6b4b868acc53e2aa2622a2aeaa0ecee3f3f96dda99b1eb7d37337",
+        "xtask_sha256": "7051a1dc8c74c60e87bb578d251e756fb3f2406365029d33c4dfb1702a869a9d"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 520,
+        "oracle_cases": 520,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "6ff12aadb3c1c630ecc02acfe825ae680c7693dda6f09feb20abd428b7f72d4b",
+      "original_summary_sha256": "9c0ca293d91155f40f7e451cb8daf6fe8bfb9ccff63ecb4b161ecaf3b1792ab3",
+      "oracle_stdout_sha256": {
+        "phpcs": "f81605d74130f00c0ea9ab4ae39520552b5851a1d2e80ccf6f10724707a86b17",
+        "phpcbf": "7e4ba0180baf43e44315abfb7e239adb883d8fde766bf25ae18ba68c8eaf2293"
+      }
     }
   }
 }

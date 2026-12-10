@@ -43,7 +43,11 @@ fn native_requests_load_xml_after_validation_without_php_execution() {
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(16));
-    assert!(String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"));
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     assert!(output.stdout.is_empty());
     assert_eq!(fs::read(root.join("phpcs.xml")).unwrap(), b"<ruleset/>");
 }

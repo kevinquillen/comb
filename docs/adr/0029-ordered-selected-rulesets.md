@@ -53,3 +53,12 @@ project/path selection. No implicit oracle checkout or PHP fallback is used.
 No dependency, pin, upstream fixture, benchmark or speed claim changes. Remaining
 M1 work: CLI/config options and effects, report destinations, diagnostic/platform
 gaps and milestone audit. Registration, listeners and analysis remain M3-M4 work.
+
+The first PR run exposed macOS device polling through a real process with stdin
+redirected to /dev/null. Apple documents [poll's device limitation](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/poll.2.html).
+The input helper now recognizes null-device EOF on macOS only after safely
+duplicating the borrowed descriptor and verifying character-device identity against
+/dev/null. Other invalid/device errors remain errors. No unsafe code, dependency,
+readiness bypass for arbitrary devices, or test skip was introduced. A Unix test
+verifies both implicit and explicit request state at null-device EOF; process
+assertions now include stderr so future platform failures expose their cause.
