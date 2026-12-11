@@ -346,3 +346,79 @@ fn report_path_diagnostics_preserve_raw_argument_bytes_without_php() {
     );
     assert!(output.stdout.is_empty());
 }
+
+#[test]
+fn modeled_prefix_settings_reach_version_without_php() {
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .args(["--parallel=2", "--cache", "-vqm", "--version"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stderr.is_empty());
+    assert!(output.stdout.starts_with(b"PHP_CodeSniffer version"));
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
+#[test]
+fn earlier_prefix_validation_errors_prevent_config_writes() {
+    let (_d, root, bin) = package();
+    for (prefix, expected) in [
+        (
+            "missing.php",
+            b"The file \"missing.php\" does not exist.".as_slice(),
+        ),
+        ("-qz", b"option \"-z\" not known"),
+        ("--extensions=inc/JS", b"Received: inc/JS"),
+    ] {
+        let output = Command::new(&bin)
+            .args([prefix, "--config-set", "key", "value"])
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(
+            output.stderr.windows(expected.len()).any(|p| p == expected),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(!root.join("CodeSniffer.conf").exists());
+    }
+}
+
+#[test]
+fn clustered_help_preserves_reached_presentation_and_ignores_suffixes() {
+    let (_d, root, bin) = package();
+    let run = |args: &[&str]| {
+        Command::new(&bin)
+            .args(args)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap()
+    };
+    let expected = run(&["--report-width=60", "--help"]);
+    let actual = run(&[
+        "--report-width=60",
+        "--parallel=2",
+        "-pqh-z",
+        "--config-set",
+        "key",
+        "value",
+    ]);
+    assert_eq!(actual.status.code(), Some(0));
+    assert_eq!(actual.stdout, expected.stdout);
+    assert_eq!(actual.stderr, expected.stderr);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
