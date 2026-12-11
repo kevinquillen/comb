@@ -27,6 +27,8 @@ struct Case {
     steps: Vec<Vec<String>>,
     expected_codes: Vec<i32>,
     #[serde(default)]
+    expected_cbf_codes: Option<Vec<i32>>,
+    #[serde(default)]
     input_files: BTreeMap<String, String>,
     #[serde(default)]
     installed_catalog: bool,
@@ -60,6 +62,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             || !ids.insert(&c.id)
             || c.steps.is_empty()
             || c.expected_codes.len() != c.steps.len()
+            || c.expected_cbf_codes
+                .as_ref()
+                .is_some_and(|v| v.len() != c.steps.len())
             || c.steps
                 .iter()
                 .any(|s| s.is_empty() || s.iter().any(|s| s.contains('\0')))
@@ -162,6 +167,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--bogus"
                         | "--encoding"
                         | "--suffix"
+                        | "--generator"
                 ) {
                     terminal = true;
                     break;
@@ -204,6 +210,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     .any(|prefix| arg.starts_with(prefix))
                     && !arg.starts_with("--report=")
                     && !arg.starts_with("--encoding=")
+                    && !arg.starts_with("--generator=")
                     && !arg.starts_with("--sniffs=")
                     && !arg.starts_with("--exclude=")
                     && !arg.starts_with("--ignore=")
@@ -322,7 +329,12 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 if expected["id"] != format!("{}/{step}", c.id) {
                     return Err(Error::Blocked("config command identity differs".into()));
                 }
-                if expected["code"] != c.expected_codes[step] {
+                let expected_codes = if tool == "phpcbf" {
+                    c.expected_cbf_codes.as_ref().unwrap_or(&c.expected_codes)
+                } else {
+                    &c.expected_codes
+                };
+                if expected["code"] != expected_codes[step] {
                     return Err(Error::Blocked(format!(
                         "unexpected oracle exit for {} step {step}; artifacts: {}",
                         c.id,

@@ -30,7 +30,7 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
+        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'generator', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
             throw new RuntimeException('Unsafe settings option');
         }
         if ((in_array($name, ['cache', 'file-list', 'stdin-path', 'basepath'], true) || (str_starts_with($name, 'report-') && $name !== 'report-width')) && str_contains($arg, '=')) {
@@ -202,6 +202,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
             }
+            if ($case['generator_state'] ?? false) { $state['generator'] = $all['generator']; }
             if ($case['report_state'] ?? false) {
                 $state['reportFile'] = $all['reportFile'] === null ? null : str_replace($base, '@CASE@', $all['reportFile']);
                 $state['reportOutputs'] = array_map(static fn($key,$path) => ['key'=> is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], 'path'=>$path === null ? null : str_replace($base, '@CASE@', $path)], array_keys($all['reports']), array_values($all['reports']));
@@ -228,7 +229,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 throw new RuntimeException('Unrecognized settings exception');
             }
             $observation = ['id' => $case['id'], 'error' => ['code' => $error->getCode(), 'first_line' => substr($first, 7)], 'raw_error' => $raw];
-            if (($case['sniff_state'] ?? false) && (str_starts_with($first, 'ERROR: The --sniffs option') || str_starts_with($first, 'ERROR: The --exclude option'))) { $observation['error']['diagnostic_hex'] = bin2hex(substr($raw, 7)); }
+            if (($case['generator_state'] ?? false) || (($case['sniff_state'] ?? false) && (str_starts_with($first, 'ERROR: The --sniffs option') || str_starts_with($first, 'ERROR: The --exclude option')))) { $observation['error']['diagnostic_hex'] = bin2hex(substr($raw, 7)); }
             $results[] = $observation;
         }
     }

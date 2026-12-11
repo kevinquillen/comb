@@ -39,6 +39,8 @@ struct Case {
     #[serde(default)]
     report_state: bool,
     #[serde(default)]
+    generator_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -408,6 +410,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.generator_state {
+                        value["generator"] = json!(s.generator.map(|g| g.name()));
+                    }
                     if c.report_state {
                         value["reportFile"] = json!(s.report_file.as_ref().map(|p| {
                             p.to_string_lossy()
@@ -477,9 +482,10 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     let message = e.replace(&base.to_string_lossy().to_string(), "@CASE@");
                     let first = message.split('\n').next().unwrap_or_default();
                     let mut value = json!({"id":c.id,"error":{"code":code,"first_line":first}});
-                    if c.sniff_state
-                        && (first.starts_with("The --sniffs option")
-                            || first.starts_with("The --exclude option"))
+                    if c.generator_state
+                        || (c.sniff_state
+                            && (first.starts_with("The --sniffs option")
+                                || first.starts_with("The --exclude option")))
                     {
                         value["error"]["diagnostic_hex"] = json!(hex(format!(
                             "{message}\n\nRun \"{tool} --help\" for usage information\n\n"
