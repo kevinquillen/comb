@@ -513,3 +513,58 @@ fn invalid_generator_diagnostics_preserve_raw_bytes_without_php() {
     assert!(output.stdout.is_empty());
     assert!(!root.join("CodeSniffer.conf").exists());
 }
+
+#[test]
+fn action_flags_precede_terminal_requests_without_executing_actions() {
+    let (_d, root, bin) = package();
+    fs::write(
+        root.join("phpcs.xml"),
+        b"not XML and not loaded for terminal requests",
+    )
+    .unwrap();
+    let output = Command::new(&bin)
+        .args(["-qae", "--version"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stdout.starts_with(b"PHP_CodeSniffer version"));
+    assert!(output.stderr.is_empty());
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
+#[test]
+fn unfinished_native_action_requests_fail_without_processing_xml() {
+    let (_d, root, bin) = package();
+    fs::write(root.join("phpcs.xml"), b"not XML").unwrap();
+    for (flag, message) in [
+        (
+            "-a",
+            b"Native interactive checking is not implemented".as_slice(),
+        ),
+        ("-e", b"Native ruleset explanation is not implemented"),
+    ] {
+        let output = Command::new(&bin)
+            .arg(flag)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(output.stdout.is_empty());
+        assert!(
+            output
+                .stderr
+                .windows(message.len())
+                .any(|part| part == message)
+        );
+    }
+}

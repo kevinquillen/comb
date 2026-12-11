@@ -62,6 +62,10 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Requested interactive-checking metadata; no terminal interaction occurs here.
+    pub interactive: bool,
+    /// Requested ruleset explanation metadata; no registry or output is produced here.
+    pub explain: bool,
     /// Selected documentation generator metadata; no generator is executed here.
     pub generator: Option<Generator>,
     /// Default report destination; never opened or written by settings application.
@@ -107,6 +111,8 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            interactive: false,
+            explain: false,
             generator: None,
             report_file: None,
             mode: super::Mode::Check,
@@ -470,6 +476,14 @@ impl Settings {
     /// Apply supported short flags in byte order without conflating related settings.
     fn short(&mut self, flag: u8) -> Result<(), Error> {
         match flag {
+            b'a' => {
+                self.interactive = true;
+                self.protected.insert("interactive");
+            }
+            b'e' => {
+                self.explain = true;
+                self.protected.insert("explain");
+            }
             b'v' => {
                 if !self.quiet {
                     self.verbosity = self.verbosity.checked_add(1).ok_or(Error::Limit)?;
@@ -508,7 +522,7 @@ impl Settings {
                     self.warning_severity = if flag == b'n' { 0 } else { self.error_severity };
                 }
             }
-            b'h' | b'?' | b'i' | b'e' | b'a' | b'd' => {
+            b'h' | b'?' | b'i' | b'd' => {
                 return Err(Error::Unsupported(vec![b'-', flag]));
             }
             other => return Err(Error::Unknown(vec![b'-', other])),

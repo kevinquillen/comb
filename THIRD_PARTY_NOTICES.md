@@ -135,3 +135,9 @@ processLongArgument generator branch, including canonical names, first-value
 protection, diagnostics and PHPCBF unknown-option behavior. Existing upstream
 BSD-3-Clause attribution applies; native generator classes/output are not ported
 by this selection implementation.
+
+Interactive/explain request metadata translates pinned Config::restoreDefaults and
+processShortArgument a/e branches, using existing Ruleset argument ordering. These
+are Config-phase flags; PHPCBF clears them later in Runner. The existing upstream
+BSD-3-Clause attribution applies. Native interactive/explain execution is not
+implemented by this metadata support.
