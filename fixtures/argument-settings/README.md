@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Three hundred twenty-four compact cases run in both PHPCS modes for 648 observations. Each
+Three hundred fifty-four compact cases run in both PHPCS modes for 708 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -134,8 +134,9 @@ restoration evidence.
 Native restore_selection receives the actual pinned installed-name catalog.
 Cases verify last nonempty standard selection, no per-entry trimming, empty names,
 unknown names, first-report and encoding protection, integer/string report keys,
-ASCII encoding folding and sticky performance timing. Report destinations remain
-null; no file output, rendering or project discovery is claimed.
+ASCII encoding folding and sticky performance timing. Those original cases retain
+null destinations; later report_state cases below add destination validation. No
+file output or rendering is claimed.
 
 Twenty XML selection layouts apply report/encoding through actual processRuleset,
 comparing CLI protection (including empty CLI values), unprotected stored defaults,
@@ -145,7 +146,7 @@ suppression, ignored mode flags and argument-before-file ordering. Child file
 defaults can protect a value before parent arguments, even when parent depth
 filters the corresponding child arg. Report keys, ASCII encoding folding, raw
 Unicode/whitespace and sticky performance timing remain observable. Native planning
-continues to reject report destinations and executable options. The later standard
+rejects executable options; the later destination cases add report path validation. The later standard
 cases add catalog refresh; no report loading or source transcoding is implied.
 
 Twenty XML standard layouts exercise actual Config standard assignments after
@@ -226,3 +227,20 @@ and basepath is not applied to report rendering. Native tests additionally cover
 symlinks, raw invalid bytes, transactionality and split-candidate limits. Complete
 basepath diagnostics are compared by config-commands; these settings observations
 compare their first line. Special filesystem contexts remain explicit native errors.
+
+Thirty report_state layouts observe the default reportFile and ordered report
+key/output pairs. They cover new/existing/missing paths, directories, empty values,
+spaces, child cwd, protected defaults and bare report-file/report-width spellings.
+PHPCBF ignores default report-file values before validation, while named report
+paths validate in both modes. Existing-file resolution differs from parent-only
+named output resolution; native Unix tests additionally verify symlink behavior.
+
+Named options replace the first report list, then merge string keys in place and
+append/reindex numeric keys with PHP array_merge semantics. Cases cover duplicates,
+empty/numeric/case-sensitive names, sticky performance timing and protected plain
+report= assignments. XML depth, mode, child cwd and conditional defaults use the
+same ordered settings model. Existing selection_state observations still export
+keys only; report_state adds destinations explicitly. No report class is loaded,
+no output is opened/written, and native availability/rendering is not established.
+Native tests separately cover raw invalid-byte CLI diagnostics and mode-aware
+startup through XML. Special filesystem contexts remain explicit native errors.

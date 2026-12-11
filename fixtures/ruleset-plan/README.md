@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-One hundred ninety-six small original layouts run in both PHPCS modes for 392
+One hundred ninety-nine small original layouts run in both PHPCS modes for 398
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -187,3 +187,8 @@ Three passive-argument layouts capture ignore/basepath/suffix/ignore-annotations
 XML tokens, missing values and mode filters. This observer intercepts Config calls;
 argument-settings separately verifies effective values. Pattern matching, report
 path stripping, annotation processing and fixed-file output remain unimplemented.
+
+Three destination layouts admit report-file and report-name arguments, including
+bare values and mode filters. The observer captures Config tokens without opening
+outputs or loading reports. Effective destinations and merges are compared in
+argument-settings, while config-commands checks full terminal-process diagnostics.
