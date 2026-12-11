@@ -126,11 +126,11 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
    short clusters, malformed values, runtime effects, file lists and stdin state.
    Preserve the new regressions while auditing unimplemented contexts and platform
    differences; do not infer exhaustive constructor/terminal equivalence.
-2. Decide the native PHP INI compatibility boundary and retain explicit boundaries
+2. Apply the accepted native PHP INI limitation in [ADR 0039](adr/0039-php-ini-native-boundary.md) and retain explicit boundaries
    for bootstrap/filter/interactive/explain/generator execution.
    Metadata validation and later executable effects are separate. Arbitrary PHP
    execution stays unsupported natively. Any compatibility policy decision must
-   be explicit; this audit does not change the no-PHP contract or approve skipping
+   be explicit; the user approved rejecting INI, not silently skipping
    an upstream feature. Explain needs registry work; output/fixing needs M5-M6.
 3. Complete the XML/runtime/environment/security and platform audit against the
    actual source and fixtures. Existing bounds and rejected special path/entity
@@ -200,6 +200,15 @@ focused suites total 1,981 matching observations; M1 remains incomplete.
 Bootstrap path validation, append ordering and CLI/XML/conditional defaults now
 have focused metadata evidence in both modes. Native execution remains prohibited;
 terminal commands never include files. See [ADR 0038](adr/0038-bootstrap-path-settings.md).
-The latest nine focused suites total 2,043 matching observations. PHP INI policy
+The latest nine focused suites total 2,043 matching observations. PHP INI parity
 and the complete M1 acceptance audit remain open; one unstarted CLI entry does not
 make the other partial entries complete.
+
+## PHP INI compatibility decision
+
+The user selected explicit native rejection on 2026-12-11. Both `-d` and XML
+`<ini>` remain unsupported, including directives ignored by PHP. Seven pinned
+Config probes and two known native mismatches are retained in
+[the compact evidence](../compatibility/baselines/php-ini-policy.json). These are
+not passing parity cases. The decision closes the policy question, while the
+compatibility gap and remaining M1 acceptance gates stay open.
