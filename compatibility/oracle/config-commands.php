@@ -7,6 +7,7 @@ function childConfigCommand(string $mode, string $id, int $step): never
     $suite = json_decode(file_get_contents('/work/fixtures/config-commands/cases.json'), true, flags: JSON_THROW_ON_ERROR);
     $case = array_values(array_filter($suite['cases'], static fn($case) => $case['id'] === $id))[0];
     require '/fixtures/' . $mode . '/' . $id . '/src/Config.php';
+    if ($case['installed_catalog'] ?? false) { require '/fixtures/' . $mode . '/' . $id . '/src/Util/Standards.php'; }
     require '/work/.upstream/PHP_CodeSniffer/autoload.php';
     $_SERVER['argv'] = array_merge([$mode], $case['steps'][$step]);
     $runner = new PHP_CodeSniffer\Runner();

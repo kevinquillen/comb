@@ -1740,6 +1740,380 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "installed-none",
+      "initial": null,
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": []
+    },
+    {
+      "id": "installed-one",
+      "initial": null,
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-two",
+      "initial": null,
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Standard10/ruleset.xml",
+        "src/Standards/Standard2/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-many",
+      "initial": null,
+      "steps": [
+        [
+          "--colors",
+          "-qvi"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/zebra/ruleset.xml",
+        "src/Standards/Alpha/ruleset.xml",
+        "src/Standards/Generic/ruleset.xml",
+        "src/Standards/Standard10/ruleset.xml",
+        "src/Standards/Standard2/ruleset.xml",
+        "src/Standards/Álpha/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-help-first",
+      "initial": null,
+      "steps": [
+        [
+          "-hi"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-list-first",
+      "initial": null,
+      "steps": [
+        [
+          "-ihz"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-unknown-first",
+      "initial": null,
+      "steps": [
+        [
+          "-zi"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-directory-prefix",
+      "initial": null,
+      "steps": [
+        [
+          ".",
+          "--parallel=2",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-missing-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "missing.php",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-stdin-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "-",
+          "missing.php",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-ignored-suffix",
+      "initial": null,
+      "steps": [
+        [
+          "-i",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-configured",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/extra"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Bundled/ruleset.xml",
+        "inputs/extra/External/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-runtime",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "installed_paths",
+          "./inputs/extra",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Bundled/ruleset.xml",
+        "inputs/extra/External/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-runtime-first",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "installed_paths",
+          "./inputs/first",
+          "--runtime-set",
+          "installed_paths",
+          "./inputs/second",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "inputs/first/First/ruleset.xml",
+        "inputs/second/Second/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-duplicates",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/extra,./inputs/extra"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Shared/ruleset.xml",
+        "src/Standards/Bundled/ruleset.xml",
+        "inputs/extra/Shared/ruleset.xml",
+        "inputs/extra/External/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-direct-generic",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/Generic"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "inputs/Generic/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-missing-root",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/missing"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-bare-relative",
+      "initial": [
+        [
+          "installed_paths",
+          "inputs/extra"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "inputs/extra/External/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-unknown-standard",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=Unknown",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": [
+        "src/Standards/Only/ruleset.xml"
+      ]
+    },
+    {
+      "id": "installed-empty-catalog-settings",
+      "initial": null,
+      "steps": [
+        [
+          "--report=json",
+          "--suffix=.fixed",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "standard_markers": []
     }
   ]
 }
