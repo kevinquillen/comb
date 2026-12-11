@@ -5,11 +5,16 @@
       "category": "Scan targets",
       "description": "Check STDIN instead of local files and directories.",
       "id": "cli:-",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/input-stdin-first",
+        "argument-settings/phpcbf/input-stdin-first",
+        "argument-settings/phpcs/input-stdin-later",
+        "argument-settings/phpcbf/input-stdin-later"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -22,7 +27,7 @@
       "id": "cli:a",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Interactive fixing is unsupported; native fixer/TTY work is pending.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -35,11 +40,16 @@
       "category": "Reporting Options",
       "description": "Strip a path from the front of file paths inside reports.",
       "id": "cli:basepath",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/passive-basepath-empty",
+        "argument-settings/phpcbf/passive-basepath-empty",
+        "argument-settings/phpcs/passive-basepath-directory",
+        "argument-settings/phpcbf/passive-basepath-directory"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -52,7 +62,7 @@
       "id": "cli:bootstrap",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Arbitrary PHP bootstrap execution remains blocked by the native no-PHP contract; metadata/explicit compatibility design is pending.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -65,11 +75,16 @@
       "category": "Run Options",
       "description": "Cache results between runs. Optionally, <cacheFile> can be provided to use a specific file for caching. Otherwise, a temporary file is used.",
       "id": "cli:cache",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/cache-toggle",
+        "argument-settings/phpcbf/cache-toggle",
+        "argument-settings/phpcs/cache-disabled-before-path",
+        "argument-settings/phpcbf/cache-disabled-before-path"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -104,11 +119,16 @@
       "category": "Configuration Options",
       "description": "Delete a configuration option from the CodeSniffer.conf file.",
       "id": "cli:config-delete",
-      "implementation_path": null,
+      "implementation_path": "crates/cli/src/configuration.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete.",
+      "status": "partial",
+      "test_ids": [
+        "config-commands/phpcs/missing-delete/0",
+        "config-commands/phpcbf/missing-delete/0",
+        "config-commands/phpcs/lifecycle/3",
+        "config-commands/phpcbf/lifecycle/3"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -119,11 +139,16 @@
       "category": "Configuration Options",
       "description": "Save a configuration option to the CodeSniffer.conf file.",
       "id": "cli:config-set",
-      "implementation_path": null,
+      "implementation_path": "crates/cli/src/configuration.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete.",
+      "status": "partial",
+      "test_ids": [
+        "config-commands/phpcs/lifecycle/0",
+        "config-commands/phpcbf/lifecycle/0",
+        "config-commands/phpcs/lifecycle/2",
+        "config-commands/phpcbf/lifecycle/2"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -134,11 +159,18 @@
       "category": "Configuration Options",
       "description": "Show the configuration options which are currently stored in the applicable CodeSniffer.conf file.",
       "id": "cli:config-show",
-      "implementation_path": null,
+      "implementation_path": "crates/cli/src/configuration.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete.",
+      "status": "partial",
+      "test_ids": [
+        "config-commands/phpcs/missing-show/0",
+        "config-commands/phpcbf/missing-show/0",
+        "config-commands/phpcs/lifecycle/1",
+        "config-commands/phpcbf/lifecycle/1",
+        "config-commands/phpcs/lifecycle/4",
+        "config-commands/phpcbf/lifecycle/4"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -151,7 +183,7 @@
       "id": "cli:e",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Explain requires native registry/listeners; metadata lookup alone does not implement this action.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -164,11 +196,16 @@
       "category": "Configuration Options",
       "description": "The encoding of the files being checked. Defaults to \"utf-8\".",
       "id": "cli:encoding",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/selection-encoding-first",
+        "argument-settings/phpcbf/selection-encoding-first",
+        "argument-settings/phpcs/selection-encoding-empty",
+        "argument-settings/phpcbf/selection-encoding-empty"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -179,11 +216,16 @@
       "category": "Reporting Options",
       "description": "The minimum severity required to display an error. Defaults to 5.",
       "id": "cli:error-severity",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/warning-copies-error",
+        "argument-settings/phpcbf/warning-copies-error",
+        "argument-settings/phpcs/severity-bypasses-protection",
+        "argument-settings/phpcbf/severity-bypasses-protection"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -194,11 +236,16 @@
       "category": "Rule Selection Options",
       "description": "A comma-separated list of sniff codes to exclude from the scan. All sniffs must be part of the standard in use.",
       "id": "cli:exclude",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/sniff-selection-exclude-valid",
+        "argument-settings/phpcbf/sniff-selection-exclude-valid",
+        "argument-settings/phpcs/sniff-selection-exclude-first-protected",
+        "argument-settings/phpcbf/sniff-selection-exclude-first-protected"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -209,11 +256,16 @@
       "category": "Scan targets",
       "description": "Check files with the specified file extensions (comma-separated list). Defaults to \"php,inc\".",
       "id": "cli:extensions",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/extensions-default-overridden",
+        "argument-settings/phpcbf/extensions-default-overridden",
+        "argument-settings/phpcs/extensions-zero-is-empty",
+        "argument-settings/phpcbf/extensions-zero-is-empty"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -224,11 +276,16 @@
       "category": "Scan targets",
       "description": "One or more files and/or directories to check, space separated.",
       "id": "cli:file",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/input-positional",
+        "argument-settings/phpcbf/input-positional",
+        "argument-settings/phpcs/input-directory",
+        "argument-settings/phpcbf/input-directory"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -239,11 +296,16 @@
       "category": "Scan targets",
       "description": "Check the files and/or directories which are defined in the file to which the path is provided (one per line).",
       "id": "cli:file-list",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/input-list-order",
+        "argument-settings/phpcbf/input-list-order",
+        "argument-settings/phpcs/input-list-cwd",
+        "argument-settings/phpcbf/input-list-cwd"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -256,7 +318,7 @@
       "id": "cli:filter",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Filter class selection, built-in Git/SVN filters and extension policy remain unimplemented.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -271,7 +333,7 @@
       "id": "cli:generator",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Generator selection/validation and output remain unimplemented; documentation generation belongs with M5.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -364,7 +426,7 @@
       "id": "cli:i",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "Catalog primitives exist, but native installed-standard command output and runtime standard packaging remain pending.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -377,11 +439,16 @@
       "category": "Scan targets",
       "description": "Ignore files based on a comma-separated list of patterns matching files and/or directories.",
       "id": "cli:ignore",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/passive-ignore",
+        "argument-settings/phpcbf/passive-ignore",
+        "argument-settings/phpcs/passive-ignore-empty",
+        "argument-settings/phpcbf/passive-ignore-empty"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -392,11 +459,16 @@
       "category": "Reporting Options",
       "description": "Ignore all \"phpcs:...\" annotations in code comments.",
       "id": "cli:ignore-annotations",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/passive-annotations",
+        "argument-settings/phpcbf/passive-annotations",
+        "argument-settings/phpcs/passive-xml-depth",
+        "argument-settings/phpcbf/passive-xml-depth"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -407,11 +479,14 @@
       "category": "Scan targets",
       "description": "Check local directory only, no recursion.",
       "id": "cli:l",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/short-flags",
+        "argument-settings/phpcbf/short-flags"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -422,11 +497,14 @@
       "category": "Reporting Options",
       "description": "Stop error messages from being recorded. This saves a lot of memory but stops many reports from being used.",
       "id": "cli:m",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/short-flags",
+        "argument-settings/phpcbf/short-flags"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -437,11 +515,14 @@
       "category": "Reporting Options",
       "description": "Do not include warnings. Shortcut for \"--warning-severity=0\".",
       "id": "cli:n",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/warning-first-wins",
+        "argument-settings/phpcbf/warning-first-wins"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -452,11 +533,16 @@
       "category": "Run Options",
       "description": "Do not cache results between runs (default).",
       "id": "cli:no-cache",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/cache-toggle",
+        "argument-settings/phpcbf/cache-toggle",
+        "argument-settings/phpcs/cache-disabled-before-path",
+        "argument-settings/phpcbf/cache-disabled-before-path"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -487,11 +573,16 @@
       "category": "Reporting Options",
       "description": "Show progress of the run.",
       "id": "cli:p",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/quiet-progress-interactions",
+        "argument-settings/phpcbf/quiet-progress-interactions",
+        "argument-settings/phpcs/short-flags",
+        "argument-settings/phpcbf/short-flags"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -502,11 +593,16 @@
       "category": "Run Options",
       "description": "The number of files to be checked simultaneously. Defaults to 1 (no parallel processing).\nIf enabled, this option only takes effect if the PHP PCNTL (Process Control) extension is available.",
       "id": "cli:parallel",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/parallel-cli-protection",
+        "argument-settings/phpcbf/parallel-cli-protection",
+        "argument-settings/phpcs/parallel-clamps-low",
+        "argument-settings/phpcbf/parallel-clamps-low"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -519,7 +615,7 @@
       "id": "cli:php-ini",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
+      "reason": "PHP runtime mutation has no native execution equivalent; preserve explicit unsupported behavior pending compatibility decision.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -532,11 +628,16 @@
       "category": "Reporting Options",
       "description": "Quiet mode; disables progress and verbose output.",
       "id": "cli:q",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/quiet-progress-interactions",
+        "argument-settings/phpcbf/quiet-progress-interactions",
+        "argument-settings/phpcs/quiet-retains-track-time",
+        "argument-settings/phpcbf/quiet-retains-track-time"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -547,11 +648,16 @@
       "category": "Reporting Options",
       "description": "A comma-separated list of reports to print. Available reports: \"full\", \"xml\", \"checkstyle\", \"csv\", \"json\", \"junit\", \"emacs\", \"source\", \"summary\", \"diff\", \"svnblame\", \"gitblame\", \"hgblame\", \"notifysend\" or \"performance\".\nOr specify the path to a custom report class. By default, the \"full\" report is displayed.",
       "id": "cli:report",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/selection-report-first",
+        "argument-settings/phpcbf/selection-report-first",
+        "argument-settings/phpcs/selection-report-empty",
+        "argument-settings/phpcbf/selection-report-empty"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -562,11 +668,16 @@
       "category": "Reporting Options",
       "description": "Write the report to the specified file path.",
       "id": "cli:report-file",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/destination-file-new",
+        "argument-settings/phpcbf/destination-file-new",
+        "argument-settings/phpcs/destination-file-existing",
+        "argument-settings/phpcbf/destination-file-existing"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -577,11 +688,16 @@
       "category": "Reporting Options",
       "description": "Write the report specified in <report> to the specified file path.",
       "id": "cli:report-report",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/destination-named-first",
+        "argument-settings/phpcbf/destination-named-first",
+        "argument-settings/phpcs/destination-named-existing",
+        "argument-settings/phpcbf/destination-named-existing"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -650,11 +766,16 @@
       "category": "Configuration Options",
       "description": "Set a configuration option to be applied to the current scan run only.",
       "id": "cli:runtime-set",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/startup.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/constructor-runtime-default",
+        "argument-settings/phpcbf/constructor-runtime-default",
+        "argument-settings/phpcs/constructor-runtime-severity",
+        "argument-settings/phpcbf/constructor-runtime-severity"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -665,11 +786,14 @@
       "category": "Reporting Options",
       "description": "Show sniff error codes in all reports.",
       "id": "cli:s",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/short-flags",
+        "argument-settings/phpcbf/short-flags"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -680,11 +804,16 @@
       "category": "Reporting Options",
       "description": "The minimum severity required to display an error or warning. Defaults to 5.",
       "id": "cli:severity",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/severity-bypasses-protection",
+        "argument-settings/phpcbf/severity-bypasses-protection",
+        "argument-settings/phpcs/severity-blocks-specific",
+        "argument-settings/phpcbf/severity-blocks-specific"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -695,11 +824,16 @@
       "category": "Rule Selection Options",
       "description": "A comma-separated list of sniff codes to limit the scan to. All sniffs must be part of the standard in use.",
       "id": "cli:sniffs",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/sniff-selection-sniffs-valid",
+        "argument-settings/phpcbf/sniff-selection-sniffs-valid",
+        "argument-settings/phpcs/sniff-selection-sniffs-first-protected",
+        "argument-settings/phpcbf/sniff-selection-sniffs-first-protected"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -710,11 +844,16 @@
       "category": "Rule Selection Options",
       "description": "The name of, or the path to, the coding standard to use. Can be a comma-separated list specifying multiple standards. If no standard is specified, PHP_CodeSniffer will look for a [.]phpcs.xml[.dist] custom ruleset file in the current directory and those above it.",
       "id": "cli:standard",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/selection-standards",
+        "argument-settings/phpcbf/selection-standards",
+        "argument-settings/phpcs/selection-standard-last",
+        "argument-settings/phpcbf/selection-standard-last"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -725,11 +864,16 @@
       "category": "Scan targets",
       "description": "If processing STDIN, the file path that STDIN will be processed as.",
       "id": "cli:stdin-path",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/input-stdin-path-existing",
+        "argument-settings/phpcbf/input-stdin-path-existing",
+        "argument-settings/phpcs/input-stdin-path-directory",
+        "argument-settings/phpcbf/input-stdin-path-directory"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -740,11 +884,16 @@
       "category": "Run Options",
       "description": "Write modified files to a filename using this suffix (\"diff\" and \"patch\" are not used in this mode).",
       "id": "cli:suffix",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/passive-suffix",
+        "argument-settings/phpcbf/passive-suffix",
+        "argument-settings/phpcs/passive-suffix-empty",
+        "argument-settings/phpcbf/passive-suffix-empty"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -755,11 +904,16 @@
       "category": "Configuration Options",
       "description": "The number of spaces each tab represents.",
       "id": "cli:tab-width",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/tab-first-batch",
+        "argument-settings/phpcbf/tab-first-batch",
+        "argument-settings/phpcs/numeric-zero",
+        "argument-settings/phpcbf/numeric-zero"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -770,11 +924,16 @@
       "category": "Miscellaneous Options",
       "description": "Verbose output: Print processed files.",
       "id": "cli:v",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/quiet-progress-interactions",
+        "argument-settings/phpcbf/quiet-progress-interactions",
+        "argument-settings/phpcs/verbosity-not-protected",
+        "argument-settings/phpcbf/verbosity-not-protected"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -815,11 +974,16 @@
       "category": "Miscellaneous Options",
       "description": "Verbose output: Print ruleset and token output.",
       "id": "cli:vv",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/verbosity-not-protected",
+        "argument-settings/phpcbf/verbosity-not-protected",
+        "argument-settings/phpcs/quiet-retains-track-time",
+        "argument-settings/phpcbf/quiet-retains-track-time"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -830,11 +994,14 @@
       "category": "Miscellaneous Options",
       "description": "Verbose output: Print sniff processing information.",
       "id": "cli:vvv",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/quiet-retains-track-time",
+        "argument-settings/phpcbf/quiet-retains-track-time"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -845,11 +1012,16 @@
       "category": "Reporting Options",
       "description": "Include both warnings and errors (default).",
       "id": "cli:w",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/warning-first-wins",
+        "argument-settings/phpcbf/warning-first-wins",
+        "argument-settings/phpcs/warning-copies-error",
+        "argument-settings/phpcbf/warning-copies-error"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -860,11 +1032,16 @@
       "category": "Reporting Options",
       "description": "The minimum severity required to display a warning. Defaults to 5.",
       "id": "cli:warning-severity",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/warning-first-wins",
+        "argument-settings/phpcbf/warning-first-wins",
+        "argument-settings/phpcs/severity-bypasses-protection",
+        "argument-settings/phpcbf/severity-bypasses-protection"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -29037,6 +29214,276 @@
     "unimplemented": [
       "Report class availability, rendering, output writes and reportFile application to generated content",
       "Remaining CLI/config effects and final M1 diagnostics/platform audit"
+    ],
+    "native_benchmark": null
+  },
+  "m1_cli_audit": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Bookkeeping audit of all 49 help-inventoried CLI entries against current implementation, fixtures and retained final observations. No runtime behavior change or new passing-feature claim.",
+    "document": "docs/m1-audit.md",
+    "features": [
+      {
+        "feature_id": "cli:-",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:a",
+        "coverage": "unsupported",
+        "boundary": "Interactive fixing is unsupported; native fixer/TTY work is pending."
+      },
+      {
+        "feature_id": "cli:basepath",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:bootstrap",
+        "coverage": "unsupported",
+        "boundary": "Arbitrary PHP bootstrap execution remains blocked by the native no-PHP contract; metadata/explicit compatibility design is pending."
+      },
+      {
+        "feature_id": "cli:cache",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:colors",
+        "coverage": "informational/presentation subset",
+        "boundary": "Existing focused informational tests retained; complete prefix ordering and environment/platform audit remain open."
+      },
+      {
+        "feature_id": "cli:config-delete",
+        "coverage": "native command subset",
+        "boundary": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete."
+      },
+      {
+        "feature_id": "cli:config-set",
+        "coverage": "native command subset",
+        "boundary": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete."
+      },
+      {
+        "feature_id": "cli:config-show",
+        "coverage": "native command subset",
+        "boundary": "Native literal-config command processes match focused transactions. Arbitrary PHP config files, full failure/environment/platform behavior and global M1 audit remain incomplete."
+      },
+      {
+        "feature_id": "cli:e",
+        "coverage": "unsupported",
+        "boundary": "Explain requires native registry/listeners; metadata lookup alone does not implement this action."
+      },
+      {
+        "feature_id": "cli:encoding",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:error-severity",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:exclude",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:extensions",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:file",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:file-list",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:filter",
+        "coverage": "unsupported",
+        "boundary": "Filter class selection, built-in Git/SVN filters and extension policy remain unimplemented."
+      },
+      {
+        "feature_id": "cli:generator",
+        "coverage": "unsupported",
+        "boundary": "Generator selection/validation and output remain unimplemented; documentation generation belongs with M5."
+      },
+      {
+        "feature_id": "cli:h",
+        "coverage": "informational/presentation subset",
+        "boundary": "Existing focused informational tests retained; complete prefix ordering and environment/platform audit remain open."
+      },
+      {
+        "feature_id": "cli:i",
+        "coverage": "unsupported",
+        "boundary": "Catalog primitives exist, but native installed-standard command output and runtime standard packaging remain pending."
+      },
+      {
+        "feature_id": "cli:ignore",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:ignore-annotations",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:l",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:m",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:n",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:no-cache",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:no-colors",
+        "coverage": "informational/presentation subset",
+        "boundary": "Existing focused informational tests retained; complete prefix ordering and environment/platform audit remain open."
+      },
+      {
+        "feature_id": "cli:p",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:parallel",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:php-ini",
+        "coverage": "unsupported",
+        "boundary": "PHP runtime mutation has no native execution equivalent; preserve explicit unsupported behavior pending compatibility decision."
+      },
+      {
+        "feature_id": "cli:q",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:report",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:report-file",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:report-report",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:report-width",
+        "coverage": "informational/presentation subset",
+        "boundary": "Existing focused informational tests retained; complete prefix ordering and environment/platform audit remain open."
+      },
+      {
+        "feature_id": "cli:runtime-set",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:s",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:severity",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:sniffs",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:standard",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:stdin-path",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:suffix",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:tab-width",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:v",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:version",
+        "coverage": "informational/presentation subset",
+        "boundary": "Existing focused informational tests retained; complete prefix ordering and environment/platform audit remain open."
+      },
+      {
+        "feature_id": "cli:vv",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:vvv",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:w",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      },
+      {
+        "feature_id": "cli:warning-severity",
+        "coverage": "settings subset",
+        "boundary": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established."
+      }
+    ],
+    "evidence": {
+      "settings": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796948780517536894-1378144",
+      "commands": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796948780635597394-1378145",
+      "prefix_mismatch": "compatibility/baselines/m1-audit.json"
+    },
+    "remaining_work": [
+      "Unify reached CLI prefixes with modeled settings before terminal actions, including short clusters and target validation",
+      "Remaining metadata for interactive/explain/filter/generator/bootstrap/INI contexts and explicit compatibility decisions for executable behavior",
+      "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
+      "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
+    ],
+    "not_m1_completion": [
+      "Tokenization/registry/listeners and rule binding require M2-M4",
+      "Report rendering/output and fixer behavior require M5-M6",
+      "Focused Linux oracle observations do not establish macOS/Windows PHP parity or ecosystem parity"
     ],
     "native_benchmark": null
   }

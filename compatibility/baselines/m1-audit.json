@@ -1,0 +1,31 @@
+{
+  "scope": "Read-only terminal-prefix audit probe; combined terminal capture, not separate stdout/stderr parity.",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "oracle_image": "comb-oracle:php8.5.12",
+  "argv": [
+    "--parallel=2",
+    "--version"
+  ],
+  "native": {
+    "exit_code": 16,
+    "combined_output": "ERROR: Native support for \"--parallel=2\" is not implemented.\n\nRun \"phpcs --help\" for usage information\n\n"
+  },
+  "oracle": {
+    "exit_code": 0,
+    "combined_output": "PHP_CodeSniffer version 4.0.4 (stable) by Squiz and PHPCSStandards\n"
+  },
+  "expected_mismatch": true,
+  "decision": "Keep the behavior gap open; add differential cases and implement prefix integration in the next slice.",
+  "native_binary_sha256": "5fda3ad0ca17078296bd105649cd5f2f04a15c0be63da691c4163a026821b4d3",
+  "upstream_config_sha256": "8a49983258d72f076bff62064794383fc154c7ace6c87f8eddcaa6431188147a",
+  "upstream_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "execution_context": {
+    "native_cwd": "repository root",
+    "oracle_cwd": "/work",
+    "oracle_repository_mount": "read-only /work",
+    "oracle_root_filesystem": "read-only",
+    "oracle_network": "none",
+    "locale": "C",
+    "term": "dumb"
+  }
+}
