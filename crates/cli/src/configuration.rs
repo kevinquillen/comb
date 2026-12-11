@@ -19,10 +19,21 @@ pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output
     })
 }
 
-/// Preserve argv indexes while blanking consumed runtime parameter tokens.
-/// Classify each ordinary token before reaching later runtime effects, then render
-/// the supported prefix once with restored presentation and first-value history.
+/// Apply reached settings/targets in order before terminal actions or runtime effects.
+/// Short help aliases stop within clusters; no constructor stdin or XML is read
+/// after an informational/config action. Original indexes retain parameter ownership.
 fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
+    if args.len() > 100_000
+        || args
+            .iter()
+            .fold(0usize, |sum, arg| sum.saturating_add(arg.len()))
+            > LIMIT
+    {
+        return Ok(settings_error(
+            command,
+            &comb_config::ruleset::settings::Error::Limit,
+        ));
+    }
     let (data, exists) = load(path)?;
     let mode = match command {
         Command::Phpcs => comb_config::ruleset::Mode::Check,
@@ -79,6 +90,78 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
     let mut settings = Settings::restore_selection(&data, &standard_names(&data, path)?)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?
         .with_mode(mode);
+    let mut state = Runtime::new(data);
+    let cwd = std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+    let mut at = 0;
+    while at < args.len() {
+        let arg = args[at].as_slice();
+        if arg == b"--runtime-set" {
+            if args.get(at + 2).is_none() {
+                return Ok(error(
+                    command,
+                    b"ERROR: Setting a runtime config option requires a name and value",
+                    b"",
+                    b"",
+                ));
+            }
+            state
+                .set_runtime(&args[at + 1], &args[at + 2])
+                .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            at += 3;
+            continue;
+        }
+        if matches!(arg, b"--config-set" | b"--config-delete" | b"--config-show") {
+            return run(command, args, at, path, state, exists);
+        }
+        if matches!(arg, b"--help" | b"--version") {
+            return render_terminal(command, arg, &settings);
+        }
+        let help = if arg.starts_with(b"-") && !arg.starts_with(b"--") {
+            arg.iter().position(|b| matches!(b, b'h' | b'?'))
+        } else {
+            None
+        };
+        let prefix = help.map_or(arg, |end| &arg[..end]);
+        if prefix != b"-" || help.is_none() {
+            if prefix.starts_with(b"--standard=")
+                && prefix[11..]
+                    .iter()
+                    .any(|b| !matches!(b, b' ' | b'\t' | b'\r' | b'\n' | 0 | 11))
+            {
+                settings = settings
+                    .with_standard_catalog(&standard_names(state.data(), path)?)
+                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+            }
+            settings = match settings.apply(&[prefix.to_vec()], &cwd) {
+                Ok(value) => value,
+                Err(comb_config::ruleset::settings::Error::Unsupported(option)) => {
+                    return render_terminal(
+                        command,
+                        if !prefix.starts_with(b"--")
+                            && option.len() == 2
+                            && option.starts_with(b"-")
+                        {
+                            &option
+                        } else {
+                            prefix
+                        },
+                        &settings,
+                    );
+                }
+                Err(e) => return Ok(settings_error(command, &e)),
+            };
+        }
+        if help.is_some() {
+            return render_terminal(command, b"-h", &settings);
+        }
+        at += 1;
+    }
+    render_terminal(command, b"", &settings)
+}
+
+/// Render only the reached terminal token, using the shared settings history.
+/// Earlier settings/targets have already been validated; suffix arguments are inert.
+fn render_terminal(command: Command, token: &[u8], settings: &Settings) -> Result<Output, Vec<u8>> {
     let presentation = Presentation {
         colors: settings.colors,
         width: match settings.report_width {
@@ -88,71 +171,7 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             }
         },
     };
-    let mut state = Runtime::new(data);
-    let mut tokens = args.to_vec();
-    let mut at = 0;
-    while at < tokens.len() {
-        let kind = tokens[at].as_slice();
-        if matches!(
-            kind,
-            b"--runtime-set" | b"--config-set" | b"--config-delete" | b"--config-show"
-        ) {
-            if kind == b"--runtime-set" {
-                if tokens.get(at + 2).is_none() {
-                    return Ok(error(
-                        command,
-                        b"ERROR: Setting a runtime config option requires a name and value",
-                        b"",
-                        b"",
-                    ));
-                }
-                state
-                    .set_runtime(&tokens[at + 1], &tokens[at + 2])
-                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-                tokens[at].clear();
-                tokens[at + 1].clear();
-                tokens[at + 2].clear();
-                at += 3;
-                continue;
-            }
-            return run(command, &tokens, at, path, state, exists);
-        }
-        if kind.starts_with(b"--standard=")
-            || kind.starts_with(b"--report=")
-            || (kind.starts_with(b"--report-") && !kind.starts_with(b"--report-width="))
-            || kind.starts_with(b"--encoding=")
-            || kind.starts_with(b"--sniffs=")
-            || kind.starts_with(b"--exclude=")
-            || kind.starts_with(b"--ignore=")
-            || kind.starts_with(b"--suffix=")
-            || kind.starts_with(b"--basepath=")
-            || kind == b"--ignore-annotations"
-        {
-            if kind.starts_with(b"--standard=")
-                && kind[11..]
-                    .iter()
-                    .any(|b| !matches!(b, b' ' | b'\t' | b'\r' | b'\n' | 0 | 11))
-            {
-                settings = settings
-                    .with_standard_catalog(&standard_names(state.data(), path)?)
-                    .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-            }
-            let cwd =
-                std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
-            settings = match settings.apply(std::slice::from_ref(&tokens[at]), &cwd) {
-                Ok(value) => value,
-                Err(e) => return Ok(settings_error(command, &e)),
-            };
-            tokens[at].clear();
-            at += 1;
-            continue;
-        }
-        if comb_config::parse(std::slice::from_ref(&tokens[at])).action != Action::Analysis {
-            break;
-        }
-        at += 1;
-    }
-    let invocation = comb_config::parse_with_presentation(&tokens, presentation);
+    let invocation = comb_config::parse_with_presentation(&[token.to_vec()], presentation);
     let width = if invocation.action == Action::Help
         && invocation.presentation.width == ReportWidth::Auto
     {
@@ -164,8 +183,55 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
 }
 
-/// Preserve raw sniff/basepath diagnostic bytes and add the selected command's usage.
+/// Preserve typed diagnostic bytes and add the selected command's short usage.
 fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Error) -> Output {
+    use comb_config::ruleset::settings::Error;
+    let raw = match failure {
+        Error::Unknown(value) => Some([b"option \"".as_slice(), value, b"\" not known"].concat()),
+        Error::MissingInput(value) => {
+            Some([b"The file \"".as_slice(), value, b"\" does not exist."].concat())
+        }
+        Error::MissingFileList(value) => Some(
+            [
+                b"The specified file list \"".as_slice(),
+                value,
+                b"\" does not exist",
+            ]
+            .concat(),
+        ),
+        Error::CacheParent(value) => Some(
+            [
+                b"The specified cache file path \"".as_slice(),
+                value,
+                b"\" points to a non-existent directory",
+            ]
+            .concat(),
+        ),
+        Error::CacheDirectory(path) => Some(
+            [
+                b"The specified cache file path \"".as_slice(),
+                path.as_os_str().as_encoded_bytes(),
+                b"\" is a directory",
+            ]
+            .concat(),
+        ),
+        Error::Tokenizer(value) => Some(
+            [
+                b"Specifying the tokenizer to use for an extension is no longer supported."
+                    .as_slice(),
+                eol().as_bytes(),
+                b"PHP_CodeSniffer >= 4.0 only supports scanning PHP files.",
+                eol().as_bytes(),
+                b"Received: ",
+                value,
+            ]
+            .concat(),
+        ),
+        _ => None,
+    };
+    if let Some(raw) = raw {
+        return error(command, &[b"ERROR: ".as_slice(), &raw].concat(), b"", b"");
+    }
     if let comb_config::ruleset::settings::Error::SniffCodes(details) = failure {
         let mut message = b"ERROR: ".to_vec();
         message.extend_from_slice(&details.diagnostic(eol().as_bytes()));

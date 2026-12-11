@@ -116,3 +116,9 @@ and named output paths retain distinct resolution behavior; report array merges
 follow PHP string-key replacement and integer reindexing. The existing upstream
 BSD-3-Clause attribution applies. Native settings never load PHP reports or write
 report output files.
+
+Terminal-prefix sequencing follows pinned Config::setCommandLineValues,
+processShortArgument/processLongArgument and processUnknownArgument. Native command
+prefixes reuse the translated Settings implementation, preserving immediate exits
+inside short clusters and validation before config writes. No PHP is invoked by
+native terminal requests; existing upstream BSD-3-Clause attribution applies.
