@@ -5207,6 +5207,231 @@
         "root.xml": "<ruleset><file>--generator=Bad</file></ruleset>"
       },
       "generator_state": true
+    },
+    {
+      "id": "action-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-interactive",
+      "cli": [
+        "-a"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-explain",
+      "cli": [
+        "-e"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-both",
+      "cli": [
+        "-ae"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-reverse",
+      "cli": [
+        "-ea"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-repeat",
+      "cli": [
+        "-aaee",
+        "-ae"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-quiet",
+      "cli": [
+        "-qavve"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-batches",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-a"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "-e",
+            "-a"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-stored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true,
+      "initial_config": [
+        [
+          "interactive",
+          "1"
+        ],
+        [
+          "explain",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "action-interactive-alias",
+      "cli": [
+        "--interactive"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-explain-alias",
+      "cli": [
+        "--explain"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "action_state": true
+    },
+    {
+      "id": "action-xml-parent",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value='ae'/></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-xml-children",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./one.xml'/><rule ref='./two.xml'/></ruleset>",
+        "one.xml": "<ruleset><arg value='a'/></ruleset>",
+        "two.xml": "<ruleset><arg value='e'/></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value='a' phpcs-only='true'/><arg value='e' phpcbf-only='true'/></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-file-options",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>-a</file><file>-e</file></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-file-suppressed",
+      "cli": [
+        "existing.php"
+      ],
+      "batches": [],
+      "files": [
+        "existing.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>-ae</file></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-file-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file phpcs-only='false' phpcbf-only='false'>-ae</file></ruleset>"
+      },
+      "action_state": true
+    },
+    {
+      "id": "action-cli-xml",
+      "cli": [
+        "-a"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value='e'/></ruleset>"
+      },
+      "action_state": true
     }
   ]
 }

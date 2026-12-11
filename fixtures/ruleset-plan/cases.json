@@ -2565,6 +2565,22 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "action-flags",
+      "files": {
+        "root.xml": "<ruleset><arg value='ae'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "action-modes",
+      "files": {
+        "root.xml": "<ruleset><arg value='a' phpcs-only='true'/><arg value='e' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

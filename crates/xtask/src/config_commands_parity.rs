@@ -139,7 +139,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                             "installed listing requires an isolated catalog".into(),
                         ));
                     }
-                    if !arg[1..].bytes().all(|b| b"psqvnwmlh?zi-".contains(&b)) {
+                    if !arg[1..].bytes().all(|b| b"psqvnwmlaeh?zi-".contains(&b)) {
                         return Err(Error::Invalid("unsafe short command prefix".into()));
                     }
                     if arg[1..].bytes().any(|b| b"h?zi".contains(&b)) {
@@ -168,6 +168,8 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--encoding"
                         | "--suffix"
                         | "--generator"
+                        | "--interactive"
+                        | "--explain"
                 ) {
                     terminal = true;
                     break;

@@ -2233,6 +2233,127 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "action-interactive",
+      "initial": null,
+      "steps": [
+        [
+          "-a",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-explain",
+      "initial": null,
+      "steps": [
+        [
+          "-e",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-quiet-help",
+      "initial": null,
+      "steps": [
+        [
+          "-qae",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-config",
+      "initial": null,
+      "steps": [
+        [
+          "-ae",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-repeat",
+      "initial": null,
+      "steps": [
+        [
+          "-aeae",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-early-help",
+      "initial": null,
+      "steps": [
+        [
+          "-hae",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "action-unknown-first",
+      "initial": null,
+      "steps": [
+        [
+          "-zaeh",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "action-interactive-alias",
+      "initial": null,
+      "steps": [
+        [
+          "--interactive",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "action-explain-alias",
+      "initial": null,
+      "steps": [
+        [
+          "--explain",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
     }
   ]
 }

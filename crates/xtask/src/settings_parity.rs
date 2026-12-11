@@ -41,6 +41,8 @@ struct Case {
     #[serde(default)]
     generator_state: bool,
     #[serde(default)]
+    action_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -410,6 +412,10 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.action_state {
+                        value["interactive"] = json!(s.interactive);
+                        value["explain"] = json!(s.explain);
+                    }
                     if c.generator_state {
                         value["generator"] = json!(s.generator.map(|g| g.name()));
                     }
