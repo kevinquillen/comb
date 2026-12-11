@@ -2784,6 +2784,161 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "missing-standard-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": []
+    },
+    {
+      "id": "missing-standard-one",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": [
+        "src/Standards/Fixture/ruleset.xml"
+      ]
+    },
+    {
+      "id": "missing-standard-many",
+      "initial": null,
+      "steps": [
+        [
+          "--colors",
+          "--standard=Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": [
+        "src/Standards/Zed/ruleset.xml",
+        "src/Standards/Alpha/ruleset.xml"
+      ]
+    },
+    {
+      "id": "missing-standard-path",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=missing.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": []
+    },
+    {
+      "id": "missing-standard-wrong-extension",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=src/Config.php"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": []
+    },
+    {
+      "id": "missing-standard-first",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=Missing,Other"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": []
+    },
+    {
+      "id": "missing-standard-before-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=src/Standards/Fixture/ruleset.xml,Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": [
+        "src/Standards/Fixture/ruleset.xml"
+      ]
+    },
+    {
+      "id": "missing-standard-runtime",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "installed_paths",
+          "./inputs/extra",
+          "--standard=Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": [
+        "inputs/extra/External/ruleset.xml"
+      ]
+    },
+    {
+      "id": "missing-standard-stored",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/extra"
+        ]
+      ],
+      "steps": [
+        [
+          "--standard=Missing"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "standard_markers": [
+        "inputs/extra/External/ruleset.xml"
+      ]
     }
   ]
 }
