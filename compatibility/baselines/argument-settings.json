@@ -1600,6 +1600,137 @@
         "phpcs": "7aef8ab4ef241dbade5282c174f46e52946a67d159ae10fa9806b4874eda67a3",
         "phpcbf": "76f1b4fee4053fc3fe30e3fbbf9b73b2c3be8bccc611e0b47f311fab14f990f7"
       }
+    },
+    "parity-argument-settings-1796941602819584233-1161805": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796941602819584233-1161805",
+      "context": {
+        "adapter_sha256": "3b86e65c8ab3398a0126d4286c3ac3ec5a2fcdcc46c7c7bd0654ae7f7ee223a4",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "457fbd4b907c8b170e04055d36dccade80f6e53df3214998b63b5b0cfefcc874",
+        "xtask_sha256": "c30a1125e4270aaa3c2a59af85cfb4ee30055ea6378638f9493b6454f77ad3c5"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 708,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "a0298adb6a90bf7e15ee7ce8c21c3e4b3d6850f9ebb419a250a76882561b06cb",
+      "original_summary_sha256": "5c37407038299812d9b616046fea59cfd27bef7fbb226745c30f99c42ae3c183",
+      "oracle_stdout_sha256": {
+        "phpcs": "1c1ecda8f257371def5e07070dfc34f7a5e84a34a4892ca048e994bb0702e3de",
+        "phpcbf": "105c4006a98831e0536c4bb165023ac0234107f5e2e07c03dba6b71e22d43fae"
+      }
+    },
+    "parity-argument-settings-1796941603598936087-1162202": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796941603598936087-1162202",
+      "context": {
+        "adapter_sha256": "3b86e65c8ab3398a0126d4286c3ac3ec5a2fcdcc46c7c7bd0654ae7f7ee223a4",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "457fbd4b907c8b170e04055d36dccade80f6e53df3214998b63b5b0cfefcc874",
+        "xtask_sha256": "c30a1125e4270aaa3c2a59af85cfb4ee30055ea6378638f9493b6454f77ad3c5"
+      },
+      "result": {
+        "failures": 58,
+        "native_comparisons": 708,
+        "oracle_cases": 708,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/destination-file-new",
+        "argument-settings/phpcs/destination-file-existing",
+        "argument-settings/phpcs/destination-file-missing",
+        "argument-settings/phpcs/destination-file-directory",
+        "argument-settings/phpcs/destination-file-empty",
+        "argument-settings/phpcs/destination-file-trailing",
+        "argument-settings/phpcs/destination-file-dot",
+        "argument-settings/phpcs/destination-file-spaces",
+        "argument-settings/phpcs/destination-file-protected",
+        "argument-settings/phpcs/destination-file-bare",
+        "argument-settings/phpcs/destination-file-late",
+        "argument-settings/phpcs/destination-named-first",
+        "argument-settings/phpcs/destination-named-existing",
+        "argument-settings/phpcs/destination-named-missing",
+        "argument-settings/phpcs/destination-named-directory",
+        "argument-settings/phpcs/destination-named-empty",
+        "argument-settings/phpcs/destination-named-bare",
+        "argument-settings/phpcs/destination-named-replace",
+        "argument-settings/phpcs/destination-named-mixed",
+        "argument-settings/phpcs/destination-named-numeric",
+        "argument-settings/phpcs/destination-named-performance",
+        "argument-settings/phpcs/destination-named-empty-key",
+        "argument-settings/phpcs/destination-named-width-bare",
+        "argument-settings/phpcs/destination-named-after-protection-error",
+        "argument-settings/phpcs/destination-xml-depth",
+        "argument-settings/phpcs/destination-xml-modes",
+        "argument-settings/phpcs/destination-xml-child-cwd",
+        "argument-settings/phpcs/destination-file-options",
+        "argument-settings/phpcs/destination-file-suppressed",
+        "argument-settings/phpcbf/destination-file-new",
+        "argument-settings/phpcbf/destination-file-existing",
+        "argument-settings/phpcbf/destination-file-missing",
+        "argument-settings/phpcbf/destination-file-directory",
+        "argument-settings/phpcbf/destination-file-empty",
+        "argument-settings/phpcbf/destination-file-trailing",
+        "argument-settings/phpcbf/destination-file-dot",
+        "argument-settings/phpcbf/destination-file-spaces",
+        "argument-settings/phpcbf/destination-file-protected",
+        "argument-settings/phpcbf/destination-file-bare",
+        "argument-settings/phpcbf/destination-file-late",
+        "argument-settings/phpcbf/destination-named-first",
+        "argument-settings/phpcbf/destination-named-existing",
+        "argument-settings/phpcbf/destination-named-missing",
+        "argument-settings/phpcbf/destination-named-directory",
+        "argument-settings/phpcbf/destination-named-empty",
+        "argument-settings/phpcbf/destination-named-bare",
+        "argument-settings/phpcbf/destination-named-replace",
+        "argument-settings/phpcbf/destination-named-mixed",
+        "argument-settings/phpcbf/destination-named-numeric",
+        "argument-settings/phpcbf/destination-named-performance",
+        "argument-settings/phpcbf/destination-named-empty-key",
+        "argument-settings/phpcbf/destination-named-width-bare",
+        "argument-settings/phpcbf/destination-named-after-protection-error",
+        "argument-settings/phpcbf/destination-xml-depth",
+        "argument-settings/phpcbf/destination-xml-modes",
+        "argument-settings/phpcbf/destination-xml-child-cwd",
+        "argument-settings/phpcbf/destination-file-options",
+        "argument-settings/phpcbf/destination-file-suppressed"
+      ],
+      "original_context_sha256": "4cb592b7aedd8da2e7ed8d2a3b3a5018a38d5e690c36f30abb7992f7657ab4d8",
+      "original_summary_sha256": "f015f30105ee62c8b922b710994d2f33daf371e8e68360f7788ffadcfa6c9dae",
+      "oracle_stdout_sha256": {
+        "phpcs": "1c1ecda8f257371def5e07070dfc34f7a5e84a34a4892ca048e994bb0702e3de",
+        "phpcbf": "105c4006a98831e0536c4bb165023ac0234107f5e2e07c03dba6b71e22d43fae"
+      }
+    },
+    "parity-argument-settings-1796948780517536894-1378144": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796948780517536894-1378144",
+      "context": {
+        "adapter_sha256": "3b86e65c8ab3398a0126d4286c3ac3ec5a2fcdcc46c7c7bd0654ae7f7ee223a4",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "457fbd4b907c8b170e04055d36dccade80f6e53df3214998b63b5b0cfefcc874",
+        "xtask_sha256": "2dbc7847c905a398870ceb4c5d274d5025fba475af0772712e8114d656c69a6d"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 708,
+        "oracle_cases": 708,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "434b9ddfe0f6f7e4ee5f9e4ee4262bd9d5702b468f228aad7be4f432412af43f",
+      "original_summary_sha256": "da107f4f22e134bbc63526232de10ea337ad2e14fafdb2420c58530c13c96627",
+      "oracle_stdout_sha256": {
+        "phpcs": "1c1ecda8f257371def5e07070dfc34f7a5e84a34a4892ca048e994bb0702e3de",
+        "phpcbf": "105c4006a98831e0536c4bb165023ac0234107f5e2e07c03dba6b71e22d43fae"
+      }
     }
   }
 }

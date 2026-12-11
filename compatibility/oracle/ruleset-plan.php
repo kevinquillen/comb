@@ -34,7 +34,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
             if ($kind === 'arg' && count($node->children()) === 0) {
                 $long = ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'report', 'encoding', 'standard', 'sniffs', 'exclude', 'ignore', 'suffix', 'basepath', 'ignore-annotations'];
                 if (isset($node['name'])) {
-                    if (!in_array((string) $node['name'], $long, true)) {
+                    if (!in_array((string) $node['name'], $long, true) && !str_starts_with((string) $node['name'], 'report-')) {
                         throw new RuntimeException('Argument is outside deferred plan scope');
                     }
                 } elseif (strspn((string) $node['value'], 'psqvnwml') !== strlen((string) $node['value'])) {

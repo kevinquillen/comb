@@ -37,6 +37,8 @@ struct Case {
     #[serde(default)]
     passive_state: bool,
     #[serde(default)]
+    report_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -146,7 +148,7 @@ fn native(
             .collect::<Vec<_>>()
     };
     let cli = tokens(&c.cli);
-    let initialized = initialize(c, &cli, base, root)?;
+    let initialized = initialize(c, &cli, base, root, mode)?;
     if c.load_selected {
         return comb_config::startup::load(
             &initialized,
@@ -214,12 +216,19 @@ fn initialize(
     cli: &[Vec<u8>],
     base: &Path,
     root: &Path,
+    mode: Mode,
 ) -> std::result::Result<comb_config::startup::Startup, (u8, String)> {
     let data = initial_data(c, base)?;
     let cwd = base.join(&c.cwd);
     let mut initialized = if c.constructor {
-        comb_config::startup::initialize(cli, &cwd, &root.join(".upstream/PHP_CodeSniffer"), &data)
-            .map_err(|e| (16, e.to_string()))?
+        comb_config::startup::initialize_in_mode(
+            cli,
+            &cwd,
+            &root.join(".upstream/PHP_CodeSniffer"),
+            &data,
+            mode,
+        )
+        .map_err(|e| (16, e.to_string()))?
     } else {
         let paths = data
             .get(b"installed_paths")
@@ -245,6 +254,7 @@ fn initialize(
             .map_err(|e| (16, e.to_string()))?;
         let settings = Settings::restore_selection(&data, &names)
             .map_err(|e| (16, e.to_string()))?
+            .with_mode(mode)
             .apply(cli, &cwd)
             .map_err(|e| (e.exit_code(), e.to_string()))?;
         comb_config::startup::Startup {
@@ -398,6 +408,13 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.report_state {
+                        value["reportFile"] = json!(s.report_file.as_ref().map(|p| {
+                            p.to_string_lossy()
+                                .replace(&base.to_string_lossy().to_string(), "@CASE@")
+                        }));
+                        value["reportOutputs"] = json!(s.reports.iter().map(|(key,path)|json!({"key":match key {ExtensionKey::Integer(v)=>json!({"integer":v}),ExtensionKey::Bytes(v)=>json!({"bytes":hex(v)})},"path":path.as_ref().map(|p|p.to_string_lossy().replace(&base.to_string_lossy().to_string(),"@CASE@"))})).collect::<Vec<_>>());
+                    }
                     if c.passive_state {
                         value["annotations"] = json!(s.annotations);
                         value["suffixHex"] = json!(hex(&s.suffix));
