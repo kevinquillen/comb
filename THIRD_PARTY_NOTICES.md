@@ -157,3 +157,8 @@ failure and reuse Standards::prepareInstalledStandardsForDisplay formatting.
 The existing PHPCS BSD-3-Clause notices and license apply to this translation.
 Differential fixtures use unchanged Config.php and Standards.php copies and stop
 before XML parsing, PHP registration or analysis.
+
+Document-start XML CLI formatting follows pinned Ruleset::processRuleset and
+Runner::init. Mapped libxml message/position behavior is independently observed
+through unchanged PHPCS processes; no libxml source is bundled or translated.
+The existing PHPCS BSD-3-Clause notices apply to the CLI formatting translation.

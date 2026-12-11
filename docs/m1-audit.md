@@ -232,3 +232,13 @@ from stored/runtime paths. The command suite now has 392 observations. The retai
 initial baseline had 18 mismatches; this slice fixes that concrete gap. See
 [ADR 0041](adr/0041-missing-standard-diagnostics.md). Malformed XML diagnostics,
 permission failures and the broader environment/platform audit remain open.
+
+## XML document-start diagnostics follow-up
+
+Empty documents and invalid initial text now have focused libxml message and
+line/column mappings in native CLI output. Thirteen new layouts add 26 observations
+in both modes; the full command corpus now contains 418 observations. Native parser
+byte offsets remain available, and unmapped errors still fail explicitly. See
+[ADR 0042](adr/0042-xml-document-start-diagnostics.md). Mismatched/unclosed tags,
+attribute/declaration/entity diagnostics and multi-error recovery are still open;
+this does not complete the malformed XML gate or M1.
