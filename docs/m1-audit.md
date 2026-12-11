@@ -10,7 +10,8 @@ command slices already having landed. After linking successful retained witnesse
 42 entries were partial and 7 remained unstarted at that checkpoint. Native -i
 listing brought the count to 43 partial and 6 unstarted. Generator selection now
 brought it to 44 partial and 5 unstarted. Interactive/explain request metadata now
-brings it to 46 partial and 3 unstarted. None is
+brought it to 46 partial and 3 unstarted. Filter selection now brings it to
+47 partial and 2 unstarted. None is
 passing. The original bookkeeping
 change does not increase runtime coverage or introduce a compatibility percentage.
 
@@ -55,7 +56,7 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | `--extensions=<extensions>` | settings subset | Terminal-prefix integration and downstream effects |
 | `<file\|directory>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--file-list=<fileList>` | settings subset | Terminal-prefix integration and downstream effects |
-| `--filter=<filter>` | unsupported | Built-in filters and extension policy |
+| `--filter=<filter>` | settings/terminal subset | Filter class/path resolution and execution |
 | `--generator=<generator>` | settings/terminal subset | Documentation generation and M5 output |
 | `-h, -?, --help` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
 | `-i` | native command subset | Runtime XML packaging and full filesystem/platform audit |
@@ -124,8 +125,8 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
    short clusters, malformed values, runtime effects, file lists and stdin state.
    Preserve the new regressions while auditing unimplemented contexts and platform
    differences; do not infer exhaustive constructor/terminal equivalence.
-2. Handle remaining filter/bootstrap/INI contexts and retain explicit boundaries
-   for interactive/explain/generator execution.
+2. Handle remaining bootstrap/INI contexts and retain explicit boundaries
+   for filter/interactive/explain/generator execution.
    Metadata validation and later executable effects are separate. Arbitrary PHP
    execution stays unsupported natively. Any compatibility policy decision must
    be explicit; this audit does not change the no-PHP contract or approve skipping
@@ -184,3 +185,11 @@ actions. Native interactive checking and registry-backed explanation remain expl
 failures; PHPCBF's later Runner clearing is separate from these Config snapshots.
 See [ADR 0036](adr/0036-action-request-settings.md). The latest nine focused suites
 total 1,919 matching observations. M1 remains incomplete.
+
+## Filter selection follow-up
+
+Raw filter selector metadata and first-value protection now have focused CLI/XML
+and conditional-default evidence in both modes. No selector is validated, resolved
+or executed by this parsing. Native requests requiring filtering remain explicit
+failures. See [ADR 0037](adr/0037-filter-selection-settings.md). The latest nine
+focused suites total 1,981 matching observations; M1 remains incomplete.

@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 408 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 414 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 792 supported Config outcomes, including
+The `argument-settings` suite compares 832 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -290,3 +290,8 @@ help/version/config actions and in supported short XML arguments. Both flags are
 metadata here: standalone interactive checking and ruleset explanation fail
 explicitly while their engine actions remain unavailable. See
 [ADR 0036](docs/adr/0036-action-request-settings.md).
+
+Filter selection metadata preserves the first `--filter=` value, including empty
+values, casing and whitespace. Supported terminal requests can follow the option
+without resolving a class or path. Native filtering itself remains an explicit
+unsupported action. See [ADR 0037](docs/adr/0037-filter-selection-settings.md).

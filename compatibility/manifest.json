@@ -458,11 +458,74 @@
       "category": "Scan targets",
       "description": "Check based on a predefined file filter. Use either the \"GitModified\" or \"GitStaged\" filter, or specify the path to a custom filter class.",
       "id": "cli:filter",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Filter class selection, built-in Git/SVN filters and extension policy remain unimplemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Raw filter selector metadata, first-value protection and supported CLI/XML terminal contexts match focused evidence. Actual class/path resolution, built-in/custom filter execution and complete M1 acceptance remain unimplemented.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/filter-defaults",
+        "argument-settings/phpcs/filter-modified",
+        "argument-settings/phpcs/filter-staged",
+        "argument-settings/phpcs/filter-exact",
+        "argument-settings/phpcs/filter-custom",
+        "argument-settings/phpcs/filter-unknown",
+        "argument-settings/phpcs/filter-empty",
+        "argument-settings/phpcs/filter-zero",
+        "argument-settings/phpcs/filter-spaces",
+        "argument-settings/phpcs/filter-case",
+        "argument-settings/phpcs/filter-raw",
+        "argument-settings/phpcs/filter-first",
+        "argument-settings/phpcs/filter-batches",
+        "argument-settings/phpcs/filter-stored",
+        "argument-settings/phpcs/filter-bare",
+        "argument-settings/phpcs/filter-xml-depth",
+        "argument-settings/phpcs/filter-xml-modes",
+        "argument-settings/phpcs/filter-cli-xml",
+        "argument-settings/phpcs/filter-file-option",
+        "argument-settings/phpcs/filter-file-suppressed",
+        "argument-settings/phpcbf/filter-defaults",
+        "argument-settings/phpcbf/filter-modified",
+        "argument-settings/phpcbf/filter-staged",
+        "argument-settings/phpcbf/filter-exact",
+        "argument-settings/phpcbf/filter-custom",
+        "argument-settings/phpcbf/filter-unknown",
+        "argument-settings/phpcbf/filter-empty",
+        "argument-settings/phpcbf/filter-zero",
+        "argument-settings/phpcbf/filter-spaces",
+        "argument-settings/phpcbf/filter-case",
+        "argument-settings/phpcbf/filter-raw",
+        "argument-settings/phpcbf/filter-first",
+        "argument-settings/phpcbf/filter-batches",
+        "argument-settings/phpcbf/filter-stored",
+        "argument-settings/phpcbf/filter-bare",
+        "argument-settings/phpcbf/filter-xml-depth",
+        "argument-settings/phpcbf/filter-xml-modes",
+        "argument-settings/phpcbf/filter-cli-xml",
+        "argument-settings/phpcbf/filter-file-option",
+        "argument-settings/phpcbf/filter-file-suppressed",
+        "ruleset-plan/phpcs/filter-arg",
+        "ruleset-plan/phpcs/filter-bare",
+        "ruleset-plan/phpcs/filter-modes",
+        "ruleset-plan/phpcbf/filter-arg",
+        "ruleset-plan/phpcbf/filter-bare",
+        "ruleset-plan/phpcbf/filter-modes",
+        "config-commands/phpcs/filter-version/0",
+        "config-commands/phpcs/filter-empty/0",
+        "config-commands/phpcs/filter-custom/0",
+        "config-commands/phpcs/filter-first/0",
+        "config-commands/phpcs/filter-config/0",
+        "config-commands/phpcs/filter-bare/0",
+        "config-commands/phpcs/filter-early/0",
+        "config-commands/phpcs/filter-error-first/0",
+        "config-commands/phpcbf/filter-version/0",
+        "config-commands/phpcbf/filter-empty/0",
+        "config-commands/phpcbf/filter-custom/0",
+        "config-commands/phpcbf/filter-first/0",
+        "config-commands/phpcbf/filter-config/0",
+        "config-commands/phpcbf/filter-bare/0",
+        "config-commands/phpcbf/filter-early/0",
+        "config-commands/phpcbf/filter-error-first/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -27489,7 +27552,8 @@
       "ignore-annotations",
       "report-file",
       "report-*",
-      "generator"
+      "generator",
+      "filter"
     ],
     "supported_deferred_short_bytes": "psqvnwmlae",
     "unsupported": [
@@ -29578,8 +29642,8 @@
       },
       {
         "feature_id": "cli:filter",
-        "coverage": "unsupported",
-        "boundary": "Filter class selection, built-in Git/SVN filters and extension policy remain unimplemented."
+        "coverage": "settings/terminal subset",
+        "boundary": "Selector metadata is implemented; actual filter resolution/execution and full platform coverage remain unavailable."
       },
       {
         "feature_id": "cli:generator",
@@ -29749,7 +29813,7 @@
     },
     "remaining_work": [
       "Review remaining unverified terminal/constructor/context/platform combinations beyond the modeled prefix regression suite",
-      "Remaining filter/bootstrap/INI contexts and explicit executable compatibility decisions; interactive/explain actions and generator output need later engine/report integration",
+      "Remaining bootstrap/INI contexts and executable compatibility decisions; filter/interactive/explain/generator execution require later engine/report integration",
       "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
       "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
     ],
@@ -29771,7 +29835,8 @@
     },
     "installed_listing_resolution": "m1_installed_standards_command",
     "generator_selection_resolution": "m1_generator_selection",
-    "action_settings_resolution": "m1_action_request_settings"
+    "action_settings_resolution": "m1_action_request_settings",
+    "filter_selection_resolution": "m1_filter_selection"
   },
   "m1_terminal_prefixes": {
     "status": "partial",
@@ -30237,6 +30302,143 @@
     "unimplemented": [
       "Interactive checking, registry-backed explanation and later PHPCBF Runner clearing",
       "Remaining filter/bootstrap/INI contexts and complete M1 environment/XML/diagnostic/platform acceptance"
+    ],
+    "native_benchmark": null
+  },
+  "m1_filter_selection": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processLongArgument",
+      "src/Config.php::restoreDefaults",
+      "src/Ruleset.php::processRuleset",
+      "src/Files/FileList.php::getFilterClass"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/filter-defaults",
+      "argument-settings/phpcs/filter-modified",
+      "argument-settings/phpcs/filter-staged",
+      "argument-settings/phpcs/filter-exact",
+      "argument-settings/phpcs/filter-custom",
+      "argument-settings/phpcs/filter-unknown",
+      "argument-settings/phpcs/filter-empty",
+      "argument-settings/phpcs/filter-zero",
+      "argument-settings/phpcs/filter-spaces",
+      "argument-settings/phpcs/filter-case",
+      "argument-settings/phpcs/filter-raw",
+      "argument-settings/phpcs/filter-first",
+      "argument-settings/phpcs/filter-batches",
+      "argument-settings/phpcs/filter-stored",
+      "argument-settings/phpcs/filter-bare",
+      "argument-settings/phpcs/filter-xml-depth",
+      "argument-settings/phpcs/filter-xml-modes",
+      "argument-settings/phpcs/filter-cli-xml",
+      "argument-settings/phpcs/filter-file-option",
+      "argument-settings/phpcs/filter-file-suppressed",
+      "argument-settings/phpcbf/filter-defaults",
+      "argument-settings/phpcbf/filter-modified",
+      "argument-settings/phpcbf/filter-staged",
+      "argument-settings/phpcbf/filter-exact",
+      "argument-settings/phpcbf/filter-custom",
+      "argument-settings/phpcbf/filter-unknown",
+      "argument-settings/phpcbf/filter-empty",
+      "argument-settings/phpcbf/filter-zero",
+      "argument-settings/phpcbf/filter-spaces",
+      "argument-settings/phpcbf/filter-case",
+      "argument-settings/phpcbf/filter-raw",
+      "argument-settings/phpcbf/filter-first",
+      "argument-settings/phpcbf/filter-batches",
+      "argument-settings/phpcbf/filter-stored",
+      "argument-settings/phpcbf/filter-bare",
+      "argument-settings/phpcbf/filter-xml-depth",
+      "argument-settings/phpcbf/filter-xml-modes",
+      "argument-settings/phpcbf/filter-cli-xml",
+      "argument-settings/phpcbf/filter-file-option",
+      "argument-settings/phpcbf/filter-file-suppressed",
+      "ruleset-plan/phpcs/filter-arg",
+      "ruleset-plan/phpcs/filter-bare",
+      "ruleset-plan/phpcs/filter-modes",
+      "ruleset-plan/phpcbf/filter-arg",
+      "ruleset-plan/phpcbf/filter-bare",
+      "ruleset-plan/phpcbf/filter-modes",
+      "config-commands/phpcs/filter-version/0",
+      "config-commands/phpcs/filter-empty/0",
+      "config-commands/phpcs/filter-custom/0",
+      "config-commands/phpcs/filter-first/0",
+      "config-commands/phpcs/filter-config/0",
+      "config-commands/phpcs/filter-bare/0",
+      "config-commands/phpcs/filter-early/0",
+      "config-commands/phpcs/filter-error-first/0",
+      "config-commands/phpcbf/filter-version/0",
+      "config-commands/phpcbf/filter-empty/0",
+      "config-commands/phpcbf/filter-custom/0",
+      "config-commands/phpcbf/filter-first/0",
+      "config-commands/phpcbf/filter-config/0",
+      "config-commands/phpcbf/filter-bare/0",
+      "config-commands/phpcbf/filter-early/0",
+      "config-commands/phpcbf/filter-error-first/0"
+    ],
+    "scope": "Opaque Config-phase filter selection in both modes and supported CLI/XML/file-default contexts. FileList filter class/path resolution is not implemented.",
+    "observed_behavior": [
+      "None differs from accepted empty selector; first value protects later calls/XML even when empty",
+      "Raw casing, whitespace, zero, names and path-shaped selectors retain bytes without lookup/validation",
+      "Arbitrary stored filter keys do not restore a selection; bare filter syntax remains unknown",
+      "Existing XML depth/mode and conditional defaults preserve upstream ordering",
+      "Terminal commands do not resolve/load selectors; native filter execution fails explicitly before constructor stdin/XML"
+    ],
+    "limits": [
+      "Existing transactionality and 100,000-token/8 MiB argv bounds remain enforced"
+    ],
+    "oracle_scope": "Actual pinned Config and trusted XML metadata probes export hexadecimal selectors only for filter_state cases. Terminal commands always exit before FileList filter resolution. No filter class, Git process or custom PHP code executes. Raw invalid UTF-8 is separately covered by native tests.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797000163184557686-2994699",
+        "initial_native_baseline": {
+          "comparisons": 832,
+          "mismatches": 36,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797000164119661990-2994946"
+        },
+        "verified_native_result": {
+          "comparisons": 832,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797000250235703132-3007191"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797000162959950923-2994698",
+        "initial_native_baseline": {
+          "comparisons": 414,
+          "mismatches": 6,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797000163378514601-2994948"
+        },
+        "verified_native_result": {
+          "comparisons": 414,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797000250741333313-3007192"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797000163201245825-2994700",
+        "initial_native_baseline": {
+          "comparisons": 332,
+          "mismatches": 10,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797000163605434919-2994947"
+        },
+        "verified_native_result": {
+          "comparisons": 332,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797000250740025946-3007198"
+        }
+      }
+    },
+    "unimplemented": [
+      "FileList getFilterClass resolution, filter classes and file filtering",
+      "Bootstrap/INI contexts and complete M1 environment/XML/diagnostic/platform acceptance"
     ],
     "native_benchmark": null
   }

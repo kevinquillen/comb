@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Three hundred ninety-six compact cases run in both PHPCS modes for 792 observations. Each
+Four hundred sixteen compact cases run in both PHPCS modes for 832 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -262,3 +262,10 @@ conditional file defaults. File mode flags retain their existing upstream behavi
 These snapshots precede Runner's PHPCBF clearing and do not invoke an interactive
 loop or registry explanation. Native tests separately verify unconditional repeat
 assignment, rollback, terminal requests and explicit unavailable-action failures.
+
+Twenty filter_state layouts export optional filterHex, distinguishing null from an
+accepted empty string. They cover names, missing custom paths, casing/whitespace,
+zero, embedded LF/NUL/Unicode, first-value protection across calls, ignored stored
+keys, bare syntax, XML depth/modes, CLI protection and conditional defaults.
+Selectors remain opaque; no class or path lookup runs. Native unit tests additionally
+preserve invalid UTF-8 bytes and verify failed batches roll back.
