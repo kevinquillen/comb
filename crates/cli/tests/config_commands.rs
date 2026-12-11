@@ -320,3 +320,29 @@ fn basepath_errors_preserve_raw_bytes_before_terminal_requests_without_php() {
     );
     assert!(output.stdout.is_empty());
 }
+
+#[cfg(unix)]
+#[test]
+fn report_path_diagnostics_preserve_raw_argument_bytes_without_php() {
+    use std::os::unix::ffi::OsStringExt;
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .arg(std::ffi::OsString::from_vec(
+            b"--report-json=missing\xff/out.txt".to_vec(),
+        ))
+        .arg("--version")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    let problem=b"The specified json report file path \"missing\xff/out.txt\" points to a non-existent directory";
+    assert!(
+        output
+            .stderr
+            .windows(problem.len())
+            .any(|part| part == problem)
+    );
+    assert!(output.stdout.is_empty());
+}

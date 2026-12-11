@@ -24,19 +24,24 @@ pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output
 /// the supported prefix once with restored presentation and first-value history.
 fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
     let (data, exists) = load(path)?;
+    let mode = match command {
+        Command::Phpcs => comb_config::ruleset::Mode::Check,
+        Command::Phpcbf => comb_config::ruleset::Mode::Fix,
+    };
     if analysis_request(args) {
         let cwd =
             std::env::current_dir().map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
         let installation = path
             .parent()
             .ok_or_else(|| b"ERROR: Cannot locate package root".to_vec())?;
-        let initialized = match comb_config::startup::initialize(args, &cwd, installation, &data) {
-            Ok(value) => value,
-            Err(comb_config::startup::Error::Settings(e)) => {
-                return Ok(settings_error(command, &e));
-            }
-            Err(e) => return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b"")),
-        };
+        let initialized =
+            match comb_config::startup::initialize_in_mode(args, &cwd, installation, &data, mode) {
+                Ok(value) => value,
+                Err(comb_config::startup::Error::Settings(e)) => {
+                    return Ok(settings_error(command, &e));
+                }
+                Err(e) => return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b"")),
+            };
         #[cfg(unix)]
         let initialized = {
             let mut initialized = initialized;
@@ -72,7 +77,8 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         return Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b""));
     }
     let mut settings = Settings::restore_selection(&data, &standard_names(&data, path)?)
-        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?;
+        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?
+        .with_mode(mode);
     let presentation = Presentation {
         colors: settings.colors,
         width: match settings.report_width {
@@ -113,6 +119,7 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         }
         if kind.starts_with(b"--standard=")
             || kind.starts_with(b"--report=")
+            || (kind.starts_with(b"--report-") && !kind.starts_with(b"--report-width="))
             || kind.starts_with(b"--encoding=")
             || kind.starts_with(b"--sniffs=")
             || kind.starts_with(b"--exclude=")
@@ -163,6 +170,13 @@ fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Er
         let mut message = b"ERROR: ".to_vec();
         message.extend_from_slice(&details.diagnostic(eol().as_bytes()));
         error(command, &message, b"", b"")
+    } else if let comb_config::ruleset::settings::Error::ReportPath(details) = failure {
+        error(
+            command,
+            &[b"ERROR: ".as_slice(), &details.diagnostic()].concat(),
+            b"",
+            b"",
+        )
     } else if let comb_config::ruleset::settings::Error::Basepath(path) = failure {
         let message = [
             b"ERROR: The specified basepath \"".as_slice(),

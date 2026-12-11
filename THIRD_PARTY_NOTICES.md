@@ -109,3 +109,10 @@ processLongArgument branches and Ruleset's deferred argument application. The
 ignore-list splitter follows the actual PCRE lookbehinds, including long backslash
 runs. These translations store configuration only and retain the existing upstream
 BSD-3-Clause attribution; native regex/annotation/report/fixer execution is pending.
+
+Report destination metadata follows pinned Config::processLongArgument,
+Config::__set report timing, and Ruleset's deferred argument application. Default
+and named output paths retain distinct resolution behavior; report array merges
+follow PHP string-key replacement and integer reindexing. The existing upstream
+BSD-3-Clause attribution applies. Native settings never load PHP reports or write
+report output files.
