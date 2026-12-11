@@ -121,3 +121,10 @@ long aliases. Both modes compare complete streams/status/config bytes. The oracl
 always reaches a reviewed terminal/error path before interactive or explain work.
 Standalone native unavailable-action errors are verified by process tests, not
 claimed as upstream interactive/explain execution parity.
+
+Eight filter transactions bring the suite to 149 transactions and 332 observations.
+They compare named/empty/missing-path selectors before terminal actions, first-value
+protection, config display, bare syntax and early exits/errors. No filter is resolved
+or run. Separate native process tests assert terminal requests avoid malformed XML
+and standalone filtering fails explicitly before constructor input/XML. Those native
+unsupported-action errors are not claimed as upstream filter execution parity.
