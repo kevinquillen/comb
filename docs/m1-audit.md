@@ -253,3 +253,14 @@ source-offset correction also fixes valid BOM rulesets with empty child tags. Se
 [ADR 0043](adr/0043-xml-tag-diagnostics.md). Declaration/namespace/attribute/entity
 errors, incomplete lexical constructs, filesystem errors and environment/platform
 acceptance are still open. Full malformed XML parity and M1 remain incomplete.
+
+## XML lexical and attribute diagnostics follow-up
+
+The native mapper now preserves the reviewed attribute cascades, entity/reference
+errors, truncated tag/comment/CDATA detail and supported declaration diagnostics.
+Forty-six layouts expand the command corpus to 560 observations. A first 44-layout
+baseline had 88 mismatches; later CDATA probes verify the column bias and LF reset.
+See [ADR 0044](adr/0044-xml-lexical-diagnostics.md). Namespaces, alternate encodings/
+versions and remaining unverified grammar retain explicit native failures. Full
+XML error parity, filesystem/startup and environment/platform acceptance remain
+open; M1 is incomplete.

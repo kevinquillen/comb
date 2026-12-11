@@ -318,3 +318,8 @@ lexical errors remain outside that mapping. See
 
 UTF-8 BOM source offsets also preserve empty-tag detection and original spans,
 including valid BOM-prefixed rulesets with empty child elements.
+
+Reviewed XML lexical errors also retain attribute cascades, entity/reference
+messages, truncated tags/comments/CDATA and supported declaration diagnostics.
+No entity resolver or PHP fallback runs. Unverified syntax keeps explicit native
+errors; see [ADR 0044](docs/adr/0044-xml-lexical-diagnostics.md).
