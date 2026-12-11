@@ -1005,7 +1005,7 @@
       "id": "cli:php-ini",
       "implementation_path": null,
       "kind": "cli-option",
-      "reason": "PHP runtime mutation has no native execution equivalent; preserve explicit unsupported behavior pending compatibility decision.",
+      "reason": "User-approved native limitation (ADR 0039): reject -d and XML INI explicitly, including PHP-accepted or ignored directives. No runtime emulation or passing parity claim.",
       "status": "unstarted",
       "test_ids": [],
       "upstream_fixtures": [
@@ -29772,7 +29772,7 @@
       {
         "feature_id": "cli:php-ini",
         "coverage": "unsupported",
-        "boundary": "PHP runtime mutation has no native execution equivalent; preserve explicit unsupported behavior pending compatibility decision."
+        "boundary": "User-approved native limitation (ADR 0039): reject -d and XML INI explicitly, including PHP-accepted or ignored directives. No runtime emulation or passing parity claim."
       },
       {
         "feature_id": "cli:q",
@@ -30646,5 +30646,16 @@
       "PHP INI decision and complete M1 environment/XML/diagnostic/platform acceptance"
     ],
     "native_benchmark": null
+  },
+  "m1_php_ini_policy": {
+    "status": "blocked",
+    "decision": "Retain explicit native rejection; approved by user on 2026-12-11",
+    "adr": "docs/adr/0039-php-ini-native-boundary.md",
+    "evidence": "compatibility/baselines/php-ini-policy.json",
+    "oracle_probe": "compatibility/oracle/ini-policy.php",
+    "oracle_scope": "Seven actual Config Check-mode process-state observations; not a full differential suite or both-mode acceptance",
+    "known_native_mismatches": 2,
+    "runtime_changes": false,
+    "limitation": "No PHP runtime emulation. XML INI and -d fail explicitly. cli:php-ini remains unstarted; M1 and unrestricted core parity are not complete."
   }
 }

@@ -300,3 +300,8 @@ Bootstrap configuration resolves and appends `--bootstrap=` path lists before
 supported terminal actions and in supported XML arguments. Duplicates and empty
 entries follow upstream Config behavior. Native PHP bootstrap execution remains
 prohibited and fails explicitly. See [ADR 0038](docs/adr/0038-bootstrap-path-settings.md).
+
+Native Comb explicitly rejects PHP `-d` and XML `<ini>` settings, including those
+PHP would accept or ignore. PHP runtime settings have no automatic Rust equivalent.
+This is an approved compatibility limitation; see
+[ADR 0039](docs/adr/0039-php-ini-native-boundary.md). No PHP fallback is invoked.
