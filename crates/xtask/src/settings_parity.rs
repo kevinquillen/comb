@@ -45,6 +45,8 @@ struct Case {
     #[serde(default)]
     filter_state: bool,
     #[serde(default)]
+    bootstrap_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -414,6 +416,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.bootstrap_state {
+                        value["bootstrapPaths"] = json!(
+                            s.bootstrap
+                                .iter()
+                                .map(|p| p
+                                    .to_string_lossy()
+                                    .replace(&base.to_string_lossy().to_string(), "@CASE@"))
+                                .collect::<Vec<_>>()
+                        );
+                    }
                     if c.filter_state {
                         value["filterHex"] = json!(s.filter.as_ref().map(|v| hex(v)));
                     }

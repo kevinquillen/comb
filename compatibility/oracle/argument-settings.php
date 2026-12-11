@@ -30,9 +30,10 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'generator', 'filter', 'interactive', 'explain', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
+        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'generator', 'bootstrap', 'filter', 'interactive', 'explain', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
             throw new RuntimeException('Unsafe settings option');
         }
+        if ($name === 'bootstrap' && str_contains($arg, '=')) { foreach (explode(',', explode('=', $arg, 2)[1]) as $entry) { validateSettingsPath($entry, $base, $cwd); } }
         if ((in_array($name, ['cache', 'file-list', 'stdin-path', 'basepath'], true) || (str_starts_with($name, 'report-') && $name !== 'report-width')) && str_contains($arg, '=')) {
             $value = explode('=', $arg, 2)[1];
             validateSettingsPath($value, $base, $cwd);
@@ -202,6 +203,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
             }
+            if ($case['bootstrap_state'] ?? false) { $state['bootstrapPaths']=array_map(static fn($p)=>str_replace($base,'@CASE@',$p),$all['bootstrap']); }
             if ($case['filter_state'] ?? false) { $state['filterHex']=$all['filter'] === null ? null : bin2hex($all['filter']); }
             if ($case['action_state'] ?? false) { $state['interactive']=$all['interactive']; $state['explain']=$all['explain']; }
             if ($case['generator_state'] ?? false) { $state['generator'] = $all['generator']; }

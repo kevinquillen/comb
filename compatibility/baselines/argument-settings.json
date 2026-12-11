@@ -2057,6 +2057,115 @@
         "phpcs": "3c50c6629394e107b5ea41f313a3a82962df66f6d80112625e86da28cb1d00da",
         "phpcbf": "84191c646e8e1af094272f39483df3a0734b98912760c2ee25b06edbe0c7e666"
       }
+    },
+    "parity-argument-settings-1797005962208635489-3198076": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797005962208635489-3198076",
+      "context": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "9798e6c83e605af4d20988209509c4b8ef818a798bfaa43dbb2a8e45c953e1e9",
+        "xtask_sha256": "4cc1181e04abca1469de1aa347bb69b735eaedc1220f43a24d26ae6c1cc8c6ec"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 872,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "edaf6b07cf99a9dcd75f97988e1d059a0acd8e321f2b1516c7d19addcdb4f8ee",
+      "original_summary_sha256": "c101817fc782cc40bd329d8c39fe0ff937f2057750b191b99d7bc1d4dbbb93bf",
+      "oracle_stdout_sha256": {
+        "phpcs": "1fa2f10ee567cadc196aa9e151ae6385a3e0f7b45bc2afe74c222874a50eb3ce",
+        "phpcbf": "09979f83e6b4d84f90bbb6e1b5c9039f314fbb15792e8f9ff890c110e066f668"
+      }
+    },
+    "parity-argument-settings-1797005963435514654-3198422": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797005963435514654-3198422",
+      "context": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "9798e6c83e605af4d20988209509c4b8ef818a798bfaa43dbb2a8e45c953e1e9",
+        "xtask_sha256": "4cc1181e04abca1469de1aa347bb69b735eaedc1220f43a24d26ae6c1cc8c6ec"
+      },
+      "result": {
+        "failures": 36,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/bootstrap-one",
+        "argument-settings/phpcs/bootstrap-order",
+        "argument-settings/phpcs/bootstrap-repeat",
+        "argument-settings/phpcs/bootstrap-empty",
+        "argument-settings/phpcs/bootstrap-empty-parts",
+        "argument-settings/phpcs/bootstrap-directory",
+        "argument-settings/phpcs/bootstrap-missing",
+        "argument-settings/phpcs/bootstrap-late-missing",
+        "argument-settings/phpcs/bootstrap-spaces",
+        "argument-settings/phpcs/bootstrap-space-file",
+        "argument-settings/phpcs/bootstrap-bare",
+        "argument-settings/phpcs/bootstrap-batches",
+        "argument-settings/phpcs/bootstrap-xml-depth",
+        "argument-settings/phpcs/bootstrap-xml-modes",
+        "argument-settings/phpcs/bootstrap-cli-xml",
+        "argument-settings/phpcs/bootstrap-file-option",
+        "argument-settings/phpcs/bootstrap-file-suppressed",
+        "argument-settings/phpcs/bootstrap-xml-cwd",
+        "argument-settings/phpcbf/bootstrap-one",
+        "argument-settings/phpcbf/bootstrap-order",
+        "argument-settings/phpcbf/bootstrap-repeat",
+        "argument-settings/phpcbf/bootstrap-empty",
+        "argument-settings/phpcbf/bootstrap-empty-parts",
+        "argument-settings/phpcbf/bootstrap-directory",
+        "argument-settings/phpcbf/bootstrap-missing",
+        "argument-settings/phpcbf/bootstrap-late-missing",
+        "argument-settings/phpcbf/bootstrap-spaces",
+        "argument-settings/phpcbf/bootstrap-space-file",
+        "argument-settings/phpcbf/bootstrap-bare",
+        "argument-settings/phpcbf/bootstrap-batches",
+        "argument-settings/phpcbf/bootstrap-xml-depth",
+        "argument-settings/phpcbf/bootstrap-xml-modes",
+        "argument-settings/phpcbf/bootstrap-cli-xml",
+        "argument-settings/phpcbf/bootstrap-file-option",
+        "argument-settings/phpcbf/bootstrap-file-suppressed",
+        "argument-settings/phpcbf/bootstrap-xml-cwd"
+      ],
+      "original_context_sha256": "1c5649d98d39f7c305a0ab6ac0fbc3b8fc7c82147091d5b6d5ae0e75948dfd9e",
+      "original_summary_sha256": "f0919a13d1c2c4d22baf16a989071b68c4cfa7d82e50811257fff60b8e5373ce",
+      "oracle_stdout_sha256": {
+        "phpcs": "1fa2f10ee567cadc196aa9e151ae6385a3e0f7b45bc2afe74c222874a50eb3ce",
+        "phpcbf": "09979f83e6b4d84f90bbb6e1b5c9039f314fbb15792e8f9ff890c110e066f668"
+      }
+    },
+    "parity-argument-settings-1797008848060125873-3229472": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797008848060125873-3229472",
+      "context": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "9798e6c83e605af4d20988209509c4b8ef818a798bfaa43dbb2a8e45c953e1e9",
+        "xtask_sha256": "bb1c23fdeef0ff04a6cbc96bea343dfd66e48d0e27982388e4184c37101ba076"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "5bd8dde7d2b5de73f4d54cc1d4e427f5a10a070abb78643f5006598e08c2276c",
+      "original_summary_sha256": "edebe697278badcecdb046a79985d737febdb56576ee08ddcd78e20e6812b671",
+      "oracle_stdout_sha256": {
+        "phpcs": "1fa2f10ee567cadc196aa9e151ae6385a3e0f7b45bc2afe74c222874a50eb3ce",
+        "phpcbf": "09979f83e6b4d84f90bbb6e1b5c9039f314fbb15792e8f9ff890c110e066f668"
+      }
     }
   }
 }

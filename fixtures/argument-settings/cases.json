@@ -5673,6 +5673,309 @@
         "root.xml": "<ruleset><file>--filter=MissingFilter</file></ruleset>"
       },
       "filter_state": true
+    },
+    {
+      "id": "bootstrap-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-one",
+      "cli": [
+        "--bootstrap=one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-order",
+      "cli": [
+        "--bootstrap=two.php,one.php,two.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-repeat",
+      "cli": [
+        "--bootstrap=one.php",
+        "--bootstrap=two.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-empty",
+      "cli": [
+        "--bootstrap="
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-empty-parts",
+      "cli": [
+        "--bootstrap=one.php,,two.php,"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-directory",
+      "cli": [
+        "--bootstrap=."
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-missing",
+      "cli": [
+        "--bootstrap=missing.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-late-missing",
+      "cli": [
+        "--bootstrap=one.php",
+        "--bootstrap=missing.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-spaces",
+      "cli": [
+        "--bootstrap= one.php "
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-space-file",
+      "cli": [
+        "--bootstrap= spaced.php "
+      ],
+      "batches": [],
+      "files": [
+        " spaced.php "
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-bare",
+      "cli": [
+        "--bootstrap"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-stored",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {},
+      "bootstrap_state": true,
+      "initial_config": [
+        [
+          "bootstrap",
+          "one.php"
+        ]
+      ]
+    },
+    {
+      "id": "bootstrap-batches",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--bootstrap=one.php"
+          ]
+        },
+        {
+          "cwd": "child",
+          "args": [
+            "--bootstrap=two.php"
+          ]
+        }
+      ],
+      "files": [
+        "one.php",
+        "child/two.php"
+      ],
+      "directories": [
+        "child"
+      ],
+      "xml": {},
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='bootstrap' value='one.php'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='bootstrap' value='two.php'/></ruleset>"
+      },
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='bootstrap' value='one.php' phpcs-only='true'/><arg name='bootstrap' value='two.php' phpcbf-only='true'/></ruleset>"
+      },
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-cli-xml",
+      "cli": [
+        "--bootstrap=one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='bootstrap' value='two.php'/></ruleset>"
+      },
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-file-option",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--bootstrap=one.php,two.php</file></ruleset>"
+      },
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-file-suppressed",
+      "cli": [
+        "one.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "two.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--bootstrap=missing.php</file></ruleset>"
+      },
+      "bootstrap_state": true
+    },
+    {
+      "id": "bootstrap-xml-cwd",
+      "cli": [],
+      "batches": [],
+      "files": [
+        "child/one.php"
+      ],
+      "directories": [
+        "child"
+      ],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child/rules.xml'/></ruleset>",
+        "child/rules.xml": "<ruleset><arg name='bootstrap' value='one.php'/></ruleset>"
+      },
+      "bootstrap_state": true
     }
   ]
 }
