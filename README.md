@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 414 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 420 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 832 supported Config outcomes, including
+The `argument-settings` suite compares 872 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -295,3 +295,8 @@ Filter selection metadata preserves the first `--filter=` value, including empty
 values, casing and whitespace. Supported terminal requests can follow the option
 without resolving a class or path. Native filtering itself remains an explicit
 unsupported action. See [ADR 0037](docs/adr/0037-filter-selection-settings.md).
+
+Bootstrap configuration resolves and appends `--bootstrap=` path lists before
+supported terminal actions and in supported XML arguments. Duplicates and empty
+entries follow upstream Config behavior. Native PHP bootstrap execution remains
+prohibited and fails explicitly. See [ADR 0038](docs/adr/0038-bootstrap-path-settings.md).

@@ -11,7 +11,8 @@ command slices already having landed. After linking successful retained witnesse
 listing brought the count to 43 partial and 6 unstarted. Generator selection now
 brought it to 44 partial and 5 unstarted. Interactive/explain request metadata now
 brought it to 46 partial and 3 unstarted. Filter selection now brings it to
-47 partial and 2 unstarted. None is
+47 partial and 2 unstarted. Bootstrap path configuration now brings it to
+48 partial and 1 unstarted. None is
 passing. The original bookkeeping
 change does not increase runtime coverage or introduce a compatibility percentage.
 
@@ -43,7 +44,7 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | `-` | settings subset | Terminal-prefix integration and downstream effects |
 | `-a` | settings/terminal subset | Interactive checking engine and terminal behavior |
 | `--basepath=<basepath>` | settings subset | Terminal-prefix integration and downstream effects |
-| `--bootstrap=<bootstrap>` | unsupported | Metadata and explicit executable compatibility policy |
+| `--bootstrap=<bootstrap>` | settings/terminal subset | PHP execution prohibited natively; explicit compatibility policy remains separate |
 | `--cache[=<cacheFile>]` | settings subset | Terminal-prefix integration and downstream effects |
 | `--colors` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
 | `--config-delete <key>` | native command subset | Complete prefix ordering and error/platform audit |
@@ -125,8 +126,8 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
    short clusters, malformed values, runtime effects, file lists and stdin state.
    Preserve the new regressions while auditing unimplemented contexts and platform
    differences; do not infer exhaustive constructor/terminal equivalence.
-2. Handle remaining bootstrap/INI contexts and retain explicit boundaries
-   for filter/interactive/explain/generator execution.
+2. Decide the native PHP INI compatibility boundary and retain explicit boundaries
+   for bootstrap/filter/interactive/explain/generator execution.
    Metadata validation and later executable effects are separate. Arbitrary PHP
    execution stays unsupported natively. Any compatibility policy decision must
    be explicit; this audit does not change the no-PHP contract or approve skipping
@@ -193,3 +194,12 @@ and conditional-default evidence in both modes. No selector is validated, resolv
 or executed by this parsing. Native requests requiring filtering remain explicit
 failures. See [ADR 0037](adr/0037-filter-selection-settings.md). The latest nine
 focused suites total 1,981 matching observations; M1 remains incomplete.
+
+## Bootstrap path follow-up
+
+Bootstrap path validation, append ordering and CLI/XML/conditional defaults now
+have focused metadata evidence in both modes. Native execution remains prohibited;
+terminal commands never include files. See [ADR 0038](adr/0038-bootstrap-path-settings.md).
+The latest nine focused suites total 2,043 matching observations. PHP INI policy
+and the complete M1 acceptance audit remain open; one unstarted CLI entry does not
+make the other partial entries complete.

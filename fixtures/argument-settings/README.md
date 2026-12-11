@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Four hundred sixteen compact cases run in both PHPCS modes for 832 observations. Each
+Four hundred thirty-six compact cases run in both PHPCS modes for 872 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -269,3 +269,13 @@ zero, embedded LF/NUL/Unicode, first-value protection across calls, ignored stor
 keys, bare syntax, XML depth/modes, CLI protection and conditional defaults.
 Selectors remain opaque; no class or path lookup runs. Native unit tests additionally
 preserve invalid UTF-8 bytes and verify failed batches roll back.
+
+Twenty bootstrap_state layouts export normalized canonical bootstrapPaths. Cases
+cover ordered/duplicate/repeated appends, empty entries, directories, missing paths,
+no trimming, names with spaces, late/child cwd, ignored stored keys, bare syntax,
+XML depth/modes and conditional defaults. Every comma entry is preflighted within
+the disposable case, including ignored/suppressed values. Sources remain inert;
+only Config/Ruleset metadata code runs, never Runner's include loop. Native tests
+separately cover symlinks, raw missing-path bytes, rollback and cumulative limits.
+Live path cases use JSON-representable filenames; special home/archive/fd/NUL
+contexts retain explicit native unsupported boundaries.
