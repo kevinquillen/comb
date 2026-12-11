@@ -33,10 +33,49 @@ struct Case {
     #[serde(default)]
     installed_catalog: bool,
     #[serde(default)]
+    missing_standard: bool,
+    #[serde(default)]
     standard_markers: Vec<String>,
 }
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Admit only guaranteed Runner validation failures before XML or PHP loading.
+/// The selected missing name cannot be installed, and a runtime assignment cannot
+/// consume the final standard token. Earlier contexts are deliberately restricted.
+fn safe_missing_standard(case: &Case) -> bool {
+    if !case.installed_catalog || case.steps.len() != 1 {
+        return false;
+    }
+    let Some((last, prefix)) = case.steps[0].split_last() else {
+        return false;
+    };
+    let selected = matches!(
+        last.as_str(),
+        "--standard=Missing"
+            | "--standard=missing.xml"
+            | "--standard=src/Config.php"
+            | "--standard=Missing,Other"
+            | "--standard=src/Standards/Fixture/ruleset.xml,Missing"
+    );
+    let prefix = match prefix {
+        [] => true,
+        [color] => matches!(color.as_str(), "--colors" | "--no-colors"),
+        [flag, key, _] => flag == "--runtime-set" && key == "installed_paths",
+        _ => false,
+    };
+    selected
+        && prefix
+        && case.standard_markers.iter().all(|path| {
+            matches!(
+                path.as_str(),
+                "src/Standards/Fixture/ruleset.xml"
+                    | "src/Standards/Zed/ruleset.xml"
+                    | "src/Standards/Alpha/ruleset.xml"
+                    | "inputs/extra/External/ruleset.xml"
+            )
+        })
 }
 
 /// Compare actual binaries and exact output/status/files with isolated pinned Config.
@@ -119,6 +158,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             {
                 return Err(Error::Invalid("unsafe command input fixture".into()));
             }
+        }
+        if c.missing_standard && !safe_missing_standard(c) {
+            return Err(Error::Invalid(
+                "unsafe missing-standard command fixture".into(),
+            ));
         }
         for step in &c.steps {
             let mut at = 0;
@@ -242,7 +286,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 }
                 at += 1;
             }
-            if !terminal {
+            if !terminal && !c.missing_standard {
                 return Err(Error::Invalid(
                     "fixture must terminate before analysis".into(),
                 ));
@@ -442,4 +486,51 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         return Err(Error::Blocked("config command mismatches".into()));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Case, safe_missing_standard};
+
+    /// Invalid fixtures must never let the oracle reach XML or extension execution.
+    #[test]
+    fn missing_standard_admission_rejects_consumed_or_installed_names() {
+        let mut case = Case {
+            id: "guard".into(),
+            initial: None,
+            steps: vec![vec!["--standard=Missing".into()]],
+            expected_codes: vec![16],
+            expected_cbf_codes: None,
+            input_files: Default::default(),
+            installed_catalog: true,
+            missing_standard: true,
+            standard_markers: vec![],
+        };
+        assert!(safe_missing_standard(&case));
+        for prefix in [
+            vec!["--runtime-set", "key"],
+            vec!["--standard=Fixture"],
+            vec!["--bootstrap=src/Config.php"],
+            vec!["--config-set", "key"],
+        ] {
+            case.steps[0] = prefix
+                .into_iter()
+                .map(str::to_owned)
+                .chain(std::iter::once("--standard=Missing".into()))
+                .collect();
+            assert!(!safe_missing_standard(&case));
+        }
+        case.steps[0] = vec!["--standard=Missing".into()];
+        case.standard_markers
+            .push("src/Standards/mIsSiNg/ruleset.xml".into());
+        assert!(!safe_missing_standard(&case));
+        case.standard_markers = vec!["src/Standards/missing.xml/ruleset.xml".into()];
+        case.steps[0] = vec!["--standard=missing.xml".into()];
+        assert!(!safe_missing_standard(&case));
+        case.standard_markers.clear();
+        case.steps[0] = vec!["--standard=Fixture".into()];
+        assert!(!safe_missing_standard(&case));
+        case.steps.clear();
+        assert!(!safe_missing_standard(&case));
+    }
 }
