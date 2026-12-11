@@ -147,3 +147,14 @@ the existing preflight and isolation without broadening permitted execution.
 Separate native process tests hold stdin open with malformed XML and no PHP on
 PATH, verifying version exits without constructor I/O in both binaries. See
 [ADR 0040](../../docs/adr/0040-terminal-acceptance-audit.md).
+
+Nine selected-standard validation transactions bring the suite to 179 transactions
+and 392 observations. The optional missing_standard mode requires an isolated
+catalog and a reviewed invalid final --standard selection, with restricted prefixes
+and fixed inert marker paths. A runtime assignment cannot consume the selection.
+The oracle reaches unchanged Runner validation and must exit 16 before XML,
+registration or analysis. Cases cover catalog sizes, wrong-extension and missing
+paths, first invalid selection, validation before malformed XML, and stored/runtime
+installed_paths. Complete streams and config bytes remain compared. Native tests
+also preserve raw invalid UTF-8 names; see
+[ADR 0041](../../docs/adr/0041-missing-standard-diagnostics.md).

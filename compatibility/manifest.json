@@ -1246,7 +1246,25 @@
         "argument-settings/phpcs/selection-standards",
         "argument-settings/phpcbf/selection-standards",
         "argument-settings/phpcs/selection-standard-last",
-        "argument-settings/phpcbf/selection-standard-last"
+        "argument-settings/phpcbf/selection-standard-last",
+        "config-commands/phpcs/missing-standard-empty/0",
+        "config-commands/phpcs/missing-standard-one/0",
+        "config-commands/phpcs/missing-standard-many/0",
+        "config-commands/phpcs/missing-standard-path/0",
+        "config-commands/phpcs/missing-standard-wrong-extension/0",
+        "config-commands/phpcs/missing-standard-first/0",
+        "config-commands/phpcs/missing-standard-before-xml/0",
+        "config-commands/phpcs/missing-standard-runtime/0",
+        "config-commands/phpcs/missing-standard-stored/0",
+        "config-commands/phpcbf/missing-standard-empty/0",
+        "config-commands/phpcbf/missing-standard-one/0",
+        "config-commands/phpcbf/missing-standard-many/0",
+        "config-commands/phpcbf/missing-standard-path/0",
+        "config-commands/phpcbf/missing-standard-wrong-extension/0",
+        "config-commands/phpcbf/missing-standard-first/0",
+        "config-commands/phpcbf/missing-standard-before-xml/0",
+        "config-commands/phpcbf/missing-standard-runtime/0",
+        "config-commands/phpcbf/missing-standard-stored/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -30705,6 +30723,46 @@
       "Open-pipe native tests do not establish interactive/delayed-input capture parity",
       "Live PHP equivalence on Windows/macOS and complete XML/environment errors remain unverified",
       "All CLI entries remain partial or unstarted; M1 is incomplete"
+    ]
+  },
+  "m1_missing_standard_diagnostics": {
+    "status": "partial",
+    "scope": "Exact Runner selected-standard validation errors in native startup, before XML; no native analysis claim",
+    "upstream_source": [
+      "src/Runner.php::init",
+      "src/Util/Standards.php::prepareInstalledStandardsForDisplay"
+    ],
+    "implementation_path": "crates/cli/src/configuration.rs",
+    "document": "docs/adr/0041-missing-standard-diagnostics.md",
+    "test_ids": [
+      "config-commands/phpcs/missing-standard-empty/0",
+      "config-commands/phpcs/missing-standard-one/0",
+      "config-commands/phpcs/missing-standard-many/0",
+      "config-commands/phpcs/missing-standard-path/0",
+      "config-commands/phpcs/missing-standard-wrong-extension/0",
+      "config-commands/phpcs/missing-standard-first/0",
+      "config-commands/phpcs/missing-standard-before-xml/0",
+      "config-commands/phpcs/missing-standard-runtime/0",
+      "config-commands/phpcs/missing-standard-stored/0",
+      "config-commands/phpcbf/missing-standard-empty/0",
+      "config-commands/phpcbf/missing-standard-one/0",
+      "config-commands/phpcbf/missing-standard-many/0",
+      "config-commands/phpcbf/missing-standard-path/0",
+      "config-commands/phpcbf/missing-standard-wrong-extension/0",
+      "config-commands/phpcbf/missing-standard-first/0",
+      "config-commands/phpcbf/missing-standard-before-xml/0",
+      "config-commands/phpcbf/missing-standard-runtime/0",
+      "config-commands/phpcbf/missing-standard-stored/0"
+    ],
+    "native_process_test": "crates/cli/tests/config_commands.rs::missing_standard_diagnostics_list_catalog_without_usage_or_lossy_bytes",
+    "initial_native_mismatches": 18,
+    "final_comparisons": 392,
+    "final_mismatches": 0,
+    "evidence": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797013928661457954-3327166",
+    "limitations": [
+      "Linux live oracle only; platform native CI results are not claimed",
+      "Other XML/runtime/environment/permission diagnostics remain incomplete",
+      "No registry/PHP execution or native analysis; M1 remains incomplete"
     ]
   }
 }
