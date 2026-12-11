@@ -454,11 +454,52 @@
       "category": "Rule Selection Options",
       "description": "Show a list of installed coding standards.",
       "id": "cli:i",
-      "implementation_path": null,
+      "implementation_path": "crates/cli/src/configuration.rs",
       "kind": "cli-option",
-      "reason": "Catalog primitives exist, but native installed-standard command output and runtime standard packaging remain pending.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Native -i displays actual filesystem catalog metadata with ordered terminal prefixes and focused both-mode differential evidence. Listing does not establish native rule availability; runtime XML packaging, complete platform and I/O failure equivalence remain pending.",
+      "status": "partial",
+      "test_ids": [
+        "config-commands/phpcs/installed-none/0",
+        "config-commands/phpcs/installed-one/0",
+        "config-commands/phpcs/installed-two/0",
+        "config-commands/phpcs/installed-many/0",
+        "config-commands/phpcs/installed-help-first/0",
+        "config-commands/phpcs/installed-list-first/0",
+        "config-commands/phpcs/installed-unknown-first/0",
+        "config-commands/phpcs/installed-directory-prefix/0",
+        "config-commands/phpcs/installed-missing-prefix/0",
+        "config-commands/phpcs/installed-stdin-prefix/0",
+        "config-commands/phpcs/installed-ignored-suffix/0",
+        "config-commands/phpcs/installed-configured/0",
+        "config-commands/phpcs/installed-runtime/0",
+        "config-commands/phpcs/installed-runtime-first/0",
+        "config-commands/phpcs/installed-duplicates/0",
+        "config-commands/phpcs/installed-direct-generic/0",
+        "config-commands/phpcs/installed-missing-root/0",
+        "config-commands/phpcs/installed-bare-relative/0",
+        "config-commands/phpcs/installed-unknown-standard/0",
+        "config-commands/phpcs/installed-empty-catalog-settings/0",
+        "config-commands/phpcbf/installed-none/0",
+        "config-commands/phpcbf/installed-one/0",
+        "config-commands/phpcbf/installed-two/0",
+        "config-commands/phpcbf/installed-many/0",
+        "config-commands/phpcbf/installed-help-first/0",
+        "config-commands/phpcbf/installed-list-first/0",
+        "config-commands/phpcbf/installed-unknown-first/0",
+        "config-commands/phpcbf/installed-directory-prefix/0",
+        "config-commands/phpcbf/installed-missing-prefix/0",
+        "config-commands/phpcbf/installed-stdin-prefix/0",
+        "config-commands/phpcbf/installed-ignored-suffix/0",
+        "config-commands/phpcbf/installed-configured/0",
+        "config-commands/phpcbf/installed-runtime/0",
+        "config-commands/phpcbf/installed-runtime-first/0",
+        "config-commands/phpcbf/installed-duplicates/0",
+        "config-commands/phpcbf/installed-direct-generic/0",
+        "config-commands/phpcbf/installed-missing-root/0",
+        "config-commands/phpcbf/installed-bare-relative/0",
+        "config-commands/phpcbf/installed-unknown-standard/0",
+        "config-commands/phpcbf/installed-empty-catalog-settings/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -29362,8 +29403,8 @@
       },
       {
         "feature_id": "cli:i",
-        "coverage": "unsupported",
-        "boundary": "Catalog primitives exist, but native installed-standard command output and runtime standard packaging remain pending."
+        "coverage": "native command subset",
+        "boundary": "Metadata listing is implemented; runtime standard packaging, native rule availability and full platform/I/O coverage remain pending."
       },
       {
         "feature_id": "cli:ignore",
@@ -29537,7 +29578,8 @@
         "config-commands/phpcbf/prefix-parallel-version/0"
       ],
       "scope": "The original parallel/version mismatch is resolved; remaining contexts are not a full M1 passing claim."
-    }
+    },
+    "installed_listing_resolution": "m1_installed_standards_command"
   },
   "m1_terminal_prefixes": {
     "status": "partial",
@@ -29631,6 +29673,94 @@
     "unimplemented": [
       "Installed-standard action, explain, interactive fixing, filters, generators, bootstrap and PHP INI effects",
       "Complete constructor/terminal/environment/platform audit and full M1 acceptance"
+    ],
+    "native_benchmark": null
+  },
+  "m1_installed_standards_command": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/cli/src/configuration.rs",
+      "crates/config/src/ruleset/standards.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processShortArgument",
+      "src/Util/Standards.php::prepareInstalledStandardsForDisplay",
+      "src/Util/Standards.php::getInstalledStandards",
+      "src/Util/Standards.php::getInstalledStandardPaths"
+    ],
+    "test_ids": [
+      "config-commands/phpcs/installed-none/0",
+      "config-commands/phpcs/installed-one/0",
+      "config-commands/phpcs/installed-two/0",
+      "config-commands/phpcs/installed-many/0",
+      "config-commands/phpcs/installed-help-first/0",
+      "config-commands/phpcs/installed-list-first/0",
+      "config-commands/phpcs/installed-unknown-first/0",
+      "config-commands/phpcs/installed-directory-prefix/0",
+      "config-commands/phpcs/installed-missing-prefix/0",
+      "config-commands/phpcs/installed-stdin-prefix/0",
+      "config-commands/phpcs/installed-ignored-suffix/0",
+      "config-commands/phpcs/installed-configured/0",
+      "config-commands/phpcs/installed-runtime/0",
+      "config-commands/phpcs/installed-runtime-first/0",
+      "config-commands/phpcs/installed-duplicates/0",
+      "config-commands/phpcs/installed-direct-generic/0",
+      "config-commands/phpcs/installed-missing-root/0",
+      "config-commands/phpcs/installed-bare-relative/0",
+      "config-commands/phpcs/installed-unknown-standard/0",
+      "config-commands/phpcs/installed-empty-catalog-settings/0",
+      "config-commands/phpcbf/installed-none/0",
+      "config-commands/phpcbf/installed-one/0",
+      "config-commands/phpcbf/installed-two/0",
+      "config-commands/phpcbf/installed-many/0",
+      "config-commands/phpcbf/installed-help-first/0",
+      "config-commands/phpcbf/installed-list-first/0",
+      "config-commands/phpcbf/installed-unknown-first/0",
+      "config-commands/phpcbf/installed-directory-prefix/0",
+      "config-commands/phpcbf/installed-missing-prefix/0",
+      "config-commands/phpcbf/installed-stdin-prefix/0",
+      "config-commands/phpcbf/installed-ignored-suffix/0",
+      "config-commands/phpcbf/installed-configured/0",
+      "config-commands/phpcbf/installed-runtime/0",
+      "config-commands/phpcbf/installed-runtime-first/0",
+      "config-commands/phpcbf/installed-duplicates/0",
+      "config-commands/phpcbf/installed-direct-generic/0",
+      "config-commands/phpcbf/installed-missing-root/0",
+      "config-commands/phpcbf/installed-bare-relative/0",
+      "config-commands/phpcbf/installed-unknown-standard/0",
+      "config-commands/phpcbf/installed-empty-catalog-settings/0"
+    ],
+    "scope": "Native filesystem-metadata -i display and short-cluster ordering in PHPCS and PHPCBF. No XML parsing, class registration, PHP execution or native rule availability claim.",
+    "observed_behavior": [
+      "Zero/one/many wording, punctuation and command-platform newline",
+      "Existing per-root natural order, root priority, duplicate suppression and Generic child/direct-root distinction",
+      "Current stored/runtime installed_paths, first runtime assignment protection and relative path context",
+      "First terminal action in clusters wins; earlier validation/unknown flags fail before listing; suffix commands do not write config",
+      "Raw name bytes preserved by formatter; names are not globally re-sorted or colorized"
+    ],
+    "limits": [
+      "Existing catalog 100,000-entry/8 MiB resource bounds remain enforced before display",
+      "Incomplete native filesystem/error equivalence fails clearly without partial listing"
+    ],
+    "oracle_scope": "New installed_catalog cases load unchanged pinned Config.php and Standards.php copies from equivalent disposable installations. Original Standards dirname-based package roots now match generated inert markers in both trees. All source copies and markers are byte-checked. No XML or sniff classes load. Legacy cases retain their previous observer boundary.",
+    "evidence": {
+      "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796965221619410280-1912409",
+      "initial_native_baseline": {
+        "comparisons": 282,
+        "mismatches": 34,
+        "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796965221640102995-1912410"
+      },
+      "verified_native_result": {
+        "comparisons": 282,
+        "mismatches": 0,
+        "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796992503847263299-2705003"
+      }
+    },
+    "unimplemented": [
+      "Bundled runtime XML packaging and native standard/sniff execution",
+      "Complete live macOS/Windows PHP and inaccessible/non-regular filesystem behavior",
+      "Remaining option contexts and full M1 acceptance audit"
     ],
     "native_benchmark": null
   }
