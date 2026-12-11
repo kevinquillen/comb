@@ -222,3 +222,13 @@ Native process tests also keep stdin open with malformed project XML present,
 requiring exact version output and no writes while PHP is absent from PATH.
 See [ADR 0040](adr/0040-terminal-acceptance-audit.md). This is a focused acceptance
 subset; complete environment, XML errors and platform acceptance remain open.
+
+## Missing selected-standard diagnostics follow-up
+
+Native startup now matches Runner's selected-standard failure: exit 16, raw selected
+name and current installed-standard catalog on stderr, with no short usage. Nine
+new transactions cover this before any selected XML is parsed, including catalogs
+from stored/runtime paths. The command suite now has 392 observations. The retained
+initial baseline had 18 mismatches; this slice fixes that concrete gap. See
+[ADR 0041](adr/0041-missing-standard-diagnostics.md). Malformed XML diagnostics,
+permission failures and the broader environment/platform audit remain open.

@@ -151,3 +151,9 @@ Bootstrap path metadata translates pinned Config::processLongArgument,
 restoreDefaults and Common::realpath behavior with existing Ruleset argument
 ordering. It does not implement Runner's PHP include loop. Existing upstream
 BSD-3-Clause attribution applies; native bootstrap execution remains prohibited.
+
+Selected-standard CLI diagnostics translate pinned Runner::init's validation
+failure and reuse Standards::prepareInstalledStandardsForDisplay formatting.
+The existing PHPCS BSD-3-Clause notices and license apply to this translation.
+Differential fixtures use unchanged Config.php and Standards.php copies and stop
+before XML parsing, PHP registration or analysis.
