@@ -1,0 +1,105 @@
+{
+  "scope": "Policy investigation, not a passing differential suite. Oracle observations are actual Config exception/state snapshots; native observations are combined terminal captures.",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "php_version": "8.5.12",
+  "oracle_image": "comb-oracle:php8.5.12",
+  "oracle_process_exit": 0,
+  "oracle_observations": [
+    {
+      "id": "mutable-current",
+      "argument": "precision=14",
+      "key": "precision",
+      "before": "14",
+      "after": "14",
+      "exit_code": 0
+    },
+    {
+      "id": "mutable-change",
+      "argument": "precision=10",
+      "key": "precision",
+      "before": "14",
+      "after": "10",
+      "exit_code": 0
+    },
+    {
+      "id": "implicit-one",
+      "argument": "precision",
+      "key": "precision",
+      "before": "14",
+      "after": "1",
+      "exit_code": 0
+    },
+    {
+      "id": "additional-equals",
+      "argument": "precision=10=20",
+      "key": "precision",
+      "before": "14",
+      "after": "10",
+      "exit_code": 0
+    },
+    {
+      "id": "unknown-name",
+      "argument": "some.ini_which_doesnt_exist=1234",
+      "key": "some.ini_which_doesnt_exist",
+      "before": false,
+      "after": false,
+      "exit_code": 0
+    },
+    {
+      "id": "immutable-current",
+      "argument": "expose_php=1",
+      "key": "expose_php",
+      "before": "1",
+      "after": "1",
+      "exit_code": 0
+    },
+    {
+      "id": "immutable-change",
+      "argument": "expose_php=0",
+      "key": "expose_php",
+      "before": "1",
+      "after": "1",
+      "exit_code": 16,
+      "diagnostic": "ERROR: Ini option \"expose_php\" cannot be changed at runtime."
+    }
+  ],
+  "native_observations": [
+    {
+      "argv": [
+        "-d",
+        "precision=10",
+        "--version"
+      ],
+      "exit_code": 16,
+      "combined_output": "ERROR: Native support for \"-d\" is not implemented.\n\nRun \"phpcs --help\" for usage information\n\n"
+    },
+    {
+      "argv": [
+        "-d",
+        "some.ini_which_doesnt_exist=1234",
+        "--version"
+      ],
+      "exit_code": 16,
+      "combined_output": "ERROR: Native support for \"-d\" is not implemented.\n\nRun \"phpcs --help\" for usage information\n\n"
+    }
+  ],
+  "known_mismatches": 2,
+  "native_policy_change": false,
+  "decision": "User approved retaining explicit native rejection on 2026-12-11; compatibility limitation, not passing INI parity",
+  "provenance": {
+    "upstream.lock.json": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+    "compatibility/oracle/ini-policy.php": "de7903aa3dd7ccca0985fa8314e6061c9a322df67b7e64f9208d6c59f62c033b",
+    ".upstream/PHP_CodeSniffer/src/Config.php": "8a49983258d72f076bff62064794383fc154c7ace6c87f8eddcaa6431188147a",
+    "target/debug/phpcs": "d244d2f2c9e0c819611e5453fc502002826dc085baa949603037112de99d9982"
+  },
+  "oracle_isolation": {
+    "network": "none",
+    "root_filesystem": "read-only",
+    "repository_mount": "read-only",
+    "locale": "C",
+    "term": "dumb"
+  },
+  "oracle_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+  "prior_native_binary_sha256": "5f59de86bf604b95c94f5dba3ec83889821251d1ed8c23ad93da1722151f14ef",
+  "native_capture_note": "Workspace tests rebuilt the binary; both native probes were repeated and matched the recorded exits and output exactly. Provenance records the recaptured binary."
+}
