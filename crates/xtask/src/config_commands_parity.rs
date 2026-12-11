@@ -80,14 +80,43 @@ fn safe_missing_standard(case: &Case) -> bool {
         })
 }
 
-/// Admit only bounded documents with no tag opener, so SimpleXML must reject.
+/// Reviewed malformed tag documents contain no executable directives or references.
+/// Exact admission keeps this negative oracle path separate from arbitrary XML.
+const TAG_ERRORS: &[&str] = &[
+    "<ruleset>",
+    "<ruleset><rule>",
+    "<ruleset><rule></ruleset>",
+    "<ruleset>\n<rule>\n</ruleset>",
+    "<ruleset><rule></properties></rule>",
+    "<ruleset><rule></properties></ruleset>",
+    "<ruleset></rule>",
+    "<ruleset/>\n<ruleset/>",
+    "<ruleset/>text",
+    "<ruleset><rule/></ruleset><rule/>",
+    "<ruleset>\r<rule>\r</ruleset>",
+    "<ruleset>\r\n<rule>\r\n</ruleset>",
+    "<ruleset><description>café</description><rule></ruleset>",
+    "<ruleset name=\"café\"><rule></ruleset>",
+    "<ruleset><!--x--><rule></ruleset>",
+    "<ruleset><![CDATA[text]]><rule></ruleset>",
+    "<ruleset><description>text</description>",
+    "<ruleset>\n<rule>\n<properties>",
+    "<ruleset><rule></rule>",
+    "\n <ruleset><rule></ruleset>",
+    "﻿<ruleset><rule></ruleset>",
+    "<ruleset><description>&amp;&#233;</description><rule></ruleset>",
+    "<ruleset name=\"a&amp;b\"><rule></ruleset>",
+    "<ruleset/>\r\n junk",
+    "<ruleset/><!--ok--><rule/>",
+];
+
+/// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
 /// The isolated installation has no standard markers, initial config or other
 /// inputs, and the only command selects this file before any XML-driven execution.
 fn safe_xml_error(case: &Case) -> bool {
-    case.xml_error
-        .as_ref()
-        .is_some_and(|source| !source.contains('<') && source.len() <= 4096)
-        && case.installed_catalog
+    case.xml_error.as_ref().is_some_and(|source| {
+        (!source.contains('<') || TAG_ERRORS.contains(&source.as_str())) && source.len() <= 4096
+    }) && case.installed_catalog
         && case.standard_markers.is_empty()
         && case.input_files.is_empty()
         && case.initial.is_none()
@@ -569,7 +598,7 @@ mod tests {
 
 #[cfg(test)]
 mod xml_error_tests {
-    use super::{Case, safe_xml_error};
+    use super::{Case, TAG_ERRORS, safe_xml_error};
 
     /// Even syntactically valid XML must never reach this negative-only oracle path.
     #[test]
@@ -587,6 +616,12 @@ mod xml_error_tests {
             standard_markers: vec![],
         };
         assert!(safe_xml_error(&case));
+        for source in TAG_ERRORS {
+            case.xml_error = Some((*source).into());
+            assert!(safe_xml_error(&case));
+            case.xml_error = Some(format!("{source}<autoload>must-not-execute.php</autoload>"));
+            assert!(!safe_xml_error(&case));
+        }
         for source in [
             "<ruleset/>",
             "<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",

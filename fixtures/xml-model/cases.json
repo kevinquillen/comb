@@ -194,6 +194,12 @@
       "path": "phpcs.xml",
       "xml": "<ruleset name=\"&#0;\"/>",
       "expected_valid": false
+    },
+    {
+      "id": "bom-empty-child",
+      "path": "config/café/phpcs.xml",
+      "xml": "﻿<ruleset name=\"BOM\"><rule/></ruleset>",
+      "expected_valid": true
     }
   ]
 }

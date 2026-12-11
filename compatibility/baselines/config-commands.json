@@ -1622,6 +1622,239 @@
         "phpcs": "ce4e4105efd798983596e6555b4947ccde78f40ff69ab901b87a55c3ed238d02",
         "phpcbf": "06d470612c9d7cdfef9672399d17dd383c561ea1b9adc0e2ce08ad4bc1c7af34"
       }
+    },
+    "parity-config-commands-1797015885371769240-3377787": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797015885371769240-3377787",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c4489dfb90c762f91a59c9f657bee5d27c231965365952b8eab8bb8a780fde47",
+          "phpcs": "23536b4d779d3d2bd81797268a3455ee87ed5cc2f89ac2b9eaeb507a95a83032"
+        },
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "fda3e049500be8d308f1d6e4a895fc9b38f292d6c7a449c9ca734d53a17fc0f7",
+        "xtask_sha256": "0a27d9139f80d6b191414feca88b3a8cefb49dceb48b817c140b8c89b4216013"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 456,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "c183cc42240d62cb06a51a52639f484f039b07b48cc2238948b8ae662341a4b3",
+      "original_summary_sha256": "08f3b8789b3949f229576f31a5e263692327fa3fef8e3ea210268cb0e8f9727f",
+      "oracle_stdout_sha256": {
+        "phpcs": "cdb3050d9a89e6cf3a9c2d7473e99691bf81dc6d6e7b14a8e83823fff09e9d62",
+        "phpcbf": "f19043078b709481e939625a66eb60c205b530e475d5b985f90aabe22ca3fee1"
+      }
+    },
+    "parity-config-commands-1797015937566661446-3379214": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797015937566661446-3379214",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c4489dfb90c762f91a59c9f657bee5d27c231965365952b8eab8bb8a780fde47",
+          "phpcs": "23536b4d779d3d2bd81797268a3455ee87ed5cc2f89ac2b9eaeb507a95a83032"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "fda3e049500be8d308f1d6e4a895fc9b38f292d6c7a449c9ca734d53a17fc0f7",
+        "xtask_sha256": "0a27d9139f80d6b191414feca88b3a8cefb49dceb48b817c140b8c89b4216013"
+      },
+      "result": {
+        "failures": 38,
+        "native_comparisons": 456,
+        "oracle_cases": 456,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-tags-unclosed-root/0",
+        "phpcs/xml-tags-unclosed-nested/0",
+        "phpcs/xml-tags-mismatch/0",
+        "phpcs/xml-tags-mismatch-lines/0",
+        "phpcs/xml-tags-two-mismatches/0",
+        "phpcs/xml-tags-recovered-mismatch/0",
+        "phpcs/xml-tags-root-mismatch/0",
+        "phpcs/xml-tags-multiple-roots/0",
+        "phpcs/xml-tags-trailing-text/0",
+        "phpcs/xml-tags-trailing-tag/0",
+        "phpcs/xml-tags-mismatch-cr/0",
+        "phpcs/xml-tags-mismatch-crlf/0",
+        "phpcs/xml-tags-unicode-text/0",
+        "phpcs/xml-tags-unicode-attribute/0",
+        "phpcs/xml-tags-comment/0",
+        "phpcs/xml-tags-cdata/0",
+        "phpcs/xml-tags-closed-child/0",
+        "phpcs/xml-tags-deep-unclosed/0",
+        "phpcs/xml-tags-closed-rule/0",
+        "phpcbf/xml-tags-unclosed-root/0",
+        "phpcbf/xml-tags-unclosed-nested/0",
+        "phpcbf/xml-tags-mismatch/0",
+        "phpcbf/xml-tags-mismatch-lines/0",
+        "phpcbf/xml-tags-two-mismatches/0",
+        "phpcbf/xml-tags-recovered-mismatch/0",
+        "phpcbf/xml-tags-root-mismatch/0",
+        "phpcbf/xml-tags-multiple-roots/0",
+        "phpcbf/xml-tags-trailing-text/0",
+        "phpcbf/xml-tags-trailing-tag/0",
+        "phpcbf/xml-tags-mismatch-cr/0",
+        "phpcbf/xml-tags-mismatch-crlf/0",
+        "phpcbf/xml-tags-unicode-text/0",
+        "phpcbf/xml-tags-unicode-attribute/0",
+        "phpcbf/xml-tags-comment/0",
+        "phpcbf/xml-tags-cdata/0",
+        "phpcbf/xml-tags-closed-child/0",
+        "phpcbf/xml-tags-deep-unclosed/0",
+        "phpcbf/xml-tags-closed-rule/0"
+      ],
+      "original_context_sha256": "a3dbff02e7854d4902284bbe0eefbc57a52635d00c8b45a55ea8def1d97317e6",
+      "original_summary_sha256": "2d3eb3993e93e5e2cabba80cb79414c2a5606645a9fb8fdab04222cf0fe5162b",
+      "oracle_stdout_sha256": {
+        "phpcs": "cdb3050d9a89e6cf3a9c2d7473e99691bf81dc6d6e7b14a8e83823fff09e9d62",
+        "phpcbf": "f19043078b709481e939625a66eb60c205b530e475d5b985f90aabe22ca3fee1"
+      }
+    },
+    "parity-config-commands-1797020107839004674-3416057": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797020107839004674-3416057",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c4489dfb90c762f91a59c9f657bee5d27c231965365952b8eab8bb8a780fde47",
+          "phpcs": "23536b4d779d3d2bd81797268a3455ee87ed5cc2f89ac2b9eaeb507a95a83032"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "d572a878e22cd265f04c5c55569ee503cae20789ca4ad7aff33b939194a07771",
+        "xtask_sha256": "e910fa7b24551c6456e0aff14e978ef5e8928853aa0860827cc4d145a97da836"
+      },
+      "result": {
+        "failures": 50,
+        "native_comparisons": 468,
+        "oracle_cases": 468,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-tags-unclosed-root/0",
+        "phpcs/xml-tags-unclosed-nested/0",
+        "phpcs/xml-tags-mismatch/0",
+        "phpcs/xml-tags-mismatch-lines/0",
+        "phpcs/xml-tags-two-mismatches/0",
+        "phpcs/xml-tags-recovered-mismatch/0",
+        "phpcs/xml-tags-root-mismatch/0",
+        "phpcs/xml-tags-multiple-roots/0",
+        "phpcs/xml-tags-trailing-text/0",
+        "phpcs/xml-tags-trailing-tag/0",
+        "phpcs/xml-tags-mismatch-cr/0",
+        "phpcs/xml-tags-mismatch-crlf/0",
+        "phpcs/xml-tags-unicode-text/0",
+        "phpcs/xml-tags-unicode-attribute/0",
+        "phpcs/xml-tags-comment/0",
+        "phpcs/xml-tags-cdata/0",
+        "phpcs/xml-tags-closed-child/0",
+        "phpcs/xml-tags-deep-unclosed/0",
+        "phpcs/xml-tags-closed-rule/0",
+        "phpcs/xml-tags-leading-space/0",
+        "phpcs/xml-tags-bom/0",
+        "phpcs/xml-tags-entity-text/0",
+        "phpcs/xml-tags-escaped-attribute/0",
+        "phpcs/xml-tags-trailing-space/0",
+        "phpcs/xml-tags-trailing-comment/0",
+        "phpcbf/xml-tags-unclosed-root/0",
+        "phpcbf/xml-tags-unclosed-nested/0",
+        "phpcbf/xml-tags-mismatch/0",
+        "phpcbf/xml-tags-mismatch-lines/0",
+        "phpcbf/xml-tags-two-mismatches/0",
+        "phpcbf/xml-tags-recovered-mismatch/0",
+        "phpcbf/xml-tags-root-mismatch/0",
+        "phpcbf/xml-tags-multiple-roots/0",
+        "phpcbf/xml-tags-trailing-text/0",
+        "phpcbf/xml-tags-trailing-tag/0",
+        "phpcbf/xml-tags-mismatch-cr/0",
+        "phpcbf/xml-tags-mismatch-crlf/0",
+        "phpcbf/xml-tags-unicode-text/0",
+        "phpcbf/xml-tags-unicode-attribute/0",
+        "phpcbf/xml-tags-comment/0",
+        "phpcbf/xml-tags-cdata/0",
+        "phpcbf/xml-tags-closed-child/0",
+        "phpcbf/xml-tags-deep-unclosed/0",
+        "phpcbf/xml-tags-closed-rule/0",
+        "phpcbf/xml-tags-leading-space/0",
+        "phpcbf/xml-tags-bom/0",
+        "phpcbf/xml-tags-entity-text/0",
+        "phpcbf/xml-tags-escaped-attribute/0",
+        "phpcbf/xml-tags-trailing-space/0",
+        "phpcbf/xml-tags-trailing-comment/0"
+      ],
+      "original_context_sha256": "b1a2422eba7bda5073ecf908fc73811309da046d46b3005a33d8912faec99042",
+      "original_summary_sha256": "3a594dad8cf447cb63a2a0e2a8a98704c37d9056617fed0f2e1cf7f5cb67c248",
+      "oracle_stdout_sha256": {
+        "phpcs": "a413236cfe78c4952c1001ee6109384831d5668bc6b42298aa8feb5b0b0ce2dc",
+        "phpcbf": "bfea97687ec2fe29566481c43b55a38d1e09d57cde379020ecd013891931ccd1"
+      }
+    },
+    "parity-config-commands-1797020777599666675-3427761": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797020777599666675-3427761",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "1830890e19e9fb20320fc4fe19f9c7f9fe5cfed0a98c971b9b876be844612737",
+          "phpcs": "7fabc2d43af9702e7d39e6619d700cd49bac6e61278cf09c917836962b6ae571"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "d572a878e22cd265f04c5c55569ee503cae20789ca4ad7aff33b939194a07771",
+        "xtask_sha256": "34c748abfbd89fef57d8cfaf52fd6cd44191cbfc8c7c294e976034d73b38611e"
+      },
+      "result": {
+        "failures": 2,
+        "native_comparisons": 468,
+        "oracle_cases": 468,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-tags-bom/0",
+        "phpcbf/xml-tags-bom/0"
+      ],
+      "original_context_sha256": "82183747e23c2f348e47ee39be595268efff416c72cef76c230ea3fd568978d7",
+      "original_summary_sha256": "a2ecbf183d855fc619b214949ba4d7f7078486a9b6535675564dafe988a889fc",
+      "oracle_stdout_sha256": {
+        "phpcs": "a413236cfe78c4952c1001ee6109384831d5668bc6b42298aa8feb5b0b0ce2dc",
+        "phpcbf": "bfea97687ec2fe29566481c43b55a38d1e09d57cde379020ecd013891931ccd1"
+      }
+    },
+    "parity-config-commands-1797021502454148963-3449299": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797021502454148963-3449299",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "87d1037a9b462b8de582660faf7578aa60fcfc16bcbbf5f37a637fe0ffefe6a5",
+          "phpcs": "98aa8a8895b82f64c28453a58d7c6335c1bb15c2907a042f5a2b20f29c606ca7"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "d572a878e22cd265f04c5c55569ee503cae20789ca4ad7aff33b939194a07771",
+        "xtask_sha256": "61884ee63e7ed8ed48dd5574149a5751f3769363ae5f98ca5cf63349f3ef1206"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 468,
+        "oracle_cases": 468,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "60ff6bd11de3307dd18ea44df066139e5e80b627b03d904a3ff21c2bf50dc0d1",
+      "original_summary_sha256": "2891de3d37d1975f651113ed6a3c2adfaf3589f682c25e594acee9460d800ca4",
+      "oracle_stdout_sha256": {
+        "phpcs": "a413236cfe78c4952c1001ee6109384831d5668bc6b42298aa8feb5b0b0ce2dc",
+        "phpcbf": "bfea97687ec2fe29566481c43b55a38d1e09d57cde379020ecd013891931ccd1"
+      }
     }
   }
 }
