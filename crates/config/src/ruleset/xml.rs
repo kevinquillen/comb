@@ -529,11 +529,20 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
                     "DTD declarations are not implemented; entity loading is disabled",
                 ));
             }
-            Event::PI(_) => {
+            Event::PI(value) => {
+                let reserved = value.target().eq_ignore_ascii_case(b"xml");
                 return Err(context.error(
-                    ErrorKind::Unsupported,
+                    if reserved {
+                        ErrorKind::Malformed
+                    } else {
+                        ErrorKind::Unsupported
+                    },
                     before,
-                    "processing instructions are not modeled; no handler is executed",
+                    if reserved {
+                        "invalid reserved XML declaration"
+                    } else {
+                        "processing instructions are not modeled; no handler is executed"
+                    },
                 ));
             }
             Event::Comment(_) => (),
