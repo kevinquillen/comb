@@ -2605,6 +2605,30 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "bootstrap-arg",
+      "files": {
+        "root.xml": "<ruleset><arg name='bootstrap' value='one.php,two.php'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "bootstrap-bare",
+      "files": {
+        "root.xml": "<ruleset><arg name='bootstrap'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "bootstrap-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='bootstrap' value='one.php' phpcs-only='true'/><arg name='bootstrap' value='two.php' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

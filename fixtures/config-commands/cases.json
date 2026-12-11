@@ -2460,6 +2460,138 @@
       "expected_codes": [
         16
       ]
+    },
+    {
+      "id": "bootstrap-version",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=inputs/boot.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-repeat",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=inputs/boot.php,inputs/boot.php",
+          "--bootstrap=src/Config.php",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-missing",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=missing.php",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-late-missing",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=inputs/boot.php",
+          "--bootstrap=missing.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-bare",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-early",
+      "initial": null,
+      "steps": [
+        [
+          "--version",
+          "--bootstrap=missing.php"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
+    },
+    {
+      "id": "bootstrap-config",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap=inputs/boot.php",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/boot.php": "src/Config.php\n"
+      }
     }
   ]
 }

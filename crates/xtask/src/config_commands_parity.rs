@@ -149,6 +149,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     at += 1;
                     continue;
                 }
+                if let Some(value) = arg.strip_prefix("--bootstrap=") {
+                    if value.split(',').any(|entry| {
+                        !matches!(entry, "" | "." | "src/Config.php" | "missing.php")
+                            && !c.input_files.contains_key(entry)
+                    }) {
+                        return Err(Error::Invalid("bootstrap path leaves fixture".into()));
+                    }
+                    at += 1;
+                    continue;
+                }
                 if let Some(value) = arg.strip_prefix("--file-list=") {
                     if value != "missing.txt" && !c.input_files.contains_key(value) {
                         return Err(Error::Invalid("unsafe command file list".into()));
@@ -168,6 +178,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--encoding"
                         | "--suffix"
                         | "--generator"
+                        | "--bootstrap"
                         | "--filter"
                         | "--interactive"
                         | "--explain"
