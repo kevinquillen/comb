@@ -37,7 +37,7 @@ function validatePlanFixture(string $base, array $files, Config $config, ?string
                     if (!in_array((string) $node['name'], $long, true) && !str_starts_with((string) $node['name'], 'report-')) {
                         throw new RuntimeException('Argument is outside deferred plan scope');
                     }
-                } elseif (strspn((string) $node['value'], 'psqvnwml') !== strlen((string) $node['value'])) {
+                } elseif (strspn((string) $node['value'], 'psqvnwmlae') !== strlen((string) $node['value'])) {
                     throw new RuntimeException('Short argument is outside deferred plan scope');
                 }
                 continue;

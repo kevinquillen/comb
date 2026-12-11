@@ -1847,6 +1847,107 @@
         "phpcs": "061404148fadcd949b69afd63afce20d7e210acd105fbd46937dc6132b26dc83",
         "phpcbf": "faa51a136b60279e03206ca3680882ba456ec3aaebcffc8628c952439e9c465e"
       }
+    },
+    "parity-argument-settings-1796998803366028596-2929586": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796998803366028596-2929586",
+      "context": {
+        "adapter_sha256": "a8e21c2721870938510f02e8a25dce90c12d370b0dd534c4461b2fb0cbe0c99a",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "6bf0b5116fe7cf22ca562c52ac8c3a27359a6710cffd1469f9727ff8f2e852eb",
+        "xtask_sha256": "b284f7420d56893e4aeda0ed22cf33d7cc392c5d073edd4f48683b9dc80279be"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 792,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "800ce5fc2e1ea740ded8cf290c562f7ded93e953550b0edef80b187d87fe4a98",
+      "original_summary_sha256": "f0cca6d111dc1521c16806fadb84d1051d2eb59e84cc8093c29dcd6be8f3f5ba",
+      "oracle_stdout_sha256": {
+        "phpcs": "7203df0562bbaae1d383cfb8f4e63c11981effc959f97e1e121e2818d9e41087",
+        "phpcbf": "7da6baf3415dc1db300b53a667ef10fa5138db28e056fc5119854ec8fc9903d4"
+      }
+    },
+    "parity-argument-settings-1796998804983206898-2930088": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796998804983206898-2930088",
+      "context": {
+        "adapter_sha256": "a8e21c2721870938510f02e8a25dce90c12d370b0dd534c4461b2fb0cbe0c99a",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "6bf0b5116fe7cf22ca562c52ac8c3a27359a6710cffd1469f9727ff8f2e852eb",
+        "xtask_sha256": "b284f7420d56893e4aeda0ed22cf33d7cc392c5d073edd4f48683b9dc80279be"
+      },
+      "result": {
+        "failures": 28,
+        "native_comparisons": 792,
+        "oracle_cases": 792,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/action-interactive",
+        "argument-settings/phpcs/action-explain",
+        "argument-settings/phpcs/action-both",
+        "argument-settings/phpcs/action-reverse",
+        "argument-settings/phpcs/action-repeat",
+        "argument-settings/phpcs/action-quiet",
+        "argument-settings/phpcs/action-batches",
+        "argument-settings/phpcs/action-xml-parent",
+        "argument-settings/phpcs/action-xml-children",
+        "argument-settings/phpcs/action-xml-modes",
+        "argument-settings/phpcs/action-file-options",
+        "argument-settings/phpcs/action-file-suppressed",
+        "argument-settings/phpcs/action-file-modes",
+        "argument-settings/phpcs/action-cli-xml",
+        "argument-settings/phpcbf/action-interactive",
+        "argument-settings/phpcbf/action-explain",
+        "argument-settings/phpcbf/action-both",
+        "argument-settings/phpcbf/action-reverse",
+        "argument-settings/phpcbf/action-repeat",
+        "argument-settings/phpcbf/action-quiet",
+        "argument-settings/phpcbf/action-batches",
+        "argument-settings/phpcbf/action-xml-parent",
+        "argument-settings/phpcbf/action-xml-children",
+        "argument-settings/phpcbf/action-xml-modes",
+        "argument-settings/phpcbf/action-file-options",
+        "argument-settings/phpcbf/action-file-suppressed",
+        "argument-settings/phpcbf/action-file-modes",
+        "argument-settings/phpcbf/action-cli-xml"
+      ],
+      "original_context_sha256": "38c5515d7cac93171209d284d2320b3553a6cdb668f89b1512fd2e2c716aca79",
+      "original_summary_sha256": "6e2c60b803ba3ad2a9112785ed8779575a6b60a89b2000bdf5bae58a0c30c766",
+      "oracle_stdout_sha256": {
+        "phpcs": "7203df0562bbaae1d383cfb8f4e63c11981effc959f97e1e121e2818d9e41087",
+        "phpcbf": "7da6baf3415dc1db300b53a667ef10fa5138db28e056fc5119854ec8fc9903d4"
+      }
+    },
+    "parity-argument-settings-1796999100494523613-2948295": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1796999100494523613-2948295",
+      "context": {
+        "adapter_sha256": "a8e21c2721870938510f02e8a25dce90c12d370b0dd534c4461b2fb0cbe0c99a",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "6bf0b5116fe7cf22ca562c52ac8c3a27359a6710cffd1469f9727ff8f2e852eb",
+        "xtask_sha256": "7704c7e09d8b84e6508946ce20f4a11ece04a57b24c8623977069100d09c689f"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 792,
+        "oracle_cases": 792,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "5bf0bd82a81e2e1ccd3e1241e000676e6e573cbc323c58c50aa980b9c2d0f6b7",
+      "original_summary_sha256": "2bd8dfa809aa7cfbbad4ae0801fdcdbc985f0444a2938d0dd6e121f56d4a762c",
+      "oracle_stdout_sha256": {
+        "phpcs": "7203df0562bbaae1d383cfb8f4e63c11981effc959f97e1e121e2818d9e41087",
+        "phpcbf": "7da6baf3415dc1db300b53a667ef10fa5138db28e056fc5119854ec8fc9903d4"
+      }
     }
   }
 }
