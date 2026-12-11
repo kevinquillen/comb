@@ -2354,6 +2354,112 @@
       "expected_codes": [
         16
       ]
+    },
+    {
+      "id": "filter-version",
+      "initial": null,
+      "steps": [
+        [
+          "--filter=GitModified",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--filter=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-custom",
+      "initial": null,
+      "steps": [
+        [
+          "--filter=./missing/Custom.php",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-first",
+      "initial": null,
+      "steps": [
+        [
+          "--filter=",
+          "--filter=GitStaged",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-config",
+      "initial": null,
+      "steps": [
+        [
+          "--filter=MissingFilter",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-bare",
+      "initial": null,
+      "steps": [
+        [
+          "--filter",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "filter-early",
+      "initial": null,
+      "steps": [
+        [
+          "--version",
+          "--filter"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "filter-error-first",
+      "initial": null,
+      "steps": [
+        [
+          "-z",
+          "--filter=GitModified",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
     }
   ]
 }

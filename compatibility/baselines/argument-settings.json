@@ -1948,6 +1948,115 @@
         "phpcs": "7203df0562bbaae1d383cfb8f4e63c11981effc959f97e1e121e2818d9e41087",
         "phpcbf": "7da6baf3415dc1db300b53a667ef10fa5138db28e056fc5119854ec8fc9903d4"
       }
+    },
+    "parity-argument-settings-1797000163184557686-2994699": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797000163184557686-2994699",
+      "context": {
+        "adapter_sha256": "406524f6e8798ec82f286b0ab5ffdd944b8b824ccf7db6ca1d3d7e9faddd145e",
+        "oracle_only": true,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "7c45c2592cac3ceb4d012c48110daefb4f821b832b626cccb322c44eb4969c1c",
+        "xtask_sha256": "4b5b473a80819b72ffb8868d13b7a45aaab6da76afe76281a521accaaa053112"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 832,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "256cfc2c526a81b8957e65aed077cd6881bbe1f739d5333e44c17083cd80a0cc",
+      "original_summary_sha256": "69c7401d9b62b3a6a8326d86d05f0a1694b19c3678d02e42cd48bd65b6d2fce3",
+      "oracle_stdout_sha256": {
+        "phpcs": "3c50c6629394e107b5ea41f313a3a82962df66f6d80112625e86da28cb1d00da",
+        "phpcbf": "84191c646e8e1af094272f39483df3a0734b98912760c2ee25b06edbe0c7e666"
+      }
+    },
+    "parity-argument-settings-1797000164119661990-2994946": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797000164119661990-2994946",
+      "context": {
+        "adapter_sha256": "406524f6e8798ec82f286b0ab5ffdd944b8b824ccf7db6ca1d3d7e9faddd145e",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "7c45c2592cac3ceb4d012c48110daefb4f821b832b626cccb322c44eb4969c1c",
+        "xtask_sha256": "4b5b473a80819b72ffb8868d13b7a45aaab6da76afe76281a521accaaa053112"
+      },
+      "result": {
+        "failures": 36,
+        "native_comparisons": 832,
+        "oracle_cases": 832,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "argument-settings/phpcs/filter-modified",
+        "argument-settings/phpcs/filter-staged",
+        "argument-settings/phpcs/filter-exact",
+        "argument-settings/phpcs/filter-custom",
+        "argument-settings/phpcs/filter-unknown",
+        "argument-settings/phpcs/filter-empty",
+        "argument-settings/phpcs/filter-zero",
+        "argument-settings/phpcs/filter-spaces",
+        "argument-settings/phpcs/filter-case",
+        "argument-settings/phpcs/filter-raw",
+        "argument-settings/phpcs/filter-first",
+        "argument-settings/phpcs/filter-batches",
+        "argument-settings/phpcs/filter-bare",
+        "argument-settings/phpcs/filter-xml-depth",
+        "argument-settings/phpcs/filter-xml-modes",
+        "argument-settings/phpcs/filter-cli-xml",
+        "argument-settings/phpcs/filter-file-option",
+        "argument-settings/phpcs/filter-file-suppressed",
+        "argument-settings/phpcbf/filter-modified",
+        "argument-settings/phpcbf/filter-staged",
+        "argument-settings/phpcbf/filter-exact",
+        "argument-settings/phpcbf/filter-custom",
+        "argument-settings/phpcbf/filter-unknown",
+        "argument-settings/phpcbf/filter-empty",
+        "argument-settings/phpcbf/filter-zero",
+        "argument-settings/phpcbf/filter-spaces",
+        "argument-settings/phpcbf/filter-case",
+        "argument-settings/phpcbf/filter-raw",
+        "argument-settings/phpcbf/filter-first",
+        "argument-settings/phpcbf/filter-batches",
+        "argument-settings/phpcbf/filter-bare",
+        "argument-settings/phpcbf/filter-xml-depth",
+        "argument-settings/phpcbf/filter-xml-modes",
+        "argument-settings/phpcbf/filter-cli-xml",
+        "argument-settings/phpcbf/filter-file-option",
+        "argument-settings/phpcbf/filter-file-suppressed"
+      ],
+      "original_context_sha256": "c114e192c2f0c5d2fcde20d070a3ca9e596e8fe4fd477606a96c5a1c378bc0a3",
+      "original_summary_sha256": "4dbfd997fcfc63ea21106f2b5b883fc820ba987a239c9cdff7c88f2379aa811f",
+      "oracle_stdout_sha256": {
+        "phpcs": "3c50c6629394e107b5ea41f313a3a82962df66f6d80112625e86da28cb1d00da",
+        "phpcbf": "84191c646e8e1af094272f39483df3a0734b98912760c2ee25b06edbe0c7e666"
+      }
+    },
+    "parity-argument-settings-1797000250235703132-3007191": {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797000250235703132-3007191",
+      "context": {
+        "adapter_sha256": "406524f6e8798ec82f286b0ab5ffdd944b8b824ccf7db6ca1d3d7e9faddd145e",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "7c45c2592cac3ceb4d012c48110daefb4f821b832b626cccb322c44eb4969c1c",
+        "xtask_sha256": "803b4b7642964a2eddf2b4773b68441f0b7556eb75a28e409ab8d3f7b82dbf10"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 832,
+        "oracle_cases": 832,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "db45974aec18f40cab1d37c9236561850e3dcde9fc776dfce065f6587b1d8564",
+      "original_summary_sha256": "2a7cd70882d8ab78fdc35725b46c2418e8ddc8b8a811907435cb12eccdf0d988",
+      "oracle_stdout_sha256": {
+        "phpcs": "3c50c6629394e107b5ea41f313a3a82962df66f6d80112625e86da28cb1d00da",
+        "phpcbf": "84191c646e8e1af094272f39483df3a0734b98912760c2ee25b06edbe0c7e666"
+      }
     }
   }
 }

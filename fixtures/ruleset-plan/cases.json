@@ -2581,6 +2581,30 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "filter-arg",
+      "files": {
+        "root.xml": "<ruleset><arg name='filter' value='MissingFilter'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "filter-bare",
+      "files": {
+        "root.xml": "<ruleset><arg name='filter'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "filter-modes",
+      "files": {
+        "root.xml": "<ruleset><arg name='filter' value='GitModified' phpcs-only='true'/><arg name='filter' value='ExactMatch' phpcbf-only='true'/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

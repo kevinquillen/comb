@@ -30,7 +30,7 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'generator', 'interactive', 'explain', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
+        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'generator', 'filter', 'interactive', 'explain', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
             throw new RuntimeException('Unsafe settings option');
         }
         if ((in_array($name, ['cache', 'file-list', 'stdin-path', 'basepath'], true) || (str_starts_with($name, 'report-') && $name !== 'report-width')) && str_contains($arg, '=')) {
@@ -202,6 +202,7 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
             }
+            if ($case['filter_state'] ?? false) { $state['filterHex']=$all['filter'] === null ? null : bin2hex($all['filter']); }
             if ($case['action_state'] ?? false) { $state['interactive']=$all['interactive']; $state['explain']=$all['explain']; }
             if ($case['generator_state'] ?? false) { $state['generator'] = $all['generator']; }
             if ($case['report_state'] ?? false) {

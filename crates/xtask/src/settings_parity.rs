@@ -43,6 +43,8 @@ struct Case {
     #[serde(default)]
     action_state: bool,
     #[serde(default)]
+    filter_state: bool,
+    #[serde(default)]
     constructor: bool,
     #[serde(default)]
     load_selected: bool,
@@ -412,6 +414,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             let actual = match native(c, &base, root, mode) {
                 Ok((s, registration)) => {
                     let mut value = state(&s, &base);
+                    if c.filter_state {
+                        value["filterHex"] = json!(s.filter.as_ref().map(|v| hex(v)));
+                    }
                     if c.action_state {
                         value["interactive"] = json!(s.interactive);
                         value["explain"] = json!(s.explain);

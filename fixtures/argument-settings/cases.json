@@ -5432,6 +5432,247 @@
         "root.xml": "<ruleset><arg value='e'/></ruleset>"
       },
       "action_state": true
+    },
+    {
+      "id": "filter-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-modified",
+      "cli": [
+        "--filter=GitModified"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-staged",
+      "cli": [
+        "--filter=GitStaged"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-exact",
+      "cli": [
+        "--filter=ExactMatch"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-custom",
+      "cli": [
+        "--filter=./missing/Custom.php"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-unknown",
+      "cli": [
+        "--filter=MissingFilter"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-empty",
+      "cli": [
+        "--filter="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-zero",
+      "cli": [
+        "--filter=0"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-spaces",
+      "cli": [
+        "--filter= GitModified "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-case",
+      "cli": [
+        "--filter=gitmodified"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-raw",
+      "cli": [
+        "--filter=\\Custom\nName\u0000Ω"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-first",
+      "cli": [
+        "--filter=",
+        "--filter=GitModified"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-batches",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--filter=First"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "--filter=Second"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-stored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true,
+      "initial_config": [
+        [
+          "filter",
+          "GitModified"
+        ]
+      ]
+    },
+    {
+      "id": "filter-bare",
+      "cli": [
+        "--filter"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "filter_state": true
+    },
+    {
+      "id": "filter-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='filter' value='Parent'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='filter' value='Child'/></ruleset>"
+      },
+      "filter_state": true
+    },
+    {
+      "id": "filter-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='filter' value='GitModified' phpcs-only='true'/><arg name='filter' value='ExactMatch' phpcbf-only='true'/></ruleset>"
+      },
+      "filter_state": true
+    },
+    {
+      "id": "filter-cli-xml",
+      "cli": [
+        "--filter="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='filter' value='XML'/></ruleset>"
+      },
+      "filter_state": true
+    },
+    {
+      "id": "filter-file-option",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--filter=MissingFilter</file></ruleset>"
+      },
+      "filter_state": true
+    },
+    {
+      "id": "filter-file-suppressed",
+      "cli": [
+        "existing.php"
+      ],
+      "batches": [],
+      "files": [
+        "existing.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--filter=MissingFilter</file></ruleset>"
+      },
+      "filter_state": true
     }
   ]
 }
