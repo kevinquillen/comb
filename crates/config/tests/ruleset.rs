@@ -197,3 +197,44 @@ fn oversized_deep_and_many_node_inputs_fail_with_explicit_resource_limits() {
         );
     }
 }
+
+#[test]
+fn document_start_diagnostics_keep_libxml_positions_and_unmapped_errors_distinct() {
+    for (source, line, column, detail) in [
+        ("", 1, 1, "Document is empty"),
+        ("\r", 1, 2, "Start tag expected, '<' not found"),
+        ("\r\r\ntext", 2, 1, "Start tag expected, '<' not found"),
+        ("\u{feff}", 1, 1, "Start tag expected, '<' not found"),
+        ("\u{feff} \t", 1, 3, "Start tag expected, '<' not found"),
+    ] {
+        let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(failure.kind, ErrorKind::Malformed);
+        assert_eq!(failure.phpcs_message(b"\r\n").unwrap(), format!("ERROR: Ruleset rules.xml is not valid\r\n- On line {line}, column {column}: {detail}").as_bytes());
+    }
+    for source in [
+        b"<ruleset>".as_slice(),
+        b"<ruleset><rule></ruleset>",
+        b"<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",
+        b"\xfftext",
+        b"text\0",
+    ] {
+        assert!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .phpcs_message(b"\n")
+                .is_none()
+        );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn mapped_xml_diagnostics_preserve_invalid_utf8_path_bytes() {
+    use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
+    let path = PathBuf::from(OsString::from_vec(b"rules\xff.xml".to_vec()));
+    let failure = ruleset::parse(&path, b"").unwrap_err();
+    assert_eq!(
+        failure.phpcs_message(b"\n").unwrap(),
+        b"ERROR: Ruleset rules\xff.xml is not valid\n- On line 1, column 1: Document is empty"
+    );
+}

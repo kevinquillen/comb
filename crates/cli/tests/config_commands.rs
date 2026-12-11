@@ -772,3 +772,32 @@ fn missing_standard_diagnostics_list_catalog_without_usage_or_lossy_bytes() {
         assert_eq!(output.stderr,b"ERROR: the \"Missing\xff\" coding standard is not installed.\n\nThe only coding standard installed is Fixture\n");
     }
 }
+
+/// Initial XML failures retain upstream positions and raw ruleset paths on stderr.
+#[test]
+fn document_start_xml_errors_match_positions_without_php_execution() {
+    let (_d, root, bin) = package();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    for (source, line, column, detail) in [
+        ("", 1, 1, "Document is empty"),
+        ("\r\n\ttext", 2, 2, "Start tag expected, '<' not found"),
+    ] {
+        let path = root.join("café.xml");
+        fs::write(&path, source).unwrap();
+        let output = Command::new(&bin)
+            .arg("--standard=café.xml")
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(output.stdout.is_empty());
+        let mut expected = b"ERROR: Ruleset ".to_vec();
+        expected.extend_from_slice(path.canonicalize().unwrap().as_os_str().as_encoded_bytes());
+        expected.extend_from_slice(format!(" is not valid{eol}- On line {line}, column {column}: {detail}{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+        assert_eq!(output.stderr, expected);
+        assert_eq!(fs::read(path).unwrap(), source.as_bytes());
+        assert!(!root.join("CodeSniffer.conf").exists());
+    }
+}
