@@ -104,3 +104,11 @@ Unicode, stored/runtime/bare-relative paths, missing roots and first terminal ac
 inside clusters. Native tests separately preserve raw name bytes without creating
 invalid-byte filenames. No bundled runtime packaging or native rule parity follows
 from this metadata display evidence.
+
+Eight generator transactions bring the suite to 132 transactions and 298
+observations. They compare canonical/invalid/protected selections before terminal
+actions, complete diagnostics, earlier failure before config writes, and ignored
+suffixes after version. Optional expected_cbf_codes supplies explicit PHPCBF exits
+when they differ from PHPCS; both arrays must match the step count. Existing cases
+retain their common expectations. PHPCBF treats this option as unknown; valid
+PHPCS selection never reaches generator execution in these terminal probes.

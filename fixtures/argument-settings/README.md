@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Three hundred fifty-four compact cases run in both PHPCS modes for 708 observations. Each
+Three hundred seventy-eight compact cases run in both PHPCS modes for 756 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -244,3 +244,13 @@ keys only; report_state adds destinations explicitly. No report class is loaded,
 no output is opened/written, and native availability/rendering is not established.
 Native tests separately cover raw invalid-byte CLI diagnostics and mode-aware
 startup through XML. Special filesystem contexts remain explicit native errors.
+
+Twenty-four generator_state layouts export the canonical generator setting and
+compare complete error diagnostic hex including command-specific short usage.
+Cases cover Text/HTML/Markdown, case folding without trim, invalid/empty/list names,
+embedded LF/NUL and Unicode, first-value protection across calls, ignored stored
+keys, XML depth/siblings/modes, CLI protection and conditional file defaults.
+PHPCBF generator syntax is unknown even when the value is a valid PHPCS name.
+No generator implementation is loaded or run. Native unit and Unix process tests
+separately preserve invalid UTF-8 error bytes; live oracle inputs remain JSON-
+representable values. Existing observers keep their earlier field/diagnostic scope.

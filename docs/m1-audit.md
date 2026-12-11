@@ -8,7 +8,8 @@ does not add runtime behavior or establish complete CLI compatibility.
 The manifest previously left 44 entries unstarted, despite settings and persistent
 command slices already having landed. After linking successful retained witnesses,
 42 entries were partial and 7 remained unstarted at that checkpoint. Native -i
-listing now brings the current count to 43 partial and 6 unstarted. None is
+listing brought the count to 43 partial and 6 unstarted. Generator selection now
+brings it to 44 partial and 5 unstarted. None is
 passing. The original bookkeeping
 change does not increase runtime coverage or introduce a compatibility percentage.
 
@@ -54,7 +55,7 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | `<file\|directory>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--file-list=<fileList>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--filter=<filter>` | unsupported | Built-in filters and extension policy |
-| `--generator=<generator>` | unsupported | Selection validation and M5 output |
+| `--generator=<generator>` | settings/terminal subset | Documentation generation and M5 output |
 | `-h, -?, --help` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
 | `-i` | native command subset | Runtime XML packaging and full filesystem/platform audit |
 | `--ignore=<patterns>` | settings subset | Terminal-prefix integration and downstream effects |
@@ -163,3 +164,12 @@ order, duplicates, runtime paths and clustered terminal actions have focused
 command evidence. See [ADR 0034](adr/0034-installed-standards-command.md). The latest
 nine focused suites total 1,791 matching observations; complete M1 remains open.
 Listing a standard does not establish executable native rules or bundle its XML.
+
+## Generator selection follow-up
+
+Generator-option parsing, canonical names, protection, XML/file-default precedence
+and full diagnostics now have focused evidence. PHPCBF treats generator options as
+unknown; it does not select a generator. See
+[ADR 0035](adr/0035-generator-selection-settings.md). Generator classes/output remain
+M5 work. The latest nine focused suites total 1,861 matching observations; M1 is
+still incomplete.
