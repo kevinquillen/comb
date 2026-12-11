@@ -85,7 +85,8 @@ paths. Identical inert bytes are created in both installations and checked after
 the transaction. Their sources are never scanned/executed. Help aliases can stop
 inside a short cluster; prefixes before them are applied before rendering. The
 terminal path does not capture constructor stdin or load selected XML. Executable
-INI/bootstrap/filter/generator/interactive/explain contexts remain unsupported.
+Execution of INI/bootstrap/filter/generator/interactive/explain contexts remains
+unsupported.
 
 Twenty installed-catalog transactions bring the suite to 124 transactions and
 282 observations. Explicit installed_catalog cases create identical inert
@@ -112,3 +113,11 @@ suffixes after version. Optional expected_cbf_codes supplies explicit PHPCBF exi
 when they differ from PHPCS; both arrays must match the step count. Existing cases
 retain their common expectations. PHPCBF treats this option as unknown; valid
 PHPCS selection never reaches generator execution in these terminal probes.
+
+Nine action-flag transactions bring the suite to 141 transactions and 316
+observations. They verify a/e prefixes before version/help/config actions, quiet
+and repetition, early help inside a cluster, earlier unknown flags, and unknown
+long aliases. Both modes compare complete streams/status/config bytes. The oracle
+always reaches a reviewed terminal/error path before interactive or explain work.
+Standalone native unavailable-action errors are verified by process tests, not
+claimed as upstream interactive/explain execution parity.

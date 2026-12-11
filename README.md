@@ -149,12 +149,12 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 404 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 408 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
 
-The `argument-settings` suite compares 756 supported Config outcomes, including
+The `argument-settings` suite compares 792 supported Config outcomes, including
 CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
@@ -284,3 +284,9 @@ and preserves the first accepted value. PHPCBF rejects the option as upstream do
 Selection can precede informational/config commands or occur in supported XML
 arguments; documentation output is still unimplemented. See
 [ADR 0035](docs/adr/0035-generator-selection-settings.md).
+
+Native commands accept `-a` and `-e` as configuration requests before supported
+help/version/config actions and in supported short XML arguments. Both flags are
+metadata here: standalone interactive checking and ruleset explanation fail
+explicitly while their engine actions remain unavailable. See
+[ADR 0036](docs/adr/0036-action-request-settings.md).
