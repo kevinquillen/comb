@@ -91,15 +91,20 @@ Named report syntax is represented by the generic report entry; bare
 `--report-file` and `--report-width` are named selections in upstream branch order.
 Those aliases/edge spellings do not add inventory features or passing claims.
 
-## Confirmed integration gap
+## Terminal-prefix mismatch and resolution
 
 For `phpcs --parallel=2 --version`, the pinned upstream returns its version with
 exit 0, while the current native process returns an unsupported-option diagnostic
-with exit 16. The settings library already models parallel; the early terminal
-prefix path does not reach that implementation. This is an open behavior mismatch,
-not a passing differential case. The next implementation slice should unify
-reached supported settings before terminal actions, with ordered differential
-cases for help/version/config actions, short clusters and target validation.
+with exit 16 in the retained audit baseline. Terminal-prefix integration now
+applies modeled settings and targets before reached help/version/config actions.
+The expanded command suite covers the original parallel mismatch, short clusters,
+validation order, file lists and stdin requests. Its new prefix cases match the
+pinned oracle in both command modes. See [ADR 0033](adr/0033-terminal-prefix-settings.md)
+for the implementation boundary and retained failing/final evidence.
+
+The original audit mismatch remains historical evidence, not a current failing
+claim. Unimplemented executable contexts and full environment/platform behavior
+remain outside the new focused guarantees.
 
 The read-only probe is retained in
 [the audit baseline](../compatibility/baselines/m1-audit.json), including exit codes,
@@ -110,10 +115,11 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
 
 ## Remaining acceptance work
 
-1. Integrate modeled CLI prefixes across terminal and constructor paths. Check
-   ordering of validation, first-value protection, runtime assignments and exits;
-   earlier errors must prevent later config writes. Include compound short flags,
-   malformed values, positional targets and source-byte diagnostics.
+1. Review remaining prefix/context combinations beyond the focused terminal suite.
+   Modeled settings/targets now reach terminal actions in order, including tested
+   short clusters, malformed values, runtime effects, file lists and stdin state.
+   Preserve the new regressions while auditing unimplemented contexts and platform
+   differences; do not infer exhaustive constructor/terminal equivalence.
 2. Handle remaining interactive/explain/filter/generator/bootstrap/INI contexts.
    Metadata validation and later executable effects are separate. Arbitrary PHP
    execution stays unsupported natively. Any compatibility policy decision must
@@ -138,7 +144,9 @@ The retained final settings run has 708 matching observations; the command run h
 not inferred solely from fixture names or Rust coverage. Existing informational
 references remain intact. These runs predate this documentation audit and are
 reused evidence, not newly executed tests. The prior nine focused suites totaled
-1,701 matching observations; they do not cover the mismatch above.
+1,701 matching observations; they did not cover the original prefix mismatch.
+The later terminal-prefix slice expands this to 1,751 matching focused observations,
+including the regression. These are separate checkpoints, not one combined run.
 
 Tokenization, registry/listeners, rule binding, annotation/pattern execution and
 native diagnostics remain M2-M4. Report rendering/writing and fixer effects remain

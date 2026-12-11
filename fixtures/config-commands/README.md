@@ -71,3 +71,18 @@ stdout/stderr, status and persistent bytes without generating reports. Prefix pa
 preflight admits relative fixture spellings and rejects absolute paths, parent
 traversal and special path contexts. A Unix native process test preserves raw
 invalid-byte report-path diagnostics with PHP unavailable.
+
+Twenty-five terminal-prefix transactions bring the suite to 104 transactions and
+242 observations. Modeled numeric/cache/extension flags, short clusters, existing
+and missing targets, file lists, stdin requests, presentation history and runtime
+ordering precede terminal actions. Cases verify earlier errors prevent config
+writes and help/version ignore later invalid values. Unknown short flags and
+complete tokenizer diagnostics retain upstream bytes and exit codes.
+
+The harness now admits reviewed short flags and fixed positional targets. Optional
+input_files are confined below inputs/; list lines name only reviewed fixture
+paths. Identical inert bytes are created in both installations and checked after
+the transaction. Their sources are never scanned/executed. Help aliases can stop
+inside a short cluster; prefixes before them are applied before rendering. The
+terminal path does not capture constructor stdin or load selected XML. Executable
+INI/bootstrap/filter/generator/interactive/explain contexts remain unsupported.
