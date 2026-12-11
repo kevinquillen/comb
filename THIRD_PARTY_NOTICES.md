@@ -141,3 +141,8 @@ processShortArgument a/e branches, using existing Ruleset argument ordering. The
 are Config-phase flags; PHPCBF clears them later in Runner. The existing upstream
 BSD-3-Clause attribution applies. Native interactive/explain execution is not
 implemented by this metadata support.
+
+Filter selection metadata translates pinned Config::processLongArgument and
+restoreDefaults behavior using existing Ruleset argument ordering. Actual filter
+class/path resolution is a later FileList operation and is not implemented by this
+selection support. The existing upstream BSD-3-Clause attribution applies.

@@ -62,6 +62,9 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Raw filter selector, including empty values; class/path resolution is deferred.
+    /// No filter is loaded or executed by settings application.
+    pub filter: Option<Vec<u8>>,
     /// Requested interactive-checking metadata; no terminal interaction occurs here.
     pub interactive: bool,
     /// Requested ruleset explanation metadata; no registry or output is produced here.
@@ -111,6 +114,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            filter: None,
             interactive: false,
             explain: false,
             generator: None,
@@ -628,6 +632,7 @@ impl Settings {
                     | b"suffix"
                     | b"basepath"
                     | b"generator"
+                    | b"filter"
             ) {
                 return Err(Error::Unknown(original.to_vec()));
             }
@@ -640,6 +645,11 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"filter" => {
+                if self.protected.insert("filter") {
+                    self.filter = Some(value.to_vec());
+                }
+            }
             b"generator" => {
                 if self.mode == super::Mode::Fix {
                     return Err(Error::Unknown(original.to_vec()));

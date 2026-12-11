@@ -568,3 +568,49 @@ fn unfinished_native_action_requests_fail_without_processing_xml() {
         );
     }
 }
+
+#[test]
+fn filter_selection_precedes_terminal_requests_without_loading_classes() {
+    let (_d, root, bin) = package();
+    fs::write(root.join("phpcs.xml"), b"not XML").unwrap();
+    let output = Command::new(&bin)
+        .args(["--filter=./missing/Custom.php", "--version"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stdout.starts_with(b"PHP_CodeSniffer version"));
+    assert!(output.stderr.is_empty());
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
+#[test]
+fn native_filter_execution_fails_before_constructor_input_or_xml() {
+    let (_d, root, bin) = package();
+    fs::write(root.join("phpcs.xml"), b"not XML").unwrap();
+    for value in ["--filter=GitModified", "--filter="] {
+        let output = Command::new(&bin)
+            .arg(value)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(output.stdout.is_empty());
+        let message = b"Native file filtering is not implemented";
+        assert!(
+            output
+                .stderr
+                .windows(message.len())
+                .any(|part| part == message)
+        );
+    }
+}
