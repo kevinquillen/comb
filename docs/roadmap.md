@@ -5,21 +5,28 @@ The Phase Zero foundations are established: pinned upstream/runtime, license and
 inventory records, oracle tests, differential tooling, CI and an upstream-only
 benchmark baseline. This does not establish native compatibility or a speedup.
 
-M1 library slices cover XML discovery/modeling, nested standards and sniff lookup,
-installed paths and precedence, supported argument settings, typed properties and
-arrays, severity/type/message overrides, message selection, rule exclusions and
-raw global/per-rule pattern settings. Pattern compilation and path matching remain
-unimplemented. Supported settings now also select positional/file-list targets
-and record stdin requests/paths without reading source or stdin content. XML file
-defaults now apply conditionally through the same deferred batches.
-The native binaries currently expose informational requests and explicit errors
-for unsupported analysis. Library capabilities are not complete CLI integration.
+M1 library slices cover ordered XML discovery/modeling and traversal, installed
+paths/runtime precedence, standard and sniff-reference lookup, properties/arrays,
+overrides, exclusions and raw global/per-rule patterns. Supported settings include
+positional/file-list targets, Unix nonterminal stdin, presentation/numeric settings,
+standard/report/encoding and sniff selections, ignore/basepath/suffix/annotation
+values and default/per-report destinations. These settings do not implement their
+later engine, report or fixer effects.
+
+Native binaries support help/version and literal persistent configuration commands,
+plus a reviewed prefix subset. Startup composes selected XML metadata before its
+explicit unavailable-analysis error. CLI prefix integration remains incomplete:
+for example, a modeled parallel value still fails before a version request.
+
+The [M1 audit](m1-audit.md) reconciles every help-inventoried CLI entry, links
+existing evidence and lists concrete acceptance gaps. M1 is incomplete; 42 partial
+CLI entries are bookkeeping for implemented subsets, not passing features.
 
 ## Remaining milestones
 
 | Milestone | Work remaining |
 | --- | --- |
-| M1: CLI/configuration | Pattern execution, remaining CLI options, stdin content, persistent configuration, complete integration and diagnostics |
+| M1: CLI/configuration | Complete terminal-prefix integration, remaining option/context handling, XML/runtime/environment/diagnostic/platform audit and milestone gate |
 | M2: tokenization | Lossless PHP tokens and PHPCS metadata, malformed/version-dependent syntax, other inventoried tokenizers |
 | M3: ruleset/engine | Native registry, property validation/default binding, dependencies, file selection, annotations, pattern matching and diagnostic dispatch |
 | M4: native sniffs | PSR12 dependency closure first, then every bundled sniff with exact diagnostic and fix parity |

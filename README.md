@@ -159,6 +159,7 @@ CLI/XML precedence, numeric coercions, cache paths, input targets and validation
 failures. See
 [settings fixtures](fixtures/argument-settings/README.md) for exact scope and gaps.
 
+See [the M1 audit](docs/m1-audit.md) for current CLI gaps and evidence boundaries.
 See [the roadmap](docs/roadmap.md) for completed foundations and the remaining
 implementation milestones.
 
