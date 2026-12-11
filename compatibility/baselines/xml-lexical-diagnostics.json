@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Verified lexical/attribute XML error recovery and all final implemented focused suites; not full M1/libxml or all-suite parity",
+  "runtime": {
+    "php": "8.5.12",
+    "libxml": "2.13.9",
+    "os": "Linux"
+  },
+  "initial_layouts": 44,
+  "initial_native_mismatches": 88,
+  "final_lexical_layouts": 46,
+  "intermediate_cdata_mismatches": 4,
+  "final_comparisons": 2257,
+  "final_mismatches": 0,
+  "final_runs": [
+    {
+      "suite": "config-commands",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797030635092962401-3571092",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 560,
+        "oracle_cases": 560,
+        "oracle_only": false
+      },
+      "context_sha256": "2dfcd65613e69963f802928959c92f58e93200d40eaddfd753cebcbff1bd3209",
+      "summary_sha256": "7119ca0dde412ec66c73f43d80e0c3d603b407cdb0c7587ce5cc01d27643fe20"
+    },
+    {
+      "suite": "xml-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797030635501104941-3571093",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 66,
+        "oracle_cases": 66,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "d621c36720fa91fa2b48626c05b9ed1c8d7d07efbf83a0f5cdd66da6f70e97dc",
+      "summary_sha256": "991291c567b2bf5916fab65c5627412125cc69eddd2ed079b9acb231b77700cd"
+    },
+    {
+      "suite": "cli-info",
+      "raw_artifacts": ".artifacts/parity-cli-info-1797030635568956815-3571094",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context_sha256": "b02c646acb5ca5536bab74562b88d6df617450ea52c47285a522c67e21943df3",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914"
+    },
+    {
+      "suite": "config-discovery",
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797030635639355785-3571096",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "context_sha256": "8544a7f98f48aaa9b7f1e418bf68bb50568251314bfac99067a8713a834a442c",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db"
+    },
+    {
+      "suite": "xml-includes",
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797030635077568582-3571095",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "context_sha256": "f57ea398548cd7f3dd0331d976505ed3047996313140250e13707cb580cf2b2c",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b"
+    },
+    {
+      "suite": "reference-lookup",
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797030635379844177-3571100",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "context_sha256": "7105d277b445d17e3eca2a3bb4aa7cca13cf5818e9a381086d7e436ce53b8a6f",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1"
+    },
+    {
+      "suite": "ruleset-plan",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797030636144384092-3571099",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 420,
+        "oracle_cases": 420,
+        "oracle_only": false
+      },
+      "context_sha256": "2004ab805a137d38f7cc759e51344cd08ddaee24283749a7c8460fd1aeed17ae",
+      "summary_sha256": "249de740e4108334a2c716ab60715cb763d44ca6843628b16db7c107d88090b3"
+    },
+    {
+      "suite": "argument-settings",
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797030635667889977-3571098",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "context_sha256": "3f06d54520c1162a5f7709ddae1e447e5f92441275acc4b322a6d9a8171a1c4b",
+      "summary_sha256": "edebe697278badcecdb046a79985d737febdb56576ee08ddcd78e20e6812b671"
+    },
+    {
+      "suite": "persistent-data",
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797030635618242447-3571097",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "context_sha256": "5240c3f0180c9fc626995078c40a9b5a03651a1d655d66d4afb9f698fab24f9a",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7"
+    }
+  ],
+  "sha256": {
+    "upstream.lock.json": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+    "rust-toolchain.toml": "dad73043643ef4285aca2153b3f6e50dd70ebace44c4f913bcd1be2d4403717b",
+    "crates/config/src/ruleset/xml.rs": "babc08851c8ab1197486bbc016d5c8c2f7054867c2da0561293a39f4eec8992c",
+    "crates/config/src/ruleset/xml/diagnostics.rs": "ce8c9e2dc92428278de243394c7eedd446b953c478ffd240cf46b07fe7c5871d",
+    "crates/config/src/ruleset/xml/diagnostics/lexical.rs": "3e5a4dd097bfb11353ca0621e62572cb53748e519582bdf729db51850740db7a",
+    "crates/config/src/ruleset/mod.rs": "51efd5b6509c2a58707597d7bb10ae4bbe333ecd79bf9be7f447d5bdce62d5ff",
+    "fixtures/config-commands/cases.json": "8a474d6c99fb1aea0f366987f54644ac56fb3b65ea873bd579700221db894562",
+    "crates/xtask/src/config_commands_parity.rs": "425f21cdcde2af11c6a29ffc2e4327147299cf92acb49cc2bcee5f5f2a707805",
+    "compatibility/oracle/config-commands.php": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+    "target/debug/phpcs": "500940326d15260c28122be6c5e7cb622066e00d7097d6b0b9a85a8b549b4403",
+    "target/debug/phpcbf": "d7dd9573b674d4d26fd409c7d4b6771c201aecc348a3ab2d1dd508aa2db72c03",
+    "target/debug/comb-xtask": "6dadaea4956b5f9a4aaab0b5e28c1b9c748dedfe68ead560c4d4158adc6e9b5a"
+  }
+}

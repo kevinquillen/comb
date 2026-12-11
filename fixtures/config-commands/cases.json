@@ -3471,6 +3471,650 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset/><!--ok--><rule/>"
+    },
+    {
+      "id": "xml-lexical-duplicate-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"one\" name=\"two\"/>"
+    },
+    {
+      "id": "xml-lexical-unquoted-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=bad/>"
+    },
+    {
+      "id": "xml-lexical-missing-assignment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name \"bad\"/>"
+    },
+    {
+      "id": "xml-lexical-missing-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=>"
+    },
+    {
+      "id": "xml-lexical-unclosed-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"bad"
+    },
+    {
+      "id": "xml-lexical-literal-less-than",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"a<b\"/>"
+    },
+    {
+      "id": "xml-lexical-attribute-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&missing;\"/>"
+    },
+    {
+      "id": "xml-lexical-attribute-ampersand",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"a&b\"/>"
+    },
+    {
+      "id": "xml-lexical-text-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&missing;</description></ruleset>"
+    },
+    {
+      "id": "xml-lexical-text-ampersand",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>a&b</description></ruleset>"
+    },
+    {
+      "id": "xml-lexical-zero-character",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#0;\"/>"
+    },
+    {
+      "id": "xml-lexical-large-character",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#x110000;\"/>"
+    },
+    {
+      "id": "xml-lexical-invalid-hex",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#xZZ;\"/>"
+    },
+    {
+      "id": "xml-lexical-invalid-decimal",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#bad;\"/>"
+    },
+    {
+      "id": "xml-lexical-unfinished-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&broken"
+    },
+    {
+      "id": "xml-lexical-cdata-terminator",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>]]></description></ruleset>"
+    },
+    {
+      "id": "xml-lexical-unclosed-comment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><!--open"
+    },
+    {
+      "id": "xml-lexical-unclosed-cdata",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA[open"
+    },
+    {
+      "id": "xml-lexical-unfinished-root",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset"
+    },
+    {
+      "id": "xml-lexical-unfinished-child",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule"
+    },
+    {
+      "id": "xml-lexical-unfinished-close",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset></ruleset"
+    },
+    {
+      "id": "xml-lexical-declared-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ruleset><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-declaration-missing-version",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<?xml?><ruleset/>"
+    },
+    {
+      "id": "xml-lexical-declaration-order",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<?xml encoding=\"UTF-8\" version=\"1.0\"?><ruleset/>"
+    },
+    {
+      "id": "xml-lexical-declaration-duplicate",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<?xml version=\"1.0\" version=\"1.0\"?><ruleset/>"
+    },
+    {
+      "id": "xml-lexical-boolean-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name/>"
+    },
+    {
+      "id": "xml-lexical-triple-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"a\" name=\"b\" name=\"c\"/>"
+    },
+    {
+      "id": "xml-lexical-single-quote-unclosed",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name='bad"
+    },
+    {
+      "id": "xml-lexical-multiple-less-than",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"a<<b\"/>"
+    },
+    {
+      "id": "xml-lexical-invalid-control-reference",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#1;\"/>"
+    },
+    {
+      "id": "xml-lexical-surrogate-reference",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&#xD800;\"/>"
+    },
+    {
+      "id": "xml-lexical-cdata-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA["
+    },
+    {
+      "id": "xml-lexical-cdata-short",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA[x"
+    },
+    {
+      "id": "xml-lexical-cdata-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA[éx"
+    },
+    {
+      "id": "xml-lexical-cdata-long",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "xml-lexical-text-zero-reference",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&#0;</description></ruleset>"
+    },
+    {
+      "id": "xml-lexical-text-invalid-number",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&#xZZ;</description></ruleset>"
+    },
+    {
+      "id": "xml-lexical-attribute-entity-and-tag",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&missing;\"><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-declaration-and-tag",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<?xml version=\"1.0\"?><ruleset><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-text-entity-and-tag",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&missing;</description><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-cdata-and-tag",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>]]></description><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-unicode-duplicate",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"café\" name=\"é\"/>"
+    },
+    {
+      "id": "xml-lexical-multiline-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>\n<arg name=\"&missing;\"/>\n</ruleset>"
+    },
+    {
+      "id": "xml-lexical-bom-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<ruleset name=\"&missing;\"/>"
+    },
+    {
+      "id": "xml-lexical-repeated-cdata",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>]]>x]]></description><rule></ruleset>"
+    },
+    {
+      "id": "xml-lexical-cdata-newline",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>]]>\n</description><rule></ruleset>"
     }
   ]
 }
