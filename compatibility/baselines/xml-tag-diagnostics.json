@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Final implemented focused suites after ordered tag diagnostics and BOM source-offset correction; not full M1 or all-suite parity",
+  "runtime": {
+    "php": "8.5.12",
+    "libxml": "2.13.9",
+    "os": "Linux"
+  },
+  "initial_tag_mismatches": 50,
+  "intermediate_tag_mismatches": 2,
+  "initial_bom_model_mismatches": 2,
+  "final_comparisons": 2165,
+  "final_mismatches": 0,
+  "final_runs": [
+    {
+      "suite": "config-commands",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797021502454148963-3449299",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 468,
+        "oracle_cases": 468,
+        "oracle_only": false
+      },
+      "context_sha256": "60ff6bd11de3307dd18ea44df066139e5e80b627b03d904a3ff21c2bf50dc0d1",
+      "summary_sha256": "2891de3d37d1975f651113ed6a3c2adfaf3589f682c25e594acee9460d800ca4"
+    },
+    {
+      "suite": "xml-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797021502998433193-3449304",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 66,
+        "oracle_cases": 66,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "0a2cbaa19ea7abbb116766d7efabb8a9b190bc69e2c449e6f28b513f1f8496d5",
+      "summary_sha256": "991291c567b2bf5916fab65c5627412125cc69eddd2ed079b9acb231b77700cd"
+    },
+    {
+      "suite": "cli-info",
+      "raw_artifacts": ".artifacts/parity-cli-info-1797021502868288867-3449305",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context_sha256": "f27bed95264903025fc4fcdf217142f4ef2599611548d0a20ac6fabdcd62e851",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914"
+    },
+    {
+      "suite": "config-discovery",
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797021502868434754-3449302",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "context_sha256": "9b930f0367566ff8ee0e2d05152b97cc040b0907958793b12fb9310a776cec7b",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db"
+    },
+    {
+      "suite": "xml-includes",
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797021502403513134-3449298",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "context_sha256": "5557a767b57435d954c1876f11f15cb4e7085920aca8f383327c1db9449d4690",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b"
+    },
+    {
+      "suite": "reference-lookup",
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797021502931509393-3449303",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "context_sha256": "011dc3ab15f9d33c6e4d0ea8e90397dee2fa20fe2ab7c728a6b0574f4376d80d",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1"
+    },
+    {
+      "suite": "ruleset-plan",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797021502693496245-3449301",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 420,
+        "oracle_cases": 420,
+        "oracle_only": false
+      },
+      "context_sha256": "3bf9572c8ae7a99c66e7867473f7743720f633d0b1d3a606c0246285b34dcf41",
+      "summary_sha256": "249de740e4108334a2c716ab60715cb763d44ca6843628b16db7c107d88090b3"
+    },
+    {
+      "suite": "argument-settings",
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797021502960612516-3449300",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "context_sha256": "63d483f588883f7e9fe938b9e150686ddea10caa055ef2974e07b8c835785b8c",
+      "summary_sha256": "edebe697278badcecdb046a79985d737febdb56576ee08ddcd78e20e6812b671"
+    },
+    {
+      "suite": "persistent-data",
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797021503017262603-3449297",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "context_sha256": "98dfb5275b553dcbf8e167a80b778d363073a9c5fb18d283aa3feebceec2e91d",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7"
+    }
+  ],
+  "sha256": {
+    "upstream.lock.json": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+    "crates/config/src/ruleset/xml.rs": "a9605106ad181e2fac4cf92457b4d22d9c9b6c4daf09ec064a584bb58d08ac83",
+    "crates/config/src/ruleset/xml/diagnostics.rs": "bff088d0571741b99e33c52d3b922b0505faba1724b6709ce38b083fc5a3e071",
+    "crates/config/src/ruleset/mod.rs": "42a2577f05203f9d7cc48087f8ca494279953c227de14e13433d157a12ba7a94",
+    "fixtures/config-commands/cases.json": "d572a878e22cd265f04c5c55569ee503cae20789ca4ad7aff33b939194a07771",
+    "fixtures/xml-model/cases.json": "e8151541c546ebfe15d951034cefe8f25cf4fb8ae4d3d3346a354ab71b345288",
+    "compatibility/oracle/config-commands.php": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+    "compatibility/oracle/xml-model.php": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+    "target/debug/phpcs": "98aa8a8895b82f64c28453a58d7c6335c1bb15c2907a042f5a2b20f29c606ca7",
+    "target/debug/phpcbf": "87d1037a9b462b8de582660faf7578aa60fcfc16bcbbf5f37a637fe0ffefe6a5",
+    "target/debug/comb-xtask": "61884ee63e7ed8ed48dd5574149a5751f3769363ae5f98ca5cf63349f3ef1206"
+  }
+}

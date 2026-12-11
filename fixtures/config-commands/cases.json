@@ -3121,6 +3121,356 @@
       ],
       "installed_catalog": true,
       "xml_error": "﻿ \t"
+    },
+    {
+      "id": "xml-tags-unclosed-root",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>"
+    },
+    {
+      "id": "xml-tags-unclosed-nested",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule>"
+    },
+    {
+      "id": "xml-tags-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-mismatch-lines",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>\n<rule>\n</ruleset>"
+    },
+    {
+      "id": "xml-tags-two-mismatches",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule></properties></rule>"
+    },
+    {
+      "id": "xml-tags-recovered-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule></properties></ruleset>"
+    },
+    {
+      "id": "xml-tags-root-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset></rule>"
+    },
+    {
+      "id": "xml-tags-multiple-roots",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset/>\n<ruleset/>"
+    },
+    {
+      "id": "xml-tags-trailing-text",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset/>text"
+    },
+    {
+      "id": "xml-tags-trailing-tag",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule/></ruleset><rule/>"
+    },
+    {
+      "id": "xml-tags-mismatch-cr",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>\r<rule>\r</ruleset>"
+    },
+    {
+      "id": "xml-tags-mismatch-crlf",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>\r\n<rule>\r\n</ruleset>"
+    },
+    {
+      "id": "xml-tags-unicode-text",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>café</description><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-unicode-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"café\"><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-comment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><!--x--><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-cdata",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><![CDATA[text]]><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-closed-child",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>text</description>"
+    },
+    {
+      "id": "xml-tags-deep-unclosed",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset>\n<rule>\n<properties>"
+    },
+    {
+      "id": "xml-tags-closed-rule",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule></rule>"
+    },
+    {
+      "id": "xml-tags-leading-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "\n <ruleset><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-bom",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<ruleset><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-entity-text",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><description>&amp;&#233;</description><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-escaped-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"a&amp;b\"><rule></ruleset>"
+    },
+    {
+      "id": "xml-tags-trailing-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset/>\r\n junk"
+    },
+    {
+      "id": "xml-tags-trailing-comment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset/><!--ok--><rule/>"
     }
   ]
 }
