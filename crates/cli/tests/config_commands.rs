@@ -658,3 +658,82 @@ fn native_bootstrap_execution_fails_before_constructor_input_or_xml() {
     let message = b"Native bootstrap execution is not implemented";
     assert!(output.stderr.windows(message.len()).any(|p| p == message));
 }
+
+/// Reached terminal actions must neither read an open stdin pipe nor parse XML.
+/// Flag-like runtime values belong to their assignment, not to the action scanner.
+#[test]
+fn terminal_actions_preserve_parameter_ownership_without_constructor_io() {
+    use std::time::{Duration, Instant};
+    let cases: &[&[&str]] = &[
+        &["--runtime-set", "-i", "-h", "--version"],
+        &[
+            "--runtime-set",
+            "-a",
+            "--bootstrap=missing.php",
+            "--version",
+        ],
+        &["--runtime-set", "--bogus", "-z", "--version"],
+        &["--runtime-set", "-", "missing.php", "--version"],
+        &["--runtime-set", "", "", "--version"],
+        &[
+            "-",
+            "--runtime-set",
+            "--help",
+            "-i",
+            "missing.php",
+            "--version",
+        ],
+    ];
+    for source in [env!("CARGO_BIN_EXE_phpcs"), env!("CARGO_BIN_EXE_phpcbf")] {
+        let d = tempfile::tempdir_in(Path::new(source).parent().unwrap()).unwrap();
+        let root = d.path().join("package space");
+        fs::create_dir_all(root.join("bin")).unwrap();
+        let bin = root
+            .join("bin")
+            .join(Path::new(source).file_name().unwrap());
+        fs::hard_link(source, &bin).unwrap();
+        fs::write(root.join("phpcs.xml"), b"malformed XML must remain unread").unwrap();
+        for args in cases {
+            let mut child = Command::new(&bin)
+                .args(*args)
+                .current_dir(&root)
+                .env("PATH", &root)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .unwrap();
+            let input = child.stdin.take().unwrap();
+            let deadline = Instant::now() + Duration::from_secs(5);
+            loop {
+                if child.try_wait().unwrap().is_some() {
+                    break;
+                }
+                if Instant::now() >= deadline {
+                    child.kill().unwrap();
+                    child.wait().unwrap();
+                    panic!("terminal request waited for constructor input: {args:?}");
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            let output = child.wait_with_output().unwrap();
+            drop(input);
+            assert_eq!(output.status.code(), Some(0), "{args:?}: {output:?}");
+            assert!(output.stderr.is_empty(), "{args:?}: {output:?}");
+            assert_eq!(
+                output.stdout,
+                format!(
+                    "PHP_CodeSniffer version 4.0.4 (stable) by Squiz and PHPCSStandards{}",
+                    if cfg!(windows) { "\r\n" } else { "\n" }
+                )
+                .as_bytes(),
+                "{args:?}"
+            );
+            assert!(!root.join("CodeSniffer.conf").exists());
+            assert_eq!(
+                fs::read(root.join("phpcs.xml")).unwrap(),
+                b"malformed XML must remain unread"
+            );
+        }
+    }
+}
