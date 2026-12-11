@@ -156,7 +156,7 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"basepath"
                 | b"suffix"
                 | b"ignore-annotations"
-        )
+        ) || name.decoded.starts_with(b"report-")
     } else {
         directive
             .setting(SettingName::Value)
@@ -182,7 +182,8 @@ pub(super) fn file_supported(directive: &super::Directive) -> bool {
                 | b"basepath"
                 | b"suffix"
                 | b"ignore-annotations"
-        ) || !super::settings::unsupported_long(name)
+        ) || name.starts_with(b"report-")
+            || !super::settings::unsupported_long(name)
     } else if token == b"-" || !token.starts_with(b"-") {
         true
     } else {

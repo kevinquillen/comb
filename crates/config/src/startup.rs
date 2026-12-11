@@ -186,7 +186,8 @@ impl std::error::Error for Error {
     }
 }
 
-/// Restore defaults, apply supported argv/runtime values, then discover project XML.
+/// Restore Check-mode defaults, apply supported argv/runtime values, then discover XML.
+/// Fix-mode callers use [`initialize_in_mode`] so report-file options are ignored.
 ///
 /// Paths use explicit absolute cwd/installation. Initial literal data is cloned.
 /// Runtime values protect their first assignment but do not restore settings that
@@ -219,6 +220,22 @@ pub fn initialize(
     installation: &Path,
     data: &Data,
 ) -> Result<Startup, Error> {
+    initialize_in_mode(args, cwd, installation, data, crate::ruleset::Mode::Check)
+}
+
+/// Initialize supported startup settings in the selected command mode.
+/// Behaves as [`initialize`], except Fix ignores --report-file before validation.
+/// No report destination is opened or written.
+///
+/// # Errors
+/// Returns the same bounded settings, data and discovery failures as [`initialize`].
+pub fn initialize_in_mode(
+    args: &[Vec<u8>],
+    cwd: &Path,
+    installation: &Path,
+    data: &Data,
+    mode: crate::ruleset::Mode,
+) -> Result<Startup, Error> {
     let bytes = args
         .iter()
         .fold(0usize, |sum, arg| sum.saturating_add(arg.len()));
@@ -232,7 +249,9 @@ pub fn initialize(
     let mut runtime = Runtime::new(data.clone());
     let names = settings::names_from_paths(installation, &cwd, data.get(b"installed_paths"))
         .map_err(Error::Settings)?;
-    let mut state = Settings::restore_selection(data, &names).map_err(Error::Settings)?;
+    let mut state = Settings::restore_selection(data, &names)
+        .map_err(Error::Settings)?
+        .with_mode(mode);
     let mut explicit = false;
     let mut start = 0;
     let mut at = 0;

@@ -1,6 +1,8 @@
 //! Apply the reviewed argument subset without executing PHP or changing process state.
 use super::values::integer;
+mod destinations;
 mod sniffs;
+pub use destinations::ReportPathError;
 pub use sniffs::SniffCodesError;
 
 #[cfg(unix)]
@@ -37,6 +39,9 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Default report destination; never opened or written by settings application.
+    pub report_file: Option<PathBuf>,
+    mode: super::Mode,
     /// Whether the future engine should process phpcs annotations.
     pub annotations: bool,
     /// Raw suffix for future fixed-file output; no file is written here.
@@ -77,6 +82,8 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            report_file: None,
+            mode: super::Mode::Check,
             annotations: true,
             suffix: Vec::new(),
             basepath: None,
@@ -123,6 +130,7 @@ impl Default for Settings {
 #[derive(Debug)]
 pub enum Error {
     SniffCodes(SniffCodesError),
+    ReportPath(ReportPathError),
     Unknown(Vec<u8>),
     MissingInput(Vec<u8>),
     MissingFileList(Vec<u8>),
@@ -141,6 +149,7 @@ impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::SniffCodes(error) => error.fmt(f),
+            Self::ReportPath(error) => error.fmt(f),
             Self::Unknown(v) => write!(f, "option \"{}\" not known", String::from_utf8_lossy(v)),
             Self::MissingInput(v) => write!(
                 f,
@@ -192,6 +201,7 @@ impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::SniffCodes(error) => Some(error),
+            Self::ReportPath(error) => Some(error),
             Self::FileListRead(error) => Some(error),
             Self::StandardCatalog(error) => Some(error),
             _ => None,
@@ -210,6 +220,14 @@ impl Error {
 type Catalog<'a> = dyn Fn(&Path) -> Result<Vec<std::ffi::OsString>, Error> + 'a;
 
 impl Settings {
+    /// Select the command mode for subsequent argument applications.
+    /// Fix mode ignores --report-file values before validation, as upstream does.
+    /// Existing values/history are retained; select this before applying argv.
+    pub fn with_mode(mut self, mode: super::Mode) -> Self {
+        self.mode = mode;
+        self
+    }
+
     /// Restore modeled defaults plus selections using a supplied ordered name catalog.
     ///
     /// Default standards split without trimming and use the first ASCII case match.
@@ -543,6 +561,15 @@ impl Settings {
             }
             _ => (),
         }
+        if let Some(named) = long.strip_prefix(b"report-")
+            && !long.starts_with(b"report-file=")
+            && !long.starts_with(b"report-width=")
+        {
+            let split = named.iter().position(|b| *b == b'=');
+            let (name, value) =
+                split.map_or((named, None), |at| (&named[..at], Some(&named[at + 1..])));
+            return destinations::named(self, name, value, cwd);
+        }
         let Some(eq) = long.iter().position(|b| *b == b'=') else {
             if matches!(
                 long,
@@ -566,6 +593,12 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"report-file" => {
+                if self.mode == super::Mode::Check && !self.protected.contains("reportFile") {
+                    self.report_file = Some(destinations::path(value, cwd, None)?);
+                    self.protected.insert("reportFile");
+                }
+            }
             b"ignore-annotations" => return Err(Error::Unknown(original.to_vec())),
             b"ignore" => {
                 if !self.protected.contains("ignored") {
@@ -879,6 +912,8 @@ fn cache_path(value: &[u8], cwd: &Path) -> Result<PathBuf, Error> {
 /// Raw config assignments retained by the plan are not interpreted by this API.
 /// Report keys and encoding selections share CLI precedence and retain raw bytes;
 /// they do not load reports, validate encodings or transcode source content.
+/// This convenience API uses Check mode; Fix callers initialize Settings with
+/// with_mode(Mode::Fix) and use apply_plan_from to preserve that command context.
 ///
 /// ```
 /// use comb_config::ruleset::settings::Settings;
