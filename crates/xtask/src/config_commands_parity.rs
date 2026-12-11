@@ -110,12 +110,65 @@ const TAG_ERRORS: &[&str] = &[
     "<ruleset/><!--ok--><rule/>",
 ];
 
+/// Reviewed lexical failures contain no executable directives or external entities.
+const LEXICAL_ERRORS: &[&str] = &[
+    "<ruleset name=\"one\" name=\"two\"/>",
+    "<ruleset name=bad/>",
+    "<ruleset name \"bad\"/>",
+    "<ruleset name=>",
+    "<ruleset name=\"bad",
+    "<ruleset name=\"a<b\"/>",
+    "<ruleset name=\"&missing;\"/>",
+    "<ruleset name=\"a&b\"/>",
+    "<ruleset><description>&missing;</description></ruleset>",
+    "<ruleset><description>a&b</description></ruleset>",
+    "<ruleset name=\"&#0;\"/>",
+    "<ruleset name=\"&#x110000;\"/>",
+    "<ruleset name=\"&#xZZ;\"/>",
+    "<ruleset name=\"&#bad;\"/>",
+    "<ruleset><description>&broken",
+    "<ruleset><description>]]></description></ruleset>",
+    "<ruleset><!--open",
+    "<ruleset><![CDATA[open",
+    "<ruleset",
+    "<ruleset><rule",
+    "<ruleset></ruleset",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ruleset><rule></ruleset>",
+    "<?xml?><ruleset/>",
+    "<?xml encoding=\"UTF-8\" version=\"1.0\"?><ruleset/>",
+    "<?xml version=\"1.0\" version=\"1.0\"?><ruleset/>",
+    "<ruleset name/>",
+    "<ruleset name=\"a\" name=\"b\" name=\"c\"/>",
+    "<ruleset name='bad",
+    "<ruleset name=\"a<<b\"/>",
+    "<ruleset name=\"&#1;\"/>",
+    "<ruleset name=\"&#xD800;\"/>",
+    "<ruleset><![CDATA[",
+    "<ruleset><![CDATA[x",
+    "<ruleset><![CDATA[éx",
+    "<ruleset><![CDATA[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "<ruleset><description>&#0;</description></ruleset>",
+    "<ruleset><description>&#xZZ;</description></ruleset>",
+    "<ruleset name=\"&missing;\"><rule></ruleset>",
+    "<?xml version=\"1.0\"?><ruleset><rule></ruleset>",
+    "<ruleset><description>&missing;</description><rule></ruleset>",
+    "<ruleset><description>]]></description><rule></ruleset>",
+    "<ruleset name=\"café\" name=\"é\"/>",
+    "<ruleset>\n<arg name=\"&missing;\"/>\n</ruleset>",
+    "﻿<ruleset name=\"&missing;\"/>",
+    "<ruleset><description>]]>x]]></description><rule></ruleset>",
+    "<ruleset><description>]]>\n</description><rule></ruleset>",
+];
+
 /// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
 /// The isolated installation has no standard markers, initial config or other
 /// inputs, and the only command selects this file before any XML-driven execution.
 fn safe_xml_error(case: &Case) -> bool {
     case.xml_error.as_ref().is_some_and(|source| {
-        (!source.contains('<') || TAG_ERRORS.contains(&source.as_str())) && source.len() <= 4096
+        (!source.contains('<')
+            || TAG_ERRORS.contains(&source.as_str())
+            || LEXICAL_ERRORS.contains(&source.as_str()))
+            && source.len() <= 4096
     }) && case.installed_catalog
         && case.standard_markers.is_empty()
         && case.input_files.is_empty()
@@ -598,7 +651,7 @@ mod tests {
 
 #[cfg(test)]
 mod xml_error_tests {
-    use super::{Case, TAG_ERRORS, safe_xml_error};
+    use super::{Case, LEXICAL_ERRORS, TAG_ERRORS, safe_xml_error};
 
     /// Even syntactically valid XML must never reach this negative-only oracle path.
     #[test]
@@ -616,7 +669,7 @@ mod xml_error_tests {
             standard_markers: vec![],
         };
         assert!(safe_xml_error(&case));
-        for source in TAG_ERRORS {
+        for source in TAG_ERRORS.iter().chain(LEXICAL_ERRORS) {
             case.xml_error = Some((*source).into());
             assert!(safe_xml_error(&case));
             case.xml_error = Some(format!("{source}<autoload>must-not-execute.php</autoload>"));

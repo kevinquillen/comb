@@ -1855,6 +1855,346 @@
         "phpcs": "a413236cfe78c4952c1001ee6109384831d5668bc6b42298aa8feb5b0b0ce2dc",
         "phpcbf": "bfea97687ec2fe29566481c43b55a38d1e09d57cde379020ecd013891931ccd1"
       }
+    },
+    "parity-config-commands-1797022021525878771-3468610": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797022021525878771-3468610",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "87d1037a9b462b8de582660faf7578aa60fcfc16bcbbf5f37a637fe0ffefe6a5",
+          "phpcs": "98aa8a8895b82f64c28453a58d7c6335c1bb15c2907a042f5a2b20f29c606ca7"
+        },
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "2fa8315e678d8b724649f4d724ebfcdcbcc0dc1984a1d8c1eba4b60b56f7dcb1",
+        "xtask_sha256": "6ff2d9455fcf0bc5282dc5ed61acbdbd9c0a5799d3b2321fa5ba14eab0b8e4f7"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 518,
+        "oracle_only": true
+      },
+      "failing_cases": [],
+      "original_context_sha256": "da2cd6da24a144699f99c571e9bc70e9fa29198fde87a90b6ec583692cdd5c1d",
+      "original_summary_sha256": "6de9dd186537208a5e19874e0bdeccbf1f0b664a78724acfe133ba1a0552879d",
+      "oracle_stdout_sha256": {
+        "phpcs": "0b4ed8823f730998e328f326b6d6fc327f85a52de1e6cc34094f2a7b92db6f0a",
+        "phpcbf": "c43d2f4732a1924c22a484858407be25a79f2bfc60cc848fc6cbbfe431778cb6"
+      }
+    },
+    "parity-config-commands-1797022605080561905-3483185": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797022605080561905-3483185",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "87d1037a9b462b8de582660faf7578aa60fcfc16bcbbf5f37a637fe0ffefe6a5",
+          "phpcs": "98aa8a8895b82f64c28453a58d7c6335c1bb15c2907a042f5a2b20f29c606ca7"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ebce3cece60665d312f7534a9e2ceb4f6b8261a4d313d27a83d7316062f9dd8d",
+        "xtask_sha256": "d9a56ade6730765f09a3e93f48bbc7a50cdfd1542788d8b2ae6cedbe3770d32a"
+      },
+      "result": {
+        "failures": 74,
+        "native_comparisons": 542,
+        "oracle_cases": 542,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-lexical-duplicate-attribute/0",
+        "phpcs/xml-lexical-unquoted-attribute/0",
+        "phpcs/xml-lexical-missing-assignment/0",
+        "phpcs/xml-lexical-missing-value/0",
+        "phpcs/xml-lexical-unclosed-attribute/0",
+        "phpcs/xml-lexical-literal-less-than/0",
+        "phpcs/xml-lexical-attribute-entity/0",
+        "phpcs/xml-lexical-attribute-ampersand/0",
+        "phpcs/xml-lexical-text-entity/0",
+        "phpcs/xml-lexical-text-ampersand/0",
+        "phpcs/xml-lexical-zero-character/0",
+        "phpcs/xml-lexical-large-character/0",
+        "phpcs/xml-lexical-invalid-hex/0",
+        "phpcs/xml-lexical-invalid-decimal/0",
+        "phpcs/xml-lexical-unfinished-entity/0",
+        "phpcs/xml-lexical-cdata-terminator/0",
+        "phpcs/xml-lexical-unclosed-comment/0",
+        "phpcs/xml-lexical-unclosed-cdata/0",
+        "phpcs/xml-lexical-unfinished-root/0",
+        "phpcs/xml-lexical-unfinished-child/0",
+        "phpcs/xml-lexical-unfinished-close/0",
+        "phpcs/xml-lexical-declared-mismatch/0",
+        "phpcs/xml-lexical-declaration-missing-version/0",
+        "phpcs/xml-lexical-declaration-order/0",
+        "phpcs/xml-lexical-declaration-duplicate/0",
+        "phpcs/xml-lexical-boolean-attribute/0",
+        "phpcs/xml-lexical-triple-attribute/0",
+        "phpcs/xml-lexical-single-quote-unclosed/0",
+        "phpcs/xml-lexical-multiple-less-than/0",
+        "phpcs/xml-lexical-invalid-control-reference/0",
+        "phpcs/xml-lexical-surrogate-reference/0",
+        "phpcs/xml-lexical-cdata-empty/0",
+        "phpcs/xml-lexical-cdata-short/0",
+        "phpcs/xml-lexical-cdata-unicode/0",
+        "phpcs/xml-lexical-cdata-long/0",
+        "phpcs/xml-lexical-text-zero-reference/0",
+        "phpcs/xml-lexical-text-invalid-number/0",
+        "phpcbf/xml-lexical-duplicate-attribute/0",
+        "phpcbf/xml-lexical-unquoted-attribute/0",
+        "phpcbf/xml-lexical-missing-assignment/0",
+        "phpcbf/xml-lexical-missing-value/0",
+        "phpcbf/xml-lexical-unclosed-attribute/0",
+        "phpcbf/xml-lexical-literal-less-than/0",
+        "phpcbf/xml-lexical-attribute-entity/0",
+        "phpcbf/xml-lexical-attribute-ampersand/0",
+        "phpcbf/xml-lexical-text-entity/0",
+        "phpcbf/xml-lexical-text-ampersand/0",
+        "phpcbf/xml-lexical-zero-character/0",
+        "phpcbf/xml-lexical-large-character/0",
+        "phpcbf/xml-lexical-invalid-hex/0",
+        "phpcbf/xml-lexical-invalid-decimal/0",
+        "phpcbf/xml-lexical-unfinished-entity/0",
+        "phpcbf/xml-lexical-cdata-terminator/0",
+        "phpcbf/xml-lexical-unclosed-comment/0",
+        "phpcbf/xml-lexical-unclosed-cdata/0",
+        "phpcbf/xml-lexical-unfinished-root/0",
+        "phpcbf/xml-lexical-unfinished-child/0",
+        "phpcbf/xml-lexical-unfinished-close/0",
+        "phpcbf/xml-lexical-declared-mismatch/0",
+        "phpcbf/xml-lexical-declaration-missing-version/0",
+        "phpcbf/xml-lexical-declaration-order/0",
+        "phpcbf/xml-lexical-declaration-duplicate/0",
+        "phpcbf/xml-lexical-boolean-attribute/0",
+        "phpcbf/xml-lexical-triple-attribute/0",
+        "phpcbf/xml-lexical-single-quote-unclosed/0",
+        "phpcbf/xml-lexical-multiple-less-than/0",
+        "phpcbf/xml-lexical-invalid-control-reference/0",
+        "phpcbf/xml-lexical-surrogate-reference/0",
+        "phpcbf/xml-lexical-cdata-empty/0",
+        "phpcbf/xml-lexical-cdata-short/0",
+        "phpcbf/xml-lexical-cdata-unicode/0",
+        "phpcbf/xml-lexical-cdata-long/0",
+        "phpcbf/xml-lexical-text-zero-reference/0",
+        "phpcbf/xml-lexical-text-invalid-number/0"
+      ],
+      "original_context_sha256": "7822ca93fac4c409261bbcff3fa5003346cb078ce2cc8cbf1a98a41f65968be4",
+      "original_summary_sha256": "5690ac8e5c8e3ae01323b5e8ffae73e5b025cb2226a9e815f11d5426e049ed4f",
+      "oracle_stdout_sha256": {
+        "phpcs": "7234e7d44a9521be90d2b6c7c096c6d8f13a3c225a21eb0a23dc1f1d612f94af",
+        "phpcbf": "e6488da8fe67ffdf61d54c9988f8f0b8b2d687cb2247b81958ed3a1f3899c202"
+      }
+    },
+    "parity-config-commands-1797026812656578955-3525866": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797026812656578955-3525866",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "87d1037a9b462b8de582660faf7578aa60fcfc16bcbbf5f37a637fe0ffefe6a5",
+          "phpcs": "98aa8a8895b82f64c28453a58d7c6335c1bb15c2907a042f5a2b20f29c606ca7"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ded9060b35facc497ab592684739dee3e7458657d08056267612a256de9b9f56",
+        "xtask_sha256": "06b3cd6cdb949e9d4452bd6429329aba8b00a2bfb1e0508b595b739a2116d5e7"
+      },
+      "result": {
+        "failures": 88,
+        "native_comparisons": 556,
+        "oracle_cases": 556,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-lexical-duplicate-attribute/0",
+        "phpcs/xml-lexical-unquoted-attribute/0",
+        "phpcs/xml-lexical-missing-assignment/0",
+        "phpcs/xml-lexical-missing-value/0",
+        "phpcs/xml-lexical-unclosed-attribute/0",
+        "phpcs/xml-lexical-literal-less-than/0",
+        "phpcs/xml-lexical-attribute-entity/0",
+        "phpcs/xml-lexical-attribute-ampersand/0",
+        "phpcs/xml-lexical-text-entity/0",
+        "phpcs/xml-lexical-text-ampersand/0",
+        "phpcs/xml-lexical-zero-character/0",
+        "phpcs/xml-lexical-large-character/0",
+        "phpcs/xml-lexical-invalid-hex/0",
+        "phpcs/xml-lexical-invalid-decimal/0",
+        "phpcs/xml-lexical-unfinished-entity/0",
+        "phpcs/xml-lexical-cdata-terminator/0",
+        "phpcs/xml-lexical-unclosed-comment/0",
+        "phpcs/xml-lexical-unclosed-cdata/0",
+        "phpcs/xml-lexical-unfinished-root/0",
+        "phpcs/xml-lexical-unfinished-child/0",
+        "phpcs/xml-lexical-unfinished-close/0",
+        "phpcs/xml-lexical-declared-mismatch/0",
+        "phpcs/xml-lexical-declaration-missing-version/0",
+        "phpcs/xml-lexical-declaration-order/0",
+        "phpcs/xml-lexical-declaration-duplicate/0",
+        "phpcs/xml-lexical-boolean-attribute/0",
+        "phpcs/xml-lexical-triple-attribute/0",
+        "phpcs/xml-lexical-single-quote-unclosed/0",
+        "phpcs/xml-lexical-multiple-less-than/0",
+        "phpcs/xml-lexical-invalid-control-reference/0",
+        "phpcs/xml-lexical-surrogate-reference/0",
+        "phpcs/xml-lexical-cdata-empty/0",
+        "phpcs/xml-lexical-cdata-short/0",
+        "phpcs/xml-lexical-cdata-unicode/0",
+        "phpcs/xml-lexical-cdata-long/0",
+        "phpcs/xml-lexical-text-zero-reference/0",
+        "phpcs/xml-lexical-text-invalid-number/0",
+        "phpcs/xml-lexical-attribute-entity-and-tag/0",
+        "phpcs/xml-lexical-declaration-and-tag/0",
+        "phpcs/xml-lexical-text-entity-and-tag/0",
+        "phpcs/xml-lexical-cdata-and-tag/0",
+        "phpcs/xml-lexical-unicode-duplicate/0",
+        "phpcs/xml-lexical-multiline-entity/0",
+        "phpcs/xml-lexical-bom-entity/0",
+        "phpcbf/xml-lexical-duplicate-attribute/0",
+        "phpcbf/xml-lexical-unquoted-attribute/0",
+        "phpcbf/xml-lexical-missing-assignment/0",
+        "phpcbf/xml-lexical-missing-value/0",
+        "phpcbf/xml-lexical-unclosed-attribute/0",
+        "phpcbf/xml-lexical-literal-less-than/0",
+        "phpcbf/xml-lexical-attribute-entity/0",
+        "phpcbf/xml-lexical-attribute-ampersand/0",
+        "phpcbf/xml-lexical-text-entity/0",
+        "phpcbf/xml-lexical-text-ampersand/0",
+        "phpcbf/xml-lexical-zero-character/0",
+        "phpcbf/xml-lexical-large-character/0",
+        "phpcbf/xml-lexical-invalid-hex/0",
+        "phpcbf/xml-lexical-invalid-decimal/0",
+        "phpcbf/xml-lexical-unfinished-entity/0",
+        "phpcbf/xml-lexical-cdata-terminator/0",
+        "phpcbf/xml-lexical-unclosed-comment/0",
+        "phpcbf/xml-lexical-unclosed-cdata/0",
+        "phpcbf/xml-lexical-unfinished-root/0",
+        "phpcbf/xml-lexical-unfinished-child/0",
+        "phpcbf/xml-lexical-unfinished-close/0",
+        "phpcbf/xml-lexical-declared-mismatch/0",
+        "phpcbf/xml-lexical-declaration-missing-version/0",
+        "phpcbf/xml-lexical-declaration-order/0",
+        "phpcbf/xml-lexical-declaration-duplicate/0",
+        "phpcbf/xml-lexical-boolean-attribute/0",
+        "phpcbf/xml-lexical-triple-attribute/0",
+        "phpcbf/xml-lexical-single-quote-unclosed/0",
+        "phpcbf/xml-lexical-multiple-less-than/0",
+        "phpcbf/xml-lexical-invalid-control-reference/0",
+        "phpcbf/xml-lexical-surrogate-reference/0",
+        "phpcbf/xml-lexical-cdata-empty/0",
+        "phpcbf/xml-lexical-cdata-short/0",
+        "phpcbf/xml-lexical-cdata-unicode/0",
+        "phpcbf/xml-lexical-cdata-long/0",
+        "phpcbf/xml-lexical-text-zero-reference/0",
+        "phpcbf/xml-lexical-text-invalid-number/0",
+        "phpcbf/xml-lexical-attribute-entity-and-tag/0",
+        "phpcbf/xml-lexical-declaration-and-tag/0",
+        "phpcbf/xml-lexical-text-entity-and-tag/0",
+        "phpcbf/xml-lexical-cdata-and-tag/0",
+        "phpcbf/xml-lexical-unicode-duplicate/0",
+        "phpcbf/xml-lexical-multiline-entity/0",
+        "phpcbf/xml-lexical-bom-entity/0"
+      ],
+      "original_context_sha256": "0e12a401634097520f5a86b45a3074c4adf17c26741500a692839d082066e103",
+      "original_summary_sha256": "a791477d53d1b33ec108947f91fd717f6d3ec2e9edb7d75bdb0078f911cc35d7",
+      "oracle_stdout_sha256": {
+        "phpcs": "e06e3e427a3ea651a068e8c6257a3313a323f8620f0454fc156731376b547e29",
+        "phpcbf": "201a2c1bb5deffea510f1e17202014d5b8ff092e3bf8eb3fcfae5be497c2c905"
+      }
+    },
+    "parity-config-commands-1797028138598705777-3540120": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797028138598705777-3540120",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "21d0e743986e63115c5df9f549a099149d09a5e572001692d1b90268902c0769",
+          "phpcs": "d2db875c90dbb07b6a0005b494cdd39db3b0ae9def31a4db05633984ac07ff75"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ded9060b35facc497ab592684739dee3e7458657d08056267612a256de9b9f56",
+        "xtask_sha256": "ac034a34f93367d5535c9e6c611672ee825b1dd19a01bc454a3a640552211275"
+      },
+      "result": {
+        "failures": 2,
+        "native_comparisons": 556,
+        "oracle_cases": 556,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-lexical-cdata-and-tag/0",
+        "phpcbf/xml-lexical-cdata-and-tag/0"
+      ],
+      "original_context_sha256": "3607b666962a90fc673b55679e20a618c13581fa77ec7b80c3d20d270474795e",
+      "original_summary_sha256": "7054aee412e41475fd5a1f64a41f15ca5c897613df0f453e163509ec71c94d33",
+      "oracle_stdout_sha256": {
+        "phpcs": "e06e3e427a3ea651a068e8c6257a3313a323f8620f0454fc156731376b547e29",
+        "phpcbf": "201a2c1bb5deffea510f1e17202014d5b8ff092e3bf8eb3fcfae5be497c2c905"
+      }
+    },
+    "parity-config-commands-1797029364286711729-3553358": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797029364286711729-3553358",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "21d0e743986e63115c5df9f549a099149d09a5e572001692d1b90268902c0769",
+          "phpcs": "d2db875c90dbb07b6a0005b494cdd39db3b0ae9def31a4db05633984ac07ff75"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "8a474d6c99fb1aea0f366987f54644ac56fb3b65ea873bd579700221db894562",
+        "xtask_sha256": "aecc12fd031253ab9a70c87d7afc57ffe15cceab2210c6e44ba939a6dbafcf4a"
+      },
+      "result": {
+        "failures": 4,
+        "native_comparisons": 560,
+        "oracle_cases": 560,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "phpcs/xml-lexical-cdata-and-tag/0",
+        "phpcs/xml-lexical-repeated-cdata/0",
+        "phpcbf/xml-lexical-cdata-and-tag/0",
+        "phpcbf/xml-lexical-repeated-cdata/0"
+      ],
+      "original_context_sha256": "42ea521d6ccec016949ea00d5883236b4d6cb48cbf7a07f687ffd2a2bd6ad241",
+      "original_summary_sha256": "da81fe65386e7a5718621cccde05884fe81fd046b5e76ca549f3f3623a7bef6b",
+      "oracle_stdout_sha256": {
+        "phpcs": "f53f8579bb6921f02cf59040443519ceed74dc527209a0875134a52873f82111",
+        "phpcbf": "ecf47e2c5105f0bd183f06bc4ac1e064efd7157d3ff767d5d844fbcfe78cdfdb"
+      }
+    },
+    "parity-config-commands-1797030635092962401-3571092": {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797030635092962401-3571092",
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "d7dd9573b674d4d26fd409c7d4b6771c201aecc348a3ab2d1dd508aa2db72c03",
+          "phpcs": "500940326d15260c28122be6c5e7cb622066e00d7097d6b0b9a85a8b549b4403"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "8a474d6c99fb1aea0f366987f54644ac56fb3b65ea873bd579700221db894562",
+        "xtask_sha256": "6dadaea4956b5f9a4aaab0b5e28c1b9c748dedfe68ead560c4d4158adc6e9b5a"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 560,
+        "oracle_cases": 560,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "2dfcd65613e69963f802928959c92f58e93200d40eaddfd753cebcbff1bd3209",
+      "original_summary_sha256": "7119ca0dde412ec66c73f43d80e0c3d603b407cdb0c7587ce5cc01d27643fe20",
+      "oracle_stdout_sha256": {
+        "phpcs": "f53f8579bb6921f02cf59040443519ceed74dc527209a0875134a52873f82111",
+        "phpcbf": "ecf47e2c5105f0bd183f06bc4ac1e064efd7157d3ff767d5d844fbcfe78cdfdb"
+      }
     }
   }
 }
