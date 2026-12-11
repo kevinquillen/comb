@@ -30764,5 +30764,64 @@
       "Other XML/runtime/environment/permission diagnostics remain incomplete",
       "No registry/PHP execution or native analysis; M1 remains incomplete"
     ]
+  },
+  "m1_xml_document_start_diagnostics": {
+    "status": "partial",
+    "scope": "Empty source and invalid initial text before a tag; verified libxml message/position mapping only. Other malformed XML remains an explicit native failure.",
+    "document": "docs/adr/0042-xml-document-start-diagnostics.md",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/mod.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_source": [
+      "src/Ruleset.php::processRuleset",
+      "src/Runner.php::init"
+    ],
+    "php_version": "8.5.12",
+    "libxml_version": "2.13.9",
+    "test_ids": [
+      "config-commands/phpcs/xml-start-empty/0",
+      "config-commands/phpcs/xml-start-spaces/0",
+      "config-commands/phpcs/xml-start-text/0",
+      "config-commands/phpcs/xml-start-lines/0",
+      "config-commands/phpcs/xml-start-crlf/0",
+      "config-commands/phpcs/xml-start-unicode/0",
+      "config-commands/phpcs/xml-start-ampersand/0",
+      "config-commands/phpcs/xml-start-bom/0",
+      "config-commands/phpcs/xml-start-blank-lines/0",
+      "config-commands/phpcs/xml-start-cr/0",
+      "config-commands/phpcs/xml-start-mixed-lines/0",
+      "config-commands/phpcs/xml-start-bom-empty/0",
+      "config-commands/phpcs/xml-start-bom-spaces/0",
+      "config-commands/phpcbf/xml-start-empty/0",
+      "config-commands/phpcbf/xml-start-spaces/0",
+      "config-commands/phpcbf/xml-start-text/0",
+      "config-commands/phpcbf/xml-start-lines/0",
+      "config-commands/phpcbf/xml-start-crlf/0",
+      "config-commands/phpcbf/xml-start-unicode/0",
+      "config-commands/phpcbf/xml-start-ampersand/0",
+      "config-commands/phpcbf/xml-start-bom/0",
+      "config-commands/phpcbf/xml-start-blank-lines/0",
+      "config-commands/phpcbf/xml-start-cr/0",
+      "config-commands/phpcbf/xml-start-mixed-lines/0",
+      "config-commands/phpcbf/xml-start-bom-empty/0",
+      "config-commands/phpcbf/xml-start-bom-spaces/0"
+    ],
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::document_start_diagnostics_keep_libxml_positions_and_unmapped_errors_distinct",
+      "crates/config/tests/ruleset.rs::mapped_xml_diagnostics_preserve_invalid_utf8_path_bytes",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "initial_native_mismatches": 26,
+    "final_comparisons": 418,
+    "final_mismatches": 0,
+    "evidence": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797015359762642292-3360286",
+    "limitations": [
+      "Mismatched/unclosed tags, attributes/declarations/entities and multi-error recovery are not mapped",
+      "No native PHP/libxml dependency, XML entity resolution or fallback",
+      "Live oracle evidence is Linux only; full platform/environment acceptance is open",
+      "M1 and full malformed XML diagnostic parity remain incomplete"
+    ]
   }
 }

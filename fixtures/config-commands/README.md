@@ -158,3 +158,14 @@ paths, first invalid selection, validation before malformed XML, and stored/runt
 installed_paths. Complete streams and config bytes remain compared. Native tests
 also preserve raw invalid UTF-8 names; see
 [ADR 0041](../../docs/adr/0041-missing-standard-diagnostics.md).
+
+Thirteen document-start XML layouts bring the suite to 192 transactions and 418
+observations. The optional xml_error field creates broken.xml in an empty isolated
+catalog. Its source is limited to 4 KiB and must contain no '<' byte; the sole
+command explicitly selects that file. Thus unchanged Runner/Ruleset reaches
+SimpleXML rejection before any XML-driven execution. Guard tests reject executable
+or valid XML and unreviewed contexts; the fixture is checked unchanged afterwards.
+Both modes compare exact diagnostic paths, line/column, messages, streams, status
+and persistent bytes. Coverage includes empty/text/whitespace, LF/CR/CRLF, Unicode,
+entity-looking text and UTF-8 BOM combinations. Other malformed XML is outside this
+command subset; see [ADR 0042](../../docs/adr/0042-xml-document-start-diagnostics.md).

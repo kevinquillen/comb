@@ -305,3 +305,8 @@ Native Comb explicitly rejects PHP `-d` and XML `<ini>` settings, including thos
 PHP would accept or ignore. PHP runtime settings have no automatic Rust equivalent.
 This is an approved compatibility limitation; see
 [ADR 0039](docs/adr/0039-php-ini-native-boundary.md). No PHP fallback is invoked.
+
+Native CLI XML errors now reproduce pinned libxml messages and positions for empty
+documents and invalid text before the first tag, including whitespace and UTF-8 BOM
+cases. Other malformed XML retains explicit native errors; complete libxml error
+recovery is not implemented. See [ADR 0042](docs/adr/0042-xml-document-start-diagnostics.md).
