@@ -355,11 +355,82 @@
       "category": "Rule Selection Options",
       "description": "Show documentation for a standard. Use either the \"HTML\", \"Markdown\" or \"Text\" generator.",
       "id": "cli:generator",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Generator selection/validation and output remain unimplemented; documentation generation belongs with M5.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Native generator selection validates canonical names, first-value protection and PHPCBF unknown-option behavior with focused CLI/XML evidence. Generator classes/output remain unimplemented in M5; full M1 acceptance remains pending.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/generator-defaults",
+        "argument-settings/phpcs/generator-text",
+        "argument-settings/phpcs/generator-html",
+        "argument-settings/phpcs/generator-markdown",
+        "argument-settings/phpcs/generator-mixed",
+        "argument-settings/phpcs/generator-invalid",
+        "argument-settings/phpcs/generator-list",
+        "argument-settings/phpcs/generator-empty",
+        "argument-settings/phpcs/generator-spaces",
+        "argument-settings/phpcs/generator-newline",
+        "argument-settings/phpcs/generator-unicode",
+        "argument-settings/phpcs/generator-nul",
+        "argument-settings/phpcs/generator-bare",
+        "argument-settings/phpcs/generator-first",
+        "argument-settings/phpcs/generator-batches",
+        "argument-settings/phpcs/generator-stored",
+        "argument-settings/phpcs/generator-xml-depth",
+        "argument-settings/phpcs/generator-xml-siblings",
+        "argument-settings/phpcs/generator-xml-modes",
+        "argument-settings/phpcs/generator-xml-cs-only",
+        "argument-settings/phpcs/generator-xml-bare",
+        "argument-settings/phpcs/generator-cli-protected",
+        "argument-settings/phpcs/generator-file-option",
+        "argument-settings/phpcs/generator-file-suppressed",
+        "argument-settings/phpcbf/generator-defaults",
+        "argument-settings/phpcbf/generator-text",
+        "argument-settings/phpcbf/generator-html",
+        "argument-settings/phpcbf/generator-markdown",
+        "argument-settings/phpcbf/generator-mixed",
+        "argument-settings/phpcbf/generator-invalid",
+        "argument-settings/phpcbf/generator-list",
+        "argument-settings/phpcbf/generator-empty",
+        "argument-settings/phpcbf/generator-spaces",
+        "argument-settings/phpcbf/generator-newline",
+        "argument-settings/phpcbf/generator-unicode",
+        "argument-settings/phpcbf/generator-nul",
+        "argument-settings/phpcbf/generator-bare",
+        "argument-settings/phpcbf/generator-first",
+        "argument-settings/phpcbf/generator-batches",
+        "argument-settings/phpcbf/generator-stored",
+        "argument-settings/phpcbf/generator-xml-depth",
+        "argument-settings/phpcbf/generator-xml-siblings",
+        "argument-settings/phpcbf/generator-xml-modes",
+        "argument-settings/phpcbf/generator-xml-cs-only",
+        "argument-settings/phpcbf/generator-xml-bare",
+        "argument-settings/phpcbf/generator-cli-protected",
+        "argument-settings/phpcbf/generator-file-option",
+        "argument-settings/phpcbf/generator-file-suppressed",
+        "ruleset-plan/phpcs/generator-args",
+        "ruleset-plan/phpcs/generator-bare",
+        "ruleset-plan/phpcs/generator-modes",
+        "ruleset-plan/phpcbf/generator-args",
+        "ruleset-plan/phpcbf/generator-bare",
+        "ruleset-plan/phpcbf/generator-modes",
+        "config-commands/phpcs/generator-version/0",
+        "config-commands/phpcs/generator-help/0",
+        "config-commands/phpcs/generator-first/0",
+        "config-commands/phpcs/generator-invalid/0",
+        "config-commands/phpcs/generator-empty/0",
+        "config-commands/phpcs/generator-bare/0",
+        "config-commands/phpcs/generator-config/0",
+        "config-commands/phpcs/generator-early/0",
+        "config-commands/phpcbf/generator-version/0",
+        "config-commands/phpcbf/generator-help/0",
+        "config-commands/phpcbf/generator-first/0",
+        "config-commands/phpcbf/generator-invalid/0",
+        "config-commands/phpcbf/generator-empty/0",
+        "config-commands/phpcbf/generator-bare/0",
+        "config-commands/phpcbf/generator-config/0",
+        "config-commands/phpcbf/generator-early/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -27299,7 +27370,8 @@
       "suffix",
       "ignore-annotations",
       "report-file",
-      "report-*"
+      "report-*",
+      "generator"
     ],
     "supported_deferred_short_bytes": "psqvnwml",
     "unsupported": [
@@ -29393,8 +29465,8 @@
       },
       {
         "feature_id": "cli:generator",
-        "coverage": "unsupported",
-        "boundary": "Generator selection/validation and output remain unimplemented; documentation generation belongs with M5."
+        "coverage": "settings/terminal subset",
+        "boundary": "Selection and diagnostics are implemented; generator execution/output remains M5."
       },
       {
         "feature_id": "cli:h",
@@ -29559,7 +29631,7 @@
     },
     "remaining_work": [
       "Review remaining unverified terminal/constructor/context/platform combinations beyond the modeled prefix regression suite",
-      "Remaining metadata for interactive/explain/filter/generator/bootstrap/INI contexts and explicit compatibility decisions for executable behavior",
+      "Remaining interactive/explain/filter/bootstrap/INI contexts and explicit compatibility decisions for executable behavior; generator output remains M5",
       "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
       "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
     ],
@@ -29579,7 +29651,8 @@
       ],
       "scope": "The original parallel/version mismatch is resolved; remaining contexts are not a full M1 passing claim."
     },
-    "installed_listing_resolution": "m1_installed_standards_command"
+    "installed_listing_resolution": "m1_installed_standards_command",
+    "generator_selection_resolution": "m1_generator_selection"
   },
   "m1_terminal_prefixes": {
     "status": "partial",
@@ -29761,6 +29834,155 @@
       "Bundled runtime XML packaging and native standard/sniff execution",
       "Complete live macOS/Windows PHP and inaccessible/non-regular filesystem behavior",
       "Remaining option contexts and full M1 acceptance audit"
+    ],
+    "native_benchmark": null
+  },
+  "m1_generator_selection": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::VALID_GENERATORS",
+      "src/Config.php::processLongArgument",
+      "src/Ruleset.php::processRuleset"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Config/GeneratorArgTest.php"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/generator-defaults",
+      "argument-settings/phpcs/generator-text",
+      "argument-settings/phpcs/generator-html",
+      "argument-settings/phpcs/generator-markdown",
+      "argument-settings/phpcs/generator-mixed",
+      "argument-settings/phpcs/generator-invalid",
+      "argument-settings/phpcs/generator-list",
+      "argument-settings/phpcs/generator-empty",
+      "argument-settings/phpcs/generator-spaces",
+      "argument-settings/phpcs/generator-newline",
+      "argument-settings/phpcs/generator-unicode",
+      "argument-settings/phpcs/generator-nul",
+      "argument-settings/phpcs/generator-bare",
+      "argument-settings/phpcs/generator-first",
+      "argument-settings/phpcs/generator-batches",
+      "argument-settings/phpcs/generator-stored",
+      "argument-settings/phpcs/generator-xml-depth",
+      "argument-settings/phpcs/generator-xml-siblings",
+      "argument-settings/phpcs/generator-xml-modes",
+      "argument-settings/phpcs/generator-xml-cs-only",
+      "argument-settings/phpcs/generator-xml-bare",
+      "argument-settings/phpcs/generator-cli-protected",
+      "argument-settings/phpcs/generator-file-option",
+      "argument-settings/phpcs/generator-file-suppressed",
+      "argument-settings/phpcbf/generator-defaults",
+      "argument-settings/phpcbf/generator-text",
+      "argument-settings/phpcbf/generator-html",
+      "argument-settings/phpcbf/generator-markdown",
+      "argument-settings/phpcbf/generator-mixed",
+      "argument-settings/phpcbf/generator-invalid",
+      "argument-settings/phpcbf/generator-list",
+      "argument-settings/phpcbf/generator-empty",
+      "argument-settings/phpcbf/generator-spaces",
+      "argument-settings/phpcbf/generator-newline",
+      "argument-settings/phpcbf/generator-unicode",
+      "argument-settings/phpcbf/generator-nul",
+      "argument-settings/phpcbf/generator-bare",
+      "argument-settings/phpcbf/generator-first",
+      "argument-settings/phpcbf/generator-batches",
+      "argument-settings/phpcbf/generator-stored",
+      "argument-settings/phpcbf/generator-xml-depth",
+      "argument-settings/phpcbf/generator-xml-siblings",
+      "argument-settings/phpcbf/generator-xml-modes",
+      "argument-settings/phpcbf/generator-xml-cs-only",
+      "argument-settings/phpcbf/generator-xml-bare",
+      "argument-settings/phpcbf/generator-cli-protected",
+      "argument-settings/phpcbf/generator-file-option",
+      "argument-settings/phpcbf/generator-file-suppressed",
+      "ruleset-plan/phpcs/generator-args",
+      "ruleset-plan/phpcs/generator-bare",
+      "ruleset-plan/phpcs/generator-modes",
+      "ruleset-plan/phpcbf/generator-args",
+      "ruleset-plan/phpcbf/generator-bare",
+      "ruleset-plan/phpcbf/generator-modes",
+      "config-commands/phpcs/generator-version/0",
+      "config-commands/phpcs/generator-help/0",
+      "config-commands/phpcs/generator-first/0",
+      "config-commands/phpcs/generator-invalid/0",
+      "config-commands/phpcs/generator-empty/0",
+      "config-commands/phpcs/generator-bare/0",
+      "config-commands/phpcs/generator-config/0",
+      "config-commands/phpcs/generator-early/0",
+      "config-commands/phpcbf/generator-version/0",
+      "config-commands/phpcbf/generator-help/0",
+      "config-commands/phpcbf/generator-first/0",
+      "config-commands/phpcbf/generator-invalid/0",
+      "config-commands/phpcbf/generator-empty/0",
+      "config-commands/phpcbf/generator-bare/0",
+      "config-commands/phpcbf/generator-config/0",
+      "config-commands/phpcbf/generator-early/0"
+    ],
+    "scope": "Typed canonical generator metadata, CLI/XML/file-default validation and terminal prefixes. No generator class loading or output.",
+    "observed_behavior": [
+      "Only Text/HTML/Markdown accepted with ASCII case folding and no trimming",
+      "Check-mode first accepted value protects later values across calls/XML, including invalid later values",
+      "Fix treats generator=value as unknown regardless of validity; bare generator is unknown in both modes",
+      "Stored literal generator data does not restore the setting",
+      "XML depth/sibling/mode precedence and conditional defaults use existing ordered settings application",
+      "New settings cases compare complete mode-specific diagnostic hex; terminal processes compare both streams, status and persistent bytes"
+    ],
+    "limits": [
+      "Existing 100,000-token/8 MiB argv bounds and transactional settings application",
+      "Raw invalid UTF-8 diagnostics are covered by native unit/Unix process tests; live oracle generator cases contain JSON-representable bytes"
+    ],
+    "oracle_scope": "Actual pinned Config parsing and trusted XML metadata probes; no Runner generation is reached. Optional expected_cbf_codes permits explicit mode-specific expected exits while preserving all output/state comparisons. Existing cases keep common expected exits.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796997694429648117-2868885",
+        "initial_native_baseline": {
+          "comparisons": 756,
+          "mismatches": 43,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796997697880571056-2869017"
+        },
+        "verified_native_result": {
+          "comparisons": 756,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796998104339919765-2891452"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796997694001739646-2868886",
+        "initial_native_baseline": {
+          "comparisons": 404,
+          "mismatches": 6,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796997698734447066-2869018"
+        },
+        "verified_native_result": {
+          "comparisons": 404,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796998105164940706-2891451"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796997693699729522-2868884",
+        "initial_native_baseline": {
+          "comparisons": 298,
+          "mismatches": 12,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796997701137742462-2869016"
+        },
+        "verified_native_result": {
+          "comparisons": 298,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796998104979283981-2891449"
+        }
+      }
+    },
+    "unimplemented": [
+      "Generator classes, docs rendering and output writes (M5)",
+      "Remaining CLI/XML/context/environment/platform audit and complete M1 acceptance"
     ],
     "native_benchmark": null
   }
