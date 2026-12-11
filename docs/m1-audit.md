@@ -212,3 +212,13 @@ Config probes and two known native mismatches are retained in
 [the compact evidence](../compatibility/baselines/php-ini-policy.json). These are
 not passing parity cases. The decision closes the policy question, while the
 compatibility gap and remaining M1 acceptance gates stay open.
+
+## Terminal parameter ownership and constructor I/O follow-up
+
+Thirteen additional transactions exercise flag-like runtime/config parameters,
+empty values, stdin markers, short-cluster dashes and first terminal/error ordering.
+The command corpus now has 170 transactions and 374 observations across both modes.
+Native process tests also keep stdin open with malformed project XML present,
+requiring exact version output and no writes while PHP is absent from PATH.
+See [ADR 0040](adr/0040-terminal-acceptance-audit.md). This is a focused acceptance
+subset; complete environment, XML errors and platform acceptance remain open.
