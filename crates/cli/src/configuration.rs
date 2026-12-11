@@ -80,6 +80,15 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             Command::Phpcbf => comb_config::ruleset::Mode::Fix,
         };
         if let Err(e) = comb_config::startup::load(&initialized, mode, installation, &cwd) {
+            if let comb_config::startup::LoadError::Plan(
+                comb_config::ruleset::includes::Error::MissingStandard(value),
+            ) = &e
+            {
+                return Ok(missing_standard_error(
+                    value,
+                    &standard_names(initialized.runtime.data(), path)?,
+                ));
+            }
             if let comb_config::startup::LoadError::Settings(e) = &e {
                 return Ok(settings_error(command, e));
             }
@@ -351,6 +360,22 @@ fn installed_listing(names: &[std::ffi::OsString]) -> Output {
         stdout,
         stderr: vec![],
         exit_code: 0,
+    }
+}
+
+/// Render Runner's selected-standard validation error with the current catalog.
+/// Raw selected bytes are retained; this failure has no short usage or XML reads.
+fn missing_standard_error(value: &[u8], names: &[std::ffi::OsString]) -> Output {
+    let mut stderr = b"ERROR: the \"".to_vec();
+    stderr.extend_from_slice(value);
+    stderr.extend_from_slice(b"\" coding standard is not installed.");
+    stderr.extend_from_slice(eol().as_bytes());
+    stderr.extend_from_slice(eol().as_bytes());
+    stderr.extend_from_slice(&installed_listing(names).stdout);
+    Output {
+        stdout: Vec::new(),
+        stderr,
+        exit_code: 16,
     }
 }
 
