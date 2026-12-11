@@ -1,7 +1,9 @@
 //! Verified libxml diagnostic recovery without changing native XML acceptance.
 use super::{MAX_DEPTH, MAX_NODES, valid_char, whitespace};
 use crate::ruleset::XmlDiagnostic;
-use quick_xml::{Reader, XmlVersion, events::Event};
+use quick_xml::{Reader, events::Event};
+
+mod lexical;
 
 /// Classify only libxml's initial missing-tag errors over valid UTF-8/XML bytes.
 /// The optional BOM has no column width. Initial whitespace advances lines only
@@ -49,6 +51,14 @@ struct Position<'a> {
     column: usize,
 }
 impl Position<'_> {
+    /// Match libxml's recovery after an illegal three-byte CDATA terminator.
+    /// It consumes the three bytes but charges two columns until the next LF.
+    fn cdata_terminator(&mut self, offset: usize) -> Option<()> {
+        self.advance(offset.checked_add(3)?)?;
+        self.column = self.column.checked_sub(1)?;
+        Some(())
+    }
+
     /// Advance to a token boundary without rescanning already observed input.
     fn advance(&mut self, offset: usize) -> Option<(usize, usize)> {
         for character in self.source.get(self.offset..offset)?.chars() {
@@ -85,14 +95,24 @@ fn name(bytes: &[u8]) -> Option<&str> {
     std::str::from_utf8(bytes).ok()
 }
 
-/// Render only verified document-start or complete-token structural failures.
-/// Syntax, attribute, entity, declaration and namespace failures stay unmapped.
+/// Render verified document-start, tag, attribute and lexical failures.
+/// Unverified lexical and namespace failures stay explicitly unmapped.
 /// Recovery is bounded and never changes the parser's acceptance or native detail.
 pub(super) fn collect(source: &[u8]) -> Vec<XmlDiagnostic> {
     if let Some(detail) = document_start_diagnostic(source) {
         return vec![detail];
     }
     structural(source).unwrap_or_default()
+}
+
+/// Construct a non-validating lexical reader for bounded diagnostic recovery.
+/// The original parser remains responsible for deciding acceptance.
+fn recovery_reader(source: &[u8]) -> Reader<&[u8]> {
+    let mut reader = Reader::from_reader(source);
+    reader.config_mut().check_end_names = false;
+    reader.config_mut().allow_unmatched_ends = true;
+    reader.config_mut().check_comments = true;
+    reader
 }
 
 /// Recover tag-stack errors over otherwise verified lexical tokens.
@@ -110,18 +130,63 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
         line: 1,
         column: 1,
     };
-    let mut reader = Reader::from_reader(source);
-    reader.config_mut().check_end_names = false;
-    reader.config_mut().allow_unmatched_ends = true;
-    reader.config_mut().check_comments = true;
+    let mut base = bom_bytes;
+    let mut reader = recovery_reader(source);
     let mut stack: Vec<OpenTag> = Vec::new();
     let mut seen_root = false;
     let mut diagnostics = Vec::new();
     for _ in 0..MAX_NODES {
-        let before = reader.buffer_position() as usize + bom_bytes;
-        let event = reader.read_event().ok()?;
-        let after = reader.buffer_position() as usize + bom_bytes;
+        let before = reader.buffer_position() as usize + base;
         let (line, column) = cursor.advance(before)?;
+        let event = match reader.read_event() {
+            Ok(event) => event,
+            Err(_) => {
+                let rest = source.get(before..)?;
+                if stack.is_empty()
+                    && seen_root
+                    && !rest.starts_with(b"<!--")
+                    && !rest.starts_with(b"<?")
+                {
+                    lexical::emit(
+                        &mut cursor,
+                        &mut diagnostics,
+                        before,
+                        "Extra content at the end of the document",
+                    )?;
+                    return Some(diagnostics);
+                }
+                if rest.starts_with(b"&") && !stack.is_empty() {
+                    let reference =
+                        lexical::reference(source, before, &mut cursor, &mut diagnostics)?;
+                    if reference.end <= before
+                        || source.get(reference.end..)?.starts_with(b"\xef\xbb\xbf")
+                    {
+                        return None;
+                    }
+                    base = reference.end;
+                    reader = recovery_reader(source.get(base..)?);
+                    continue;
+                }
+                if let Some(closing) =
+                    lexical::unfinished(source, before, &mut cursor, &mut diagnostics)?
+                {
+                    let opening = stack.pop()?;
+                    if opening.name != closing {
+                        lexical::emit(
+                            &mut cursor,
+                            &mut diagnostics,
+                            source.len(),
+                            format!(
+                                "Opening and ending tag mismatch: {} line {} and {}",
+                                opening.name, opening.line, closing
+                            ),
+                        )?;
+                    }
+                }
+                return Some(diagnostics);
+            }
+        };
+        let after = reader.buffer_position() as usize + base;
         if stack.is_empty() && seen_root {
             let extra = match &event {
                 Event::Eof | Event::Comment(_) | Event::PI(_) => None,
@@ -148,18 +213,15 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
         match event {
             Event::Start(token) | Event::Empty(token) => {
                 let tag_name = name(token.name().as_ref())?.to_owned();
-                for attribute in token.attributes() {
-                    let attribute = attribute.ok()?;
-                    name(attribute.key.as_ref())?;
-                    if attribute.value.as_ref().contains(&b'<') {
-                        return None;
-                    }
-                    let value = attribute
-                        .decoded_and_normalized_value(XmlVersion::Explicit1_0, reader.decoder())
-                        .ok()?;
-                    if !value.chars().all(valid_char) {
-                        return None;
-                    }
+                if lexical::attributes(
+                    source,
+                    before,
+                    after,
+                    &tag_name,
+                    &mut cursor,
+                    &mut diagnostics,
+                )? {
+                    return Some(diagnostics);
                 }
                 seen_root = true;
                 let empty = source.get(after.checked_sub(2)?..after) == Some(b"/>");
@@ -189,21 +251,46 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                 }
             }
             Event::Text(value) => {
-                if (!seen_root && value.as_ref().iter().any(|b| !whitespace(*b)))
-                    || value.as_ref().windows(3).any(|w| w == b"]]>")
-                {
+                if !seen_root && value.as_ref().iter().any(|b| !whitespace(*b)) {
                     return None;
                 }
+                for at in value
+                    .as_ref()
+                    .windows(3)
+                    .enumerate()
+                    .filter_map(|(at, bytes)| (bytes == b"]]>").then_some(at))
+                {
+                    lexical::emit(
+                        &mut cursor,
+                        &mut diagnostics,
+                        before + at,
+                        "Sequence ']]>' not allowed in content",
+                    )?;
+                    cursor.cdata_terminator(before + at)?;
+                }
             }
-            Event::GeneralRef(value) => {
+            Event::GeneralRef(_) => {
                 if stack.is_empty() {
                     return None;
                 }
-                let lexical = format!("&{};", std::str::from_utf8(value.as_ref()).ok()?);
-                let decoded = quick_xml::escape::unescape(&lexical).ok()?;
-                if !decoded.chars().all(valid_char) {
+                let reference = lexical::reference(source, before, &mut cursor, &mut diagnostics)?;
+                if reference.end < after && source.get(reference.end..after)?.contains(&b'&') {
                     return None;
                 }
+            }
+            Event::Decl(_) => {
+                if lexical::declaration(source, before, after, &mut cursor, &mut diagnostics)? {
+                    return Some(diagnostics);
+                }
+            }
+            Event::PI(value) if value.target().eq_ignore_ascii_case(b"xml") => {
+                lexical::emit(
+                    &mut cursor,
+                    &mut diagnostics,
+                    before + 5,
+                    "XML declaration allowed only at the start of the document",
+                )?;
+                return Some(diagnostics);
             }
             Event::CData(_) if stack.is_empty() => return None,
             Event::Comment(_) | Event::CData(_) => (),

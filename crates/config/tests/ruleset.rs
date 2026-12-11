@@ -212,8 +212,8 @@ fn document_start_diagnostics_keep_libxml_positions_and_unmapped_errors_distinct
         assert_eq!(failure.phpcs_message(b"\r\n").unwrap(), format!("ERROR: Ruleset rules.xml is not valid\r\n- On line {line}, column {column}: {detail}").as_bytes());
     }
     for source in [
-        b"<ruleset name=unquoted>".as_slice(),
-        b"<ruleset>&undefined;</ruleset>",
+        b"<ruleset><rule></p:rule>".as_slice(),
+        b"<?xml version='1.0' encoding='ISO-8859-1'?><ruleset/>",
         b"<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",
         b"\xfftext",
         b"text\0",
@@ -271,11 +271,12 @@ fn malformed_tag_diagnostics_preserve_recovery_order_and_eof_behavior() {
 #[test]
 fn tag_recovery_refuses_unverified_syntax_and_excessive_error_lists() {
     for source in [
-        "<?xml version='1.0'?><ruleset><rule></ruleset>",
-        "<ruleset name='&bad;'><rule></ruleset>",
+        "<?xml version='1.1'?><ruleset><rule></ruleset>",
+        "<ruleset name='&#12Z;'><rule></ruleset>",
+        "<ruleset name='&#x;'><rule></ruleset>",
         "<ruleset><rule></r:rule>",
-        "<ruleset><description>&bad;</description><rule></ruleset>",
-        "<ruleset><description>]]></description><rule></ruleset>",
+        "<ruleset><description>&é;</description><rule></ruleset>",
+        "<ruleset><:",
     ] {
         assert!(
             ruleset::parse(Path::new("rules.xml"), source.as_bytes())
@@ -310,4 +311,97 @@ fn utf8_bom_preserves_valid_tag_offsets_and_mismatch_positions() {
     )
     .unwrap_err();
     assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 26: Opening and ending tag mismatch: rule line 1 and ruleset");
+}
+
+#[test]
+fn lexical_xml_diagnostics_preserve_attribute_and_entity_cascades() {
+    for (source, expected) in [
+        (
+            "<ruleset name=bad/>",
+            "- On line 1, column 15: AttValue: \" or ' expected\n- On line 1, column 15: attributes construct error\n- On line 1, column 15: Couldn't find end of Start Tag ruleset line 1",
+        ),
+        (
+            "<ruleset name=\"one\" name=\"two\"/>",
+            "- On line 1, column 31: Attribute name redefined",
+        ),
+        (
+            "<ruleset name=\"&missing;\"/>",
+            "- On line 1, column 25: Entity 'missing' not defined",
+        ),
+        ("<ruleset></ruleset", "- On line 1, column 19: expected '>'"),
+        (
+            "<ruleset><!--open",
+            "- On line 1, column 18: Comment not terminated",
+        ),
+    ] {
+        let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(
+            error.phpcs_message(b"\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\n{expected}").as_bytes()
+        );
+    }
+}
+
+/// Recovery bounds must preserve a native failure rather than a partial error list.
+#[test]
+fn lexical_recovery_is_bounded_and_handles_arbitrary_byte_payloads() {
+    let source = format!(
+        "<ruleset name='&missing;'>{}</ruleset>",
+        "&missing;".repeat(101)
+    );
+    let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+    assert_eq!(error.kind, ErrorKind::Malformed);
+    assert!(error.phpcs_message(b"\n").is_none());
+    for byte in 0..=255 {
+        for (prefix, suffix) in [
+            (
+                b"<ruleset name='".as_slice(),
+                b"'><rule></ruleset>".as_slice(),
+            ),
+            (
+                b"<ruleset><description>".as_slice(),
+                b"</description><rule></ruleset>".as_slice(),
+            ),
+        ] {
+            let source = [prefix, &[byte; 3], suffix].concat();
+            let _ = ruleset::parse(Path::new("rules.xml"), &source);
+        }
+    }
+}
+
+#[test]
+fn declaration_errors_and_cdata_previews_keep_pinned_detail() {
+    for (source, detail) in [
+        (
+            "<?xml?><ruleset/>",
+            "- On line 1, column 6: XML declaration allowed only at the start of the document",
+        ),
+        (
+            "<?xml encoding=\"UTF-8\" version=\"1.0\"?><ruleset/>",
+            "- On line 1, column 7: Malformed declaration expecting version\n- On line 1, column 7: Blank needed here\n- On line 1, column 24: parsing XML declaration: '?>' expected",
+        ),
+        (
+            "<ruleset><![CDATA[open",
+            "- On line 1, column 23: CData section not finished\nop",
+        ),
+        (
+            "<ruleset><![CDATA[éx",
+            "- On line 1, column 21: CData section not finished",
+        ),
+        (
+            "<ruleset><description>]]>x]]></description><rule></ruleset>",
+            "- On line 1, column 23: Sequence ']]>' not allowed in content\n- On line 1, column 26: Sequence ']]>' not allowed in content\n- On line 1, column 58: Opening and ending tag mismatch: rule line 1 and ruleset",
+        ),
+        (
+            "<ruleset><description>]]>\n</description><rule></ruleset>",
+            "- On line 1, column 23: Sequence ']]>' not allowed in content\n- On line 2, column 31: Opening and ending tag mismatch: rule line 2 and ruleset",
+        ),
+    ] {
+        let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(error.kind, ErrorKind::Malformed);
+        assert_eq!(
+            error.phpcs_message(b"\r\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\r\n{detail}").as_bytes()
+        );
+    }
 }
