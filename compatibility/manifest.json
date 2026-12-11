@@ -30657,5 +30657,54 @@
     "known_native_mismatches": 2,
     "runtime_changes": false,
     "limitation": "No PHP runtime emulation. XML INI and -d fail explicitly. cli:php-ini remains unstarted; M1 and unrestricted core parity are not complete."
+  },
+  "m1_terminal_acceptance": {
+    "status": "partial",
+    "scope": "Terminal parameter ownership, first reached action/error and native avoidance of constructor stdin/XML; no runtime changes or full M1 claim",
+    "document": "docs/adr/0040-terminal-acceptance-audit.md",
+    "upstream_source": [
+      "src/Config.php::setCommandLineValues",
+      "src/Config.php::processLongArgument",
+      "src/Config.php::processShortArgument",
+      "src/Config.php::__construct"
+    ],
+    "test_ids": [
+      "config-commands/phpcs/acceptance-runtime-short-data/0",
+      "config-commands/phpcs/acceptance-runtime-command-data/0",
+      "config-commands/phpcs/acceptance-runtime-empty-data/0",
+      "config-commands/phpcs/acceptance-runtime-stdin-data/0",
+      "config-commands/phpcs/acceptance-runtime-unknown-data/0",
+      "config-commands/phpcs/acceptance-runtime-short-help/0",
+      "config-commands/phpcs/acceptance-stdin-runtime-version/0",
+      "config-commands/phpcs/acceptance-unknown-before-runtime/0",
+      "config-commands/phpcs/acceptance-runtime-missing-before-version/0",
+      "config-commands/phpcs/acceptance-config-key-is-version/0",
+      "config-commands/phpcs/acceptance-config-delete-flag-key/0",
+      "config-commands/phpcs/acceptance-version-before-mutation/0",
+      "config-commands/phpcs/acceptance-help-before-runtime-error/0",
+      "config-commands/phpcbf/acceptance-runtime-short-data/0",
+      "config-commands/phpcbf/acceptance-runtime-command-data/0",
+      "config-commands/phpcbf/acceptance-runtime-empty-data/0",
+      "config-commands/phpcbf/acceptance-runtime-stdin-data/0",
+      "config-commands/phpcbf/acceptance-runtime-unknown-data/0",
+      "config-commands/phpcbf/acceptance-runtime-short-help/0",
+      "config-commands/phpcbf/acceptance-stdin-runtime-version/0",
+      "config-commands/phpcbf/acceptance-unknown-before-runtime/0",
+      "config-commands/phpcbf/acceptance-runtime-missing-before-version/0",
+      "config-commands/phpcbf/acceptance-config-key-is-version/0",
+      "config-commands/phpcbf/acceptance-config-delete-flag-key/0",
+      "config-commands/phpcbf/acceptance-version-before-mutation/0",
+      "config-commands/phpcbf/acceptance-help-before-runtime-error/0"
+    ],
+    "native_process_test": "crates/cli/tests/config_commands.rs::terminal_actions_preserve_parameter_ownership_without_constructor_io",
+    "final_evidence": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797013230965467981-3302040",
+    "comparisons": 374,
+    "mismatches": 0,
+    "limitations": [
+      "Oracle processes use Linux, C locale, closed stdin",
+      "Open-pipe native tests do not establish interactive/delayed-input capture parity",
+      "Live PHP equivalence on Windows/macOS and complete XML/environment errors remain unverified",
+      "All CLI entries remain partial or unstarted; M1 is incomplete"
+    ]
   }
 }

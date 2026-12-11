@@ -137,3 +137,13 @@ missing paths (including after earlier success), bare syntax and early exits. In
 bytes and source copies remain checked unchanged. Native process tests separately
 verify a PHP sentinel is never executed and standalone execution fails clearly.
 These failures are native unsupported-action boundaries, not PHP include parity.
+
+Thirteen terminal acceptance transactions bring the suite to 170 transactions and
+374 observations. Runtime parameters consume flag-like terminal/action/unknown/stdin
+values and empty strings; later real actions still win in order. Config set/delete
+own flag-like keys, short clusters ignore embedded dashes, earlier unknown flags
+stop runtime writes, and missing runtime parameters fail before version. These use
+the existing preflight and isolation without broadening permitted execution.
+Separate native process tests hold stdin open with malformed XML and no PHP on
+PATH, verifying version exits without constructor I/O in both binaries. See
+[ADR 0040](../../docs/adr/0040-terminal-acceptance-audit.md).
