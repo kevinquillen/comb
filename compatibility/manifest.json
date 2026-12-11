@@ -7,13 +7,21 @@
       "id": "cli:-",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/input-stdin-first",
         "argument-settings/phpcbf/input-stdin-first",
         "argument-settings/phpcs/input-stdin-later",
-        "argument-settings/phpcbf/input-stdin-later"
+        "argument-settings/phpcbf/input-stdin-later",
+        "config-commands/phpcs/prefix-stdin-skips-target/0",
+        "config-commands/phpcs/prefix-stdin-after-target/0",
+        "config-commands/phpcs/prefix-list-stdin-skips/0",
+        "config-commands/phpcs/prefix-stdin-missing-list/0",
+        "config-commands/phpcbf/prefix-stdin-skips-target/0",
+        "config-commands/phpcbf/prefix-stdin-after-target/0",
+        "config-commands/phpcbf/prefix-list-stdin-skips/0",
+        "config-commands/phpcbf/prefix-stdin-missing-list/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -258,13 +266,17 @@
       "id": "cli:extensions",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/extensions-default-overridden",
         "argument-settings/phpcbf/extensions-default-overridden",
         "argument-settings/phpcs/extensions-zero-is-empty",
-        "argument-settings/phpcbf/extensions-zero-is-empty"
+        "argument-settings/phpcbf/extensions-zero-is-empty",
+        "config-commands/phpcs/prefix-tokenizer-error/0",
+        "config-commands/phpcs/prefix-tokenizer-protected/0",
+        "config-commands/phpcbf/prefix-tokenizer-error/0",
+        "config-commands/phpcbf/prefix-tokenizer-protected/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -278,13 +290,17 @@
       "id": "cli:file",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/input-positional",
         "argument-settings/phpcbf/input-positional",
         "argument-settings/phpcs/input-directory",
-        "argument-settings/phpcbf/input-directory"
+        "argument-settings/phpcbf/input-directory",
+        "config-commands/phpcs/prefix-file-version/0",
+        "config-commands/phpcs/prefix-missing-target/0",
+        "config-commands/phpcbf/prefix-file-version/0",
+        "config-commands/phpcbf/prefix-missing-target/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -298,13 +314,21 @@
       "id": "cli:file-list",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/input-list-order",
         "argument-settings/phpcbf/input-list-order",
         "argument-settings/phpcs/input-list-cwd",
-        "argument-settings/phpcbf/input-list-cwd"
+        "argument-settings/phpcbf/input-list-cwd",
+        "config-commands/phpcs/prefix-list-version/0",
+        "config-commands/phpcs/prefix-list-missing-entry/0",
+        "config-commands/phpcs/prefix-list-stdin-skips/0",
+        "config-commands/phpcs/prefix-list-missing/0",
+        "config-commands/phpcbf/prefix-list-version/0",
+        "config-commands/phpcbf/prefix-list-missing-entry/0",
+        "config-commands/phpcbf/prefix-list-stdin-skips/0",
+        "config-commands/phpcbf/prefix-list-missing/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -348,7 +372,7 @@
       "id": "cli:h",
       "implementation_path": "crates/cli/src/lib.rs",
       "kind": "cli-option",
-      "reason": "M1 informational CLI subset only: help/version and supported presentation-prefix behavior match the pinned oracle. Other CLI/configuration operations, persistent settings, XML resolution, and interactive/platform differential coverage remain pending.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "cli-info/phpcs/version-before-help",
@@ -412,7 +436,13 @@
         "cli-info/phpcbf/width-final-crlf",
         "cli-info/phpcbf/width-multiple-lf",
         "cli-info/phpcbf/width-huge",
-        "cli-info/phpcbf/width-zero-final-lf"
+        "cli-info/phpcbf/width-zero-final-lf",
+        "config-commands/phpcs/prefix-short-help/0",
+        "config-commands/phpcs/prefix-question-help/0",
+        "config-commands/phpcs/prefix-early-help/0",
+        "config-commands/phpcbf/prefix-short-help/0",
+        "config-commands/phpcbf/prefix-question-help/0",
+        "config-commands/phpcbf/prefix-early-help/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -595,13 +625,17 @@
       "id": "cli:parallel",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/parallel-cli-protection",
         "argument-settings/phpcbf/parallel-cli-protection",
         "argument-settings/phpcs/parallel-clamps-low",
-        "argument-settings/phpcbf/parallel-clamps-low"
+        "argument-settings/phpcbf/parallel-clamps-low",
+        "config-commands/phpcs/prefix-parallel-version/0",
+        "config-commands/phpcs/prefix-settings-help/0",
+        "config-commands/phpcbf/prefix-parallel-version/0",
+        "config-commands/phpcbf/prefix-settings-help/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -630,13 +664,17 @@
       "id": "cli:q",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/quiet-progress-interactions",
         "argument-settings/phpcbf/quiet-progress-interactions",
         "argument-settings/phpcs/quiet-retains-track-time",
-        "argument-settings/phpcbf/quiet-retains-track-time"
+        "argument-settings/phpcbf/quiet-retains-track-time",
+        "config-commands/phpcs/prefix-short-version/0",
+        "config-commands/phpcs/prefix-presentation-history/0",
+        "config-commands/phpcbf/prefix-short-version/0",
+        "config-commands/phpcbf/prefix-presentation-history/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -926,13 +964,17 @@
       "id": "cli:v",
       "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Settings values and validation have focused differential coverage. Analysis effects, complete terminal-prefix integration and environment/platform parity are not established.",
+      "reason": "Modeled settings/targets and selected terminal-prefix ordering have focused differential evidence. Unsupported contexts, complete environment/platform behavior and downstream analysis effects remain incomplete.",
       "status": "partial",
       "test_ids": [
         "argument-settings/phpcs/quiet-progress-interactions",
         "argument-settings/phpcbf/quiet-progress-interactions",
         "argument-settings/phpcs/verbosity-not-protected",
-        "argument-settings/phpcbf/verbosity-not-protected"
+        "argument-settings/phpcbf/verbosity-not-protected",
+        "config-commands/phpcs/prefix-short-version/0",
+        "config-commands/phpcs/prefix-runtime-order/0",
+        "config-commands/phpcbf/prefix-short-version/0",
+        "config-commands/phpcbf/prefix-runtime-order/0"
       ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
@@ -29475,7 +29517,7 @@
       "prefix_mismatch": "compatibility/baselines/m1-audit.json"
     },
     "remaining_work": [
-      "Unify reached CLI prefixes with modeled settings before terminal actions, including short clusters and target validation",
+      "Review remaining unverified terminal/constructor/context/platform combinations beyond the modeled prefix regression suite",
       "Remaining metadata for interactive/explain/filter/generator/bootstrap/INI contexts and explicit compatibility decisions for executable behavior",
       "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
       "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
@@ -29484,6 +29526,111 @@
       "Tokenization/registry/listeners and rule binding require M2-M4",
       "Report rendering/output and fixer behavior require M5-M6",
       "Focused Linux oracle observations do not establish macOS/Windows PHP parity or ecosystem parity"
+    ],
+    "native_benchmark": null,
+    "extended_by": "m1_terminal_prefixes",
+    "prefix_resolution": {
+      "historical_probe": "compatibility/baselines/m1-audit.json",
+      "current_result": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796964633703122990-1879066",
+      "regression_ids": [
+        "config-commands/phpcs/prefix-parallel-version/0",
+        "config-commands/phpcbf/prefix-parallel-version/0"
+      ],
+      "scope": "The original parallel/version mismatch is resolved; remaining contexts are not a full M1 passing claim."
+    }
+  },
+  "m1_terminal_prefixes": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::setCommandLineValues",
+      "src/Config.php::processShortArgument",
+      "src/Config.php::processLongArgument",
+      "src/Config.php::processUnknownArgument"
+    ],
+    "test_ids": [
+      "config-commands/phpcs/prefix-parallel-version/0",
+      "config-commands/phpcs/prefix-settings-help/0",
+      "config-commands/phpcs/prefix-settings-config/0",
+      "config-commands/phpcs/prefix-short-version/0",
+      "config-commands/phpcs/prefix-short-help/0",
+      "config-commands/phpcs/prefix-question-help/0",
+      "config-commands/phpcs/prefix-unknown-short/0",
+      "config-commands/phpcs/prefix-unknown-long/0",
+      "config-commands/phpcs/prefix-tokenizer-error/0",
+      "config-commands/phpcs/prefix-tokenizer-protected/0",
+      "config-commands/phpcs/prefix-directory-version/0",
+      "config-commands/phpcs/prefix-file-version/0",
+      "config-commands/phpcs/prefix-missing-target/0",
+      "config-commands/phpcs/prefix-stdin-skips-target/0",
+      "config-commands/phpcs/prefix-stdin-after-target/0",
+      "config-commands/phpcs/prefix-list-version/0",
+      "config-commands/phpcs/prefix-list-missing-entry/0",
+      "config-commands/phpcs/prefix-list-stdin-skips/0",
+      "config-commands/phpcs/prefix-list-missing/0",
+      "config-commands/phpcs/prefix-stdin-missing-list/0",
+      "config-commands/phpcs/prefix-presentation-history/0",
+      "config-commands/phpcs/prefix-runtime-order/0",
+      "config-commands/phpcs/prefix-early-help/0",
+      "config-commands/phpcs/prefix-early-version/0",
+      "config-commands/phpcs/prefix-restored-presentation/0",
+      "config-commands/phpcbf/prefix-parallel-version/0",
+      "config-commands/phpcbf/prefix-settings-help/0",
+      "config-commands/phpcbf/prefix-settings-config/0",
+      "config-commands/phpcbf/prefix-short-version/0",
+      "config-commands/phpcbf/prefix-short-help/0",
+      "config-commands/phpcbf/prefix-question-help/0",
+      "config-commands/phpcbf/prefix-unknown-short/0",
+      "config-commands/phpcbf/prefix-unknown-long/0",
+      "config-commands/phpcbf/prefix-tokenizer-error/0",
+      "config-commands/phpcbf/prefix-tokenizer-protected/0",
+      "config-commands/phpcbf/prefix-directory-version/0",
+      "config-commands/phpcbf/prefix-file-version/0",
+      "config-commands/phpcbf/prefix-missing-target/0",
+      "config-commands/phpcbf/prefix-stdin-skips-target/0",
+      "config-commands/phpcbf/prefix-stdin-after-target/0",
+      "config-commands/phpcbf/prefix-list-version/0",
+      "config-commands/phpcbf/prefix-list-missing-entry/0",
+      "config-commands/phpcbf/prefix-list-stdin-skips/0",
+      "config-commands/phpcbf/prefix-list-missing/0",
+      "config-commands/phpcbf/prefix-stdin-missing-list/0",
+      "config-commands/phpcbf/prefix-presentation-history/0",
+      "config-commands/phpcbf/prefix-runtime-order/0",
+      "config-commands/phpcbf/prefix-early-help/0",
+      "config-commands/phpcbf/prefix-early-version/0",
+      "config-commands/phpcbf/prefix-restored-presentation/0"
+    ],
+    "scope": "Apply shared modeled settings/targets before reached help/version/config commands, including short help clusters. No constructor stdin/XML after terminal actions, native analysis or PHP execution.",
+    "observed_behavior": [
+      "Earlier errors prevent later config writes; terminal actions ignore suffixes",
+      "First-value presentation/settings protection and runtime parameter ownership remain ordered",
+      "Stdin state skips later targets but not file-list opening; earlier missing targets still error",
+      "Complete tokenizer diagnostics and raw typed target/option/list/cache bytes render before mode-specific short usage"
+    ],
+    "limits": [
+      "Whole argv bounded to 100,000 tokens/8 MiB before side effects; native resource policy, not upstream limit parity",
+      "Unsupported contexts remain explicit native errors; no executable extensions admitted"
+    ],
+    "oracle_scope": "25 new reviewed command transactions use actual pinned Config and Runner terminal routing in both modes. Inert input_files are confined below inputs/, contain reviewed list entries, and are byte-checked after execution. Original source copies remain unchanged. No source analysis is reached.",
+    "evidence": {
+      "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796964395301544789-1856241",
+      "initial_native_baseline": {
+        "comparisons": 242,
+        "mismatches": 50,
+        "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796964395304015109-1856240"
+      },
+      "verified_native_result": {
+        "comparisons": 242,
+        "mismatches": 0,
+        "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796964633703122990-1879066"
+      }
+    },
+    "unimplemented": [
+      "Installed-standard action, explain, interactive fixing, filters, generators, bootstrap and PHP INI effects",
+      "Complete constructor/terminal/environment/platform audit and full M1 acceptance"
     ],
     "native_benchmark": null
   }

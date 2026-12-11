@@ -14,9 +14,11 @@ values and default/per-report destinations. These settings do not implement thei
 later engine, report or fixer effects.
 
 Native binaries support help/version and literal persistent configuration commands,
-plus a reviewed prefix subset. Startup composes selected XML metadata before its
-explicit unavailable-analysis error. CLI prefix integration remains incomplete:
-for example, a modeled parallel value still fails before a version request.
+with modeled setting/target prefixes applied in upstream order. Compound help
+aliases and earlier validation errors are covered by the terminal regression suite.
+Startup composes selected XML metadata before its explicit unavailable-analysis
+error. Unsupported option contexts and full environment/platform coverage remain
+incomplete.
 
 The [M1 audit](m1-audit.md) reconciles every help-inventoried CLI entry, links
 existing evidence and lists concrete acceptance gaps. M1 is incomplete; 42 partial
@@ -26,7 +28,7 @@ CLI entries are bookkeeping for implemented subsets, not passing features.
 
 | Milestone | Work remaining |
 | --- | --- |
-| M1: CLI/configuration | Complete terminal-prefix integration, remaining option/context handling, XML/runtime/environment/diagnostic/platform audit and milestone gate |
+| M1: CLI/configuration | Remaining option/context handling, complete prefix/environment/XML/diagnostic/platform audit and milestone gate |
 | M2: tokenization | Lossless PHP tokens and PHPCS metadata, malformed/version-dependent syntax, other inventoried tokenizers |
 | M3: ruleset/engine | Native registry, property validation/default binding, dependencies, file selection, annotations, pattern matching and diagnostic dispatch |
 | M4: native sniffs | PSR12 dependency closure first, then every bundled sniff with exact diagnostic and fix parity |

@@ -264,3 +264,11 @@ layout still needs actual XML in its configured installed paths or an explicit
 project/path selection; bundled runtime standards are not packaged yet, and there
 is no automatic use of the oracle checkout. See
 [ADR 0029](docs/adr/0029-ordered-selected-rulesets.md).
+
+Modeled settings and targets now apply before informational/config actions in
+upstream order. For example, `cargo run --bin phpcs -- --parallel=2 --version`
+works without analysis. Short help clusters stop at the help alias; earlier
+validation errors prevent later config writes. Explicit file lists validate when
+reached, while terminal actions avoid constructor stdin/XML work. See
+[ADR 0033](docs/adr/0033-terminal-prefix-settings.md) for the focused guarantees and
+remaining unsupported contexts. This does not enable native linting.
