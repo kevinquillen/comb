@@ -2592,6 +2592,198 @@
       "input_files": {
         "inputs/boot.php": "src/Config.php\n"
       }
+    },
+    {
+      "id": "acceptance-runtime-short-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "-i",
+          "-h",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-runtime-command-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "--config-set",
+          "--help",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-runtime-empty-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "",
+          "",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-runtime-stdin-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "-",
+          "missing.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-runtime-unknown-data",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "--bogus",
+          "-z",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-runtime-short-help",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "-a",
+          "--bootstrap=missing.php",
+          "-p--?z"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-stdin-runtime-version",
+      "initial": null,
+      "steps": [
+        [
+          "-",
+          "--runtime-set",
+          "--help",
+          "-i",
+          "missing.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-unknown-before-runtime",
+      "initial": null,
+      "steps": [
+        [
+          "-z?h",
+          "--runtime-set",
+          "key",
+          "value",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "acceptance-runtime-missing-before-version",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "acceptance-config-key-is-version",
+      "initial": null,
+      "steps": [
+        [
+          "--config-set",
+          "--version",
+          "-h"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-config-delete-flag-key",
+      "initial": null,
+      "steps": [
+        [
+          "--config-delete",
+          "--version",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-version-before-mutation",
+      "initial": null,
+      "steps": [
+        [
+          "--version",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "acceptance-help-before-runtime-error",
+      "initial": null,
+      "steps": [
+        [
+          "-p--hz",
+          "--runtime-set"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
     }
   ]
 }
