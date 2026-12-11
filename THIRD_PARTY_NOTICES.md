@@ -168,3 +168,9 @@ Runner routing. Libxml recovery messages and positions are independently observe
 through unchanged PHPCS processes. The implementation uses the existing quick-xml
 dependency and does not bundle or translate libxml source. Existing PHPCS notices
 apply to translated formatting behavior.
+
+XML lexical/attribute diagnostic formatting follows pinned Ruleset::processRuleset
+and Runner routing. Cascades, entity-reference errors, declaration messages and
+CDATA recovery are independently observed from pinned libxml through unchanged
+PHPCS processes. No libxml source or runtime dependency is bundled. Existing
+PHPCS notices apply to translated CLI formatting behavior.

@@ -179,3 +179,12 @@ messages, multiple diagnostics, trailing content, Unicode, BOM, entities, commen
 CDATA and whitespace/newline positions. Source bytes remain checked unchanged.
 This does not admit arbitrary malformed XML or claim complete libxml recovery;
 see [ADR 0043](../../docs/adr/0043-xml-tag-diagnostics.md).
+
+Forty-six lexical/attribute layouts bring the suite to 263 transactions and 560
+observations. xml_error additionally admits an exact reviewed lexical corpus;
+initial config, other inputs, executable directives/references and arbitrary or
+appended XML remain excluded. Cases cover attribute cascades, entity/numeric
+references, truncated tags, comments/CDATA, supported declaration errors and mixed
+recovery. Unicode/BOM, repeated CDATA terminators and a later newline verify
+positions. Both modes compare complete streams/status/config bytes without source
+execution. See [ADR 0044](../../docs/adr/0044-xml-lexical-diagnostics.md).
