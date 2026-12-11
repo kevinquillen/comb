@@ -159,6 +159,22 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         }
         at += 1;
     }
+    if settings.explain {
+        return Ok(error(
+            command,
+            b"ERROR: Native ruleset explanation is not implemented.",
+            b"",
+            b"",
+        ));
+    }
+    if settings.interactive {
+        return Ok(error(
+            command,
+            b"ERROR: Native interactive checking is not implemented.",
+            b"",
+            b"",
+        ));
+    }
     render_terminal(command, b"", &settings)
 }
 
@@ -260,7 +276,9 @@ fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Er
     }
 }
 
-/// Identify requests that can reach constructor completion without a terminal action.
+/// Identify requests that can reach supported native constructor completion.
+/// Interactive/explain execution stays on the fail-closed terminal path, while
+/// their metadata may precede supported actions without stdin/XML work.
 fn analysis_request(args: &[Vec<u8>]) -> bool {
     if !matches!(
         comb_config::parse(args).action,

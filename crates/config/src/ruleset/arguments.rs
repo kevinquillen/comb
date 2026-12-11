@@ -159,9 +159,12 @@ pub(super) fn supported(directive: &super::Directive) -> bool {
                 | b"ignore-annotations"
         ) || name.decoded.starts_with(b"report-")
     } else {
-        directive
-            .setting(SettingName::Value)
-            .is_none_or(|value| value.decoded.iter().all(|byte| b"psqvnwml".contains(byte)))
+        directive.setting(SettingName::Value).is_none_or(|value| {
+            value
+                .decoded
+                .iter()
+                .all(|byte| b"psqvnwmlae".contains(byte))
+        })
     }
 }
 
@@ -189,6 +192,6 @@ pub(super) fn file_supported(directive: &super::Directive) -> bool {
     } else if token == b"-" || !token.starts_with(b"-") {
         true
     } else {
-        token[1..].iter().all(|byte| b"psqvnwml-".contains(byte))
+        token[1..].iter().all(|byte| b"psqvnwmlae-".contains(byte))
     }
 }
