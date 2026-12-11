@@ -35,6 +35,8 @@ struct Case {
     #[serde(default)]
     missing_standard: bool,
     #[serde(default)]
+    xml_error: Option<String>,
+    #[serde(default)]
     standard_markers: Vec<String>,
 }
 fn hex(bytes: &[u8]) -> String {
@@ -76,6 +78,21 @@ fn safe_missing_standard(case: &Case) -> bool {
                     | "inputs/extra/External/ruleset.xml"
             )
         })
+}
+
+/// Admit only bounded documents with no tag opener, so SimpleXML must reject.
+/// The isolated installation has no standard markers, initial config or other
+/// inputs, and the only command selects this file before any XML-driven execution.
+fn safe_xml_error(case: &Case) -> bool {
+    case.xml_error
+        .as_ref()
+        .is_some_and(|source| !source.contains('<') && source.len() <= 4096)
+        && case.installed_catalog
+        && case.standard_markers.is_empty()
+        && case.input_files.is_empty()
+        && case.initial.is_none()
+        && !case.missing_standard
+        && case.steps == [vec!["--standard=broken.xml".to_owned()]]
 }
 
 /// Compare actual binaries and exact output/status/files with isolated pinned Config.
@@ -162,6 +179,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         if c.missing_standard && !safe_missing_standard(c) {
             return Err(Error::Invalid(
                 "unsafe missing-standard command fixture".into(),
+            ));
+        }
+        if c.xml_error.is_some() && !safe_xml_error(c) {
+            return Err(Error::Invalid(
+                "unsafe document-start XML error fixture".into(),
             ));
         }
         for step in &c.steps {
@@ -286,7 +308,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 }
                 at += 1;
             }
-            if !terminal && !c.missing_standard {
+            if !terminal && !c.missing_standard && c.xml_error.is_none() {
                 return Err(Error::Invalid(
                     "fixture must terminate before analysis".into(),
                 ));
@@ -336,6 +358,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 }
                 if !base.starts_with(&workspace) {
                     fs::hard_link(bin_parent.join(tool), base.join("bin").join(tool))?;
+                }
+                if let Some(source) = &c.xml_error {
+                    fs::write(base.join("broken.xml"), source)?;
                 }
                 if let Some(entries) = &c.initial {
                     let mut data = Data::default();
@@ -454,11 +479,17 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         return Err(Error::Blocked("command input fixture changed".into()));
                     }
                 }
+                if let Some(source) = &c.xml_error
+                    && fs::read(base.join("broken.xml"))? != source.as_bytes()
+                {
+                    return Err(Error::Blocked("XML error fixture changed".into()));
+                }
                 for entry in fs::read_dir(&base)? {
                     let name = entry?.file_name();
                     if name != "src"
                         && name != "bin"
                         && name != "CodeSniffer.conf"
+                        && (name != "broken.xml" || c.xml_error.is_none())
                         && (name != "inputs"
                             || (c.input_files.is_empty()
                                 && !c.standard_markers.iter().any(|p| p.starts_with("inputs/"))))
@@ -504,6 +535,7 @@ mod tests {
             input_files: Default::default(),
             installed_catalog: true,
             missing_standard: true,
+            xml_error: None,
             standard_markers: vec![],
         };
         assert!(safe_missing_standard(&case));
@@ -532,5 +564,48 @@ mod tests {
         assert!(!safe_missing_standard(&case));
         case.steps.clear();
         assert!(!safe_missing_standard(&case));
+    }
+}
+
+#[cfg(test)]
+mod xml_error_tests {
+    use super::{Case, safe_xml_error};
+
+    /// Even syntactically valid XML must never reach this negative-only oracle path.
+    #[test]
+    fn document_start_fixture_guard_rejects_xml_and_unreviewed_contexts() {
+        let mut case = Case {
+            id: "guard".into(),
+            initial: None,
+            steps: vec![vec!["--standard=broken.xml".into()]],
+            expected_codes: vec![16],
+            expected_cbf_codes: None,
+            input_files: Default::default(),
+            installed_catalog: true,
+            missing_standard: false,
+            xml_error: Some("not XML".into()),
+            standard_markers: vec![],
+        };
+        assert!(safe_xml_error(&case));
+        for source in [
+            "<ruleset/>",
+            "<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",
+            "<ruleset><autoload>must-not-execute.php</autoload></ruleset>",
+        ] {
+            case.xml_error = Some(source.into());
+            assert!(!safe_xml_error(&case));
+        }
+        case.xml_error = Some("x".repeat(4097));
+        assert!(!safe_xml_error(&case));
+        case.xml_error = Some("".into());
+        case.steps[0].push("--help".into());
+        assert!(!safe_xml_error(&case));
+        case.steps[0].pop();
+        case.initial = Some(vec![]);
+        assert!(!safe_xml_error(&case));
+        case.initial = None;
+        case.standard_markers
+            .push("src/Standards/Fixture/ruleset.xml".into());
+        assert!(!safe_xml_error(&case));
     }
 }
