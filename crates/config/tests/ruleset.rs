@@ -212,8 +212,8 @@ fn document_start_diagnostics_keep_libxml_positions_and_unmapped_errors_distinct
         assert_eq!(failure.phpcs_message(b"\r\n").unwrap(), format!("ERROR: Ruleset rules.xml is not valid\r\n- On line {line}, column {column}: {detail}").as_bytes());
     }
     for source in [
-        b"<ruleset>".as_slice(),
-        b"<ruleset><rule></ruleset>",
+        b"<ruleset name=unquoted>".as_slice(),
+        b"<ruleset>&undefined;</ruleset>",
         b"<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",
         b"\xfftext",
         b"text\0",
@@ -237,4 +237,77 @@ fn mapped_xml_diagnostics_preserve_invalid_utf8_path_bytes() {
         failure.phpcs_message(b"\n").unwrap(),
         b"ERROR: Ruleset rules\xff.xml is not valid\n- On line 1, column 1: Document is empty"
     );
+}
+
+#[test]
+fn malformed_tag_diagnostics_preserve_recovery_order_and_eof_behavior() {
+    for (source, expected) in [
+        (
+            "<ruleset><rule>",
+            "- On line 1, column 16: Premature end of data in tag rule line 1",
+        ),
+        (
+            "<ruleset><rule></ruleset>",
+            "- On line 1, column 26: Opening and ending tag mismatch: rule line 1 and ruleset",
+        ),
+        (
+            "<ruleset><rule></properties></rule>",
+            "- On line 1, column 29: Opening and ending tag mismatch: rule line 1 and properties\n- On line 1, column 36: Opening and ending tag mismatch: ruleset line 1 and rule",
+        ),
+        (
+            "<ruleset/>\n<ruleset/>",
+            "- On line 2, column 1: Extra content at the end of the document",
+        ),
+    ] {
+        let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(failure.kind, ErrorKind::Malformed);
+        assert_eq!(
+            failure.phpcs_message(b"\r\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\r\n{expected}").as_bytes()
+        );
+    }
+}
+
+#[test]
+fn tag_recovery_refuses_unverified_syntax_and_excessive_error_lists() {
+    for source in [
+        "<?xml version='1.0'?><ruleset><rule></ruleset>",
+        "<ruleset name='&bad;'><rule></ruleset>",
+        "<ruleset><rule></r:rule>",
+        "<ruleset><description>&bad;</description><rule></ruleset>",
+        "<ruleset><description>]]></description><rule></ruleset>",
+    ] {
+        assert!(
+            ruleset::parse(Path::new("rules.xml"), source.as_bytes())
+                .unwrap_err()
+                .phpcs_message(b"\n")
+                .is_none()
+        );
+    }
+    let source = format!(
+        "<ruleset>{}{}",
+        "<rule>".repeat(101),
+        "</ruleset>".repeat(102)
+    );
+    let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+    assert_eq!(failure.kind, ErrorKind::Malformed);
+    assert!(failure.phpcs_message(b"\n").is_none());
+}
+
+#[test]
+fn utf8_bom_preserves_valid_tag_offsets_and_mismatch_positions() {
+    let source = b"\xef\xbb\xbf<ruleset name='BOM'><rule/></ruleset>";
+    let document = ruleset::parse(Path::new("rules.xml"), source).unwrap();
+    assert_eq!(document.source, source);
+    assert!(
+        matches!(&document.root.origin, Origin::Ruleset {bytes, ..} if bytes == &(3..source.len()))
+    );
+    let name = document.root.setting(SettingName::Name).unwrap();
+    assert_eq!(document.lexical(name), Some(b"BOM".as_slice()));
+    let failure = ruleset::parse(
+        Path::new("rules.xml"),
+        b"\xef\xbb\xbf<ruleset><rule></ruleset>",
+    )
+    .unwrap_err();
+    assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 26: Opening and ending tag mismatch: rule line 1 and ruleset");
 }
