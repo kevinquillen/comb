@@ -1,0 +1,146 @@
+# M1 compatibility audit
+
+This audit follows PR #32 against PHPCS 4.0.4 at
+bbdc3d0532623e21838b7041a4364383a8126f96. M1 remains incomplete. It reconciles
+implementation and test references for all 49 help-inventoried CLI entries; it
+does not add runtime behavior or establish complete CLI compatibility.
+
+The manifest previously left 44 entries unstarted, despite settings and persistent
+command slices already having landed. After linking successful retained witnesses,
+42 entries are partial and 7 remain unstarted. None is passing. This bookkeeping
+change does not increase runtime coverage or introduce a compatibility percentage.
+
+## What exists
+
+The native library models ordered XML and includes, sniff/reference lookup,
+installed-path/runtime precedence, properties/arrays, overrides/exclusions and raw
+patterns. Supported settings cover input targets/lists, Unix nonterminal stdin,
+presentation, numeric values, standard/report/encoding selection, sniff selections,
+ignore/basepath/suffix/annotation values and report destinations. Settings inspect
+paths without executing source, PHP sniffs or report implementations.
+
+Native command processes support help/version and literal persistent configuration
+commands, plus a reviewed subset of configuration prefixes. Startup can discover
+and traverse selected XML with shared ordering. Its final analysis action still
+fails explicitly. Library setting support does not mean every prefix is integrated
+with every early-exit command, or that its analysis/report/fixer effects exist.
+
+## CLI inventory reconciliation
+
+Each row corresponds to one existing manifest feature. Partial means the linked
+subset has implementation and focused evidence. Exact fixture witnesses and
+implementation paths are in compatibility/manifest.json; unstarted entries retain
+explicit reasons. The help inventory describes targets as entries too: `<file>`
+is positional syntax, and the INI entry is spelled `-d`, not a native long option.
+
+| Inventory entry | Current coverage | Remaining boundary |
+| --- | --- | --- |
+| `-` | settings subset | Terminal-prefix integration and downstream effects |
+| `-a` | unsupported | Interactive fixer and terminal behavior |
+| `--basepath=<basepath>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--bootstrap=<bootstrap>` | unsupported | Metadata and explicit executable compatibility policy |
+| `--cache[=<cacheFile>]` | settings subset | Terminal-prefix integration and downstream effects |
+| `--colors` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
+| `--config-delete <key>` | native command subset | Complete prefix ordering and error/platform audit |
+| `--config-set <key> <value>` | native command subset | Complete prefix ordering and error/platform audit |
+| `--config-show` | native command subset | Complete prefix ordering and error/platform audit |
+| `-e` | unsupported | Registry-backed explain action |
+| `--encoding=<encoding>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--error-severity=<severity>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--exclude=<sniffs>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--extensions=<extensions>` | settings subset | Terminal-prefix integration and downstream effects |
+| `<file|directory>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--file-list=<fileList>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--filter=<filter>` | unsupported | Built-in filters and extension policy |
+| `--generator=<generator>` | unsupported | Selection validation and M5 output |
+| `-h, -?, --help` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
+| `-i` | unsupported | Installed-standard command and runtime XML context |
+| `--ignore=<patterns>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--ignore-annotations` | settings subset | Terminal-prefix integration and downstream effects |
+| `-l` | settings subset | Terminal-prefix integration and downstream effects |
+| `-m` | settings subset | Terminal-prefix integration and downstream effects |
+| `-n` | settings subset | Terminal-prefix integration and downstream effects |
+| `--no-cache` | settings subset | Terminal-prefix integration and downstream effects |
+| `--no-colors` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
+| `-p` | settings subset | Terminal-prefix integration and downstream effects |
+| `--parallel=<processes>` | settings subset | Terminal-prefix integration and downstream effects |
+| `-d <key[=value]>` | unsupported | Explicit PHP runtime compatibility decision |
+| `-q` | settings subset | Terminal-prefix integration and downstream effects |
+| `--report=<report(s)>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--report-file=<reportFile>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--report-<report>=<reportFile>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--report-width=<reportWidth>` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
+| `--runtime-set <key> <value>` | settings subset | Terminal-prefix integration and downstream effects |
+| `-s` | settings subset | Terminal-prefix integration and downstream effects |
+| `--severity=<severity>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--sniffs=<sniffs>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--standard=<standard>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--stdin-path=<stdinPath>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--suffix=<suffix>` | settings subset | Terminal-prefix integration and downstream effects |
+| `--tab-width=<tabWidth>` | settings subset | Terminal-prefix integration and downstream effects |
+| `-v` | settings subset | Terminal-prefix integration and downstream effects |
+| `--version` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
+| `-vv` | settings subset | Terminal-prefix integration and downstream effects |
+| `-vvv` | settings subset | Terminal-prefix integration and downstream effects |
+| `-w` | settings subset | Terminal-prefix integration and downstream effects |
+| `--warning-severity=<severity>` | settings subset | Terminal-prefix integration and downstream effects |
+
+The inventory groups help aliases under `-h`; pinned Config also accepts `-?` and
+`--help`. Bare `--` is ignored rather than switching to an end-of-options mode.
+Named report syntax is represented by the generic report entry; bare
+`--report-file` and `--report-width` are named selections in upstream branch order.
+Those aliases/edge spellings do not add inventory features or passing claims.
+
+## Confirmed integration gap
+
+For `phpcs --parallel=2 --version`, the pinned upstream returns its version with
+exit 0, while the current native process returns an unsupported-option diagnostic
+with exit 16. The settings library already models parallel; the early terminal
+prefix path does not reach that implementation. This is an open behavior mismatch,
+not a passing differential case. The next implementation slice should unify
+reached supported settings before terminal actions, with ordered differential
+cases for help/version/config actions, short clusters and target validation.
+
+The read-only probe is retained in
+[the audit baseline](../compatibility/baselines/m1-audit.json), including exit codes,
+combined terminal captures and source/binary/lock hashes. It uses the pinned
+network-disabled oracle image and never starts analysis. Unlike the normal
+command suite, this manual probe does not separate stdout and stderr, and it
+makes no stream-level parity claim. It is excluded from successful suite counts.
+
+## Remaining acceptance work
+
+1. Integrate modeled CLI prefixes across terminal and constructor paths. Check
+   ordering of validation, first-value protection, runtime assignments and exits;
+   earlier errors must prevent later config writes. Include compound short flags,
+   malformed values, positional targets and source-byte diagnostics.
+2. Handle remaining interactive/explain/filter/generator/bootstrap/INI contexts.
+   Metadata validation and later executable effects are separate. Arbitrary PHP
+   execution stays unsupported natively. Any compatibility policy decision must
+   be explicit; this audit does not change the no-PHP contract or approve skipping
+   an upstream feature. Explain needs registry work; output/fixing needs M5-M6.
+3. Complete the XML/runtime/environment/security and platform audit against the
+   actual source and fixtures. Existing bounds and rejected special path/entity
+   contexts remain recorded deviations. Windows stdin, interactive/delayed input,
+   full installed-standard diagnostics and runtime XML packaging need explicit
+   coverage or a documented dependency. Linux oracle results do not establish
+   live macOS/Windows PHP equivalence.
+4. Review the complete M1 matrix and required differential gate before declaring
+   completion. Parent source features remain partial, including unresolved registry
+   bindings and full diagnostics. The all-suite parity command still reports its
+   implementation blocker. No date, percentage or fixed PR count follows from
+   this list.
+
+## Evidence and validation boundaries
+
+The retained final settings run has 708 matching observations; the command run has
+192. Newly linked witnesses were checked against successful actual observations,
+not inferred solely from fixture names or Rust coverage. Existing informational
+references remain intact. These runs predate this documentation audit and are
+reused evidence, not newly executed tests. The prior nine focused suites totaled
+1,701 matching observations; they do not cover the mismatch above.
+
+Tokenization, registry/listeners, rule binding, annotation/pattern execution and
+native diagnostics remain M2-M4. Report rendering/writing and fixer effects remain
+M5-M6. Cache/parallel execution, distribution and ecosystem gates follow their own
+milestones. Optional TOML remains M10. No benchmark or speedup is claimed.
