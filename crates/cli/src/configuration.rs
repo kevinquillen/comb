@@ -20,7 +20,7 @@ pub(super) fn execute(command: Command, args: &[Vec<u8>], path: &Path) -> Output
 }
 
 /// Apply reached settings/targets in order before terminal actions or runtime effects.
-/// Short help aliases stop within clusters; no constructor stdin or XML is read
+/// Short help/list actions stop within clusters; no constructor stdin or XML is read
 /// after an informational/config action. Original indexes retain parameter ownership.
 fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Output, Vec<u8>> {
     if args.len() > 100_000
@@ -116,13 +116,13 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
         if matches!(arg, b"--help" | b"--version") {
             return render_terminal(command, arg, &settings);
         }
-        let help = if arg.starts_with(b"-") && !arg.starts_with(b"--") {
-            arg.iter().position(|b| matches!(b, b'h' | b'?'))
+        let terminal = if arg.starts_with(b"-") && !arg.starts_with(b"--") {
+            arg.iter().position(|b| matches!(b, b'h' | b'?' | b'i'))
         } else {
             None
         };
-        let prefix = help.map_or(arg, |end| &arg[..end]);
-        if prefix != b"-" || help.is_none() {
+        let prefix = terminal.map_or(arg, |end| &arg[..end]);
+        if prefix != b"-" || terminal.is_none() {
             if prefix.starts_with(b"--standard=")
                 && prefix[11..]
                     .iter()
@@ -151,7 +151,10 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
                 Err(e) => return Ok(settings_error(command, &e)),
             };
         }
-        if help.is_some() {
+        if let Some(index) = terminal {
+            if arg[index] == b'i' {
+                return Ok(installed_listing(&standard_names(state.data(), path)?));
+            }
             return render_terminal(command, b"-h", &settings);
         }
         at += 1;
@@ -283,6 +286,33 @@ fn analysis_request(args: &[Vec<u8>]) -> bool {
         at += 1;
     }
     true
+}
+
+/// Format an already bounded, ordered metadata catalog without XML/PHP reads.
+/// Names remain raw OS bytes and receive no global re-sort or color formatting.
+/// Empty catalogs succeed; listed names do not imply native rule availability.
+fn installed_listing(names: &[std::ffi::OsString]) -> Output {
+    let mut stdout = match names.len() {
+        0 => b"No coding standards are installed.".to_vec(),
+        1 => b"The only coding standard installed is ".to_vec(),
+        _ => b"The installed coding standards are ".to_vec(),
+    };
+    for (index, name) in names.iter().enumerate() {
+        if index > 0 {
+            stdout.extend_from_slice(if index + 1 == names.len() {
+                b" and "
+            } else {
+                b", "
+            });
+        }
+        stdout.extend_from_slice(name.as_encoded_bytes());
+    }
+    stdout.extend_from_slice(eol().as_bytes());
+    Output {
+        stdout,
+        stderr: vec![],
+        exit_code: 0,
+    }
 }
 
 /// Enumerate actual package/configured roots for standard casing without loading XML.
@@ -556,5 +586,30 @@ fn compare_keys(a: &[u8], b: &[u8]) -> Ordering {
         (Some(Number::Integer(a)), Some(Number::Integer(b))) => a.cmp(&b),
         (Some(a), Some(b)) => a.float().partial_cmp(&b.float()).unwrap_or(Ordering::Equal),
         _ => a.cmp(b),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[cfg(unix)]
+    #[test]
+    fn installed_listing_keeps_raw_name_bytes_and_supplied_root_order() {
+        use std::{ffi::OsString, os::unix::ffi::OsStringExt};
+        let names = [
+            OsString::from_vec(b"Zed\xff".to_vec()),
+            OsString::from("Alpha"),
+            OsString::from("Last"),
+        ];
+        let output = super::installed_listing(&names);
+        assert_eq!(
+            output.stdout,
+            b"The installed coding standards are Zed\xff, Alpha and Last\n"
+        );
+        assert_eq!(output.exit_code, 0);
+        assert!(output.stderr.is_empty());
+        assert_eq!(
+            super::installed_listing(&names[..1]).stdout,
+            b"The only coding standard installed is Zed\xff\n"
+        );
     }
 }

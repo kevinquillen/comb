@@ -122,3 +122,10 @@ processShortArgument/processLongArgument and processUnknownArgument. Native comm
 prefixes reuse the translated Settings implementation, preserving immediate exits
 inside short clusters and validation before config writes. No PHP is invoked by
 native terminal requests; existing upstream BSD-3-Clause attribution applies.
+
+Installed-standard command display translates pinned Config::processShortArgument
+and Standards::prepareInstalledStandardsForDisplay, reusing the existing translated
+catalog traversal and natural ordering. New oracle cases copy unchanged pinned
+Config.php and Standards.php into disposable installations so original dirname-based
+catalog roots are equivalent on both sides. No PHP is loaded by native listing;
+the existing upstream BSD-3-Clause attribution applies.
