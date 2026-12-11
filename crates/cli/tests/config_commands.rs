@@ -422,3 +422,67 @@ fn clustered_help_preserves_reached_presentation_and_ignores_suffixes() {
     assert_eq!(actual.stderr, expected.stderr);
     assert!(!root.join("CodeSniffer.conf").exists());
 }
+
+#[test]
+fn installed_listing_uses_metadata_and_runtime_paths_without_php() {
+    let (_d, root, bin) = package();
+    for name in ["Beta10", "Beta2", "Generic"] {
+        let directory = root.join("src/Standards").join(name);
+        fs::create_dir_all(&directory).unwrap();
+        fs::write(directory.join("ruleset.xml"), b"not XML and never parsed").unwrap();
+    }
+    fs::create_dir_all(root.join("extra/Zulu")).unwrap();
+    fs::write(root.join("extra/Zulu/ruleset.xml"), b"inert").unwrap();
+    let output = Command::new(&bin)
+        .args([
+            "--runtime-set",
+            "installed_paths",
+            "./extra",
+            "-vi",
+            "--config-set",
+            "key",
+            "value",
+        ])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    assert_eq!(
+        output.stdout,
+        format!("The installed coding standards are Beta2, Beta10 and Zulu{eol}").as_bytes()
+    );
+    assert!(output.stderr.is_empty());
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
+#[test]
+fn empty_installed_listing_and_earlier_errors_have_distinct_exit_codes() {
+    let (_d, root, bin) = package();
+    let run = |args: &[&str]| {
+        Command::new(&bin)
+            .args(args)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap()
+    };
+    let empty = run(&["-i"]);
+    assert_eq!(empty.status.code(), Some(0));
+    assert!(
+        empty
+            .stdout
+            .starts_with(b"No coding standards are installed.")
+    );
+    let failure = run(&["missing.php", "-i"]);
+    assert_eq!(failure.status.code(), Some(16));
+    assert!(failure.stdout.is_empty());
+}
