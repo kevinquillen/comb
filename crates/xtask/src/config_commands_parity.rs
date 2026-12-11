@@ -168,6 +168,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         | "--encoding"
                         | "--suffix"
                         | "--generator"
+                        | "--filter"
                         | "--interactive"
                         | "--explain"
                 ) {
@@ -213,6 +214,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     && !arg.starts_with("--report=")
                     && !arg.starts_with("--encoding=")
                     && !arg.starts_with("--generator=")
+                    && !arg.starts_with("--filter=")
                     && !arg.starts_with("--sniffs=")
                     && !arg.starts_with("--exclude=")
                     && !arg.starts_with("--ignore=")
