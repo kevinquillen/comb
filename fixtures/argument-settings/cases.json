@@ -317,7 +317,7 @@
     {
       "id": "numeric-nonnumeric",
       "cli": [
-        "--tab-width=caf\u00e9"
+        "--tab-width=café"
       ],
       "batches": [],
       "files": [],
@@ -1585,12 +1585,12 @@
       "cli": [],
       "batches": [],
       "files": [
-        "caf\u00e9.php",
+        "café.php",
         "a&b.php"
       ],
       "directories": [],
       "xml": {
-        "root.xml": "<ruleset><file><![CDATA[caf\u00e9.php]]></file><file>a&amp;b.php</file></ruleset>"
+        "root.xml": "<ruleset><file><![CDATA[café.php]]></file><file>a&amp;b.php</file></ruleset>"
       }
     },
     {
@@ -2547,7 +2547,7 @@
     {
       "id": "selection-encoding-bytes",
       "cli": [
-        "--encoding=Ph\u00c4r"
+        "--encoding=PhÄr"
       ],
       "batches": [],
       "files": [],
@@ -4919,6 +4919,294 @@
         "root.xml": "<ruleset><file>--report-json=missing/out.json</file></ruleset>"
       },
       "report_state": true
+    },
+    {
+      "id": "generator-defaults",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-text",
+      "cli": [
+        "--generator=Text"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-html",
+      "cli": [
+        "--generator=html"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-markdown",
+      "cli": [
+        "--generator=MARKDOWN"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-mixed",
+      "cli": [
+        "--generator=tEXt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-invalid",
+      "cli": [
+        "--generator=BadGenerator"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-list",
+      "cli": [
+        "--generator=Text,HTML"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-empty",
+      "cli": [
+        "--generator="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-spaces",
+      "cli": [
+        "--generator= Text "
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-newline",
+      "cli": [
+        "--generator=Bad\nName"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-unicode",
+      "cli": [
+        "--generator=Téxt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-nul",
+      "cli": [
+        "--generator=Text\u0000"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-bare",
+      "cli": [
+        "--generator"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-first",
+      "cli": [
+        "--generator=Text",
+        "--generator=HTML",
+        "--generator=Bad"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-batches",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--generator=html"
+          ]
+        },
+        {
+          "cwd": "",
+          "args": [
+            "--generator=Bad"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true
+    },
+    {
+      "id": "generator-stored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "generator_state": true,
+      "initial_config": [
+        [
+          "generator",
+          "HTML"
+        ]
+      ]
+    },
+    {
+      "id": "generator-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='generator' value='Markdown'/><rule ref='./child.xml'/></ruleset>",
+        "child.xml": "<ruleset><arg name='generator' value='HTML'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-xml-siblings",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./one.xml'/><rule ref='./two.xml'/></ruleset>",
+        "one.xml": "<ruleset><arg name='generator' value='HTML'/></ruleset>",
+        "two.xml": "<ruleset><arg name='generator' value='Text'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='generator' value='Markdown' phpcs-only='true'/><arg name='generator' value='HTML' phpcbf-only='true'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-xml-cs-only",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='generator' value='Text' phpcs-only='true'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-xml-bare",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='generator'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-cli-protected",
+      "cli": [
+        "--generator=Text"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='generator' value='Bad'/></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-file-option",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--generator=Markdown</file></ruleset>"
+      },
+      "generator_state": true
+    },
+    {
+      "id": "generator-file-suppressed",
+      "cli": [
+        "existing.php"
+      ],
+      "batches": [],
+      "files": [
+        "existing.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--generator=Bad</file></ruleset>"
+      },
+      "generator_state": true
     }
   ]
 }

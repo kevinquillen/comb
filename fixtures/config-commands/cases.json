@@ -2114,6 +2114,125 @@
       ],
       "installed_catalog": true,
       "standard_markers": []
+    },
+    {
+      "id": "generator-version",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=html",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "expected_cbf_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-help",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=Markdown",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "expected_cbf_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-first",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=Text",
+          "--generator=Bad",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "expected_cbf_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-invalid",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=Bad",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-bare",
+      "initial": null,
+      "steps": [
+        [
+          "--generator",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-config",
+      "initial": null,
+      "steps": [
+        [
+          "--generator=Text",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "expected_cbf_codes": [
+        16
+      ]
+    },
+    {
+      "id": "generator-early",
+      "initial": null,
+      "steps": [
+        [
+          "--version",
+          "--generator=Bad"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
     }
   ]
 }
