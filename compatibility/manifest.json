@@ -27037,7 +27037,9 @@
       "ignore",
       "basepath",
       "suffix",
-      "ignore-annotations"
+      "ignore-annotations",
+      "report-file",
+      "report-*"
     ],
     "supported_deferred_short_bytes": "psqvnwml",
     "unsupported": [
@@ -28880,6 +28882,161 @@
       "Ignore regex compilation/matching and file filtering",
       "Annotation processing, report path stripping and fixed-file output",
       "Report destinations and remaining CLI/config effects plus final M1 audit"
+    ],
+    "native_benchmark": null
+  },
+  "m1_report_destinations": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings/destinations.rs",
+      "crates/config/src/startup.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processLongArgument",
+      "src/Config.php::__set",
+      "src/Ruleset.php::processRuleset"
+    ],
+    "upstream_fixtures": [
+      "tests/Core/Config/ReportArgsTest.php"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/destination-file-new",
+      "argument-settings/phpcs/destination-file-existing",
+      "argument-settings/phpcs/destination-file-missing",
+      "argument-settings/phpcs/destination-file-directory",
+      "argument-settings/phpcs/destination-file-empty",
+      "argument-settings/phpcs/destination-file-trailing",
+      "argument-settings/phpcs/destination-file-dot",
+      "argument-settings/phpcs/destination-file-spaces",
+      "argument-settings/phpcs/destination-file-protected",
+      "argument-settings/phpcs/destination-file-bare",
+      "argument-settings/phpcs/destination-file-late",
+      "argument-settings/phpcs/destination-stored",
+      "argument-settings/phpcs/destination-named-first",
+      "argument-settings/phpcs/destination-named-existing",
+      "argument-settings/phpcs/destination-named-missing",
+      "argument-settings/phpcs/destination-named-directory",
+      "argument-settings/phpcs/destination-named-empty",
+      "argument-settings/phpcs/destination-named-bare",
+      "argument-settings/phpcs/destination-named-replace",
+      "argument-settings/phpcs/destination-named-mixed",
+      "argument-settings/phpcs/destination-named-numeric",
+      "argument-settings/phpcs/destination-named-performance",
+      "argument-settings/phpcs/destination-named-empty-key",
+      "argument-settings/phpcs/destination-named-width-bare",
+      "argument-settings/phpcs/destination-named-after-protection-error",
+      "argument-settings/phpcs/destination-xml-depth",
+      "argument-settings/phpcs/destination-xml-modes",
+      "argument-settings/phpcs/destination-xml-child-cwd",
+      "argument-settings/phpcs/destination-file-options",
+      "argument-settings/phpcs/destination-file-suppressed",
+      "argument-settings/phpcbf/destination-file-new",
+      "argument-settings/phpcbf/destination-file-existing",
+      "argument-settings/phpcbf/destination-file-missing",
+      "argument-settings/phpcbf/destination-file-directory",
+      "argument-settings/phpcbf/destination-file-empty",
+      "argument-settings/phpcbf/destination-file-trailing",
+      "argument-settings/phpcbf/destination-file-dot",
+      "argument-settings/phpcbf/destination-file-spaces",
+      "argument-settings/phpcbf/destination-file-protected",
+      "argument-settings/phpcbf/destination-file-bare",
+      "argument-settings/phpcbf/destination-file-late",
+      "argument-settings/phpcbf/destination-stored",
+      "argument-settings/phpcbf/destination-named-first",
+      "argument-settings/phpcbf/destination-named-existing",
+      "argument-settings/phpcbf/destination-named-missing",
+      "argument-settings/phpcbf/destination-named-directory",
+      "argument-settings/phpcbf/destination-named-empty",
+      "argument-settings/phpcbf/destination-named-bare",
+      "argument-settings/phpcbf/destination-named-replace",
+      "argument-settings/phpcbf/destination-named-mixed",
+      "argument-settings/phpcbf/destination-named-numeric",
+      "argument-settings/phpcbf/destination-named-performance",
+      "argument-settings/phpcbf/destination-named-empty-key",
+      "argument-settings/phpcbf/destination-named-width-bare",
+      "argument-settings/phpcbf/destination-named-after-protection-error",
+      "argument-settings/phpcbf/destination-xml-depth",
+      "argument-settings/phpcbf/destination-xml-modes",
+      "argument-settings/phpcbf/destination-xml-child-cwd",
+      "argument-settings/phpcbf/destination-file-options",
+      "argument-settings/phpcbf/destination-file-suppressed",
+      "ruleset-plan/phpcs/destination-args",
+      "ruleset-plan/phpcs/destination-modes",
+      "ruleset-plan/phpcs/destination-bare",
+      "ruleset-plan/phpcbf/destination-args",
+      "ruleset-plan/phpcbf/destination-modes",
+      "ruleset-plan/phpcbf/destination-bare",
+      "config-commands/phpcs/destination-file",
+      "config-commands/phpcs/destination-named",
+      "config-commands/phpcs/destination-missing",
+      "config-commands/phpcs/destination-bare",
+      "config-commands/phpcs/destination-mixed",
+      "config-commands/phpcbf/destination-file",
+      "config-commands/phpcbf/destination-named",
+      "config-commands/phpcbf/destination-missing",
+      "config-commands/phpcbf/destination-bare",
+      "config-commands/phpcbf/destination-mixed"
+    ],
+    "scope": "Default report-file and arbitrary report-name destination metadata, including path validation, mode-specific application and PHP report-array merge semantics. No report rendering/loading/writing.",
+    "observed_behavior": [
+      "Check default destination resolves existing path or parent and protects first success; Fix ignores values before validation",
+      "Named destinations resolve parent only, retaining final basename even for existing symlinks",
+      "Bare report-file/report-width become named file/width report selections; empty destination errors retain their distinct path spelling",
+      "First report assignment replaces restored defaults; later named assignments merge string keys in place and append/reindex integers",
+      "Plain report= remains first-value protected; named values still validate after protection",
+      "Performance timing is sticky; XML depth/modes, child cwd and conditional file defaults remain ordered"
+    ],
+    "limits": [
+      "Existing 8 MiB argv, 100,000 tokens/report entries and transactional application",
+      "Special home/archive/fd/NUL path contexts fail explicitly when reached; Fix ignored default values do not probe paths"
+    ],
+    "oracle_scope": "Actual pinned Config and trusted XML metadata probes with no output writes. Paths are confined to disposable fixtures; command prefix paths are reviewed relative spellings. Raw invalid-byte CLI diagnostics and symlinks have native Unix regressions. No report class or PHP extension loads natively.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796941602819584233-1161805",
+        "initial_native_baseline": {
+          "comparisons": 708,
+          "mismatches": 58,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796941603598936087-1162202"
+        },
+        "verified_native_result": {
+          "comparisons": 708,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796948780517536894-1378144"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796941602543327384-1161804",
+        "initial_native_baseline": {
+          "comparisons": 398,
+          "mismatches": 6,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796941603501351450-1162200"
+        },
+        "verified_native_result": {
+          "comparisons": 398,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796948780610489542-1378146"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796941602449655919-1161803",
+        "initial_native_baseline": {
+          "comparisons": 192,
+          "mismatches": 10,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796941603760264421-1162201"
+        },
+        "verified_native_result": {
+          "comparisons": 192,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796948780635597394-1378145"
+        }
+      }
+    },
+    "unimplemented": [
+      "Report class availability, rendering, output writes and reportFile application to generated content",
+      "Remaining CLI/config effects and final M1 diagnostics/platform audit"
     ],
     "native_benchmark": null
   }

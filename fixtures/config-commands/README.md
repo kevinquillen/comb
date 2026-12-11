@@ -63,3 +63,11 @@ stdout/stderr, exit codes and config bytes are compared in both modes. Basepath
 preflight admits only the reviewed empty and fixture-relative missing spellings;
 other filesystem contexts are outside this command corpus. A native Unix process
 regression separately verifies raw invalid-byte basepath diagnostics without PHP.
+
+Five report-destination transactions bring the suite to 79 transactions and 192
+observations. Default/named/bare destinations, mixed report assignments and missing
+parents precede help/version/config requests. Both command modes compare complete
+stdout/stderr, status and persistent bytes without generating reports. Prefix path
+preflight admits relative fixture spellings and rejects absolute paths, parent
+traversal and special path contexts. A Unix native process test preserves raw
+invalid-byte report-path diagnostics with PHP unavailable.
