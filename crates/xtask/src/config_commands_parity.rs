@@ -82,8 +82,21 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     terminal = true;
                     break;
                 }
-                if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
+                if arg.starts_with("--report-")
                     && !arg.starts_with("--report-width=")
+                    && let Some((_, value)) = arg.split_once('=')
+                    && (value.contains([':', '\\'])
+                        || Path::new(value).is_absolute()
+                        || Path::new(value)
+                            .components()
+                            .any(|part| matches!(part, std::path::Component::ParentDir)))
+                {
+                    return Err(Error::Invalid(
+                        "report destination leaves command fixture".into(),
+                    ));
+                }
+                if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
+                    && !arg.starts_with("--report-")
                     && !arg.starts_with("--standard=")
                     && !arg.starts_with("--report=")
                     && !arg.starts_with("--encoding=")

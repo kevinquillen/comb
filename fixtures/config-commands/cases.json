@@ -172,8 +172,8 @@
       "steps": [
         [
           "--config-set",
-          "café",
-          "Phär"
+          "caf\u00e9",
+          "Ph\u00e4r"
         ],
         [
           "--config-show"
@@ -1292,6 +1292,73 @@
       ],
       "expected_codes": [
         16
+      ]
+    },
+    {
+      "id": "destination-file",
+      "initial": null,
+      "steps": [
+        [
+          "--report-file=out.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "destination-named",
+      "initial": null,
+      "steps": [
+        [
+          "--report-json=out.json",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "destination-missing",
+      "initial": null,
+      "steps": [
+        [
+          "--report-json=missing/out.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "destination-bare",
+      "initial": null,
+      "steps": [
+        [
+          "--report-file",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "destination-mixed",
+      "initial": null,
+      "steps": [
+        [
+          "--report=json",
+          "--report-json=out.txt",
+          "--report-file=all.txt",
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
       ]
     }
   ]

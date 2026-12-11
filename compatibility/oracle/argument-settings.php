@@ -30,10 +30,10 @@ function validateSettingsArg(string $arg, string $base, ?string $cwd = null): vo
     }
     if (str_starts_with($arg, '--')) {
         $name = explode('=', substr($arg, 2), 2)[0];
-        if (!in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true)) {
+        if (!(str_starts_with($name, 'report-') || in_array($name, ['colors', 'no-colors', 'cache', 'no-cache', 'report-width', 'tab-width', 'parallel', 'severity', 'error-severity', 'warning-severity', 'extensions', 'file-list', 'stdin-path', 'standard', 'report', 'encoding', 'sniffs', 'exclude', 'ignore', 'suffix', 'basepath', 'ignore-annotations', 'bogus'], true))) {
             throw new RuntimeException('Unsafe settings option');
         }
-        if (in_array($name, ['cache', 'file-list', 'stdin-path', 'basepath'], true) && str_contains($arg, '=')) {
+        if ((in_array($name, ['cache', 'file-list', 'stdin-path', 'basepath'], true) || (str_starts_with($name, 'report-') && $name !== 'report-width')) && str_contains($arg, '=')) {
             $value = explode('=', $arg, 2)[1];
             validateSettingsPath($value, $base, $cwd);
             if ($name === 'file-list') {
@@ -201,6 +201,10 @@ function observeSettings(string $workspace, string $mode, ?string $onlyCase = nu
                 $state['standardsHex'] = array_map(static fn($v) => bin2hex(($v === $base || str_starts_with($v, $base . '/')) ? '@CASE@' . substr($v, strlen($base)) : $v), $all['standards']);
                 $state['encodingHex'] = bin2hex($all['encoding']);
                 $state['reports'] = array_map(static fn($key) => is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], array_keys($all['reports']));
+            }
+            if ($case['report_state'] ?? false) {
+                $state['reportFile'] = $all['reportFile'] === null ? null : str_replace($base, '@CASE@', $all['reportFile']);
+                $state['reportOutputs'] = array_map(static fn($key,$path) => ['key'=> is_int($key) ? ['integer'=>$key] : ['bytes'=>bin2hex($key)], 'path'=>$path === null ? null : str_replace($base, '@CASE@', $path)], array_keys($all['reports']), array_values($all['reports']));
             }
             if ($case['passive_state'] ?? false) {
                 $state['annotations'] = $all['annotations'];

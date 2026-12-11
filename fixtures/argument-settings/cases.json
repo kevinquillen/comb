@@ -317,7 +317,7 @@
     {
       "id": "numeric-nonnumeric",
       "cli": [
-        "--tab-width=café"
+        "--tab-width=caf\u00e9"
       ],
       "batches": [],
       "files": [],
@@ -1585,12 +1585,12 @@
       "cli": [],
       "batches": [],
       "files": [
-        "café.php",
+        "caf\u00e9.php",
         "a&b.php"
       ],
       "directories": [],
       "xml": {
-        "root.xml": "<ruleset><file><![CDATA[café.php]]></file><file>a&amp;b.php</file></ruleset>"
+        "root.xml": "<ruleset><file><![CDATA[caf\u00e9.php]]></file><file>a&amp;b.php</file></ruleset>"
       }
     },
     {
@@ -2547,7 +2547,7 @@
     {
       "id": "selection-encoding-bytes",
       "cli": [
-        "--encoding=PhÄr"
+        "--encoding=Ph\u00c4r"
       ],
       "batches": [],
       "files": [],
@@ -4507,6 +4507,418 @@
         "root.xml": "<ruleset><arg name='suffix' value='.xml'/><arg name='ignore' value='xml'/><arg name='basepath' value='missing'/></ruleset>"
       },
       "passive_state": true
+    },
+    {
+      "id": "destination-file-new",
+      "cli": [
+        "--report-file=out.txt"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-existing",
+      "cli": [
+        "--report-file=exists.txt"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-missing",
+      "cli": [
+        "--report-file=missing/out.txt"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-directory",
+      "cli": [
+        "--report-file=dir"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-empty",
+      "cli": [
+        "--report-file="
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-trailing",
+      "cli": [
+        "--report-file=dir/"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-dot",
+      "cli": [
+        "--report-file=."
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-spaces",
+      "cli": [
+        "--report-file=space dir/out file.txt"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [
+        "dir",
+        "space dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-protected",
+      "cli": [
+        "--report-file=first.txt",
+        "--report-file=missing/out.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-bare",
+      "cli": [
+        "--report-file"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-file-late",
+      "cli": [],
+      "batches": [
+        {
+          "cwd": "child",
+          "args": [
+            "--report-file=out.txt"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [
+        "child"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-stored",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true,
+      "initial_config": [
+        [
+          "report_file",
+          "stored.txt"
+        ],
+        [
+          "report_format",
+          "json"
+        ]
+      ]
+    },
+    {
+      "id": "destination-named-first",
+      "cli": [
+        "--report-json=out.json"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-existing",
+      "cli": [
+        "--report-json=exists.txt"
+      ],
+      "batches": [],
+      "files": [
+        "exists.txt"
+      ],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-missing",
+      "cli": [
+        "--report-json=missing/out.json"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-directory",
+      "cli": [
+        "--report-json=dir"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "dir"
+      ],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-empty",
+      "cli": [
+        "--report-json="
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-bare",
+      "cli": [
+        "--report-json",
+        "--report-full"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-replace",
+      "cli": [
+        "--report=json,full",
+        "--report-json=one.json",
+        "--report-json=two.json",
+        "--report=summary"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-mixed",
+      "cli": [
+        "--report-json=one.json",
+        "--report=full",
+        "--report-full=two.txt",
+        "--report-file=all.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-numeric",
+      "cli": [
+        "--report=7,2,json",
+        "--report-7=one.txt",
+        "--report-7=two.txt",
+        "--report-01",
+        "--report-json=three.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-performance",
+      "cli": [
+        "--report-PERFORMANCE=perf.txt",
+        "--report-full"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-empty-key",
+      "cli": [
+        "--report-=empty.txt",
+        "--report-"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-width-bare",
+      "cli": [
+        "--report-width"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-named-after-protection-error",
+      "cli": [
+        "--report=json",
+        "--report-full=missing/out.txt"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "report_state": true
+    },
+    {
+      "id": "destination-xml-depth",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report-json' value='parent.json'/><rule ref='./child.xml'/><arg name='report-file' value='parent.txt'/></ruleset>",
+        "child.xml": "<ruleset><arg name='report-json' value='child.json'/><arg name='report-file' value='child.txt'/></ruleset>"
+      },
+      "report_state": true
+    },
+    {
+      "id": "destination-xml-modes",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name='report-json' value='cs.json' phpcs-only='true'/><arg name='report-full' value='cbf.txt' phpcbf-only='true'/><arg name='report-file' value='all.txt'/></ruleset>"
+      },
+      "report_state": true
+    },
+    {
+      "id": "destination-xml-child-cwd",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [
+        "child"
+      ],
+      "xml": {
+        "root.xml": "<ruleset><rule ref='./child/rules.xml'/></ruleset>",
+        "child/rules.xml": "<ruleset><arg name='report-json' value='out.json'/></ruleset>"
+      },
+      "report_state": true
+    },
+    {
+      "id": "destination-file-options",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report-json=out.json</file><file>--report-file=all.txt</file></ruleset>"
+      },
+      "report_state": true
+    },
+    {
+      "id": "destination-file-suppressed",
+      "cli": [
+        "existing.php"
+      ],
+      "batches": [],
+      "files": [
+        "existing.php"
+      ],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><file>--report-json=missing/out.json</file></ruleset>"
+      },
+      "report_state": true
     }
   ]
 }
