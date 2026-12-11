@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred seven small original layouts run in both PHPCS modes for 414
+Two hundred ten small original layouts run in both PHPCS modes for 420
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -206,3 +206,7 @@ remain outside deferred planning.
 Three filter layouts capture named/bare arguments and mode filtering. Effective
 values and errors are compared by argument-settings. Planning stores only filter
 selection metadata; FileList class/path resolution and execution remain separate.
+
+Three bootstrap layouts capture raw path-list arguments, bare syntax and mode
+filters. Effective paths/errors are compared in argument-settings. This probe
+intercepts Config calls and does not resolve or include bootstrap files itself.

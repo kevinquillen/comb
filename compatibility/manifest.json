@@ -127,11 +127,74 @@
       "category": "Run Options",
       "description": "Run the specified file(s) before processing begins. A list of files can be provided, separated by commas.",
       "id": "cli:bootstrap",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Arbitrary PHP bootstrap execution remains blocked by the native no-PHP contract; metadata/explicit compatibility design is pending.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Resolved bootstrap path-list metadata, append ordering and supported CLI/XML terminal contexts match focused Config evidence. Native PHP bootstrap execution remains prohibited; full M1 acceptance is incomplete.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/bootstrap-defaults",
+        "argument-settings/phpcs/bootstrap-one",
+        "argument-settings/phpcs/bootstrap-order",
+        "argument-settings/phpcs/bootstrap-repeat",
+        "argument-settings/phpcs/bootstrap-empty",
+        "argument-settings/phpcs/bootstrap-empty-parts",
+        "argument-settings/phpcs/bootstrap-directory",
+        "argument-settings/phpcs/bootstrap-missing",
+        "argument-settings/phpcs/bootstrap-late-missing",
+        "argument-settings/phpcs/bootstrap-spaces",
+        "argument-settings/phpcs/bootstrap-space-file",
+        "argument-settings/phpcs/bootstrap-bare",
+        "argument-settings/phpcs/bootstrap-stored",
+        "argument-settings/phpcs/bootstrap-batches",
+        "argument-settings/phpcs/bootstrap-xml-depth",
+        "argument-settings/phpcs/bootstrap-xml-modes",
+        "argument-settings/phpcs/bootstrap-cli-xml",
+        "argument-settings/phpcs/bootstrap-file-option",
+        "argument-settings/phpcs/bootstrap-file-suppressed",
+        "argument-settings/phpcs/bootstrap-xml-cwd",
+        "argument-settings/phpcbf/bootstrap-defaults",
+        "argument-settings/phpcbf/bootstrap-one",
+        "argument-settings/phpcbf/bootstrap-order",
+        "argument-settings/phpcbf/bootstrap-repeat",
+        "argument-settings/phpcbf/bootstrap-empty",
+        "argument-settings/phpcbf/bootstrap-empty-parts",
+        "argument-settings/phpcbf/bootstrap-directory",
+        "argument-settings/phpcbf/bootstrap-missing",
+        "argument-settings/phpcbf/bootstrap-late-missing",
+        "argument-settings/phpcbf/bootstrap-spaces",
+        "argument-settings/phpcbf/bootstrap-space-file",
+        "argument-settings/phpcbf/bootstrap-bare",
+        "argument-settings/phpcbf/bootstrap-stored",
+        "argument-settings/phpcbf/bootstrap-batches",
+        "argument-settings/phpcbf/bootstrap-xml-depth",
+        "argument-settings/phpcbf/bootstrap-xml-modes",
+        "argument-settings/phpcbf/bootstrap-cli-xml",
+        "argument-settings/phpcbf/bootstrap-file-option",
+        "argument-settings/phpcbf/bootstrap-file-suppressed",
+        "argument-settings/phpcbf/bootstrap-xml-cwd",
+        "ruleset-plan/phpcs/bootstrap-arg",
+        "ruleset-plan/phpcs/bootstrap-bare",
+        "ruleset-plan/phpcs/bootstrap-modes",
+        "ruleset-plan/phpcbf/bootstrap-arg",
+        "ruleset-plan/phpcbf/bootstrap-bare",
+        "ruleset-plan/phpcbf/bootstrap-modes",
+        "config-commands/phpcs/bootstrap-version/0",
+        "config-commands/phpcs/bootstrap-repeat/0",
+        "config-commands/phpcs/bootstrap-empty/0",
+        "config-commands/phpcs/bootstrap-missing/0",
+        "config-commands/phpcs/bootstrap-late-missing/0",
+        "config-commands/phpcs/bootstrap-bare/0",
+        "config-commands/phpcs/bootstrap-early/0",
+        "config-commands/phpcs/bootstrap-config/0",
+        "config-commands/phpcbf/bootstrap-version/0",
+        "config-commands/phpcbf/bootstrap-repeat/0",
+        "config-commands/phpcbf/bootstrap-empty/0",
+        "config-commands/phpcbf/bootstrap-missing/0",
+        "config-commands/phpcbf/bootstrap-late-missing/0",
+        "config-commands/phpcbf/bootstrap-bare/0",
+        "config-commands/phpcbf/bootstrap-early/0",
+        "config-commands/phpcbf/bootstrap-config/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -27553,7 +27616,8 @@
       "report-file",
       "report-*",
       "generator",
-      "filter"
+      "filter",
+      "bootstrap"
     ],
     "supported_deferred_short_bytes": "psqvnwmlae",
     "unsupported": [
@@ -29577,8 +29641,8 @@
       },
       {
         "feature_id": "cli:bootstrap",
-        "coverage": "unsupported",
-        "boundary": "Arbitrary PHP bootstrap execution remains blocked by the native no-PHP contract; metadata/explicit compatibility design is pending."
+        "coverage": "settings/terminal subset",
+        "boundary": "Path metadata/validation is implemented; native PHP bootstrap execution remains unavailable."
       },
       {
         "feature_id": "cli:cache",
@@ -29813,7 +29877,7 @@
     },
     "remaining_work": [
       "Review remaining unverified terminal/constructor/context/platform combinations beyond the modeled prefix regression suite",
-      "Remaining bootstrap/INI contexts and executable compatibility decisions; filter/interactive/explain/generator execution require later engine/report integration",
+      "PHP INI semantics need an explicit compatibility decision; PHP bootstrap execution remains prohibited natively; filter/interactive/explain/generator execution needs later integration",
       "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
       "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
     ],
@@ -29836,7 +29900,8 @@
     "installed_listing_resolution": "m1_installed_standards_command",
     "generator_selection_resolution": "m1_generator_selection",
     "action_settings_resolution": "m1_action_request_settings",
-    "filter_selection_resolution": "m1_filter_selection"
+    "filter_selection_resolution": "m1_filter_selection",
+    "bootstrap_settings_resolution": "m1_bootstrap_path_settings"
   },
   "m1_terminal_prefixes": {
     "status": "partial",
@@ -30439,6 +30504,146 @@
     "unimplemented": [
       "FileList getFilterClass resolution, filter classes and file filtering",
       "Bootstrap/INI contexts and complete M1 environment/XML/diagnostic/platform acceptance"
+    ],
+    "native_benchmark": null
+  },
+  "m1_bootstrap_path_settings": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processLongArgument",
+      "src/Config.php::restoreDefaults",
+      "src/Util/Common.php::realpath",
+      "src/Ruleset.php::processRuleset",
+      "src/Runner.php::run"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/bootstrap-defaults",
+      "argument-settings/phpcs/bootstrap-one",
+      "argument-settings/phpcs/bootstrap-order",
+      "argument-settings/phpcs/bootstrap-repeat",
+      "argument-settings/phpcs/bootstrap-empty",
+      "argument-settings/phpcs/bootstrap-empty-parts",
+      "argument-settings/phpcs/bootstrap-directory",
+      "argument-settings/phpcs/bootstrap-missing",
+      "argument-settings/phpcs/bootstrap-late-missing",
+      "argument-settings/phpcs/bootstrap-spaces",
+      "argument-settings/phpcs/bootstrap-space-file",
+      "argument-settings/phpcs/bootstrap-bare",
+      "argument-settings/phpcs/bootstrap-stored",
+      "argument-settings/phpcs/bootstrap-batches",
+      "argument-settings/phpcs/bootstrap-xml-depth",
+      "argument-settings/phpcs/bootstrap-xml-modes",
+      "argument-settings/phpcs/bootstrap-cli-xml",
+      "argument-settings/phpcs/bootstrap-file-option",
+      "argument-settings/phpcs/bootstrap-file-suppressed",
+      "argument-settings/phpcs/bootstrap-xml-cwd",
+      "argument-settings/phpcbf/bootstrap-defaults",
+      "argument-settings/phpcbf/bootstrap-one",
+      "argument-settings/phpcbf/bootstrap-order",
+      "argument-settings/phpcbf/bootstrap-repeat",
+      "argument-settings/phpcbf/bootstrap-empty",
+      "argument-settings/phpcbf/bootstrap-empty-parts",
+      "argument-settings/phpcbf/bootstrap-directory",
+      "argument-settings/phpcbf/bootstrap-missing",
+      "argument-settings/phpcbf/bootstrap-late-missing",
+      "argument-settings/phpcbf/bootstrap-spaces",
+      "argument-settings/phpcbf/bootstrap-space-file",
+      "argument-settings/phpcbf/bootstrap-bare",
+      "argument-settings/phpcbf/bootstrap-stored",
+      "argument-settings/phpcbf/bootstrap-batches",
+      "argument-settings/phpcbf/bootstrap-xml-depth",
+      "argument-settings/phpcbf/bootstrap-xml-modes",
+      "argument-settings/phpcbf/bootstrap-cli-xml",
+      "argument-settings/phpcbf/bootstrap-file-option",
+      "argument-settings/phpcbf/bootstrap-file-suppressed",
+      "argument-settings/phpcbf/bootstrap-xml-cwd",
+      "ruleset-plan/phpcs/bootstrap-arg",
+      "ruleset-plan/phpcs/bootstrap-bare",
+      "ruleset-plan/phpcs/bootstrap-modes",
+      "ruleset-plan/phpcbf/bootstrap-arg",
+      "ruleset-plan/phpcbf/bootstrap-bare",
+      "ruleset-plan/phpcbf/bootstrap-modes",
+      "config-commands/phpcs/bootstrap-version/0",
+      "config-commands/phpcs/bootstrap-repeat/0",
+      "config-commands/phpcs/bootstrap-empty/0",
+      "config-commands/phpcs/bootstrap-missing/0",
+      "config-commands/phpcs/bootstrap-late-missing/0",
+      "config-commands/phpcs/bootstrap-bare/0",
+      "config-commands/phpcs/bootstrap-early/0",
+      "config-commands/phpcs/bootstrap-config/0",
+      "config-commands/phpcbf/bootstrap-version/0",
+      "config-commands/phpcbf/bootstrap-repeat/0",
+      "config-commands/phpcbf/bootstrap-empty/0",
+      "config-commands/phpcbf/bootstrap-missing/0",
+      "config-commands/phpcbf/bootstrap-late-missing/0",
+      "config-commands/phpcbf/bootstrap-bare/0",
+      "config-commands/phpcbf/bootstrap-early/0",
+      "config-commands/phpcbf/bootstrap-config/0"
+    ],
+    "scope": "Resolved Config-phase bootstrap path-list metadata and validation in both modes, including supported CLI/XML/file defaults. No source file is read or included by native metadata parsing.",
+    "observed_behavior": [
+      "Comma split retains empty entries and duplicates; entries resolve without trimming at reached batch cwd",
+      "Each successful option appends, including repeated options; no first-value protection suppresses later validation",
+      "Directories and empty cwd entries may be metadata; missing paths retain original diagnostic bytes",
+      "Stored bootstrap keys do not restore the setting; bare syntax remains unknown",
+      "XML depth/mode/cwd and conditional file defaults use existing ordered settings behavior"
+    ],
+    "limits": [
+      "Existing transactional settings and argv bounds; cumulative bootstrap paths limited to 100,000",
+      "Home/archive/fd/NUL special path contexts retain explicit native unsupported failures"
+    ],
+    "native_failure_boundary": "Requests requiring bootstrap execution fail explicitly before constructor stdin/XML. XML-derived lists remain metadata under the unavailable-analysis boundary. Native PHP bootstrap execution remains prohibited; standalone failures are not upstream execution parity.",
+    "oracle_scope": "Actual pinned Config and trusted XML metadata probes resolve only fixture-confined paths. Real commands terminate before Runner::run includes bootstraps. Generated file bytes are inert and checked unchanged. Native process tests separately verify no PHP side effects.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797005962208635489-3198076",
+        "initial_native_baseline": {
+          "comparisons": 872,
+          "mismatches": 36,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797005963435514654-3198422"
+        },
+        "verified_native_result": {
+          "comparisons": 872,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1797008848060125873-3229472"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797005962264883209-3198077",
+        "initial_native_baseline": {
+          "comparisons": 420,
+          "mismatches": 6,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797005963474529479-3198423"
+        },
+        "verified_native_result": {
+          "comparisons": 420,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797008847636273392-3229477"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797005962275016464-3198075",
+        "initial_native_baseline": {
+          "comparisons": 348,
+          "mismatches": 12,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797005963342270720-3198424"
+        },
+        "verified_native_result": {
+          "comparisons": 348,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1797008847577089914-3229476"
+        }
+      }
+    },
+    "unimplemented": [
+      "PHP bootstrap execution in native mode (prohibited); explicit compatibility mode remains separate",
+      "PHP INI decision and complete M1 environment/XML/diagnostic/platform acceptance"
     ],
     "native_benchmark": null
   }

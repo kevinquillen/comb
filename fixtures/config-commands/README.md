@@ -128,3 +128,12 @@ protection, config display, bare syntax and early exits/errors. No filter is res
 or run. Separate native process tests assert terminal requests avoid malformed XML
 and standalone filtering fails explicitly before constructor input/XML. Those native
 unsupported-action errors are not claimed as upstream filter execution parity.
+
+Eight bootstrap transactions bring the suite to 157 transactions and 348
+observations. Reviewed comma entries name only existing inert inputs, copied
+Config.php, missing.php, the case directory or an empty cwd entry. Terminal/error
+paths stop before Runner includes any file. Cases compare appends, empty entries,
+missing paths (including after earlier success), bare syntax and early exits. Input
+bytes and source copies remain checked unchanged. Native process tests separately
+verify a PHP sentinel is never executed and standalone execution fails clearly.
+These failures are native unsupported-action boundaries, not PHP include parity.
