@@ -89,6 +89,13 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
                     &standard_names(initialized.runtime.data(), path)?,
                 ));
             }
+            if let comb_config::startup::LoadError::Plan(
+                comb_config::ruleset::includes::Error::Xml(xml),
+            ) = &e
+                && let Some(message) = xml.phpcs_message(eol().as_bytes())
+            {
+                return Ok(error(command, &message, b"", b""));
+            }
             if let comb_config::startup::LoadError::Settings(e) = &e {
                 return Ok(settings_error(command, e));
             }

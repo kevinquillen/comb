@@ -37,6 +37,42 @@ fn valid_char(character: char) -> bool {
         || (character >= '\u{20}' && character != '\u{fffe}' && character != '\u{ffff}')
 }
 
+/// Classify only libxml's initial missing-tag errors over valid UTF-8/XML bytes.
+/// The optional BOM has no column width. Initial whitespace advances lines only
+/// on LF, including a preceding CR in the old column, as pinned libxml reports.
+fn document_start_diagnostic(source: &[u8]) -> Option<super::XmlDiagnostic> {
+    let text = std::str::from_utf8(source).ok()?;
+    if !text.chars().all(valid_char) {
+        return None;
+    }
+    let content = source.strip_prefix(b"\xef\xbb\xbf").unwrap_or(source);
+    let mut line = 1;
+    let mut column = 1;
+    for byte in content {
+        if !whitespace(*byte) {
+            if *byte == b'<' {
+                return None;
+            }
+            break;
+        }
+        if *byte == b'\n' {
+            line += 1;
+            column = 1;
+        } else {
+            column += 1;
+        }
+    }
+    Some(super::XmlDiagnostic {
+        line,
+        column,
+        message: if source.is_empty() {
+            "Document is empty"
+        } else {
+            "Start tag expected, '<' not found"
+        },
+    })
+}
+
 impl Context<'_> {
     /// Validate declaration order and literal values beyond token well-formedness.
     fn declaration(&self, value: &BytesDecl<'_>, offset: usize) -> Result<(), Error> {
@@ -104,6 +140,11 @@ impl Context<'_> {
             path: self.path.into(),
             offset,
             message: message.to_string(),
+            diagnostic: if kind == ErrorKind::Malformed {
+                document_start_diagnostic(self.source)
+            } else {
+                None
+            },
         }
     }
 
