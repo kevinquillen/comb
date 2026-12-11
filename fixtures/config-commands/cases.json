@@ -172,8 +172,8 @@
       "steps": [
         [
           "--config-set",
-          "caf\u00e9",
-          "Ph\u00e4r"
+          "café",
+          "Phär"
         ],
         [
           "--config-show"
@@ -1355,6 +1355,386 @@
           "--report-json=out.txt",
           "--report-file=all.txt",
           "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-parallel-version",
+      "initial": null,
+      "steps": [
+        [
+          "--parallel=2",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-settings-help",
+      "initial": null,
+      "steps": [
+        [
+          "--parallel=3",
+          "--tab-width=4",
+          "--severity=0",
+          "--extensions=php,inc",
+          "--cache",
+          "--report-width=60",
+          "--help"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-settings-config",
+      "initial": null,
+      "steps": [
+        [
+          "--error-severity=2",
+          "--warning-severity=3",
+          "--no-cache",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-short-version",
+      "initial": null,
+      "steps": [
+        [
+          "-vqpslmnw",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-short-help",
+      "initial": null,
+      "steps": [
+        [
+          "-vq-hz"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-question-help",
+      "initial": null,
+      "steps": [
+        [
+          "-ps?z"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-unknown-short",
+      "initial": null,
+      "steps": [
+        [
+          "-vqzh"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-unknown-long",
+      "initial": null,
+      "steps": [
+        [
+          "--parallel=2",
+          "--bogus",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-tokenizer-error",
+      "initial": null,
+      "steps": [
+        [
+          "--extensions=inc/JS",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-tokenizer-protected",
+      "initial": null,
+      "steps": [
+        [
+          "--extensions=php",
+          "--extensions=inc/JS",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-directory-version",
+      "initial": null,
+      "steps": [
+        [
+          ".",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-file-version",
+      "initial": null,
+      "steps": [
+        [
+          "src/Config.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-missing-target",
+      "initial": null,
+      "steps": [
+        [
+          "missing.php",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-stdin-skips-target",
+      "initial": null,
+      "steps": [
+        [
+          "-",
+          "missing.php",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-stdin-after-target",
+      "initial": null,
+      "steps": [
+        [
+          "missing.php",
+          "-",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-list-version",
+      "initial": null,
+      "steps": [
+        [
+          "--file-list=inputs/list.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/list.txt": "src/Config.php\n.\n"
+      }
+    },
+    {
+      "id": "prefix-list-missing-entry",
+      "initial": null,
+      "steps": [
+        [
+          "--file-list=inputs/list.txt",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "input_files": {
+        "inputs/list.txt": "missing.php\n"
+      }
+    },
+    {
+      "id": "prefix-list-stdin-skips",
+      "initial": null,
+      "steps": [
+        [
+          "-",
+          "--file-list=inputs/list.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "input_files": {
+        "inputs/list.txt": "missing.php\n"
+      }
+    },
+    {
+      "id": "prefix-list-missing",
+      "initial": null,
+      "steps": [
+        [
+          "--file-list=missing.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-stdin-missing-list",
+      "initial": null,
+      "steps": [
+        [
+          "-",
+          "--file-list=missing.txt",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "prefix-presentation-history",
+      "initial": null,
+      "steps": [
+        [
+          "--no-colors",
+          "--parallel=2",
+          "--colors",
+          "--report-width=60",
+          "-pqh"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-runtime-order",
+      "initial": null,
+      "steps": [
+        [
+          "-vv",
+          "--runtime-set",
+          "custom",
+          "runtime",
+          "--parallel=2",
+          "--config-set",
+          "saved",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-early-help",
+      "initial": null,
+      "steps": [
+        [
+          "-ph",
+          "--file-list=missing.txt",
+          "--config-set",
+          "key",
+          "value"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-early-version",
+      "initial": null,
+      "steps": [
+        [
+          "--parallel=2",
+          "--version",
+          "--extensions=inc/JS"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "prefix-restored-presentation",
+      "initial": [
+        [
+          "report_width",
+          "80"
+        ],
+        [
+          "colors",
+          "0"
+        ],
+        [
+          "quiet",
+          "1"
+        ]
+      ],
+      "steps": [
+        [
+          "--parallel=2",
+          "--report-width=60",
+          "-q",
+          "--help"
         ]
       ],
       "expected_codes": [

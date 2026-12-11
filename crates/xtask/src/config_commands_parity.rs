@@ -4,7 +4,13 @@ use comb_xtask::process;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeSet, fs, path::Path, process::Command, time::Duration};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::Path,
+    process::Command,
+    time::Duration,
+};
 
 /// Reviewed CLI transactions, always within disposable package installations.
 #[derive(Deserialize)]
@@ -20,6 +26,8 @@ struct Case {
     initial: Option<Vec<(String, String)>>,
     steps: Vec<Vec<String>>,
     expected_codes: Vec<i32>,
+    #[serde(default)]
+    input_files: BTreeMap<String, String>,
 }
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
@@ -54,6 +62,18 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         {
             return Err(Error::Invalid("invalid config command fixture".into()));
         }
+        for (name, contents) in &c.input_files {
+            if !name.starts_with("inputs/")
+                || !Path::new(name)
+                    .components()
+                    .all(|p| matches!(p, std::path::Component::Normal(_)))
+                || contents
+                    .lines()
+                    .any(|line| !matches!(line, "src/Config.php" | "." | "missing.php" | ""))
+            {
+                return Err(Error::Invalid("unsafe command input fixture".into()));
+            }
+        }
         for step in &c.steps {
             let mut at = 0;
             let mut terminal = false;
@@ -65,6 +85,24 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         break;
                     }
                     at += 3;
+                    continue;
+                }
+                if arg.starts_with('-') && !arg.starts_with("--") && arg.len() > 1 {
+                    if !arg[1..].bytes().all(|b| b"psqvnwmlh?z-".contains(&b)) {
+                        return Err(Error::Invalid("unsafe short command prefix".into()));
+                    }
+                    if arg[1..].bytes().any(|b| b"h?z".contains(&b)) {
+                        terminal = true;
+                        break;
+                    }
+                    at += 1;
+                    continue;
+                }
+                if let Some(value) = arg.strip_prefix("--file-list=") {
+                    if value != "missing.txt" && !c.input_files.contains_key(value) {
+                        return Err(Error::Invalid("unsafe command file list".into()));
+                    }
+                    at += 1;
                     continue;
                 }
                 if matches!(
@@ -95,9 +133,29 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         "report destination leaves command fixture".into(),
                     ));
                 }
-                if !matches!(arg.as_str(), "" | "--" | "--colors" | "--no-colors")
-                    && !arg.starts_with("--report-")
+                if !matches!(
+                    arg.as_str(),
+                    "" | "--"
+                        | "--colors"
+                        | "--no-colors"
+                        | "--cache"
+                        | "--no-cache"
+                        | "-"
+                        | "."
+                        | "src/Config.php"
+                        | "missing.php"
+                ) && !arg.starts_with("--report-")
                     && !arg.starts_with("--standard=")
+                    && ![
+                        "--parallel=",
+                        "--tab-width=",
+                        "--severity=",
+                        "--error-severity=",
+                        "--warning-severity=",
+                        "--extensions=",
+                    ]
+                    .iter()
+                    .any(|prefix| arg.starts_with(prefix))
                     && !arg.starts_with("--report=")
                     && !arg.starts_with("--encoding=")
                     && !arg.starts_with("--sniffs=")
@@ -143,6 +201,14 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     fs::create_dir_all(base.join("bin"))?;
                 }
                 fs::write(base.join("src/Config.php"), &config_source)?;
+                for (name, contents) in &c.input_files {
+                    let file = base.join(name);
+                    fs::create_dir_all(
+                        file.parent()
+                            .ok_or_else(|| Error::Invalid("missing input parent".into()))?,
+                    )?;
+                    fs::write(file, contents)?;
+                }
                 if !base.starts_with(&workspace) {
                     fs::hard_link(bin_parent.join(tool), base.join("bin").join(tool))?;
                 }
@@ -243,9 +309,18 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 if fs::read(base.join("src/Config.php"))? != config_source {
                     return Err(Error::Blocked("copied upstream source changed".into()));
                 }
+                for (name, contents) in &c.input_files {
+                    if fs::read(base.join(name))? != contents.as_bytes() {
+                        return Err(Error::Blocked("command input fixture changed".into()));
+                    }
+                }
                 for entry in fs::read_dir(&base)? {
                     let name = entry?.file_name();
-                    if name != "src" && name != "bin" && name != "CodeSniffer.conf" {
+                    if name != "src"
+                        && name != "bin"
+                        && name != "CodeSniffer.conf"
+                        && (name != "inputs" || c.input_files.is_empty())
+                    {
                         return Err(Error::Blocked(
                             "unexpected config command file mutation".into(),
                         ));
