@@ -242,3 +242,14 @@ byte offsets remain available, and unmapped errors still fail explicitly. See
 [ADR 0042](adr/0042-xml-document-start-diagnostics.md). Mismatched/unclosed tags,
 attribute/declaration/entity diagnostics and multi-error recovery are still open;
 this does not complete the malformed XML gate or M1.
+
+## Ordered XML tag diagnostics follow-up
+
+The native CLI now has an ordered diagnostic list for a verified subset of complete
+XML tag tokens: mismatches, premature EOF and content after the root. Twenty-five
+layouts resolve 50 initial mismatches; the full command corpus has 468 observations.
+Malformed input still rejects and native details remain available. The associated
+source-offset correction also fixes valid BOM rulesets with empty child tags. See
+[ADR 0043](adr/0043-xml-tag-diagnostics.md). Declaration/namespace/attribute/entity
+errors, incomplete lexical constructs, filesystem errors and environment/platform
+acceptance are still open. Full malformed XML parity and M1 remain incomplete.

@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 32 cases run in both PHPCS and PHPCBF modes, producing 64 comparisons.
+The 33 cases run in both PHPCS and PHPCBF modes, producing 66 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -35,3 +35,8 @@ oracle setup. Oracle-only mode records zero native comparisons. Fresh raw input,
 oracle output, native projections, hashes, and per-case results go to ignored
 `.artifacts/`. CI archives them. Only a reviewed compact summary is tracked in
 `compatibility/baselines/xml-model.json`; ordinary runs never rewrite it.
+
+A BOM-prefixed ruleset with an empty child verifies acceptance after translating
+quick-xml offsets back to original source bytes. Native regressions additionally
+check original root and attribute spans; the structural oracle does not compare
+Rust source ranges. See [ADR 0043](../../docs/adr/0043-xml-tag-diagnostics.md).

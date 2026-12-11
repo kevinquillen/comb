@@ -126,7 +126,7 @@ integration remains pending. Inputs, file bytes and symlinks are specified in th
 [discovery fixtures](fixtures/config-discovery/README.md). XML interpretation,
 persistent config, unprivileged permissions, and platform parity remain pending.
 
-The `xml-model` suite compares 64 ordered-input observations with SimpleXML and
+The `xml-model` suite compares 66 ordered-input observations with SimpleXML and
 the pinned mode predicate, including four unchanged upstream fixtures. It checks
 unresolved values and malformed-input rejection, not include resolution, property
 coercion, execution, or XML CLI diagnostics. See the
@@ -310,3 +310,11 @@ Native CLI XML errors now reproduce pinned libxml messages and positions for emp
 documents and invalid text before the first tag, including whitespace and UTF-8 BOM
 cases. Other malformed XML retains explicit native errors; complete libxml error
 recovery is not implemented. See [ADR 0042](docs/adr/0042-xml-document-start-diagnostics.md).
+
+A bounded XML tag-error subset also preserves ordered mismatch, premature-EOF and
+trailing-content diagnostics. Declaration, namespace, attribute/entity and incomplete
+lexical errors remain outside that mapping. See
+[ADR 0043](docs/adr/0043-xml-tag-diagnostics.md) for the exact verification boundary.
+
+UTF-8 BOM source offsets also preserve empty-tag detection and original spans,
+including valid BOM-prefixed rulesets with empty child elements.
