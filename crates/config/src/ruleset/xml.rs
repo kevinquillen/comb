@@ -9,6 +9,8 @@ use quick_xml::{
 use super::{Directive, Document, Error, ErrorKind, Kind, Setting, SettingName, Value};
 use crate::Origin;
 
+mod diagnostics;
+
 const MAX_BYTES: usize = 8 * 1024 * 1024;
 const MAX_DEPTH: usize = 128;
 const MAX_NODES: usize = 100_000;
@@ -35,42 +37,6 @@ fn whitespace(byte: u8) -> bool {
 fn valid_char(character: char) -> bool {
     matches!(character, '\t' | '\r' | '\n')
         || (character >= '\u{20}' && character != '\u{fffe}' && character != '\u{ffff}')
-}
-
-/// Classify only libxml's initial missing-tag errors over valid UTF-8/XML bytes.
-/// The optional BOM has no column width. Initial whitespace advances lines only
-/// on LF, including a preceding CR in the old column, as pinned libxml reports.
-fn document_start_diagnostic(source: &[u8]) -> Option<super::XmlDiagnostic> {
-    let text = std::str::from_utf8(source).ok()?;
-    if !text.chars().all(valid_char) {
-        return None;
-    }
-    let content = source.strip_prefix(b"\xef\xbb\xbf").unwrap_or(source);
-    let mut line = 1;
-    let mut column = 1;
-    for byte in content {
-        if !whitespace(*byte) {
-            if *byte == b'<' {
-                return None;
-            }
-            break;
-        }
-        if *byte == b'\n' {
-            line += 1;
-            column = 1;
-        } else {
-            column += 1;
-        }
-    }
-    Some(super::XmlDiagnostic {
-        line,
-        column,
-        message: if source.is_empty() {
-            "Document is empty"
-        } else {
-            "Start tag expected, '<' not found"
-        },
-    })
 }
 
 impl Context<'_> {
@@ -140,10 +106,10 @@ impl Context<'_> {
             path: self.path.into(),
             offset,
             message: message.to_string(),
-            diagnostic: if kind == ErrorKind::Malformed {
-                document_start_diagnostic(self.source)
+            diagnostics: if kind == ErrorKind::Malformed {
+                diagnostics::collect(self.source)
             } else {
-                None
+                Vec::new()
             },
         }
     }
@@ -454,6 +420,7 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
     {
         return Err(context.error(ErrorKind::Malformed, offset, "invalid XML 1.0 character"));
     }
+    let bom_bytes = usize::from(source.starts_with(b"\xef\xbb\xbf")) * 3;
     let mut reader = Reader::from_reader(source);
     reader.config_mut().check_comments = true;
     let mut stack = Vec::new();
@@ -461,15 +428,15 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
     let mut declared = false;
     let mut nodes = 0;
     loop {
-        let before = reader.buffer_position() as usize;
+        let before = reader.buffer_position() as usize + bom_bytes;
         let event = reader.read_event().map_err(|error| {
             context.error(
                 ErrorKind::Malformed,
-                reader.error_position() as usize,
+                reader.error_position() as usize + bom_bytes,
                 error,
             )
         })?;
-        let after = reader.buffer_position() as usize;
+        let after = reader.buffer_position() as usize + bom_bytes;
         match event {
             Event::Start(token) | Event::Empty(token) => {
                 nodes += 1;

@@ -224,13 +224,13 @@ pub enum ErrorKind {
     ResourceLimit,
 }
 
-/// One verified libxml document-start diagnostic, with one-based line and column.
+/// One verified libxml syntax diagnostic, with one-based line and column.
 /// This is deliberately absent for unmapped malformed XML and unsupported syntax.
 #[derive(Debug)]
 pub(crate) struct XmlDiagnostic {
     pub line: usize,
     pub column: usize,
-    pub message: &'static str,
+    pub message: String,
 }
 
 /// A parser failure retaining its zero-based source byte offset and native detail.
@@ -241,30 +241,37 @@ pub struct Error {
     pub path: PathBuf,
     pub offset: usize,
     pub message: String,
-    pub(crate) diagnostic: Option<XmlDiagnostic>,
+    pub(crate) diagnostics: Vec<XmlDiagnostic>,
 }
 
 impl Error {
     /// Render a verified PHPCS XML message without short usage or trailing EOL.
     ///
-    /// Empty documents and invalid text before the first tag have mapped libxml
-    /// detail. Other parser failures return `None`; callers must keep their clear
-    /// native failure rather than imply exact diagnostic compatibility. The path
+    /// Document-start, complete-tag nesting and trailing-content failures have
+    /// mapped libxml detail. Other parser failures return `None`; callers retain
+    /// the explicit native failure rather than imply exact compatibility. The path
     /// remains raw platform bytes, and `eol` controls the header's line ending.
     /// This method does not read source, resolve entities or invoke PHP.
     pub fn phpcs_message(&self, eol: &[u8]) -> Option<Vec<u8>> {
-        let detail = self.diagnostic.as_ref()?;
+        if self.diagnostics.is_empty() {
+            return None;
+        }
         let mut message = b"ERROR: Ruleset ".to_vec();
         message.extend_from_slice(self.path.as_os_str().as_encoded_bytes());
         message.extend_from_slice(b" is not valid");
         message.extend_from_slice(eol);
-        message.extend_from_slice(
-            format!(
-                "- On line {}, column {}: {}",
-                detail.line, detail.column, detail.message
-            )
-            .as_bytes(),
-        );
+        for (index, detail) in self.diagnostics.iter().enumerate() {
+            if index > 0 {
+                message.push(b'\n');
+            }
+            message.extend_from_slice(
+                format!(
+                    "- On line {}, column {}: {}",
+                    detail.line, detail.column, detail.message
+                )
+                .as_bytes(),
+            );
+        }
         Some(message)
     }
 }
