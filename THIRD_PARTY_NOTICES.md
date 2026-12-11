@@ -162,3 +162,9 @@ Document-start XML CLI formatting follows pinned Ruleset::processRuleset and
 Runner::init. Mapped libxml message/position behavior is independently observed
 through unchanged PHPCS processes; no libxml source is bundled or translated.
 The existing PHPCS BSD-3-Clause notices apply to the CLI formatting translation.
+
+Ordered XML tag diagnostic formatting follows pinned Ruleset::processRuleset and
+Runner routing. Libxml recovery messages and positions are independently observed
+through unchanged PHPCS processes. The implementation uses the existing quick-xml
+dependency and does not bundle or translate libxml source. Existing PHPCS notices
+apply to translated formatting behavior.

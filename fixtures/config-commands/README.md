@@ -169,3 +169,13 @@ Both modes compare exact diagnostic paths, line/column, messages, streams, statu
 and persistent bytes. Coverage includes empty/text/whitespace, LF/CR/CRLF, Unicode,
 entity-looking text and UTF-8 BOM combinations. Other malformed XML is outside this
 command subset; see [ADR 0042](../../docs/adr/0042-xml-document-start-diagnostics.md).
+
+Twenty-five malformed-tag layouts bring the suite to 217 transactions and 468
+observations. xml_error now also admits an exact reviewed tag-error corpus with
+no executable directives or references. Other XML, including appended autoload
+content, remains rejected by preflight. Existing empty-installation and fixed-argv
+requirements are unchanged. Cases compare ordered mismatch and premature-EOF
+messages, multiple diagnostics, trailing content, Unicode, BOM, entities, comments,
+CDATA and whitespace/newline positions. Source bytes remain checked unchanged.
+This does not admit arbitrary malformed XML or claim complete libxml recovery;
+see [ADR 0043](../../docs/adr/0043-xml-tag-diagnostics.md).
