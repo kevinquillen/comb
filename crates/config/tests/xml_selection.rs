@@ -88,7 +88,7 @@ fn missing_values_fail_transactionally_while_execution_options_remain_closed() {
     }
     for name in [
         "filter",
-        "generator",
+        "config-delete",
         "config-set",
         "bootstrap",
         "runtime-set",
