@@ -486,3 +486,30 @@ fn empty_installed_listing_and_earlier_errors_have_distinct_exit_codes() {
     assert_eq!(failure.status.code(), Some(16));
     assert!(failure.stdout.is_empty());
 }
+
+#[cfg(unix)]
+#[test]
+fn invalid_generator_diagnostics_preserve_raw_bytes_without_php() {
+    use std::os::unix::ffi::OsStringExt;
+    let (_d, root, bin) = package();
+    let output = Command::new(&bin)
+        .arg(std::ffi::OsString::from_vec(
+            b"--generator=Bad\xff".to_vec(),
+        ))
+        .args(["--config-set", "key", "value"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    let problem=b"\"Bad\xff\" is not a valid generator. The following generators are supported: Text, HTML and Markdown.";
+    assert!(
+        output
+            .stderr
+            .windows(problem.len())
+            .any(|part| part == problem)
+    );
+    assert!(output.stdout.is_empty());
+    assert!(!root.join("CodeSniffer.conf").exists());
+}

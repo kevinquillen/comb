@@ -190,6 +190,7 @@ fn render_terminal(command: Command, token: &[u8], settings: &Settings) -> Resul
 fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Error) -> Output {
     use comb_config::ruleset::settings::Error;
     let raw = match failure {
+        Error::InvalidGenerator(value)=>Some([b"\"".as_slice(),value,b"\" is not a valid generator. The following generators are supported: Text, HTML and Markdown."].concat()),
         Error::Unknown(value) => Some([b"option \"".as_slice(), value, b"\" not known"].concat()),
         Error::MissingInput(value) => {
             Some([b"The file \"".as_slice(), value, b"\" does not exist."].concat())

@@ -129,3 +129,9 @@ catalog traversal and natural ordering. New oracle cases copy unchanged pinned
 Config.php and Standards.php into disposable installations so original dirname-based
 catalog roots are equivalent on both sides. No PHP is loaded by native listing;
 the existing upstream BSD-3-Clause attribution applies.
+
+Generator-option metadata translates pinned Config::VALID_GENERATORS and the
+processLongArgument generator branch, including canonical names, first-value
+protection, diagnostics and PHPCBF unknown-option behavior. Existing upstream
+BSD-3-Clause attribution applies; native generator classes/output are not ported
+by this selection implementation.

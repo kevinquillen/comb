@@ -21,6 +21,29 @@ pub enum ReportWidth {
     Columns(i64),
 }
 
+/// Pinned generator identifiers, without loading or producing documentation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Generator {
+    Text,
+    Html,
+    Markdown,
+}
+impl Generator {
+    /// Return the upstream canonical setting value.
+    ///
+    /// ```
+    /// use comb_config::ruleset::settings::Generator;
+    /// assert_eq!(Generator::Html.name(), "HTML");
+    /// ```
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Text => "Text",
+            Self::Html => "HTML",
+            Self::Markdown => "Markdown",
+        }
+    }
+}
+
 pub use super::values::Key as ExtensionKey;
 
 /// Supported effective settings plus private first-value protection history.
@@ -39,6 +62,8 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Selected documentation generator metadata; no generator is executed here.
+    pub generator: Option<Generator>,
     /// Default report destination; never opened or written by settings application.
     pub report_file: Option<PathBuf>,
     mode: super::Mode,
@@ -82,6 +107,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            generator: None,
             report_file: None,
             mode: super::Mode::Check,
             annotations: true,
@@ -131,6 +157,7 @@ impl Default for Settings {
 pub enum Error {
     SniffCodes(SniffCodesError),
     ReportPath(ReportPathError),
+    InvalidGenerator(Vec<u8>),
     Unknown(Vec<u8>),
     MissingInput(Vec<u8>),
     MissingFileList(Vec<u8>),
@@ -150,6 +177,11 @@ impl std::fmt::Display for Error {
         match self {
             Self::SniffCodes(error) => error.fmt(f),
             Self::ReportPath(error) => error.fmt(f),
+            Self::InvalidGenerator(value) => write!(
+                f,
+                "\"{}\" is not a valid generator. The following generators are supported: Text, HTML and Markdown.",
+                String::from_utf8_lossy(value)
+            ),
             Self::Unknown(v) => write!(f, "option \"{}\" not known", String::from_utf8_lossy(v)),
             Self::MissingInput(v) => write!(
                 f,
@@ -581,6 +613,7 @@ impl Settings {
                     | b"ignore"
                     | b"suffix"
                     | b"basepath"
+                    | b"generator"
             ) {
                 return Err(Error::Unknown(original.to_vec()));
             }
@@ -593,6 +626,23 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"generator" => {
+                if self.mode == super::Mode::Fix {
+                    return Err(Error::Unknown(original.to_vec()));
+                }
+                if !self.protected.contains("generator") {
+                    self.generator = Some(if value.eq_ignore_ascii_case(b"text") {
+                        Generator::Text
+                    } else if value.eq_ignore_ascii_case(b"html") {
+                        Generator::Html
+                    } else if value.eq_ignore_ascii_case(b"markdown") {
+                        Generator::Markdown
+                    } else {
+                        return Err(Error::InvalidGenerator(value.to_vec()));
+                    });
+                    self.protected.insert("generator");
+                }
+            }
             b"report-file" => {
                 if self.mode == super::Mode::Check && !self.protected.contains("reportFile") {
                     self.report_file = Some(destinations::path(value, cwd, None)?);
