@@ -87,7 +87,7 @@ fn missing_values_fail_transactionally_while_execution_options_remain_closed() {
         assert_eq!(initial, Settings::default());
     }
     for name in [
-        "filter",
+        "config-show",
         "config-delete",
         "config-set",
         "bootstrap",

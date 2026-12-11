@@ -175,6 +175,14 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             b"",
         ));
     }
+    if settings.filter.is_some() {
+        return Ok(error(
+            command,
+            b"ERROR: Native file filtering is not implemented.",
+            b"",
+            b"",
+        ));
+    }
     render_terminal(command, b"", &settings)
 }
 
@@ -277,7 +285,7 @@ fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Er
 }
 
 /// Identify requests that can reach supported native constructor completion.
-/// Interactive/explain execution stays on the fail-closed terminal path, while
+/// Interactive/explain/filter execution stays on the fail-closed terminal path, while
 /// their metadata may precede supported actions without stdin/XML work.
 fn analysis_request(args: &[Vec<u8>]) -> bool {
     if !matches!(
@@ -292,6 +300,9 @@ fn analysis_request(args: &[Vec<u8>]) -> bool {
         if arg == b"--runtime-set" {
             at += 3;
             continue;
+        }
+        if arg.starts_with(b"--filter=") {
+            return false;
         }
         if matches!(
             arg,
