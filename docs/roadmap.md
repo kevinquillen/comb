@@ -10,7 +10,7 @@ paths/runtime precedence, standard and sniff-reference lookup, properties/arrays
 overrides, exclusions and raw global/per-rule patterns. Supported settings include
 positional/file-list targets, Unix nonterminal stdin, presentation/numeric settings,
 standard/report/encoding and sniff selections, ignore/basepath/suffix/annotation
-values, default/per-report destinations and generator selection. These settings
+values, default/per-report destinations, generator selection and interactive/explain requests. These settings
 do not implement their later engine, report or fixer effects.
 
 Native binaries support help/version, installed-standard listing (-i), and literal
@@ -22,7 +22,7 @@ error. Unsupported option contexts and full environment/platform coverage remain
 incomplete.
 
 The [M1 audit](m1-audit.md) reconciles every help-inventoried CLI entry, links
-existing evidence and lists concrete acceptance gaps. M1 is incomplete; 44 partial
+existing evidence and lists concrete acceptance gaps. M1 is incomplete; 46 partial
 CLI entries are bookkeeping for implemented subsets, not passing features.
 
 ## Remaining milestones

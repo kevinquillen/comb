@@ -9,7 +9,8 @@ The manifest previously left 44 entries unstarted, despite settings and persiste
 command slices already having landed. After linking successful retained witnesses,
 42 entries were partial and 7 remained unstarted at that checkpoint. Native -i
 listing brought the count to 43 partial and 6 unstarted. Generator selection now
-brings it to 44 partial and 5 unstarted. None is
+brought it to 44 partial and 5 unstarted. Interactive/explain request metadata now
+brings it to 46 partial and 3 unstarted. None is
 passing. The original bookkeeping
 change does not increase runtime coverage or introduce a compatibility percentage.
 
@@ -39,7 +40,7 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | Inventory entry | Current coverage | Remaining boundary |
 | --- | --- | --- |
 | `-` | settings subset | Terminal-prefix integration and downstream effects |
-| `-a` | unsupported | Interactive fixer and terminal behavior |
+| `-a` | settings/terminal subset | Interactive checking engine and terminal behavior |
 | `--basepath=<basepath>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--bootstrap=<bootstrap>` | unsupported | Metadata and explicit executable compatibility policy |
 | `--cache[=<cacheFile>]` | settings subset | Terminal-prefix integration and downstream effects |
@@ -47,7 +48,7 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | `--config-delete <key>` | native command subset | Complete prefix ordering and error/platform audit |
 | `--config-set <key> <value>` | native command subset | Complete prefix ordering and error/platform audit |
 | `--config-show` | native command subset | Complete prefix ordering and error/platform audit |
-| `-e` | unsupported | Registry-backed explain action |
+| `-e` | settings/terminal subset | Registry-backed explain execution |
 | `--encoding=<encoding>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--error-severity=<severity>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--exclude=<sniffs>` | settings subset | Terminal-prefix integration and downstream effects |
@@ -123,7 +124,8 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
    short clusters, malformed values, runtime effects, file lists and stdin state.
    Preserve the new regressions while auditing unimplemented contexts and platform
    differences; do not infer exhaustive constructor/terminal equivalence.
-2. Handle remaining interactive/explain/filter/generator/bootstrap/INI contexts.
+2. Handle remaining filter/bootstrap/INI contexts and retain explicit boundaries
+   for interactive/explain/generator execution.
    Metadata validation and later executable effects are separate. Arbitrary PHP
    execution stays unsupported natively. Any compatibility policy decision must
    be explicit; this audit does not change the no-PHP contract or approve skipping
@@ -173,3 +175,12 @@ unknown; it does not select a generator. See
 [ADR 0035](adr/0035-generator-selection-settings.md). Generator classes/output remain
 M5 work. The latest nine focused suites total 1,861 matching observations; M1 is
 still incomplete.
+
+## Interactive/explain metadata follow-up
+
+Config-phase -a/-e requests now have focused CLI/XML/file-default evidence in both
+modes. They set flags independently of quiet and can precede supported terminal
+actions. Native interactive checking and registry-backed explanation remain explicit
+failures; PHPCBF's later Runner clearing is separate from these Config snapshots.
+See [ADR 0036](adr/0036-action-request-settings.md). The latest nine focused suites
+total 1,919 matching observations. M1 remains incomplete.

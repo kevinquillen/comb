@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred two small original layouts run in both PHPCS modes for 404
+Two hundred four small original layouts run in both PHPCS modes for 408
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -197,3 +197,8 @@ Three generator layouts capture raw arguments, bare syntax and mode filters. Thi
 observer intercepts Config calls; argument-settings separately compares effective
 selection/validation. Admission of generator metadata does not implement generator
 classes, rendering or output. Executable extension contexts remain unsupported.
+
+Two action-flag layouts capture short ae arguments and mode filters. Effective
+Config values are compared separately by argument-settings. Their admission does
+not implement interactive checking or explanation, and early-exit/INI short flags
+remain outside deferred planning.

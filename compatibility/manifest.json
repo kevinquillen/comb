@@ -33,11 +33,70 @@
       "category": "Run Options",
       "description": "Run in interactive mode, pausing after each file.",
       "id": "cli:a",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Interactive fixing is unsupported; native fixer/TTY work is pending.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Interactive/explain request metadata and supported terminal prefixes match focused Config/CLI evidence. Actual interactive checking and registry-backed explain execution remain unavailable; PHPCBF Runner clearing belongs to later integration.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/action-defaults",
+        "argument-settings/phpcs/action-interactive",
+        "argument-settings/phpcs/action-explain",
+        "argument-settings/phpcs/action-both",
+        "argument-settings/phpcs/action-reverse",
+        "argument-settings/phpcs/action-repeat",
+        "argument-settings/phpcs/action-quiet",
+        "argument-settings/phpcs/action-batches",
+        "argument-settings/phpcs/action-stored",
+        "argument-settings/phpcs/action-interactive-alias",
+        "argument-settings/phpcs/action-explain-alias",
+        "argument-settings/phpcs/action-xml-parent",
+        "argument-settings/phpcs/action-xml-children",
+        "argument-settings/phpcs/action-xml-modes",
+        "argument-settings/phpcs/action-file-options",
+        "argument-settings/phpcs/action-file-suppressed",
+        "argument-settings/phpcs/action-file-modes",
+        "argument-settings/phpcs/action-cli-xml",
+        "argument-settings/phpcbf/action-defaults",
+        "argument-settings/phpcbf/action-interactive",
+        "argument-settings/phpcbf/action-explain",
+        "argument-settings/phpcbf/action-both",
+        "argument-settings/phpcbf/action-reverse",
+        "argument-settings/phpcbf/action-repeat",
+        "argument-settings/phpcbf/action-quiet",
+        "argument-settings/phpcbf/action-batches",
+        "argument-settings/phpcbf/action-stored",
+        "argument-settings/phpcbf/action-interactive-alias",
+        "argument-settings/phpcbf/action-explain-alias",
+        "argument-settings/phpcbf/action-xml-parent",
+        "argument-settings/phpcbf/action-xml-children",
+        "argument-settings/phpcbf/action-xml-modes",
+        "argument-settings/phpcbf/action-file-options",
+        "argument-settings/phpcbf/action-file-suppressed",
+        "argument-settings/phpcbf/action-file-modes",
+        "argument-settings/phpcbf/action-cli-xml",
+        "ruleset-plan/phpcs/action-flags",
+        "ruleset-plan/phpcs/action-modes",
+        "ruleset-plan/phpcbf/action-flags",
+        "ruleset-plan/phpcbf/action-modes",
+        "config-commands/phpcs/action-interactive/0",
+        "config-commands/phpcs/action-explain/0",
+        "config-commands/phpcs/action-quiet-help/0",
+        "config-commands/phpcs/action-config/0",
+        "config-commands/phpcs/action-repeat/0",
+        "config-commands/phpcs/action-early-help/0",
+        "config-commands/phpcs/action-unknown-first/0",
+        "config-commands/phpcs/action-interactive-alias/0",
+        "config-commands/phpcs/action-explain-alias/0",
+        "config-commands/phpcbf/action-interactive/0",
+        "config-commands/phpcbf/action-explain/0",
+        "config-commands/phpcbf/action-quiet-help/0",
+        "config-commands/phpcbf/action-config/0",
+        "config-commands/phpcbf/action-repeat/0",
+        "config-commands/phpcbf/action-early-help/0",
+        "config-commands/phpcbf/action-unknown-first/0",
+        "config-commands/phpcbf/action-interactive-alias/0",
+        "config-commands/phpcbf/action-explain-alias/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -189,11 +248,70 @@
       "category": "Rule Selection Options",
       "description": "Explain a standard by showing the names of all the sniffs it includes.",
       "id": "cli:e",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/settings.rs",
       "kind": "cli-option",
-      "reason": "Explain requires native registry/listeners; metadata lookup alone does not implement this action.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Interactive/explain request metadata and supported terminal prefixes match focused Config/CLI evidence. Actual interactive checking and registry-backed explain execution remain unavailable; PHPCBF Runner clearing belongs to later integration.",
+      "status": "partial",
+      "test_ids": [
+        "argument-settings/phpcs/action-defaults",
+        "argument-settings/phpcs/action-interactive",
+        "argument-settings/phpcs/action-explain",
+        "argument-settings/phpcs/action-both",
+        "argument-settings/phpcs/action-reverse",
+        "argument-settings/phpcs/action-repeat",
+        "argument-settings/phpcs/action-quiet",
+        "argument-settings/phpcs/action-batches",
+        "argument-settings/phpcs/action-stored",
+        "argument-settings/phpcs/action-interactive-alias",
+        "argument-settings/phpcs/action-explain-alias",
+        "argument-settings/phpcs/action-xml-parent",
+        "argument-settings/phpcs/action-xml-children",
+        "argument-settings/phpcs/action-xml-modes",
+        "argument-settings/phpcs/action-file-options",
+        "argument-settings/phpcs/action-file-suppressed",
+        "argument-settings/phpcs/action-file-modes",
+        "argument-settings/phpcs/action-cli-xml",
+        "argument-settings/phpcbf/action-defaults",
+        "argument-settings/phpcbf/action-interactive",
+        "argument-settings/phpcbf/action-explain",
+        "argument-settings/phpcbf/action-both",
+        "argument-settings/phpcbf/action-reverse",
+        "argument-settings/phpcbf/action-repeat",
+        "argument-settings/phpcbf/action-quiet",
+        "argument-settings/phpcbf/action-batches",
+        "argument-settings/phpcbf/action-stored",
+        "argument-settings/phpcbf/action-interactive-alias",
+        "argument-settings/phpcbf/action-explain-alias",
+        "argument-settings/phpcbf/action-xml-parent",
+        "argument-settings/phpcbf/action-xml-children",
+        "argument-settings/phpcbf/action-xml-modes",
+        "argument-settings/phpcbf/action-file-options",
+        "argument-settings/phpcbf/action-file-suppressed",
+        "argument-settings/phpcbf/action-file-modes",
+        "argument-settings/phpcbf/action-cli-xml",
+        "ruleset-plan/phpcs/action-flags",
+        "ruleset-plan/phpcs/action-modes",
+        "ruleset-plan/phpcbf/action-flags",
+        "ruleset-plan/phpcbf/action-modes",
+        "config-commands/phpcs/action-interactive/0",
+        "config-commands/phpcs/action-explain/0",
+        "config-commands/phpcs/action-quiet-help/0",
+        "config-commands/phpcs/action-config/0",
+        "config-commands/phpcs/action-repeat/0",
+        "config-commands/phpcs/action-early-help/0",
+        "config-commands/phpcs/action-unknown-first/0",
+        "config-commands/phpcs/action-interactive-alias/0",
+        "config-commands/phpcs/action-explain-alias/0",
+        "config-commands/phpcbf/action-interactive/0",
+        "config-commands/phpcbf/action-explain/0",
+        "config-commands/phpcbf/action-quiet-help/0",
+        "config-commands/phpcbf/action-config/0",
+        "config-commands/phpcbf/action-repeat/0",
+        "config-commands/phpcbf/action-early-help/0",
+        "config-commands/phpcbf/action-unknown-first/0",
+        "config-commands/phpcbf/action-interactive-alias/0",
+        "config-commands/phpcbf/action-explain-alias/0"
+      ],
       "upstream_fixtures": [
         "tests/Core/Util/Help/HelpTest.php"
       ],
@@ -27373,7 +27491,7 @@
       "report-*",
       "generator"
     ],
-    "supported_deferred_short_bytes": "psqvnwml",
+    "supported_deferred_short_bytes": "psqvnwmlae",
     "unsupported": [
       "Remaining Config options and complete CLI integration; reviewed value subset is available through settings::apply_plan",
       "Executable, interactive, early-exit, unknown and traversal-changing arguments",
@@ -29385,8 +29503,8 @@
       },
       {
         "feature_id": "cli:a",
-        "coverage": "unsupported",
-        "boundary": "Interactive fixing is unsupported; native fixer/TTY work is pending."
+        "coverage": "settings/terminal subset",
+        "boundary": "Flag metadata and early terminal requests are implemented; actual interactive/explain actions remain explicitly unavailable."
       },
       {
         "feature_id": "cli:basepath",
@@ -29425,8 +29543,8 @@
       },
       {
         "feature_id": "cli:e",
-        "coverage": "unsupported",
-        "boundary": "Explain requires native registry/listeners; metadata lookup alone does not implement this action."
+        "coverage": "settings/terminal subset",
+        "boundary": "Flag metadata and early terminal requests are implemented; actual interactive/explain actions remain explicitly unavailable."
       },
       {
         "feature_id": "cli:encoding",
@@ -29631,7 +29749,7 @@
     },
     "remaining_work": [
       "Review remaining unverified terminal/constructor/context/platform combinations beyond the modeled prefix regression suite",
-      "Remaining interactive/explain/filter/bootstrap/INI contexts and explicit compatibility decisions for executable behavior; generator output remains M5",
+      "Remaining filter/bootstrap/INI contexts and explicit executable compatibility decisions; interactive/explain actions and generator output need later engine/report integration",
       "Complete XML/runtime/diagnostic/security/platform audit, including Windows stdin and native runtime XML packaging",
       "Review complete M1 acceptance matrix and differential gate before marking milestone complete"
     ],
@@ -29652,7 +29770,8 @@
       "scope": "The original parallel/version mismatch is resolved; remaining contexts are not a full M1 passing claim."
     },
     "installed_listing_resolution": "m1_installed_standards_command",
-    "generator_selection_resolution": "m1_generator_selection"
+    "generator_selection_resolution": "m1_generator_selection",
+    "action_settings_resolution": "m1_action_request_settings"
   },
   "m1_terminal_prefixes": {
     "status": "partial",
@@ -29983,6 +30102,141 @@
     "unimplemented": [
       "Generator classes, docs rendering and output writes (M5)",
       "Remaining CLI/XML/context/environment/platform audit and complete M1 acceptance"
+    ],
+    "native_benchmark": null
+  },
+  "m1_action_request_settings": {
+    "status": "partial",
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "implementation_paths": [
+      "crates/config/src/ruleset/settings.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_sources": [
+      "src/Config.php::processShortArgument",
+      "src/Config.php::restoreDefaults",
+      "src/Ruleset.php::processRuleset",
+      "src/Runner.php::runPHPCS",
+      "src/Runner.php::runPHPCBF"
+    ],
+    "test_ids": [
+      "argument-settings/phpcs/action-defaults",
+      "argument-settings/phpcs/action-interactive",
+      "argument-settings/phpcs/action-explain",
+      "argument-settings/phpcs/action-both",
+      "argument-settings/phpcs/action-reverse",
+      "argument-settings/phpcs/action-repeat",
+      "argument-settings/phpcs/action-quiet",
+      "argument-settings/phpcs/action-batches",
+      "argument-settings/phpcs/action-stored",
+      "argument-settings/phpcs/action-interactive-alias",
+      "argument-settings/phpcs/action-explain-alias",
+      "argument-settings/phpcs/action-xml-parent",
+      "argument-settings/phpcs/action-xml-children",
+      "argument-settings/phpcs/action-xml-modes",
+      "argument-settings/phpcs/action-file-options",
+      "argument-settings/phpcs/action-file-suppressed",
+      "argument-settings/phpcs/action-file-modes",
+      "argument-settings/phpcs/action-cli-xml",
+      "argument-settings/phpcbf/action-defaults",
+      "argument-settings/phpcbf/action-interactive",
+      "argument-settings/phpcbf/action-explain",
+      "argument-settings/phpcbf/action-both",
+      "argument-settings/phpcbf/action-reverse",
+      "argument-settings/phpcbf/action-repeat",
+      "argument-settings/phpcbf/action-quiet",
+      "argument-settings/phpcbf/action-batches",
+      "argument-settings/phpcbf/action-stored",
+      "argument-settings/phpcbf/action-interactive-alias",
+      "argument-settings/phpcbf/action-explain-alias",
+      "argument-settings/phpcbf/action-xml-parent",
+      "argument-settings/phpcbf/action-xml-children",
+      "argument-settings/phpcbf/action-xml-modes",
+      "argument-settings/phpcbf/action-file-options",
+      "argument-settings/phpcbf/action-file-suppressed",
+      "argument-settings/phpcbf/action-file-modes",
+      "argument-settings/phpcbf/action-cli-xml",
+      "ruleset-plan/phpcs/action-flags",
+      "ruleset-plan/phpcs/action-modes",
+      "ruleset-plan/phpcbf/action-flags",
+      "ruleset-plan/phpcbf/action-modes",
+      "config-commands/phpcs/action-interactive/0",
+      "config-commands/phpcs/action-explain/0",
+      "config-commands/phpcs/action-quiet-help/0",
+      "config-commands/phpcs/action-config/0",
+      "config-commands/phpcs/action-repeat/0",
+      "config-commands/phpcs/action-early-help/0",
+      "config-commands/phpcs/action-unknown-first/0",
+      "config-commands/phpcs/action-interactive-alias/0",
+      "config-commands/phpcs/action-explain-alias/0",
+      "config-commands/phpcbf/action-interactive/0",
+      "config-commands/phpcbf/action-explain/0",
+      "config-commands/phpcbf/action-quiet-help/0",
+      "config-commands/phpcbf/action-config/0",
+      "config-commands/phpcbf/action-repeat/0",
+      "config-commands/phpcbf/action-early-help/0",
+      "config-commands/phpcbf/action-unknown-first/0",
+      "config-commands/phpcbf/action-interactive-alias/0",
+      "config-commands/phpcbf/action-explain-alias/0"
+    ],
+    "scope": "Config-phase interactive/explain booleans for -a/-e in both modes, supported early terminal requests and XML/file defaults. No interactive/explain execution.",
+    "observed_behavior": [
+      "Both booleans default false; arbitrary stored keys do not restore them",
+      "Short flags set true unconditionally even when repeated or quiet; each preserves the other field",
+      "XML depth/sibling/mode filtering and conditional file defaults use existing ordered settings behavior",
+      "Long interactive/explain aliases remain unknown",
+      "Earlier errors precede terminal actions; help/version/config requests avoid XML/stdin/action execution"
+    ],
+    "native_failure_boundary": "Requests for unfinished interactive/explain actions fail clearly with exit 16 before constructor stdin/XML. These standalone native failures are not claimed as upstream action parity. PHPCBF clears both flags later in its actual Runner; Config/early terminal snapshots still preserve true.",
+    "limits": [
+      "Existing transactional Settings and 100,000-token/8 MiB argv limits remain enforced"
+    ],
+    "oracle_scope": "Actual pinned Config and trusted XML metadata probes export flags only for action_state cases. Real command cases always terminate via reviewed information/config/error paths, so no interactive engine or explain registry is invoked.",
+    "evidence": {
+      "argument-settings": {
+        "oracle_only_baseline": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796998803366028596-2929586",
+        "initial_native_baseline": {
+          "comparisons": 792,
+          "mismatches": 28,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796998804983206898-2930088"
+        },
+        "verified_native_result": {
+          "comparisons": 792,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/argument-settings.json#/runs/parity-argument-settings-1796999100494523613-2948295"
+        }
+      },
+      "ruleset-plan": {
+        "oracle_only_baseline": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796998803263737435-2929588",
+        "initial_native_baseline": {
+          "comparisons": 408,
+          "mismatches": 4,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796998804680071050-2930092"
+        },
+        "verified_native_result": {
+          "comparisons": 408,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1796999100656002039-2948293"
+        }
+      },
+      "config-commands": {
+        "oracle_only_baseline": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796998803402866547-2929587",
+        "initial_native_baseline": {
+          "comparisons": 316,
+          "mismatches": 10,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796998804967244146-2930093"
+        },
+        "verified_native_result": {
+          "comparisons": 316,
+          "mismatches": 0,
+          "summary": "compatibility/baselines/config-commands.json#/runs/parity-config-commands-1796999100604060135-2948292"
+        }
+      }
+    },
+    "unimplemented": [
+      "Interactive checking, registry-backed explanation and later PHPCBF Runner clearing",
+      "Remaining filter/bootstrap/INI contexts and complete M1 environment/XML/diagnostic/platform acceptance"
     ],
     "native_benchmark": null
   }

@@ -1,6 +1,6 @@
 # Supported argument settings fixtures
 
-Three hundred seventy-eight compact cases run in both PHPCS modes for 756 observations. Each
+Three hundred ninety-six compact cases run in both PHPCS modes for 792 observations. Each
 case applies initial CLI tokens followed by explicit Config calls, or supplies
 plain local XML for actual processRuleset integration. Generated files contain
 inert bytes; file_lists contains reviewed plain-text input lists, and XML admits
@@ -254,3 +254,11 @@ PHPCBF generator syntax is unknown even when the value is a valid PHPCS name.
 No generator implementation is loaded or run. Native unit and Unix process tests
 separately preserve invalid UTF-8 error bytes; live oracle inputs remain JSON-
 representable values. Existing observers keep their earlier field/diagnostic scope.
+
+Eighteen action_state layouts export Config-phase interactive/explain flags. Cases
+cover defaults, individual/repeated/clustered flags, quiet behavior, separate calls,
+ignored stored keys, unknown long aliases, XML parent/siblings/mode selection and
+conditional file defaults. File mode flags retain their existing upstream behavior.
+These snapshots precede Runner's PHPCBF clearing and do not invoke an interactive
+loop or registry explanation. Native tests separately verify unconditional repeat
+assignment, rollback, terminal requests and explicit unavailable-action failures.
