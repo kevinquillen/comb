@@ -28,6 +28,10 @@ struct Case {
     expected_codes: Vec<i32>,
     #[serde(default)]
     input_files: BTreeMap<String, String>,
+    #[serde(default)]
+    installed_catalog: bool,
+    #[serde(default)]
+    standard_markers: Vec<String>,
 }
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
@@ -62,6 +66,43 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         {
             return Err(Error::Invalid("invalid config command fixture".into()));
         }
+        if (!c.installed_catalog && !c.standard_markers.is_empty())
+            || c.standard_markers.iter().any(|name| {
+                !(name.starts_with("src/Standards/") || name.starts_with("inputs/"))
+                    || !name.ends_with("/ruleset.xml")
+                    || !Path::new(name)
+                        .components()
+                        .all(|p| matches!(p, std::path::Component::Normal(_)))
+            })
+        {
+            return Err(Error::Invalid("unsafe installed catalog fixture".into()));
+        }
+        if c.installed_catalog {
+            let paths = c
+                .initial
+                .iter()
+                .flatten()
+                .filter(|(key, _)| key == "installed_paths")
+                .map(|(_, value)| value.as_str())
+                .chain(
+                    c.steps
+                        .iter()
+                        .flat_map(|step| step.windows(3))
+                        .filter(|v| v[0] == "--runtime-set" && v[1] == "installed_paths")
+                        .map(|v| v[2].as_str()),
+                );
+            for value in paths {
+                if value.split(',').any(|p| {
+                    let p = p.strip_prefix("./").unwrap_or(p);
+                    !p.starts_with("inputs/")
+                        || !Path::new(p)
+                            .components()
+                            .all(|v| matches!(v, std::path::Component::Normal(_)))
+                }) {
+                    return Err(Error::Invalid("installed catalog leaves fixture".into()));
+                }
+            }
+        }
         for (name, contents) in &c.input_files {
             if !name.starts_with("inputs/")
                 || !Path::new(name)
@@ -88,10 +129,15 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     continue;
                 }
                 if arg.starts_with('-') && !arg.starts_with("--") && arg.len() > 1 {
-                    if !arg[1..].bytes().all(|b| b"psqvnwmlh?z-".contains(&b)) {
+                    if arg.as_bytes()[1..].contains(&b'i') && !c.installed_catalog {
+                        return Err(Error::Invalid(
+                            "installed listing requires an isolated catalog".into(),
+                        ));
+                    }
+                    if !arg[1..].bytes().all(|b| b"psqvnwmlh?zi-".contains(&b)) {
                         return Err(Error::Invalid("unsafe short command prefix".into()));
                     }
-                    if arg[1..].bytes().any(|b| b"h?z".contains(&b)) {
+                    if arg[1..].bytes().any(|b| b"h?zi".contains(&b)) {
                         terminal = true;
                         break;
                     }
@@ -186,6 +232,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     let dir = oracle::artifacts(root, "parity-config-commands")?;
     let workspace = dir.join("oracle-workspace");
     let config_source = fs::read(root.join(".upstream/PHP_CodeSniffer/src/Config.php"))?;
+    let standards_source = fs::read(root.join(".upstream/PHP_CodeSniffer/src/Util/Standards.php"))?;
     let bin_parent = std::env::current_exe()?
         .parent()
         .ok_or_else(|| Error::Invalid("missing binary parent".into()))?
@@ -201,6 +248,18 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     fs::create_dir_all(base.join("bin"))?;
                 }
                 fs::write(base.join("src/Config.php"), &config_source)?;
+                if c.installed_catalog {
+                    fs::create_dir_all(base.join("src/Util"))?;
+                    fs::write(base.join("src/Util/Standards.php"), &standards_source)?;
+                    for name in &c.standard_markers {
+                        let file = base.join(name);
+                        fs::create_dir_all(
+                            file.parent()
+                                .ok_or_else(|| Error::Invalid("missing marker parent".into()))?,
+                        )?;
+                        fs::write(file, b"INERT_STANDARD_MARKER\n")?;
+                    }
+                }
                 for (name, contents) in &c.input_files {
                     let file = base.join(name);
                     fs::create_dir_all(
@@ -230,7 +289,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         dir.join("context.json"),
         serde_json::to_vec_pretty(
-            &json!({"upstream_lock":lock,"oracle_only":oracle_only,"scope":"Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config","suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/config-commands.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),"binary_sha256":{"phpcs":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcs"))?)),"phpcbf":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcbf"))?))}}),
+            &json!({"upstream_lock":lock,"oracle_only":oracle_only,"scope":"Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config","suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"standards_source_sha256":format!("{:x}",Sha256::digest(&standards_source)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/config-commands.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),"binary_sha256":{"phpcs":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcs"))?)),"phpcbf":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcbf"))?))}}),
         )?,
     )?;
     let mut results = Vec::new();
@@ -309,6 +368,16 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 if fs::read(base.join("src/Config.php"))? != config_source {
                     return Err(Error::Blocked("copied upstream source changed".into()));
                 }
+                if c.installed_catalog {
+                    if fs::read(base.join("src/Util/Standards.php"))? != standards_source {
+                        return Err(Error::Blocked("copied Standards source changed".into()));
+                    }
+                    for name in &c.standard_markers {
+                        if fs::read(base.join(name))? != b"INERT_STANDARD_MARKER\n" {
+                            return Err(Error::Blocked("installed marker changed".into()));
+                        }
+                    }
+                }
                 for (name, contents) in &c.input_files {
                     if fs::read(base.join(name))? != contents.as_bytes() {
                         return Err(Error::Blocked("command input fixture changed".into()));
@@ -319,7 +388,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     if name != "src"
                         && name != "bin"
                         && name != "CodeSniffer.conf"
-                        && (name != "inputs" || c.input_files.is_empty())
+                        && (name != "inputs"
+                            || (c.input_files.is_empty()
+                                && !c.standard_markers.iter().any(|p| p.starts_with("inputs/"))))
                     {
                         return Err(Error::Blocked(
                             "unexpected config command file mutation".into(),
