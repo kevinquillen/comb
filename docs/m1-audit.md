@@ -7,7 +7,9 @@ does not add runtime behavior or establish complete CLI compatibility.
 
 The manifest previously left 44 entries unstarted, despite settings and persistent
 command slices already having landed. After linking successful retained witnesses,
-42 entries are partial and 7 remain unstarted. None is passing. This bookkeeping
+42 entries were partial and 7 remained unstarted at that checkpoint. Native -i
+listing now brings the current count to 43 partial and 6 unstarted. None is
+passing. The original bookkeeping
 change does not increase runtime coverage or introduce a compatibility percentage.
 
 ## What exists
@@ -49,12 +51,12 @@ is positional syntax, and the INI entry is spelled `-d`, not a native long optio
 | `--error-severity=<severity>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--exclude=<sniffs>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--extensions=<extensions>` | settings subset | Terminal-prefix integration and downstream effects |
-| `<file|directory>` | settings subset | Terminal-prefix integration and downstream effects |
+| `<file\|directory>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--file-list=<fileList>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--filter=<filter>` | unsupported | Built-in filters and extension policy |
 | `--generator=<generator>` | unsupported | Selection validation and M5 output |
 | `-h, -?, --help` | informational/presentation subset | Complete prefix ordering and environment/platform audit |
-| `-i` | unsupported | Installed-standard command and runtime XML context |
+| `-i` | native command subset | Runtime XML packaging and full filesystem/platform audit |
 | `--ignore=<patterns>` | settings subset | Terminal-prefix integration and downstream effects |
 | `--ignore-annotations` | settings subset | Terminal-prefix integration and downstream effects |
 | `-l` | settings subset | Terminal-prefix integration and downstream effects |
@@ -152,3 +154,12 @@ Tokenization, registry/listeners, rule binding, annotation/pattern execution and
 native diagnostics remain M2-M4. Report rendering/writing and fixer effects remain
 M5-M6. Cache/parallel execution, distribution and ecosystem gates follow their own
 milestones. Optional TOML remains M10. No benchmark or speedup is claimed.
+
+## Installed-standard display follow-up
+
+Native PHPCS and PHPCBF now implement -i against actual package/configured catalog
+metadata. Empty, single and multiple catalogs, Generic handling, natural per-root
+order, duplicates, runtime paths and clustered terminal actions have focused
+command evidence. See [ADR 0034](adr/0034-installed-standards-command.md). The latest
+nine focused suites total 1,791 matching observations; complete M1 remains open.
+Listing a standard does not establish executable native rules or bundle its XML.

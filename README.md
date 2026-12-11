@@ -272,3 +272,9 @@ validation errors prevent later config writes. Explicit file lists validate when
 reached, while terminal actions avoid constructor stdin/XML work. See
 [ADR 0033](docs/adr/0033-terminal-prefix-settings.md) for the focused guarantees and
 remaining unsupported contexts. This does not enable native linting.
+
+`cargo run --bin phpcs -- -i` lists standard directories found in the current
+package/configured roots, using upstream wording and ordering. PHPCBF supports
+the same action. This is metadata discovery: an empty catalog succeeds, listed
+standards do not imply native sniff execution, and bundled runtime XML packaging
+remains pending. See [ADR 0034](docs/adr/0034-installed-standards-command.md).

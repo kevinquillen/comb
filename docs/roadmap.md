@@ -13,7 +13,8 @@ standard/report/encoding and sniff selections, ignore/basepath/suffix/annotation
 values and default/per-report destinations. These settings do not implement their
 later engine, report or fixer effects.
 
-Native binaries support help/version and literal persistent configuration commands,
+Native binaries support help/version, installed-standard listing (-i), and literal
+persistent configuration commands,
 with modeled setting/target prefixes applied in upstream order. Compound help
 aliases and earlier validation errors are covered by the terminal regression suite.
 Startup composes selected XML metadata before its explicit unavailable-analysis
@@ -21,7 +22,7 @@ error. Unsupported option contexts and full environment/platform coverage remain
 incomplete.
 
 The [M1 audit](m1-audit.md) reconciles every help-inventoried CLI entry, links
-existing evidence and lists concrete acceptance gaps. M1 is incomplete; 42 partial
+existing evidence and lists concrete acceptance gaps. M1 is incomplete; 43 partial
 CLI entries are bookkeeping for implemented subsets, not passing features.
 
 ## Remaining milestones

@@ -86,3 +86,21 @@ the transaction. Their sources are never scanned/executed. Help aliases can stop
 inside a short cluster; prefixes before them are applied before rendering. The
 terminal path does not capture constructor stdin or load selected XML. Executable
 INI/bootstrap/filter/generator/interactive/explain contexts remain unsupported.
+
+Twenty installed-catalog transactions bring the suite to 124 transactions and
+282 observations. Explicit installed_catalog cases create identical inert
+standard_markers in both disposable installations. The PHP child loads unchanged
+copies of pinned Config.php and Standards.php before the upstream autoloader, so
+Standards' original dirname-based installation root resolves to that case. Both
+source copies and markers are byte-checked; the Standards source hash is recorded
+in context. Legacy cases retain their earlier loading boundary.
+
+Marker paths are confined below src/Standards or inputs and end in ruleset.xml.
+Installed path values in these cases stay within reviewed inputs roots; short -i
+requires this isolated catalog mode. Marker contents are intentionally not XML.
+No XML parsing, sniff loading or source analysis is reached. Cases cover zero/one/
+many output, Generic child/direct roots, per-root natural order, duplicate names,
+Unicode, stored/runtime/bare-relative paths, missing roots and first terminal action
+inside clusters. Native tests separately preserve raw name bytes without creating
+invalid-byte filenames. No bundled runtime packaging or native rule parity follows
+from this metadata display evidence.
