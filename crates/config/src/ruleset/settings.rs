@@ -62,6 +62,8 @@ pub use super::values::Key as ExtensionKey;
 /// ASCII-case deduplication; they do not imply installed/native rule availability.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Ordered resolved bootstrap paths, retaining duplicates; never read or executed here.
+    pub bootstrap: Vec<PathBuf>,
     /// Raw filter selector, including empty values; class/path resolution is deferred.
     /// No filter is loaded or executed by settings application.
     pub filter: Option<Vec<u8>>,
@@ -114,6 +116,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            bootstrap: Vec::new(),
             filter: None,
             interactive: false,
             explain: false,
@@ -171,6 +174,7 @@ pub enum Error {
     Unknown(Vec<u8>),
     MissingInput(Vec<u8>),
     MissingFileList(Vec<u8>),
+    MissingBootstrap(Vec<u8>),
     FileListRead(std::io::Error),
     StandardCatalog(super::standards::EnumerationError),
     Tokenizer(Vec<u8>),
@@ -196,6 +200,11 @@ impl std::fmt::Display for Error {
             Self::MissingInput(v) => write!(
                 f,
                 "The file \"{}\" does not exist.",
+                String::from_utf8_lossy(v)
+            ),
+            Self::MissingBootstrap(v) => write!(
+                f,
+                "The specified bootstrap file \"{}\" does not exist",
                 String::from_utf8_lossy(v)
             ),
             Self::MissingFileList(v) => write!(
@@ -444,6 +453,7 @@ impl Settings {
             || self.sniffs.len() > 100_000
             || self.exclude.len() > 100_000
             || self.ignored.len() > 100_000
+            || self.bootstrap.len() > 100_000
         {
             return Err(Error::Limit);
         }
@@ -633,6 +643,7 @@ impl Settings {
                     | b"basepath"
                     | b"generator"
                     | b"filter"
+                    | b"bootstrap"
             ) {
                 return Err(Error::Unknown(original.to_vec()));
             }
@@ -645,6 +656,17 @@ impl Settings {
         let name = &long[..eq];
         let value = &long[eq + 1..];
         match name {
+            b"bootstrap" => {
+                for entry in value.split(|b| *b == b',') {
+                    if self.bootstrap.len() == 100_000 {
+                        return Err(Error::Limit);
+                    }
+                    let path = input_path(entry, cwd)?
+                        .ok_or_else(|| Error::MissingBootstrap(entry.to_vec()))?;
+                    self.bootstrap.push(path);
+                }
+                self.protected.insert("bootstrap");
+            }
             b"filter" => {
                 if self.protected.insert("filter") {
                     self.filter = Some(value.to_vec());

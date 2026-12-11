@@ -175,6 +175,14 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             b"",
         ));
     }
+    if !settings.bootstrap.is_empty() {
+        return Ok(error(
+            command,
+            b"ERROR: Native bootstrap execution is not implemented.",
+            b"",
+            b"",
+        ));
+    }
     if settings.filter.is_some() {
         return Ok(error(
             command,
@@ -219,6 +227,7 @@ fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Er
         Error::MissingInput(value) => {
             Some([b"The file \"".as_slice(), value, b"\" does not exist."].concat())
         }
+        Error::MissingBootstrap(value)=>Some([b"The specified bootstrap file \"".as_slice(),value,b"\" does not exist"].concat()),
         Error::MissingFileList(value) => Some(
             [
                 b"The specified file list \"".as_slice(),
@@ -285,7 +294,7 @@ fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Er
 }
 
 /// Identify requests that can reach supported native constructor completion.
-/// Interactive/explain/filter execution stays on the fail-closed terminal path, while
+/// Interactive/explain/filter/bootstrap execution stays on the fail-closed terminal path, while
 /// their metadata may precede supported actions without stdin/XML work.
 fn analysis_request(args: &[Vec<u8>]) -> bool {
     if !matches!(
@@ -301,7 +310,7 @@ fn analysis_request(args: &[Vec<u8>]) -> bool {
             at += 3;
             continue;
         }
-        if arg.starts_with(b"--filter=") {
+        if arg.starts_with(b"--filter=") || arg.starts_with(b"--bootstrap=") {
             return false;
         }
         if matches!(

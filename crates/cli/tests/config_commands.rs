@@ -614,3 +614,47 @@ fn native_filter_execution_fails_before_constructor_input_or_xml() {
         );
     }
 }
+
+#[test]
+fn bootstrap_metadata_before_version_never_executes_php() {
+    let (_d, root, bin) = package();
+    fs::write(
+        root.join("boot.php"),
+        b"<?php file_put_contents(__DIR__ . '/executed', 'bad');",
+    )
+    .unwrap();
+    fs::write(root.join("phpcs.xml"), b"not XML").unwrap();
+    let output = Command::new(&bin)
+        .args(["--bootstrap=boot.php", "--version"])
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stdout.starts_with(b"PHP_CodeSniffer version"));
+    assert!(!root.join("executed").exists());
+}
+
+#[test]
+fn native_bootstrap_execution_fails_before_constructor_input_or_xml() {
+    let (_d, root, bin) = package();
+    fs::write(root.join("boot.php"), b"inert").unwrap();
+    fs::write(root.join("phpcs.xml"), b"not XML").unwrap();
+    let output = Command::new(&bin)
+        .arg("--bootstrap=boot.php")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    let message = b"Native bootstrap execution is not implemented";
+    assert!(output.stderr.windows(message.len()).any(|p| p == message));
+}

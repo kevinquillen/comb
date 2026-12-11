@@ -61,7 +61,7 @@ fn unsupported_rule_semantics_and_executable_directives_never_return_a_plan() {
     let path = d.path().join("root.xml");
     for source in [
         "<ruleset><ini name='memory_limit' value='256M'/></ruleset>",
-        "<ruleset><arg name='bootstrap' value='unsafe.php'/></ruleset>",
+        "<ruleset><arg name='config-show'/></ruleset>",
         "<ruleset><autoload>unsafe.php</autoload></ruleset>",
     ] {
         fs::write(&path, source).unwrap();

@@ -100,7 +100,7 @@ fn failed_batches_preserve_the_receiver_and_reject_unimplemented_effects() {
         Err(Error::Context(_))
     ));
     for option in [
-        b"--bootstrap=unsafe.php".as_slice(),
+        b"--runtime-set".as_slice(),
         b"--cache=phar://archive",
         b"--cache=~/file",
         b"-h",
