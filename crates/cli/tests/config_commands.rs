@@ -737,3 +737,38 @@ fn terminal_actions_preserve_parameter_ownership_without_constructor_io() {
         }
     }
 }
+
+/// Missing selected standards use Runner's diagnostic before any XML is loaded.
+#[test]
+fn missing_standard_diagnostics_list_catalog_without_usage_or_lossy_bytes() {
+    let (_d, root, bin) = package();
+    fs::create_dir_all(root.join("src/Standards/Fixture")).unwrap();
+    fs::write(root.join("src/Standards/Fixture/ruleset.xml"), b"not XML").unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=src/Standards/Fixture/ruleset.xml,Missing")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    let end = if cfg!(windows) { "\r\n" } else { "\n" };
+    assert_eq!(output.stderr, format!("ERROR: the \"Missing\" coding standard is not installed.{end}{end}The only coding standard installed is Fixture{end}").as_bytes());
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStringExt;
+        let output = Command::new(&bin)
+            .arg(std::ffi::OsString::from_vec(
+                b"--standard=Missing\xff".to_vec(),
+            ))
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(output.stdout.is_empty());
+        assert_eq!(output.stderr,b"ERROR: the \"Missing\xff\" coding standard is not installed.\n\nThe only coding standard installed is Fixture\n");
+    }
+}
