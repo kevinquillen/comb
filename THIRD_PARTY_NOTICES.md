@@ -146,3 +146,8 @@ Filter selection metadata translates pinned Config::processLongArgument and
 restoreDefaults behavior using existing Ruleset argument ordering. Actual filter
 class/path resolution is a later FileList operation and is not implemented by this
 selection support. The existing upstream BSD-3-Clause attribution applies.
+
+Bootstrap path metadata translates pinned Config::processLongArgument,
+restoreDefaults and Common::realpath behavior with existing Ruleset argument
+ordering. It does not implement Runner's PHP include loop. Existing upstream
+BSD-3-Clause attribution applies; native bootstrap execution remains prohibited.

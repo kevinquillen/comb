@@ -77,7 +77,7 @@ fn strict_resolution_and_unimplemented_default_operations_fail_closed() {
     let d = tempfile::tempdir().unwrap();
     let root = d.path().join("root.xml");
     for token in [
-        "--bootstrap=unsafe.php",
+        "--config-delete=unsafe",
         "--runtime-set",
         "--config-show=Other",
         "-d",

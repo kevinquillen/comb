@@ -90,7 +90,7 @@ fn missing_values_fail_transactionally_while_execution_options_remain_closed() {
         "config-show",
         "config-delete",
         "config-set",
-        "bootstrap",
+        "config-explain",
         "runtime-set",
     ] {
         fs::write(

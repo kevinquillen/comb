@@ -101,7 +101,7 @@ fn unknown_and_traversal_affecting_arguments_fail_the_plan() {
     for directive in [
         "<arg name='runtime-set' value='installed_paths elsewhere'/>",
         "<arg name='config-show' value='Other'/>",
-        "<arg name='bootstrap' value='unsafe.php'/>",
+        "<arg name='config-delete' value='unsafe'/>",
         "<arg name='unknown-option'/>",
         "<arg value='d'/>",
         "<arg value='h'/>",
