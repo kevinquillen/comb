@@ -1,0 +1,690 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Existing read-only persistent config behavior, exact streams/status/config bytes in both modes; Linux oracle runs as host UID/GID; no native runtime change",
+  "initial_native_mismatches": 0,
+  "final_comparisons": 668,
+  "final_mismatches": 0,
+  "read_only_observations": [
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/0",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcs/read-only-config/0",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/1",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcs/read-only-config/1",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/2",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcs/read-only-config/2",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/3",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcs/read-only-config/3",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/4",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcs/read-only-config/4",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/5",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c75652022616273656e742220686173206e6f74206265656e207365740a"
+      },
+      "id": "phpcs/read-only-config/5",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/6",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcs/read-only-config/6",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/0",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c756520226b6579222075706461746564207375636365737366756c6c793b206f6c642076616c756520776173202274656d706f72617279220a"
+      },
+      "id": "phpcs/read-only-runtime-protection/0",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/1",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c756520226b6579222072656d6f766564207375636365737366756c6c793b206f6c642076616c756520776173202274656d706f72617279220a"
+      },
+      "id": "phpcs/read-only-runtime-protection/1",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/2",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcs/read-only-runtime-protection/2",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/3",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcs/read-only-runtime-protection/3",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/0",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcbf/read-only-config/0",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/1",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcbf/read-only-config/1",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/2",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcbf/read-only-config/2",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/3",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcbf/read-only-config/3",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/4",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcbf/read-only-config/4",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/5",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c75652022616273656e742220686173206e6f74206265656e207365740a"
+      },
+      "id": "phpcbf/read-only-config/5",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-config/6",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcbf/read-only-config/6",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/0",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c756520226b6579222075706461746564207375636365737366756c6c793b206f6c642076616c756520776173202274656d706f72617279220a"
+      },
+      "id": "phpcbf/read-only-runtime-protection/0",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/1",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a436f6e6669672076616c756520226b6579222072656d6f766564207375636365737366756c6c793b206f6c642076616c756520776173202274656d706f72617279220a"
+      },
+      "id": "phpcbf/read-only-runtime-protection/1",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 16,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/2",
+        "stderr": "4552524f523a20436f6e6669672066696c65204043415345402f436f6465536e69666665722e636f6e66206973206e6f74207772697461626c650a0a0a",
+        "stdout": ""
+      },
+      "id": "phpcbf/read-only-runtime-protection/2",
+      "mismatch": false
+    },
+    {
+      "actual": {
+        "code": 0,
+        "file": "3c3f7068700a2024706870436f6465536e6966666572436f6e666967203d20617272617920280a2020276b657927203d3e20276f726967696e616c272c0a293b0a3f3e",
+        "id": "read-only-runtime-protection/3",
+        "stderr": "",
+        "stdout": "5573696e6720636f6e6669672066696c653a204043415345402f436f6465536e69666665722e636f6e660a0a6b65793a206f726967696e616c0a"
+      },
+      "id": "phpcbf/read-only-runtime-protection/3",
+      "mismatch": false
+    }
+  ],
+  "runs": [
+    {
+      "stage": "oracle-only",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797035575848188908-3657190",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 582,
+        "oracle_only": true
+      },
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c1a21ed0a883c78f5dc1ea35c7584cc1faaf42e7d96ee503431c34ee689cc014",
+          "phpcs": "1478af90bf643107d43525867bfa5dd0b87496c646adbad92495fe34c644c3f1"
+        },
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "e5189680057e3f4dc22e459cc8739db4f62bae6560aa5d2925aefaca3b2ad64a",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        },
+        "xtask_sha256": "542168c1ddb9df35407ee025ed28a952cd15fabf733f237a2166d84af5401d32"
+      },
+      "context_sha256": "c1264692b8e88f07a6d2281bf4690a9348369b188526867a11215636adeb50e4",
+      "summary_sha256": "7cedf2a48acac85057be4052a2b07d4714867910b48c2ce27fbb63f93d44fde8"
+    },
+    {
+      "stage": "initial-native",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797035618679758797-3658575",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 582,
+        "oracle_cases": 582,
+        "oracle_only": false
+      },
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c1a21ed0a883c78f5dc1ea35c7584cc1faaf42e7d96ee503431c34ee689cc014",
+          "phpcs": "1478af90bf643107d43525867bfa5dd0b87496c646adbad92495fe34c644c3f1"
+        },
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "78f10180e33c2654c9e6f44ce82dc0875da2116186f06a14fbe86b43278a91e4",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        },
+        "xtask_sha256": "542168c1ddb9df35407ee025ed28a952cd15fabf733f237a2166d84af5401d32"
+      },
+      "context_sha256": "ec6914623e1bbdd147764b66da4cb6d055ae528ce60333a1eb2576137dd85358",
+      "summary_sha256": "c48e5d6a44b384aa3a81960d30d1ea0ae5db20c2b0622c22e55188acb8f81cd1"
+    },
+    {
+      "stage": "final-native",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797035729161881699-3666516",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 582,
+        "oracle_cases": 582,
+        "oracle_only": false
+      },
+      "context": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "c1a21ed0a883c78f5dc1ea35c7584cc1faaf42e7d96ee503431c34ee689cc014",
+          "phpcs": "1478af90bf643107d43525867bfa5dd0b87496c646adbad92495fe34c644c3f1"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "78f10180e33c2654c9e6f44ce82dc0875da2116186f06a14fbe86b43278a91e4",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        },
+        "xtask_sha256": "5a9df8ef649f9e0d9be32cc67bd4c01a83c1b294dbc606dfc37170b63ed65589"
+      },
+      "context_sha256": "e0d81538c2dc150212ba906a62e3ad84a60e1b13532ff07661baa213d121092f",
+      "summary_sha256": "c48e5d6a44b384aa3a81960d30d1ea0ae5db20c2b0622c22e55188acb8f81cd1"
+    },
+    {
+      "stage": "final-cli-info",
+      "raw_artifacts": ".artifacts/parity-cli-info-1797035729155152201-3666515",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "c1a21ed0a883c78f5dc1ea35c7584cc1faaf42e7d96ee503431c34ee689cc014",
+          "phpcs": "1478af90bf643107d43525867bfa5dd0b87496c646adbad92495fe34c644c3f1"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        }
+      },
+      "context_sha256": "61653c82f893e6ad2e32088d433d5ce939c5f0872159381643ec2a0cfd6b4d85",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914"
+    }
+  ],
+  "source_sha256": {
+    "crates/cli/tests/config_commands.rs": "9515d7132e333b2e9f863935e9de931f16a8bfdb24e4af8a54b703bd7506219a",
+    "crates/xtask/src/config_commands_parity.rs": "1dd85e2f98775b56dd92faa46dab2b5eee6421de5636b81c74300f797baa3b14",
+    "crates/xtask/src/oracle.rs": "8a7c1ace056e471671ef30fef0b982aabc16b877e268b287605ab91ed20d3915",
+    "crates/cli/src/configuration.rs": "ab870b5ab11d20c47fb9717c3247a4af98cebc9ed08cfe5c5b5763166796d1eb",
+    "fixtures/config-commands/cases.json": "78f10180e33c2654c9e6f44ce82dc0875da2116186f06a14fbe86b43278a91e4",
+    "compatibility/oracle/config-commands.php": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b"
+  },
+  "gates": {
+    "unit_integration": 228,
+    "doctests": 18,
+    "failed": 0,
+    "ignored": 0,
+    "full_parity": "blocked: complete configuration and engine suites remain unimplemented"
+  },
+  "limitations": [
+    "Read-only files must reject a non-truncating write-open; incompatible/privileged environments block the differential suite",
+    "Native Unix test exercises successful writes when privileges permit them",
+    "Unreadable configs, inaccessible parents, other write failures, ACLs, races, network filesystems and live macOS/Windows PHP equivalence remain unverified",
+    "Initial oracle-only fixture JSON used equivalent escaped Unicode spelling; initial/final paired runs use original Unicode spelling",
+    "An initial native-test expectation of two newlines was corrected to the three observed in the oracle; no behavioral mismatch was found",
+    "No benchmark or completed milestone claim"
+  ]
+}

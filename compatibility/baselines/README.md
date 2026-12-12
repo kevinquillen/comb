@@ -73,3 +73,10 @@ outside each sample. CPU and process-tree RSS were unavailable. All timing
 samples, including superseded successful runs, remain in the JSON; the final
 CSV is also retained. These developer-workstation measurements establish no
 native speedup, paired comparison, or completed milestone.
+
+The later [read-only configuration acceptance record](config-permission-acceptance.json)
+retains scoped Linux permission evidence. The Config command oracle runs under the
+host UID/GID; preflight requires actual write-open denial. Native read-only config
+behavior already matched PHPCS. This is separate from the earlier unverified
+permission boundary and does not cover unreadable configs, inaccessible parents,
+ACLs, arbitrary filesystem errors or live macOS/Windows PHP execution.
