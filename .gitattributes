@@ -1,3 +1,17 @@
 compatibility/baselines/*.csv -text
 fixtures/cli-info/**/*.bin binary
 fixtures/cli-info/project/** -text
+
+# Preserve reviewed bytes across platform checkouts, including fixture line endings.
+crates/** -text
+fixtures/** -text
+docs/** -text
+compatibility/** -text
+.github/workflows/** -text
+README.md -text
+Cargo.toml -text
+Cargo.lock -text
+rust-toolchain.toml -text
+upstream.lock.json -text
+.gitattributes -text
+.gitignore -text

@@ -40,6 +40,8 @@ jobs:
         run: cargo doc --workspace --no-deps --locked
       - name: Check compatibility coverage
         run: cargo xtask coverage --check
+      - name: Check project status freshness
+        run: cargo xtask status --check
 
   test:
     name: Test (${{ matrix.os }})

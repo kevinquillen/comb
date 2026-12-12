@@ -10,7 +10,7 @@ the item IDs, acceptance requirements, source references, all 49 CLI inventory I
 and retained evidence provenance. The [compatibility audit](m1-audit.md) retains
 the detailed CLI table and historical implementation checkpoints.
 
-## Current evidence
+## Recorded evidence
 
 The latest retained checkpoint has 2,333 comparisons across nine focused suites,
 with zero mismatches, plus 230 native unit/integration tests and 18 doctests. Those
@@ -23,6 +23,10 @@ they do not establish live PHP equivalence on macOS and Windows.
 The CLI inventory has 48 partial entries and one unstarted entry. None is passing.
 The unstarted INI entry has an approved explicit rejection policy, not a parity
 pass. Feature counts and passing fixture counts are not a completion percentage.
+
+For current generated counts and item states, use [project status](status.md).
+Follow [the maintenance workflow](status-maintenance.md) after implementation or
+fixture changes; CI rejects unreviewed input changes and stale generated output.
 
 ## Required closeout work
 
