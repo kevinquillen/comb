@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "upstream_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "runtime": {
+    "php": "8.5.12",
+    "libxml": "2.13.9",
+    "platform": "Linux"
+  },
+  "scope": "Opaque bound xsi namespace URI metadata and explicit-cwd loading of relative Ruleset lookup selections; no native PHP execution or schema resolution",
+  "initial_model_mismatches": 14,
+  "initial_plan_mismatches": 4,
+  "relative_loading_baseline_mismatches": 6,
+  "final_comparisons": 2333,
+  "final_mismatches": 0,
+  "baseline_runs": [
+    {
+      "stage": "oracle-only-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797044458172537987-3745023",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 106,
+        "oracle_only": true,
+        "suite": "xml-model"
+      },
+      "failing_ids": [],
+      "provenance": {
+        "input_sha256": {
+          "array-elements": "871e95195a77b3061fe980b5942b201ca6936708372bfda154df9dd220857c22",
+          "attribute-normalization": "35c273f88d9be0fec2370193e35ed4771c5a72e5ed40ef4da354e1f91b1f7b53",
+          "bom": "14f10d855de9fcefec9c65306f12039dce6dd9102b032b4f624997352d2dfb5e",
+          "bom-empty-child": "75eed7b692cac73dc360ae3a6f572e2d4f9e966517ad4791d006372a33bc9575",
+          "conditional-modes": "b42e25de623f4fe3dc05e22fe2324cfa33d0ef964f8b7db5c7afc8380c94822e",
+          "declaration-extra-setting": "617659b15f089144df7705681d24baebccd770da8045005173b1ffe41f10d2de",
+          "declaration-order-invalid": "537541d0a2aaef729a6b947395f1499963741d31256c904c54d8d28ddcb853cb",
+          "declaration-standalone-invalid": "ae6e642d2223c393b276136d77cf6a79feef405b95c52de157a4ceb8a09fe3ff",
+          "declaration-standalone-valid": "78621dfd94252601d06d2494924417945f5a949c1bff0db45eaeff46aba68de5",
+          "duplicate-attribute": "02e5677f3f91ab03b48781499a96dd876d65cb4b62b9343d58ee064d86f57310",
+          "empty": "94170335c372961b447e44e8388f7ad09770398a310218cb6348132a5b3e33f4",
+          "empty-input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "illegal-character": "a41e882e09f868f4e22807541c9be67c1a84f3dc19e7843a075653337274cbe4",
+          "invalid-attribute-numeric-reference": "94992c90ad41cc0e80a655c0e2ed08c90747d3d6f7491d75640c31702ec1f0f8",
+          "invalid-comment": "17e47bf90f9ea9e46fa0806b5bbfb3a0d61b018df79d194daadae75ef2542302",
+          "invalid-numeric-reference": "611237ec49290dbba0e07cdf46ab9e8fa1697984e7a0f2abb0d8b54ef24cd083",
+          "legacy-array-retained": "96123deb2ec9cdb93f6e860365b322048013c2b15305b917fe4c34d2689203fb",
+          "mismatched-close": "be00b9ae50ba20af67a1ac9abd5aa0802d183eca3c28643fe1dde6cacd2a8970",
+          "missing-and-empty": "eb675462560cd986de403db3f3e5c0a3168b4bd89af081189e8436bcc59faeaa",
+          "multiple-roots": "b8c10cd3f030c80ae1d94d90aff1bff215e90f42655d610e1aa91b1a5c372cef",
+          "namespace-before-declaration": "ce3dd3e1af936a8d2d3f8192344880ea5e221e72f4c0c79835ce42f2e9b55046",
+          "namespace-child-declaration": "45a0fbd29bcd5883ba92bc53467e5ddd36544b7dff7bc1bd4a98db5338b432a1",
+          "namespace-default": "149ad8a0a05d141cecd8dcdddfec8ccc7e26f7671c79d529998d658ace8b2aa6",
+          "namespace-default-qualified": "dbad448dc782859a6186fb722685cf123fcdabbe41df65df38c00fd77c80609b",
+          "namespace-default-reset": "c6b2caee03743a6c28e4f0054652a593f8d286507e4525d3d004053fb44f75f4",
+          "namespace-expanded-duplicate": "d1eda61fefa693803f82ada85ea3fbb8a0e5bed723c1a77b0f6c5f95e3b38f9b",
+          "namespace-inherited": "9b4488f1b1bcff2401de44ca04161bcd74dd57dd68387287194431b6b4512d9c",
+          "namespace-qualified-settings": "28fe5c473076100754520751b85e78bbb69dc9a10262f711832566066982d704",
+          "namespace-rebound": "8f28a95d9ba27d15321dc3d29d35f0026125df7f9f83cb4b628e766ad2603c07",
+          "namespace-schema-alias": "ee422f9536b4004ec4ac2886d44d199ca9929799c8c20ffbbbd201c4687fe21e",
+          "namespace-unused": "937829142b35cbc21cbf46a0285eaaddc135ae654c10c0ffbd94076651cf4b39",
+          "namespace-uri-warning": "d57dcff0b7277c58080ec36c5341d73e02603875585fb1c21eb185616af68575",
+          "namespace-xml-lang": "b7bac2118fe8194dcc121cb93c883a75403f3a9ffa6f603ee0d81194a3e5a081",
+          "no-php-execution": "f28dcd38b8bb8de4b173fb9fbbe89b0e31aa4f019c09ea753b1b0a3f8940f847",
+          "ordered-duplicates": "6eff0f7c5e196f7a880df06111fd5401c05caaf3edd72eb0ba554a818168d77a",
+          "patterns": "6257a6197a35221c469943ff10749b0c8433b65fbae88df0b5b68125144668f2",
+          "relative-references": "7323ba1460293f1c82b92afbf13f0dce8b9f7db14a6d96b3892d35b7ec5ae93d",
+          "schema-metadata": "a63cf37516b51d467536302ab6d3bf03b5fa563d8d232dbdbe59ba35e4f6c410",
+          "text-and-cdata": "15c21cfebd178ac3de71cfed7fd398d3249cffbd5c7d0bdc5b2bb164911efa40",
+          "unclosed": "2df1e171fab14d796a23c268643075b80d514e15d41a57c9897ff115e65cc391",
+          "undefined-entity": "4319c8208770c32853c90d16580ea9aa5ab1d408adac8ca41357742acfc93637",
+          "unquoted-attribute": "f7a42ae01bb1a3d63ae2748be05328fb41f21aea6fd8d6ce34b32401e1ecb066",
+          "upstream-processrulesetshouldprocesselement": "ce5389367bbbf58d04f9dbed9d8b781f2827605eeb981c37db01a04fbc75fc50",
+          "upstream-processruleshouldprocesselement": "cad5d037eb0f3beab37322842cd64a322ca4d57fc5e87c97d6187ca96267ab5f",
+          "upstream-propertytypehandling": "83d544e3c995c4639d0594b89fab018971ae56b54c00f0b77659cab494ebda83",
+          "upstream-ruleinclusion": "c7b0339f313d93f9114881e9b03cbb2f09b77f62b5dd1f32e86c089da6257b1a",
+          "xsi-child-rebinding": "d3fcb1adc9be9d9417a727f449e789544ebd062f2bd470f355cffef3390e6496",
+          "xsi-escaped-uri": "349ff73f086138bac04d6a6b947829b05d42ff4e37fb7c0e5ab5ff955fdb4911",
+          "xsi-location-before-binding": "1a683f67efe493d60a5380f96e996138845642da586b86c6bfcda6cdabb0ad4f",
+          "xsi-opaque-location": "413385bdae9d5203d6535c64118f05f70b6b00f83b5297cb660dd12dfe509865",
+          "xsi-opaque-uri": "9aa963d080f7a0e584f8863ebc484416c93181f45a9f452f8e652c1d666802c0",
+          "xsi-same-uri-alias": "4f1f329a99bf305a3f1a3e220df32bd19a5fca7e44ef89059d6f913740eca587",
+          "xsi-uri-warning": "6f3c7d1094ae88c70a42dc7adb6a0daa615b80febaa3fc407d366cf32f7521d9"
+        },
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": true,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "ccc0132e7b88d65b21b8e33c83c93e52b8aa0c3ee1beddbd67132183580c5585",
+        "xtask_sha256": "5a9df8ef649f9e0d9be32cc67bd4c01a83c1b294dbc606dfc37170b63ed65589"
+      },
+      "context_sha256": "d77044499c39796709132a66cbc42e4a92ec3be1ebfe32d8492caeb0faaad8bc",
+      "summary_sha256": "04dba91e6d090175ef2d54c07e1b5f84b52edf651dce194fb4076f278fd1b91a"
+    },
+    {
+      "stage": "initial-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797044458969923736-3745192",
+      "result": {
+        "failures": 14,
+        "native_comparisons": 106,
+        "oracle_cases": 106,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "failing_ids": [
+        "xml-model/phpcs/xsi-opaque-uri",
+        "xml-model/phpcs/xsi-opaque-location",
+        "xml-model/phpcs/xsi-location-before-binding",
+        "xml-model/phpcs/xsi-escaped-uri",
+        "xml-model/phpcs/xsi-child-rebinding",
+        "xml-model/phpcs/xsi-uri-warning",
+        "xml-model/phpcs/xsi-same-uri-alias",
+        "xml-model/phpcbf/xsi-opaque-uri",
+        "xml-model/phpcbf/xsi-opaque-location",
+        "xml-model/phpcbf/xsi-location-before-binding",
+        "xml-model/phpcbf/xsi-escaped-uri",
+        "xml-model/phpcbf/xsi-child-rebinding",
+        "xml-model/phpcbf/xsi-uri-warning",
+        "xml-model/phpcbf/xsi-same-uri-alias"
+      ],
+      "provenance": {
+        "input_sha256": {
+          "array-elements": "871e95195a77b3061fe980b5942b201ca6936708372bfda154df9dd220857c22",
+          "attribute-normalization": "35c273f88d9be0fec2370193e35ed4771c5a72e5ed40ef4da354e1f91b1f7b53",
+          "bom": "14f10d855de9fcefec9c65306f12039dce6dd9102b032b4f624997352d2dfb5e",
+          "bom-empty-child": "75eed7b692cac73dc360ae3a6f572e2d4f9e966517ad4791d006372a33bc9575",
+          "conditional-modes": "b42e25de623f4fe3dc05e22fe2324cfa33d0ef964f8b7db5c7afc8380c94822e",
+          "declaration-extra-setting": "617659b15f089144df7705681d24baebccd770da8045005173b1ffe41f10d2de",
+          "declaration-order-invalid": "537541d0a2aaef729a6b947395f1499963741d31256c904c54d8d28ddcb853cb",
+          "declaration-standalone-invalid": "ae6e642d2223c393b276136d77cf6a79feef405b95c52de157a4ceb8a09fe3ff",
+          "declaration-standalone-valid": "78621dfd94252601d06d2494924417945f5a949c1bff0db45eaeff46aba68de5",
+          "duplicate-attribute": "02e5677f3f91ab03b48781499a96dd876d65cb4b62b9343d58ee064d86f57310",
+          "empty": "94170335c372961b447e44e8388f7ad09770398a310218cb6348132a5b3e33f4",
+          "empty-input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "illegal-character": "a41e882e09f868f4e22807541c9be67c1a84f3dc19e7843a075653337274cbe4",
+          "invalid-attribute-numeric-reference": "94992c90ad41cc0e80a655c0e2ed08c90747d3d6f7491d75640c31702ec1f0f8",
+          "invalid-comment": "17e47bf90f9ea9e46fa0806b5bbfb3a0d61b018df79d194daadae75ef2542302",
+          "invalid-numeric-reference": "611237ec49290dbba0e07cdf46ab9e8fa1697984e7a0f2abb0d8b54ef24cd083",
+          "legacy-array-retained": "96123deb2ec9cdb93f6e860365b322048013c2b15305b917fe4c34d2689203fb",
+          "mismatched-close": "be00b9ae50ba20af67a1ac9abd5aa0802d183eca3c28643fe1dde6cacd2a8970",
+          "missing-and-empty": "eb675462560cd986de403db3f3e5c0a3168b4bd89af081189e8436bcc59faeaa",
+          "multiple-roots": "b8c10cd3f030c80ae1d94d90aff1bff215e90f42655d610e1aa91b1a5c372cef",
+          "namespace-before-declaration": "ce3dd3e1af936a8d2d3f8192344880ea5e221e72f4c0c79835ce42f2e9b55046",
+          "namespace-child-declaration": "45a0fbd29bcd5883ba92bc53467e5ddd36544b7dff7bc1bd4a98db5338b432a1",
+          "namespace-default": "149ad8a0a05d141cecd8dcdddfec8ccc7e26f7671c79d529998d658ace8b2aa6",
+          "namespace-default-qualified": "dbad448dc782859a6186fb722685cf123fcdabbe41df65df38c00fd77c80609b",
+          "namespace-default-reset": "c6b2caee03743a6c28e4f0054652a593f8d286507e4525d3d004053fb44f75f4",
+          "namespace-expanded-duplicate": "d1eda61fefa693803f82ada85ea3fbb8a0e5bed723c1a77b0f6c5f95e3b38f9b",
+          "namespace-inherited": "9b4488f1b1bcff2401de44ca04161bcd74dd57dd68387287194431b6b4512d9c",
+          "namespace-qualified-settings": "28fe5c473076100754520751b85e78bbb69dc9a10262f711832566066982d704",
+          "namespace-rebound": "8f28a95d9ba27d15321dc3d29d35f0026125df7f9f83cb4b628e766ad2603c07",
+          "namespace-schema-alias": "ee422f9536b4004ec4ac2886d44d199ca9929799c8c20ffbbbd201c4687fe21e",
+          "namespace-unused": "937829142b35cbc21cbf46a0285eaaddc135ae654c10c0ffbd94076651cf4b39",
+          "namespace-uri-warning": "d57dcff0b7277c58080ec36c5341d73e02603875585fb1c21eb185616af68575",
+          "namespace-xml-lang": "b7bac2118fe8194dcc121cb93c883a75403f3a9ffa6f603ee0d81194a3e5a081",
+          "no-php-execution": "f28dcd38b8bb8de4b173fb9fbbe89b0e31aa4f019c09ea753b1b0a3f8940f847",
+          "ordered-duplicates": "6eff0f7c5e196f7a880df06111fd5401c05caaf3edd72eb0ba554a818168d77a",
+          "patterns": "6257a6197a35221c469943ff10749b0c8433b65fbae88df0b5b68125144668f2",
+          "relative-references": "7323ba1460293f1c82b92afbf13f0dce8b9f7db14a6d96b3892d35b7ec5ae93d",
+          "schema-metadata": "a63cf37516b51d467536302ab6d3bf03b5fa563d8d232dbdbe59ba35e4f6c410",
+          "text-and-cdata": "15c21cfebd178ac3de71cfed7fd398d3249cffbd5c7d0bdc5b2bb164911efa40",
+          "unclosed": "2df1e171fab14d796a23c268643075b80d514e15d41a57c9897ff115e65cc391",
+          "undefined-entity": "4319c8208770c32853c90d16580ea9aa5ab1d408adac8ca41357742acfc93637",
+          "unquoted-attribute": "f7a42ae01bb1a3d63ae2748be05328fb41f21aea6fd8d6ce34b32401e1ecb066",
+          "upstream-processrulesetshouldprocesselement": "ce5389367bbbf58d04f9dbed9d8b781f2827605eeb981c37db01a04fbc75fc50",
+          "upstream-processruleshouldprocesselement": "cad5d037eb0f3beab37322842cd64a322ca4d57fc5e87c97d6187ca96267ab5f",
+          "upstream-propertytypehandling": "83d544e3c995c4639d0594b89fab018971ae56b54c00f0b77659cab494ebda83",
+          "upstream-ruleinclusion": "c7b0339f313d93f9114881e9b03cbb2f09b77f62b5dd1f32e86c089da6257b1a",
+          "xsi-child-rebinding": "d3fcb1adc9be9d9417a727f449e789544ebd062f2bd470f355cffef3390e6496",
+          "xsi-escaped-uri": "349ff73f086138bac04d6a6b947829b05d42ff4e37fb7c0e5ab5ff955fdb4911",
+          "xsi-location-before-binding": "1a683f67efe493d60a5380f96e996138845642da586b86c6bfcda6cdabb0ad4f",
+          "xsi-opaque-location": "413385bdae9d5203d6535c64118f05f70b6b00f83b5297cb660dd12dfe509865",
+          "xsi-opaque-uri": "9aa963d080f7a0e584f8863ebc484416c93181f45a9f452f8e652c1d666802c0",
+          "xsi-same-uri-alias": "4f1f329a99bf305a3f1a3e220df32bd19a5fca7e44ef89059d6f913740eca587",
+          "xsi-uri-warning": "6f3c7d1094ae88c70a42dc7adb6a0daa615b80febaa3fc407d366cf32f7521d9"
+        },
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": false,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "ccc0132e7b88d65b21b8e33c83c93e52b8aa0c3ee1beddbd67132183580c5585",
+        "xtask_sha256": "5a9df8ef649f9e0d9be32cc67bd4c01a83c1b294dbc606dfc37170b63ed65589"
+      },
+      "context_sha256": "26bd8b2210c4f5a351d1f9c4cc39a934e3b7b0ae56288e57370698fae389ddf0",
+      "summary_sha256": "1e54fdcf51f868f40b0fbed5be4a39a734a506be276a776df80a28fc127ee883"
+    },
+    {
+      "stage": "initial-plan",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044510583161227-3746751",
+      "result": {
+        "failures": 4,
+        "native_comparisons": 430,
+        "oracle_cases": 430,
+        "oracle_only": false
+      },
+      "failing_ids": [
+        "ruleset-plan/phpcs/xsi-opaque-include",
+        "ruleset-plan/phpcs/xsi-qualified-mode-metadata",
+        "ruleset-plan/phpcbf/xsi-opaque-include",
+        "ruleset-plan/phpcbf/xsi-qualified-mode-metadata"
+      ],
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "661a981a0e514df073dfd785fec9c4850c5875d91b5934e48007b6dc574017d0",
+        "xtask_sha256": "5a9df8ef649f9e0d9be32cc67bd4c01a83c1b294dbc606dfc37170b63ed65589"
+      },
+      "context_sha256": "dd46341a8ea953b34a4d63ed339d6a17237ac838fa8e22ebb6938d6a54bd0ce4",
+      "summary_sha256": "066cad9747a78ea7af9bcc97e15304350a2205adb0ad5a319f6c15e9e04dc2e4"
+    },
+    {
+      "stage": "after-uri-fix",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044594379519068-3753099",
+      "result": {
+        "failures": 2,
+        "native_comparisons": 430,
+        "oracle_cases": 430,
+        "oracle_only": false
+      },
+      "failing_ids": [
+        "ruleset-plan/phpcs/xsi-opaque-include",
+        "ruleset-plan/phpcbf/xsi-opaque-include"
+      ],
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "661a981a0e514df073dfd785fec9c4850c5875d91b5934e48007b6dc574017d0",
+        "xtask_sha256": "ffcd40e431e069e99537c47b9f8a33e140dec09521eb28cda2a8162e7f75fcab"
+      },
+      "context_sha256": "dcd516a087c3430fd9679498eaf3a86b696eb6ef1f9932dbcc74e58ee25dfa96",
+      "summary_sha256": "38ef6fa3e724ef96d90d22431c47f08feb497ce96acd0f464be74b655664b275"
+    },
+    {
+      "stage": "bare-file-baseline",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044673356003138-3766062",
+      "result": {
+        "failures": 4,
+        "native_comparisons": 432,
+        "oracle_cases": 432,
+        "oracle_only": false
+      },
+      "failing_ids": [
+        "ruleset-plan/phpcs/xsi-opaque-include",
+        "ruleset-plan/phpcs/bare-xml-explicit-cwd",
+        "ruleset-plan/phpcbf/xsi-opaque-include",
+        "ruleset-plan/phpcbf/bare-xml-explicit-cwd"
+      ],
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "22311fb46ea19deb3dd8a97ae896f54ddb1d2efee1ce6b2e7ddd56ece4a74146",
+        "xtask_sha256": "ffcd40e431e069e99537c47b9f8a33e140dec09521eb28cda2a8162e7f75fcab"
+      },
+      "context_sha256": "c1b537ef4087d999e66e46d966b6f64879cf2651ee8e0765fe849334fa25d9a9",
+      "summary_sha256": "bc81efb573aff1a4b4efdc812c255cba1fd82aefcfbfb35f64e8c8bc213802f3"
+    },
+    {
+      "stage": "bare-directory-baseline",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044708023822546-3766853",
+      "result": {
+        "failures": 6,
+        "native_comparisons": 434,
+        "oracle_cases": 434,
+        "oracle_only": false
+      },
+      "failing_ids": [
+        "ruleset-plan/phpcs/xsi-opaque-include",
+        "ruleset-plan/phpcs/bare-xml-explicit-cwd",
+        "ruleset-plan/phpcs/bare-directory-explicit-cwd",
+        "ruleset-plan/phpcbf/xsi-opaque-include",
+        "ruleset-plan/phpcbf/bare-xml-explicit-cwd",
+        "ruleset-plan/phpcbf/bare-directory-explicit-cwd"
+      ],
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "c6e5a784e9f791f851f01f9e6c3a28bb3288466b01a5a79ce0942c6b19717554",
+        "xtask_sha256": "ffcd40e431e069e99537c47b9f8a33e140dec09521eb28cda2a8162e7f75fcab"
+      },
+      "context_sha256": "6ea0fbf781c1c14eb94d4305062d7c875e8d27a9953272a10a0f8e4d486517ee",
+      "summary_sha256": "6b6b151ec96d07244c96eec8bf606b4855f1fe1508a2084c18ca4b7d187cfb09"
+    }
+  ],
+  "final_runs": [
+    {
+      "suite": "xml-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797044793508423142-3773672",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 106,
+        "oracle_cases": 106,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "provenance": {
+        "input_sha256": {
+          "array-elements": "871e95195a77b3061fe980b5942b201ca6936708372bfda154df9dd220857c22",
+          "attribute-normalization": "35c273f88d9be0fec2370193e35ed4771c5a72e5ed40ef4da354e1f91b1f7b53",
+          "bom": "14f10d855de9fcefec9c65306f12039dce6dd9102b032b4f624997352d2dfb5e",
+          "bom-empty-child": "75eed7b692cac73dc360ae3a6f572e2d4f9e966517ad4791d006372a33bc9575",
+          "conditional-modes": "b42e25de623f4fe3dc05e22fe2324cfa33d0ef964f8b7db5c7afc8380c94822e",
+          "declaration-extra-setting": "617659b15f089144df7705681d24baebccd770da8045005173b1ffe41f10d2de",
+          "declaration-order-invalid": "537541d0a2aaef729a6b947395f1499963741d31256c904c54d8d28ddcb853cb",
+          "declaration-standalone-invalid": "ae6e642d2223c393b276136d77cf6a79feef405b95c52de157a4ceb8a09fe3ff",
+          "declaration-standalone-valid": "78621dfd94252601d06d2494924417945f5a949c1bff0db45eaeff46aba68de5",
+          "duplicate-attribute": "02e5677f3f91ab03b48781499a96dd876d65cb4b62b9343d58ee064d86f57310",
+          "empty": "94170335c372961b447e44e8388f7ad09770398a310218cb6348132a5b3e33f4",
+          "empty-input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "illegal-character": "a41e882e09f868f4e22807541c9be67c1a84f3dc19e7843a075653337274cbe4",
+          "invalid-attribute-numeric-reference": "94992c90ad41cc0e80a655c0e2ed08c90747d3d6f7491d75640c31702ec1f0f8",
+          "invalid-comment": "17e47bf90f9ea9e46fa0806b5bbfb3a0d61b018df79d194daadae75ef2542302",
+          "invalid-numeric-reference": "611237ec49290dbba0e07cdf46ab9e8fa1697984e7a0f2abb0d8b54ef24cd083",
+          "legacy-array-retained": "96123deb2ec9cdb93f6e860365b322048013c2b15305b917fe4c34d2689203fb",
+          "mismatched-close": "be00b9ae50ba20af67a1ac9abd5aa0802d183eca3c28643fe1dde6cacd2a8970",
+          "missing-and-empty": "eb675462560cd986de403db3f3e5c0a3168b4bd89af081189e8436bcc59faeaa",
+          "multiple-roots": "b8c10cd3f030c80ae1d94d90aff1bff215e90f42655d610e1aa91b1a5c372cef",
+          "namespace-before-declaration": "ce3dd3e1af936a8d2d3f8192344880ea5e221e72f4c0c79835ce42f2e9b55046",
+          "namespace-child-declaration": "45a0fbd29bcd5883ba92bc53467e5ddd36544b7dff7bc1bd4a98db5338b432a1",
+          "namespace-default": "149ad8a0a05d141cecd8dcdddfec8ccc7e26f7671c79d529998d658ace8b2aa6",
+          "namespace-default-qualified": "dbad448dc782859a6186fb722685cf123fcdabbe41df65df38c00fd77c80609b",
+          "namespace-default-reset": "c6b2caee03743a6c28e4f0054652a593f8d286507e4525d3d004053fb44f75f4",
+          "namespace-expanded-duplicate": "d1eda61fefa693803f82ada85ea3fbb8a0e5bed723c1a77b0f6c5f95e3b38f9b",
+          "namespace-inherited": "9b4488f1b1bcff2401de44ca04161bcd74dd57dd68387287194431b6b4512d9c",
+          "namespace-qualified-settings": "28fe5c473076100754520751b85e78bbb69dc9a10262f711832566066982d704",
+          "namespace-rebound": "8f28a95d9ba27d15321dc3d29d35f0026125df7f9f83cb4b628e766ad2603c07",
+          "namespace-schema-alias": "ee422f9536b4004ec4ac2886d44d199ca9929799c8c20ffbbbd201c4687fe21e",
+          "namespace-unused": "937829142b35cbc21cbf46a0285eaaddc135ae654c10c0ffbd94076651cf4b39",
+          "namespace-uri-warning": "d57dcff0b7277c58080ec36c5341d73e02603875585fb1c21eb185616af68575",
+          "namespace-xml-lang": "b7bac2118fe8194dcc121cb93c883a75403f3a9ffa6f603ee0d81194a3e5a081",
+          "no-php-execution": "f28dcd38b8bb8de4b173fb9fbbe89b0e31aa4f019c09ea753b1b0a3f8940f847",
+          "ordered-duplicates": "6eff0f7c5e196f7a880df06111fd5401c05caaf3edd72eb0ba554a818168d77a",
+          "patterns": "6257a6197a35221c469943ff10749b0c8433b65fbae88df0b5b68125144668f2",
+          "relative-references": "7323ba1460293f1c82b92afbf13f0dce8b9f7db14a6d96b3892d35b7ec5ae93d",
+          "schema-metadata": "a63cf37516b51d467536302ab6d3bf03b5fa563d8d232dbdbe59ba35e4f6c410",
+          "text-and-cdata": "15c21cfebd178ac3de71cfed7fd398d3249cffbd5c7d0bdc5b2bb164911efa40",
+          "unclosed": "2df1e171fab14d796a23c268643075b80d514e15d41a57c9897ff115e65cc391",
+          "undefined-entity": "4319c8208770c32853c90d16580ea9aa5ab1d408adac8ca41357742acfc93637",
+          "unquoted-attribute": "f7a42ae01bb1a3d63ae2748be05328fb41f21aea6fd8d6ce34b32401e1ecb066",
+          "upstream-processrulesetshouldprocesselement": "ce5389367bbbf58d04f9dbed9d8b781f2827605eeb981c37db01a04fbc75fc50",
+          "upstream-processruleshouldprocesselement": "cad5d037eb0f3beab37322842cd64a322ca4d57fc5e87c97d6187ca96267ab5f",
+          "upstream-propertytypehandling": "83d544e3c995c4639d0594b89fab018971ae56b54c00f0b77659cab494ebda83",
+          "upstream-ruleinclusion": "c7b0339f313d93f9114881e9b03cbb2f09b77f62b5dd1f32e86c089da6257b1a",
+          "xsi-child-rebinding": "d3fcb1adc9be9d9417a727f449e789544ebd062f2bd470f355cffef3390e6496",
+          "xsi-escaped-uri": "349ff73f086138bac04d6a6b947829b05d42ff4e37fb7c0e5ab5ff955fdb4911",
+          "xsi-location-before-binding": "1a683f67efe493d60a5380f96e996138845642da586b86c6bfcda6cdabb0ad4f",
+          "xsi-opaque-location": "413385bdae9d5203d6535c64118f05f70b6b00f83b5297cb660dd12dfe509865",
+          "xsi-opaque-uri": "9aa963d080f7a0e584f8863ebc484416c93181f45a9f452f8e652c1d666802c0",
+          "xsi-same-uri-alias": "4f1f329a99bf305a3f1a3e220df32bd19a5fca7e44ef89059d6f913740eca587",
+          "xsi-uri-warning": "6f3c7d1094ae88c70a42dc7adb6a0daa615b80febaa3fc407d366cf32f7521d9"
+        },
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": false,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "ccc0132e7b88d65b21b8e33c83c93e52b8aa0c3ee1beddbd67132183580c5585",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "d3ac80f2079d6e14a45bfea7038d9a6ac3c42a27b84270d883c0333eb4ccd63b",
+      "summary_sha256": "eee6553ea9f557168c133099607bee29c1842011dd9c9fa46cfa2decef02a36c"
+    },
+    {
+      "suite": "ruleset-plan",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044793527230793-3773669",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 434,
+        "oracle_cases": 434,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "c6e5a784e9f791f851f01f9e6c3a28bb3288466b01a5a79ce0942c6b19717554",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "cb6cc46f3758d2874e68b97e5e7efba4b1d8db51a9dee6e27b652f547a3749d9",
+      "summary_sha256": "256beb90a7e76e2e735c41d224a0af01c448afe28ca80b97c14a158ee951cbf0"
+    },
+    {
+      "suite": "xml-includes",
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797044793035428167-3773670",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "2af5706d5508c1f5c0699a4cadc50363183a2cd206f92977ee36890c1d9cf7ee",
+        "oracle_only": false,
+        "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+        "suite_sha256": "c35c26d6629c8f8119614eadab2cf8442835f49a4bc9082574faef4aa8ee6c77",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "8af0907725bd79b0c11b453cd1e695462bf5a0b7946a2b327ebe9d86ef747ec4",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b"
+    },
+    {
+      "suite": "config-commands",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797044793300361424-3773668",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 582,
+        "oracle_cases": 582,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "901abb673dc7e516feeccbc697648195f93c112d7c4b7032c4382f44331bc982",
+          "phpcs": "5d702d587b77972ba659fe30f5c05a13f97293d72fb1bfc6f9a70f91a11e0150"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "78f10180e33c2654c9e6f44ce82dc0875da2116186f06a14fbe86b43278a91e4",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "b62c6f48e4f20f7ac484235a5b5734809e2edbe644081f7ba809874a1688164e",
+      "summary_sha256": "c48e5d6a44b384aa3a81960d30d1ea0ae5db20c2b0622c22e55188acb8f81cd1"
+    },
+    {
+      "suite": "cli-info",
+      "raw_artifacts": ".artifacts/parity-cli-info-1797044794097667073-3773673",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "provenance": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "901abb673dc7e516feeccbc697648195f93c112d7c4b7032c4382f44331bc982",
+          "phpcs": "5d702d587b77972ba659fe30f5c05a13f97293d72fb1bfc6f9a70f91a11e0150"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      },
+      "context_sha256": "ba1a4cd29822dc9bc28c6460cc14eaa826cf67361b6be21db25454280db024c0",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914"
+    },
+    {
+      "suite": "config-discovery",
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797044794231666081-3773675",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "provenance": {
+        "adapter_sha256": "ad53654218798757c9dac1d11cd32469d829987bb2e7ccbbf4e304fca69954c8",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Structural project/standard selection and installed-name filesystem enumeration; no full CLI, XML interpretation, details parsing or native analysis claim.",
+        "stdin": "closed",
+        "suite_sha256": "a1ca5bc4d0cb38af844186dd422eb4302b6865ebee879a8e168476e9c2fadc36",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "741ccbc8b4ee9e17da356867d84e499410b1aed3f0155a2aae0a40562f53551c",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db"
+    },
+    {
+      "suite": "reference-lookup",
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797044793200612795-3773671",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+        "oracle_only": false,
+        "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+        "suite_sha256": "be01bda2b2eff5151f83fd2bc8f482e4d78d252f4819343cf514f1ada818976c",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "2f0146a7fe34c33be63413cbdad02fd7e2be947c43006ccf2c84157efa47865e",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1"
+    },
+    {
+      "suite": "argument-settings",
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797044793266783924-3773674",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "9798e6c83e605af4d20988209509c4b8ef818a798bfaa43dbb2a8e45c953e1e9",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "312234946101fab0fc66008793f8efbd6f6d76b2a34590729efc03fdff03bb4f",
+      "summary_sha256": "edebe697278badcecdb046a79985d737febdb56576ee08ddcd78e20e6812b671"
+    },
+    {
+      "suite": "persistent-data",
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797044794106154216-3773667",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": false,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "56abecbe39d9c437623a4be07a45e06aae38bbf388c7e2c1129c448fdfd96cc2"
+      },
+      "context_sha256": "b7e9fce826448d2f903d0ebaa652f8388b40012a9f122f2a6386e6627448b2d2",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7"
+    }
+  ],
+  "source_sha256": {
+    "crates/config/src/ruleset/xml.rs": "166d3033fcd367fa3d6a1d3f39deaaa908a6e8f59d39a1fc26ae8c27292a9623",
+    "crates/config/src/ruleset/mod.rs": "82ae322afdc7a961771853fe0dd354b76286757789abb116fa4fb26adccc996d",
+    "crates/config/src/ruleset/includes.rs": "54adb5704dae298d422e2352f3c9ceb3169e43cbb0ea2b474d08ef67d24cca9e",
+    "crates/config/tests/ruleset.rs": "7dd826806239fd155706866d7118780a0e7d30a61c2b4197dd63b5295cc0e8d5",
+    "crates/config/tests/plan.rs": "0c3da054510df23e77f3fe5f6a067f2f4fda23e702ade5d87564b5715aff16c4",
+    "crates/cli/tests/config_commands.rs": "5111bc8b9d31766a016608a9f4bebefd27c146e2ce7c0b73d713162654bc1a25",
+    "fixtures/xml-model/cases.json": "ccc0132e7b88d65b21b8e33c83c93e52b8aa0c3ee1beddbd67132183580c5585",
+    "fixtures/ruleset-plan/cases.json": "c6e5a784e9f791f851f01f9e6c3a28bb3288466b01a5a79ce0942c6b19717554"
+  },
+  "gates": {
+    "unit_integration": 230,
+    "doctests": 18,
+    "failed": 0,
+    "ignored": 0,
+    "full_parity": "blocked: complete configuration and engine suites remain unimplemented"
+  },
+  "blocked_attempts": [
+    {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797044460343659570-3745515",
+      "reason": "New fixture used config key tab_width outside the reviewed planning oracle allowlist; corrected the new fixture to its existing inert fixture_value key before the initial paired baseline",
+      "passing_claim": false
+    }
+  ],
+  "limitations": [
+    "Model oracle compares unqualified settings/children/modes, not raw namespace metadata, spans or compatibility views; those have native unit evidence",
+    "The URI warning case is model-only evidence, not complete namespace diagnostic parity",
+    "Non-ASCII qualified names, qualified directives, unbound/reserved/empty-prefixed bindings and other unmodeled XML fail explicitly",
+    "Broader filesystem/startup/ACL/race/network/platform acceptance remains incomplete",
+    "No benchmark or speedup claim; M1 remains incomplete"
+  ]
+}

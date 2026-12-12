@@ -278,6 +278,48 @@
       "path": "config/café/phpcs.xml",
       "xml": "<ruleset xmlns=\"urn:default\" xmlns:p=\"urn:default\" name=\"visible\" p:name=\"hidden\"><rule ref=\"A\" p:ref=\"ignored\"/></ruleset>",
       "expected_valid": true
+    },
+    {
+      "id": "xsi-opaque-uri",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"urn:metadata\" name=\"Visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-opaque-location",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"urn:metadata\" xsi:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\"><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-location-before-binding",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xsi:noNamespaceSchemaLocation=\"sentinel.php\" xmlns:xsi=\"urn:metadata\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-escaped-uri",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"urn:meta&amp;data\" xsi:noNamespaceSchemaLocation=\"never-fetch.xsd\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-child-rebinding",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"urn:outer\"><rule xmlns:xsi=\"urn:inner\" xsi:ref=\"hidden\" ref=\"A\"/><rule xsi:phpcs-only=\"true\" ref=\"B\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-uri-warning",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"not a URI\" xsi:noNamespaceSchemaLocation=\"sentinel.php\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "xsi-same-uri-alias",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:xsi=\"urn:metadata\" xmlns:m=\"urn:metadata\" xsi:name=\"hidden\" m:value=\"hidden\" name=\"Visible\"/>",
+      "expected_valid": true
     }
   ]
 }
