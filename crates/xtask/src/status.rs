@@ -52,6 +52,10 @@ pub(super) fn run(root: &Path, mode: Mode) -> Result<()> {
     ] {
         inputs.insert(path.to_owned(), digest(&fs::read(file(root, path)?)?));
     }
+    if checklist.get("cli_coverage_map").is_some() {
+        let path = text(&checklist, "cli_coverage_map")?;
+        inputs.insert(path.to_owned(), digest(&fs::read(file(root, path)?)?));
+    }
     for item in array(&checklist, "items")? {
         for reference in array(item, "references")?.iter().chain(
             item["completion"]["evidence"]
@@ -245,6 +249,11 @@ fn render(root: &Path, manifest: &Value, checklist: &Value) -> Result<String> {
             file(root, text(limit, "reference")?)?;
         }
     }
+    let coverage_note = if checklist.get("cli_coverage_map").is_some() {
+        coverage_map(root, text(checklist, "cli_coverage_map")?, pin, &ids)?
+    } else {
+        String::new()
+    };
     let checkpoint = &checklist["retained_checkpoint"];
     let checkpoint_path = text(checkpoint, "path")?;
     let evidence_bytes = fs::read(file(root, checkpoint_path)?)?;
@@ -315,8 +324,98 @@ fn render(root: &Path, manifest: &Value, checklist: &Value) -> Result<String> {
             counts.get(name).copied().unwrap_or(0)
         ));
     }
-    page.push_str(&format!("\nCounts describe declared coverage, not measured completion percentages.\n\n## M1 acceptance work\n\n| ID | State | Requirement |\n| --- | --- | --- |\n{rows}\nSee [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later milestone dependencies.\n\n## Recorded evidence\n\nThe [retained checkpoint](../{checkpoint_path}) records {} comparisons, {} mismatches,\n{} unit/integration tests and {} doctests. These are historical observations;\nstatus generation does not rerun tests or establish current-source/platform parity.\n\n## Review boundary\n\n`cargo xtask status --check` verifies declared counts, references, recorded evidence,\nreviewed input bytes and this generated page. Changed inputs require an explicit\nreview with `cargo xtask status --review`; generation cannot approve them implicitly.\nA matching fingerprint does not prove prose semantics, feature completeness or test success.\nThe global `parity --suite all` gate remains separate; this command does not run it.\n", checkpoint["comparison_count"], checkpoint["mismatches"], checkpoint["unit_integration"], checkpoint["doctests"]));
+    page.push_str(&format!("\nCounts describe declared coverage, not measured completion percentages.\n\n## M1 acceptance work\n\n| ID | State | Requirement |\n| --- | --- | --- |\n{rows}\n{coverage_note}See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later milestone dependencies.\n\n## Recorded evidence\n\nThe [retained checkpoint](../{checkpoint_path}) records {} comparisons, {} mismatches,\n{} unit/integration tests and {} doctests. These are historical observations;\nstatus generation does not rerun tests or establish current-source/platform parity.\n\n## Review boundary\n\n`cargo xtask status --check` verifies declared counts, references, recorded evidence,\nreviewed input bytes and this generated page. Changed inputs require an explicit\nreview with `cargo xtask status --review`; generation cannot approve them implicitly.\nA matching fingerprint does not prove prose semantics, feature completeness or test success.\nThe global `parity --suite all` gate remains separate; this command does not run it.\n", checkpoint["comparison_count"], checkpoint["mismatches"], checkpoint["unit_integration"], checkpoint["doctests"]));
     Ok(page)
+}
+
+/// Validate primary dispatch receipts without executing fixtures or claiming that
+/// every conditional is reached. Upstream anchors still require pinned-source review.
+fn coverage_map(root: &Path, path: &str, pin: &str, cli_ids: &BTreeSet<String>) -> Result<String> {
+    let map: Value = json(root, path)?;
+    if map["schema_version"] != 1
+        || map["upstream_commit"] != pin
+        || map["modes"] != serde_json::json!(["phpcs", "phpcbf"])
+    {
+        return Err(invalid("CLI coverage map schema, pin or modes differ"));
+    }
+    let mut seen = BTreeSet::new();
+    let mut suites = BTreeMap::<String, Value>::new();
+    let mut receipts = 0;
+    for entry in array(&map, "features")? {
+        let id = text(entry, "feature_id")?;
+        if !seen.insert(id.to_owned()) || !cli_ids.contains(id) {
+            return Err(invalid("duplicate or unknown CLI coverage feature"));
+        }
+        text(&entry["dispatch"], "method")?;
+        text(&entry["dispatch"], "anchor")?;
+        if entry["dispatch"]["line"]
+            .as_u64()
+            .is_none_or(|line| line == 0)
+        {
+            return Err(invalid("CLI coverage anchor lacks a line"));
+        }
+        let witnesses = array(entry, "witnesses")?;
+        if witnesses.is_empty() {
+            if entry["status"] != "approved_native_rejection" {
+                return Err(invalid(
+                    "CLI coverage entry has no witness or explicit policy",
+                ));
+            }
+            file(root, text(entry, "policy")?)?;
+            file(root, text(entry, "known_mismatches")?)?;
+        } else if entry["status"] != "partial" {
+            return Err(invalid(
+                "primary dispatch witnesses cannot claim complete CLI coverage",
+            ));
+        }
+        let mut unique = BTreeSet::new();
+        for witness in witnesses {
+            let witness = witness
+                .as_str()
+                .ok_or_else(|| invalid("invalid CLI witness"))?;
+            if !unique.insert(witness) {
+                return Err(invalid("duplicate CLI witness"));
+            }
+            let parts = witness.split('/').collect::<Vec<_>>();
+            let (suite, case, step) = match parts.as_slice() {
+                [suite @ ("argument-settings" | "cli-info"), case] => (*suite, *case, None),
+                ["config-commands", case, step] => (
+                    "config-commands",
+                    *case,
+                    Some(
+                        step.parse::<usize>()
+                            .map_err(|_| invalid("invalid CLI witness step"))?,
+                    ),
+                ),
+                _ => return Err(invalid("unsupported CLI witness identity")),
+            };
+            if !suites.contains_key(suite) {
+                let data = json(root, &format!("fixtures/{suite}/cases.json"))?;
+                suites.insert(suite.to_owned(), data);
+            }
+            let data = &suites[suite];
+            if data["upstream_commit"] != pin {
+                return Err(invalid("CLI witness fixture pin differs"));
+            }
+            let case = array(data, "cases")?
+                .iter()
+                .find(|entry| entry["id"] == case)
+                .ok_or_else(|| invalid(format!("CLI witness does not exist: {witness}")))?;
+            if let Some(step) = step
+                && step >= array(case, "steps")?.len()
+            {
+                return Err(invalid("CLI witness step does not exist"));
+            }
+            receipts += 1;
+        }
+    }
+    if &seen != cli_ids {
+        return Err(invalid("CLI coverage map omits inventory entries"));
+    }
+    Ok(format!(
+        "The [primary CLI dispatch map](../{path}) has {} entries and {receipts} fixture receipts in both modes. It does not establish exhaustive conditional/constructor coverage.\n\n",
+        seen.len()
+    ))
 }
 
 /// Require nonempty, repository-local evidence/reference lists.
@@ -613,5 +712,43 @@ mod tests {
                 .unwrap()
                 .contains("**M1, complete**")
         );
+    }
+
+    /// Broken case/step links and inventory drift cannot be acknowledged by review.
+    #[test]
+    fn cli_dispatch_map_requires_existing_receipts_for_the_exact_inventory() {
+        let d = repository();
+        fs::create_dir_all(d.path().join("fixtures/cli-info")).unwrap();
+        fs::write(
+            d.path().join("fixtures/cli-info/cases.json"),
+            br#"{"upstream_commit":"pin","cases":[{"id":"version"}]}"#,
+        )
+        .unwrap();
+        fs::create_dir_all(d.path().join("fixtures/config-commands")).unwrap();
+        fs::write(
+            d.path().join("fixtures/config-commands/cases.json"),
+            br#"{"upstream_commit":"pin","cases":[{"id":"valid","steps":[["--version"]]}]}"#,
+        )
+        .unwrap();
+        let path = d.path().join("compatibility/coverage-map.json");
+        let mut map = json!({"schema_version":1,"upstream_commit":"pin","modes":["phpcs","phpcbf"],"features":[{"feature_id":"cli:version","status":"partial","dispatch":{"method":"processLongArgument","line":1,"anchor":"case version"},"witnesses":["cli-info/version"]}]});
+        fs::write(&path, serde_json::to_vec(&map).unwrap()).unwrap();
+        edit_checklist(d.path(), |value| {
+            value["cli_coverage_map"] = json!("compatibility/coverage-map.json");
+            value["items"][0]["references"] = json!(["compatibility/coverage-map.json"]);
+        });
+        run(d.path(), Mode::Review).unwrap();
+        for witness in [
+            "cli-info/missing",
+            "config-commands/valid/999",
+            "../outside",
+        ] {
+            map["features"][0]["witnesses"] = json!([witness]);
+            fs::write(&path, serde_json::to_vec(&map).unwrap()).unwrap();
+            assert!(run(d.path(), Mode::Review).is_err());
+        }
+        map["features"] = json!([]);
+        fs::write(&path, serde_json::to_vec(&map).unwrap()).unwrap();
+        assert!(run(d.path(), Mode::Review).is_err());
     }
 }

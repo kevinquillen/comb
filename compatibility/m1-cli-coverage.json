@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "upstream_source": {
+    "path": "src/Config.php",
+    "sha256": "8a49983258d72f076bff62064794383fc154c7ace6c87f8eddcaa6431188147a"
+  },
+  "scope": "Primary option dispatch anchors and curated fixture receipts for all 49 help-inventoried CLI entries. Not exhaustive conditional/constructor branch coverage or native execution parity.",
+  "features": [
+    {
+      "feature_id": "cli:-",
+      "status": "partial",
+      "dispatch": {
+        "method": "setCommandLineValues",
+        "line": 507,
+        "anchor": "$arg === '-'"
+      },
+      "witnesses": [
+        "argument-settings/input-stdin-first"
+      ]
+    },
+    {
+      "feature_id": "cli:a",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 697,
+        "anchor": "case 'a' :"
+      },
+      "witnesses": [
+        "argument-settings/action-interactive"
+      ]
+    },
+    {
+      "feature_id": "cli:basepath",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1055,
+        "anchor": "} elseif (substr($arg, 0, 9) === 'basepath=') {"
+      },
+      "witnesses": [
+        "argument-settings/passive-basepath-empty",
+        "config-commands/dispatch-bare-basepath/0"
+      ]
+    },
+    {
+      "feature_id": "cli:bootstrap",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 971,
+        "anchor": "} elseif (substr($arg, 0, 10) === 'bootstrap=') {"
+      },
+      "witnesses": [
+        "argument-settings/bootstrap-defaults",
+        "config-commands/dispatch-bare-bootstrap/0"
+      ]
+    },
+    {
+      "feature_id": "cli:cache",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 807,
+        "anchor": "case 'cache':"
+      },
+      "witnesses": [
+        "argument-settings/cache-toggle"
+      ]
+    },
+    {
+      "feature_id": "cli:colors",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 791,
+        "anchor": "case 'colors':"
+      },
+      "witnesses": [
+        "cli-info/colors",
+        "config-commands/dispatch-assigned-colors/0"
+      ]
+    },
+    {
+      "feature_id": "cli:config-delete",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 858,
+        "anchor": "case 'config-delete':"
+      },
+      "witnesses": [
+        "config-commands/missing-delete/0",
+        "config-commands/dispatch-assigned-config-delete/0"
+      ]
+    },
+    {
+      "feature_id": "cli:config-set",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 831,
+        "anchor": "case 'config-set':"
+      },
+      "witnesses": [
+        "config-commands/lifecycle/0",
+        "config-commands/dispatch-assigned-config-set/0"
+      ]
+    },
+    {
+      "feature_id": "cli:config-show",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 881,
+        "anchor": "case 'config-show':"
+      },
+      "witnesses": [
+        "config-commands/missing-show/0",
+        "config-commands/dispatch-assigned-config-show/0"
+      ]
+    },
+    {
+      "feature_id": "cli:e",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 701,
+        "anchor": "case 'e':"
+      },
+      "witnesses": [
+        "argument-settings/action-explain"
+      ]
+    },
+    {
+      "feature_id": "cli:encoding",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1262,
+        "anchor": "} elseif (substr($arg, 0, 9) === 'encoding=') {"
+      },
+      "witnesses": [
+        "argument-settings/selection-encoding-first",
+        "config-commands/dispatch-bare-encoding/0"
+      ]
+    },
+    {
+      "feature_id": "cli:error-severity",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1200,
+        "anchor": "} elseif (substr($arg, 0, 15) === 'error-severity=') {"
+      },
+      "witnesses": [
+        "argument-settings/warning-copies-error",
+        "config-commands/dispatch-bare-error-severity/0"
+      ]
+    },
+    {
+      "feature_id": "cli:exclude",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 914,
+        "anchor": "} elseif (substr($arg, 0, 8) === 'exclude=') {"
+      },
+      "witnesses": [
+        "argument-settings/sniff-selection-exclude-valid",
+        "config-commands/dispatch-bare-exclude/0"
+      ]
+    },
+    {
+      "feature_id": "cli:extensions",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1148,
+        "anchor": "} elseif (substr($arg, 0, 11) === 'extensions=') {"
+      },
+      "witnesses": [
+        "argument-settings/extensions-default-overridden",
+        "config-commands/dispatch-bare-extensions/0"
+      ]
+    },
+    {
+      "feature_id": "cli:file",
+      "status": "partial",
+      "dispatch": {
+        "method": "processFilePath",
+        "line": 1432,
+        "anchor": "$file = Common::realpath($path);"
+      },
+      "witnesses": [
+        "argument-settings/input-positional"
+      ]
+    },
+    {
+      "feature_id": "cli:file-list",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 987,
+        "anchor": "} elseif (substr($arg, 0, 10) === 'file-list=') {"
+      },
+      "witnesses": [
+        "argument-settings/input-list-order",
+        "config-commands/dispatch-bare-file-list/0"
+      ]
+    },
+    {
+      "feature_id": "cli:filter",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1134,
+        "anchor": "} elseif (substr($arg, 0, 7) === 'filter=') {"
+      },
+      "witnesses": [
+        "argument-settings/filter-modified",
+        "config-commands/dispatch-bare-filter/0"
+      ]
+    },
+    {
+      "feature_id": "cli:generator",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1238,
+        "anchor": "} elseif (substr($arg, 0, 10) === 'generator='"
+      },
+      "witnesses": [
+        "argument-settings/generator-text",
+        "config-commands/dispatch-bare-generator/0"
+      ]
+    },
+    {
+      "feature_id": "cli:h",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 673,
+        "anchor": "case 'h':"
+      },
+      "witnesses": [
+        "cli-info/help-short",
+        "config-commands/dispatch-assigned-help/0"
+      ]
+    },
+    {
+      "feature_id": "cli:i",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 677,
+        "anchor": "case 'i' :"
+      },
+      "witnesses": [
+        "config-commands/installed-none/0"
+      ]
+    },
+    {
+      "feature_id": "cli:ignore",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1214,
+        "anchor": "} elseif (substr($arg, 0, 7) === 'ignore=') {"
+      },
+      "witnesses": [
+        "argument-settings/passive-ignore",
+        "config-commands/dispatch-bare-ignore/0"
+      ]
+    },
+    {
+      "feature_id": "cli:ignore-annotations",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 823,
+        "anchor": "case 'ignore-annotations':"
+      },
+      "witnesses": [
+        "argument-settings/passive-annotations",
+        "config-commands/dispatch-assigned-ignore-annotations/0"
+      ]
+    },
+    {
+      "feature_id": "cli:l",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 689,
+        "anchor": "case 'l' :"
+      },
+      "witnesses": [
+        "argument-settings/short-flags"
+      ]
+    },
+    {
+      "feature_id": "cli:m",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 722,
+        "anchor": "case 'm' :"
+      },
+      "witnesses": [
+        "argument-settings/short-flags"
+      ]
+    },
+    {
+      "feature_id": "cli:n",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 748,
+        "anchor": "case 'n' :"
+      },
+      "witnesses": [
+        "argument-settings/warning-first-wins"
+      ]
+    },
+    {
+      "feature_id": "cli:no-cache",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 815,
+        "anchor": "case 'no-cache':"
+      },
+      "witnesses": [
+        "argument-settings/cache-toggle",
+        "config-commands/dispatch-assigned-no-cache/0"
+      ]
+    },
+    {
+      "feature_id": "cli:no-colors",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 799,
+        "anchor": "case 'no-colors':"
+      },
+      "witnesses": [
+        "cli-info/colors-first-wins",
+        "config-commands/dispatch-assigned-no-colors/0"
+      ]
+    },
+    {
+      "feature_id": "cli:p",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 705,
+        "anchor": "case 'p' :"
+      },
+      "witnesses": [
+        "argument-settings/quiet-progress-interactions"
+      ]
+    },
+    {
+      "feature_id": "cli:parallel",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1183,
+        "anchor": "} elseif (substr($arg, 0, 9) === 'parallel=') {"
+      },
+      "witnesses": [
+        "argument-settings/parallel-cli-protection",
+        "config-commands/dispatch-bare-parallel/0"
+      ]
+    },
+    {
+      "feature_id": "cli:php-ini",
+      "status": "approved_native_rejection",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 726,
+        "anchor": "case 'd' :"
+      },
+      "witnesses": [],
+      "policy": "docs/adr/0039-php-ini-native-boundary.md",
+      "known_mismatches": "compatibility/baselines/php-ini-policy.json"
+    },
+    {
+      "feature_id": "cli:q",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 714,
+        "anchor": "case 'q' :"
+      },
+      "witnesses": [
+        "argument-settings/quiet-progress-interactions"
+      ]
+    },
+    {
+      "feature_id": "cli:report",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1081,
+        "anchor": "} elseif ((substr($arg, 0, 7) === 'report=' || substr($arg, 0, 7) === 'report-')) {"
+      },
+      "witnesses": [
+        "argument-settings/selection-report-first",
+        "config-commands/dispatch-bare-report/0"
+      ]
+    },
+    {
+      "feature_id": "cli:report-file",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1020,
+        "anchor": "} elseif (substr($arg, 0, 12) === 'report-file=') {"
+      },
+      "witnesses": [
+        "argument-settings/destination-file-new",
+        "config-commands/dispatch-named-file/0"
+      ]
+    },
+    {
+      "feature_id": "cli:report-report",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1081,
+        "anchor": "} elseif ((substr($arg, 0, 7) === 'report=' || substr($arg, 0, 7) === 'report-')) {"
+      },
+      "witnesses": [
+        "argument-settings/destination-named-first",
+        "config-commands/dispatch-named-empty/0"
+      ]
+    },
+    {
+      "feature_id": "cli:report-width",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1048,
+        "anchor": "} elseif (substr($arg, 0, 13) === 'report-width=') {"
+      },
+      "witnesses": [
+        "cli-info/width-12",
+        "config-commands/dispatch-named-width/0"
+      ]
+    },
+    {
+      "feature_id": "cli:runtime-set",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 886,
+        "anchor": "case 'runtime-set':"
+      },
+      "witnesses": [
+        "argument-settings/constructor-runtime-default",
+        "config-commands/dispatch-assigned-runtime-set/0"
+      ]
+    },
+    {
+      "feature_id": "cli:s",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 693,
+        "anchor": "case 's' :"
+      },
+      "witnesses": [
+        "argument-settings/short-flags"
+      ]
+    },
+    {
+      "feature_id": "cli:severity",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1190,
+        "anchor": "} elseif (substr($arg, 0, 9) === 'severity=') {"
+      },
+      "witnesses": [
+        "argument-settings/severity-bypasses-protection",
+        "config-commands/dispatch-bare-severity/0"
+      ]
+    },
+    {
+      "feature_id": "cli:sniffs",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 907,
+        "anchor": "if (substr($arg, 0, 7) === 'sniffs=') {"
+      },
+      "witnesses": [
+        "argument-settings/sniff-selection-sniffs-valid",
+        "config-commands/dispatch-bare-sniffs/0"
+      ]
+    },
+    {
+      "feature_id": "cli:standard",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1141,
+        "anchor": "} elseif (substr($arg, 0, 9) === 'standard=') {"
+      },
+      "witnesses": [
+        "argument-settings/selection-standards",
+        "config-commands/dispatch-bare-standard/0"
+      ]
+    },
+    {
+      "feature_id": "cli:stdin-path",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1007,
+        "anchor": "} elseif (substr($arg, 0, 11) === 'stdin-path=') {"
+      },
+      "witnesses": [
+        "argument-settings/input-stdin-path-existing",
+        "config-commands/dispatch-bare-stdin-path/0"
+      ]
+    },
+    {
+      "feature_id": "cli:suffix",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1176,
+        "anchor": "} elseif (substr($arg, 0, 7) === 'suffix=') {"
+      },
+      "witnesses": [
+        "argument-settings/passive-suffix",
+        "config-commands/dispatch-bare-suffix/0"
+      ]
+    },
+    {
+      "feature_id": "cli:tab-width",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1269,
+        "anchor": "} elseif (substr($arg, 0, 10) === 'tab-width=') {"
+      },
+      "witnesses": [
+        "argument-settings/tab-first-batch",
+        "config-commands/dispatch-bare-tab-width/0"
+      ]
+    },
+    {
+      "feature_id": "cli:v",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 680,
+        "anchor": "case 'v' :"
+      },
+      "witnesses": [
+        "argument-settings/verbosity-not-protected",
+        "config-commands/dispatch-verbosity-cluster/0"
+      ]
+    },
+    {
+      "feature_id": "cli:version",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 787,
+        "anchor": "case 'version':"
+      },
+      "witnesses": [
+        "cli-info/version",
+        "config-commands/dispatch-assigned-version/0"
+      ]
+    },
+    {
+      "feature_id": "cli:vv",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 680,
+        "anchor": "case 'v' :"
+      },
+      "witnesses": [
+        "argument-settings/verbosity-not-protected",
+        "config-commands/dispatch-verbosity-cluster/0"
+      ]
+    },
+    {
+      "feature_id": "cli:vvv",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 680,
+        "anchor": "case 'v' :"
+      },
+      "witnesses": [
+        "argument-settings/quiet-retains-track-time",
+        "config-commands/dispatch-verbosity-cluster/0"
+      ]
+    },
+    {
+      "feature_id": "cli:w",
+      "status": "partial",
+      "dispatch": {
+        "method": "processShortArgument",
+        "line": 754,
+        "anchor": "case 'w' :"
+      },
+      "witnesses": [
+        "argument-settings/warning-copies-error"
+      ]
+    },
+    {
+      "feature_id": "cli:warning-severity",
+      "status": "partial",
+      "dispatch": {
+        "method": "processLongArgument",
+        "line": 1207,
+        "anchor": "} elseif (substr($arg, 0, 17) === 'warning-severity=') {"
+      },
+      "witnesses": [
+        "argument-settings/warning-first-wins",
+        "config-commands/dispatch-bare-warning-severity/0"
+      ]
+    }
+  ],
+  "constructor_phases": [
+    {
+      "method": "restoreDefaults",
+      "line": 543,
+      "remaining": "Complete per-setting persisted/default combinations and their protection/error paths; primary dispatch receipts do not cover every default."
+    },
+    {
+      "method": "__construct",
+      "line": 413,
+      "remaining": "Controlled argv/discovery/stdin phase integration; live platform/TTY/delayed input coverage remains M1-04."
+    },
+    {
+      "method": "setCommandLineValues",
+      "line": 495,
+      "remaining": "Reachability and token ownership across mixed positional/short/long/empty arguments; complete per-branch matrix remains open."
+    }
+  ],
+  "remaining": [
+    "Conditional paths within each option (protected values, validation failures, repeated values and cross-option interactions) require explicit receipts beyond these primary anchors.",
+    "Settings projections do not prove full CLI streams/status, constructor completion, report/engine/fixer effects or native platform equivalence.",
+    "A fixture reference does not prove every token executes; curated primary witnesses were reviewed, and later witnesses must receive the same review.",
+    "INI remains a user-approved native rejection with recorded mismatches, not a passing branch."
+  ],
+  "modes": [
+    "phpcs",
+    "phpcbf"
+  ],
+  "observation_scopes": {
+    "argument-settings": "Projected Config settings/errors; not complete CLI behavior",
+    "cli-info": "Full CLI stdout/stderr/status",
+    "config-commands": "Full CLI stdout/stderr/status and persistent file bytes"
+  }
+}
