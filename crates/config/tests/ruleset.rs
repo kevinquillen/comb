@@ -338,6 +338,54 @@ fn malformed_tag_diagnostics_preserve_recovery_order_and_eof_behavior() {
     }
 }
 
+/// Qualified mismatch detail uses local opening names and preserves raw columns.
+#[test]
+fn qualified_tag_diagnostics_preserve_libxml_names_and_columns() {
+    for (source, detail) in [
+        (
+            "<ruleset xmlns:m=\"urn:m\"><m:rule></m:arg></ruleset>",
+            "- On line 1, column 42: Opening and ending tag mismatch: rule line 1 and arg",
+        ),
+        (
+            "<ruleset xmlns:m=\"urn:m\"><rule></m:rule></ruleset>",
+            "- On line 1, column 41: Opening and ending tag mismatch: rule line 1 and m:rule",
+        ),
+        (
+            "<m:ruleset xmlns:m=\"urn:m\"><rule></rule>",
+            "- On line 1, column 41: Premature end of data in tag ruleset line 1",
+        ),
+        (
+            "<ruleset xmlns:规则=\"urn:m\"><规则:名称></规则:属性></ruleset>",
+            "- On line 1, column 42: Opening and ending tag mismatch: 名称 line 1 and 属性",
+        ),
+    ] {
+        let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(failure.kind, ErrorKind::Malformed);
+        assert_eq!(
+            failure.phpcs_message(b"\r\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\r\n{detail}").as_bytes()
+        );
+    }
+}
+
+/// Warning-bearing or unverified namespace contexts cannot yield partial exact messages.
+#[test]
+fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
+    for source in [
+        "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\" xmlns:m=\"urn:n\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom a=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom",
+        "<ruleset xmlns=\"relative\"",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom><q:unknown></m:custom></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid/schema\"><rule></arg></ruleset>",
+    ] {
+        let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert!(failure.phpcs_message(b"\n").is_none(), "{source}");
+    }
+}
+
 #[test]
 fn tag_recovery_refuses_unverified_syntax_and_excessive_error_lists() {
     for source in [

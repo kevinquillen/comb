@@ -60,7 +60,7 @@ fn name_start(character: char) -> bool {
 
 /// Validate a UTF-8 NCName with distinct initial and continuation characters.
 /// Matching retains exact code points without Unicode normalization.
-fn ncname(value: &[u8]) -> bool {
+pub(super) fn ncname(value: &[u8]) -> bool {
     let Ok(value) = std::str::from_utf8(value) else {
         return false;
     };

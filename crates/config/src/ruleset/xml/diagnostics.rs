@@ -4,6 +4,7 @@ use crate::ruleset::XmlDiagnostic;
 use quick_xml::{Reader, events::Event};
 
 mod lexical;
+mod namespaces;
 
 /// Classify only libxml's initial missing-tag errors over valid UTF-8/XML bytes.
 /// The optional BOM has no column width. Initial whitespace advances lines only
@@ -78,21 +79,25 @@ impl Position<'_> {
 struct OpenTag {
     name: String,
     line: usize,
+    declarations: std::collections::BTreeMap<String, String>,
 }
 
-/// Restrict recovery to unqualified ASCII XML names; namespaces stay unmapped.
+/// Validate Unicode QNames without deciding their namespace binding or semantics.
 fn name(bytes: &[u8]) -> Option<&str> {
-    let (first, rest) = bytes.split_first()?;
-    if !first.is_ascii_alphabetic() && *first != b'_' {
-        return None;
-    }
-    if !rest
-        .iter()
-        .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(b))
+    let name = std::str::from_utf8(bytes).ok()?;
+    if name.split(':').count() > 2
+        || !name
+            .split(':')
+            .all(|part| super::namespaces::ncname(part.as_bytes()))
     {
         return None;
     }
-    std::str::from_utf8(bytes).ok()
+    Some(name)
+}
+
+/// Libxml displays opening element local names, including premature-EOF context.
+fn local_name(name: &str) -> &str {
+    name.rsplit(':').next().unwrap_or(name)
 }
 
 /// Render verified document-start, tag, attribute and lexical failures.
@@ -135,6 +140,7 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
     let mut stack: Vec<OpenTag> = Vec::new();
     let mut seen_root = false;
     let mut diagnostics = Vec::new();
+    let mut namespace_work = 0;
     for _ in 0..MAX_NODES {
         let before = reader.buffer_position() as usize + base;
         let (line, column) = cursor.advance(before)?;
@@ -178,7 +184,13 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                             source.len(),
                             format!(
                                 "Opening and ending tag mismatch: {} line {} and {}",
-                                opening.name, opening.line, closing
+                                local_name(&opening.name),
+                                opening.line,
+                                if opening.name.contains(':') {
+                                    local_name(&closing)
+                                } else {
+                                    &closing
+                                }
                             ),
                         )?;
                     }
@@ -213,6 +225,7 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
         match event {
             Event::Start(token) | Event::Empty(token) => {
                 let tag_name = name(token.name().as_ref())?.to_owned();
+                let declarations = namespaces::declarations(&token, &stack, &mut namespace_work)?;
                 if lexical::attributes(
                     source,
                     before,
@@ -232,11 +245,13 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                     stack.push(OpenTag {
                         name: tag_name,
                         line,
+                        declarations,
                     });
                 }
             }
             Event::End(token) => {
                 let closing = name(token.name().as_ref())?.to_owned();
+                namespaces::bound(&closing, &std::collections::BTreeMap::new(), &stack)?;
                 let opening = stack.pop()?;
                 if opening.name != closing {
                     let (line, column) = cursor.advance(after)?;
@@ -245,7 +260,13 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                         column,
                         message: format!(
                             "Opening and ending tag mismatch: {} line {} and {}",
-                            opening.name, opening.line, closing
+                            local_name(&opening.name),
+                            opening.line,
+                            if opening.name.contains(':') {
+                                local_name(&closing)
+                            } else {
+                                &closing
+                            }
                         ),
                     });
                 }
@@ -303,7 +324,8 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                         column,
                         message: format!(
                             "Premature end of data in tag {} line {}",
-                            opening.name, opening.line
+                            local_name(&opening.name),
+                            opening.line
                         ),
                     });
                 }
