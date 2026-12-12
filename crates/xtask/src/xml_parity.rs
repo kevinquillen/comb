@@ -93,7 +93,7 @@ fn projection(node: &Directive, mode: Mode) -> Result<Value> {
         "kind":node.kind.xml_name(), "settings":settings, "text":text(&node.text.decoded)?,
         "applies":node.applies_to(mode),
         "property_form":node.property_form().map(|form| match form {PropertyForm::Array=>"array",PropertyForm::Scalar=>"scalar"}),
-        "children":node.children.iter().map(|child| projection(child, mode)).collect::<Result<Vec<_>>>()?,
+        "children":node.semantic_children().map(|child| projection(child, mode)).collect::<Result<Vec<_>>>()?,
     }))
 }
 

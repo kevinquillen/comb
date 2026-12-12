@@ -572,6 +572,90 @@
       "path": "rules.xml",
       "xml": "<ruleset xmlns:󰀀=\"urn:metadata\" 󰀀:name=\"hidden\"/>",
       "expected_valid": false
+    },
+    {
+      "id": "qualified-root",
+      "path": "config/café/phpcs.xml",
+      "xml": "<m:ruleset xmlns:m=\"urn:metadata\" name=\"Root\"><arg name=\"colors\"/><rule ref=\"A\"/></m:ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-root-unicode",
+      "path": "config/café/phpcs.xml",
+      "xml": "<规则:ruleset xmlns:规则=\"urn:metadata\"><description>root</description></规则:ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-root-xml",
+      "path": "config/café/phpcs.xml",
+      "xml": "<xml:ruleset><rule ref=\"A\"/></xml:ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-root-default",
+      "path": "config/café/phpcs.xml",
+      "xml": "<m:ruleset xmlns:m=\"urn:metadata\" xmlns=\"urn:default\"><rule ref=\"A\"/></m:ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-rule",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:rule ref=\"Missing\"/><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-same-uri",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns=\"urn:metadata\" xmlns:m=\"urn:metadata\"><m:rule ref=\"Missing\"/><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-custom-subtree",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\">before<m:custom arbitrary=\"x\"><unknown z=\"y\"><rule ref=\"Missing\"/></unknown>opaque</m:custom>after</ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-subtree-local-default",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><m:custom xmlns:m=\"urn:metadata\" xmlns=\"urn:default\"><unknown xmlns=\"\" arbitrary=\"x\"/></m:custom><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-subtree-unicode",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:规则=\"urn:metadata\"><规则:名称 属性=\"值\"><嵌套>原文</嵌套></规则:名称></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-nested-controls",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><rule ref=\"A\"><m:properties><property name=\"hidden\" value=\"1\"/></m:properties><properties><m:property name=\"hidden\"/><property name=\"array\" type=\"array\"><m:element value=\"hidden\"/><element value=\"shown\"/></property></properties><severity>5<m:any/>1</severity></rule></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-mode-attribute",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:arg name=\"parallel\" value=\"invalid\" phpcs-only=\"true\"/><arg name=\"colors\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "qualified-subtree-malformed",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:custom><unknown></m:custom></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "qualified-subtree-entity",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:custom a=\"&unknown;\"/></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "qualified-subtree-invalid-name",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:custom><1bad/></m:custom></ruleset>",
+      "expected_valid": false
     }
   ]
 }
