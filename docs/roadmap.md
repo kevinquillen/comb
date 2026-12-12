@@ -22,14 +22,16 @@ error. Unsupported option contexts and full environment/platform coverage remain
 incomplete.
 
 The [M1 audit](m1-audit.md) reconciles every help-inventoried CLI entry, links
-existing evidence and lists concrete acceptance gaps. M1 is incomplete; 48 partial
+existing evidence and lists concrete acceptance gaps. The [M1 exit checklist](m1-exit-checklist.md)
+tracks seven required work packages with explicit closure evidence; it does not
+waive unresolved behavior or imply seven PRs. M1 is incomplete; 48 partial
 CLI entries are bookkeeping for implemented subsets, not passing features.
 
 ## Remaining milestones
 
 | Milestone | Work remaining |
 | --- | --- |
-| M1: CLI/configuration | Remaining option/context handling, complete prefix/environment/XML/diagnostic/platform audit and milestone gate |
+| M1: CLI/configuration | Close M1-01 through M1-07 in the exit checklist, including the complete configuration/platform gate |
 | M2: tokenization | Lossless PHP tokens and PHPCS metadata, malformed/version-dependent syntax, other inventoried tokenizers |
 | M3: ruleset/engine | Native registry, property validation/default binding, dependencies, file selection, annotations, pattern matching and diagnostic dispatch |
 | M4: native sniffs | PSR12 dependency closure first, then every bundled sniff with exact diagnostic and fix parity |
