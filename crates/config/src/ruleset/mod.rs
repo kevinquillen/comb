@@ -326,7 +326,7 @@ impl std::error::Error for Error {}
 /// settings. Unknown syntax, processing instructions, and DTD declarations fail explicitly. Inputs
 /// are limited to 8 MiB, 128 nested elements, 100,000 directive nodes and 100,000
 /// cumulative namespace attributes, with at most 100,000 attributes per element.
-/// Bound ASCII-qualified attributes and default/prefixed declarations remain
+/// Bound Unicode-qualified attributes and default/prefixed declarations remain
 /// ordered metadata. Namespace metadata never fetches schemas;
 /// qualified directive names and unbound/reserved attribute prefixes fail explicitly.
 ///
