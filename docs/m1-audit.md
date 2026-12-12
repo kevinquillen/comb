@@ -393,3 +393,14 @@ and quoted-attribute EOF have scoped exact diagnostics. Twenty-five command
 layouts cover those paths; the initial 22 exposed 44 mismatches. Failed namespace
 declarations, warning-bearing bindings/aliases and unverified URI forms remain
 open. See [ADR 0048](adr/0048-namespace-declaration-recovery.md); no M1 promotion.
+
+
+## Expanded-name attribute warnings follow-up
+
+Known alias warnings now render in order with a verified fatal error in the same
+document. Warning-only XML remains accepted. The conditional duplicate QName
+rescan follows the oracle's libxml2 2.13.9 source with its MIT notice retained;
+no native libxml runtime dependency is added. Twenty-six negative CLI and three
+positive model layouts cover the reviewed boundary. Other namespace warnings,
+failed bindings/declarations and cross-document warning aggregation remain open.
+See [ADR 0049](adr/0049-expanded-attribute-warnings.md); M1-02 stays partial.

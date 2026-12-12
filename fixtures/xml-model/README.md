@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 112 cases run in both PHPCS and PHPCBF modes, producing 224 comparisons.
+The 115 cases run in both PHPCS and PHPCBF modes, producing 230 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -75,3 +75,9 @@ Three missing-separator layouts verify that adjacent quoted attributes reject,
 including inside inert metadata. They initially exposed six native validity
 mismatches. Native parsing now enforces XML whitespace before each attribute.
 See [ADR 0047](../../docs/adr/0047-xml-attribute-recovery.md).
+
+
+Three additional warning-only layouts verify accepted expanded-name duplicates
+in ordinary projections and mode handling. Existing native acceptance already
+matched; warnings render as invalid-XML detail only with a verified fatal error.
+See [ADR 0049](../../docs/adr/0049-expanded-attribute-warnings.md).

@@ -31288,7 +31288,7 @@
     ],
     "limitations": [
       "Failed namespace declaration attributes and unverified namespace warning sequences remain unmapped",
-      "Earlier unbound/expanded-duplicate namespace warnings and full namespace recovery remain incomplete",
+      "Earlier unbound namespace warnings, unverified URI/declaration contexts and cross-document warning aggregation remain incomplete",
       "No external entities, extension execution or dependency/pin changes; M1-02 stays partial",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
@@ -31312,10 +31312,38 @@
       "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
     ],
     "limitations": [
-      "Failed declaration attributes, unverified bindings/URIs and namespace warning sequences remain unmapped",
+      "Failed declaration attributes, unverified bindings/URIs and unreviewed namespace warning sequences remain unmapped",
       "At most100000 completed attributes per lexical pass; existing cumulative namespace/source/depth/node/message limits apply",
       "No native acceptance, dependency/pin or execution-policy change; M1-02 stays partial",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
+    ]
+  },
+  "m1_expanded_attribute_warnings": {
+    "status": "partial",
+    "scope": "Ordered expanded-name warnings alongside verified fatal single-document XML errors; warning-only validity and native parser acceptance unchanged",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml/diagnostics.rs",
+      "crates/config/src/ruleset/xml/diagnostics/lexical.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces.rs"
+    ],
+    "document": "docs/adr/0049-expanded-attribute-warnings.md",
+    "evidence": "compatibility/baselines/expanded-attribute-warnings.json",
+    "initial_command_mismatches": 40,
+    "initial_model_mismatches": 0,
+    "cli_layouts": 26,
+    "model_layouts": 3,
+    "license": "compatibility/oracle/LIBXML2-LICENSE.txt",
+    "translation_reference": "libxml2 2.13.9 parser.c attribute duplicate classification, MIT; runtime version observed in unchanged pinned image",
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::expanded_attribute_warnings_precede_unfinished_tag_detail",
+      "crates/config/src/ruleset/xml/diagnostics.rs::tests::warning_only_documents_have_no_fatal_diagnostic_projection",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "limitations": [
+      "Other namespace warning classes, failed bindings/declarations and unverified URI forms remain incomplete",
+      "Warnings from previously parsed documents are not yet aggregated into a later include failure",
+      "No native acceptance or runtime/registry dependency/pin change; source translation notice/digests retained",
+      "Linux live oracle evidence does not establish platform/ecosystem parity; M1-02 remains partial"
     ]
   }
 }
