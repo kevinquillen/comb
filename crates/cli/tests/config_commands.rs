@@ -182,6 +182,73 @@ fn oversized_existing_config_is_rejected_before_writing() {
     assert_eq!(fs::read(root.join("CodeSniffer.conf")).unwrap(), source);
 }
 
+/// Permission failures preserve exact diagnostics and bytes; runtime protection
+/// avoids the write altogether. Root-like filesystems may still permit writes.
+#[cfg(unix)]
+#[test]
+fn read_only_config_write_diagnostics_and_runtime_protection_without_php() {
+    use std::os::unix::fs::PermissionsExt;
+    let (_d, root, bin) = package();
+    let path = root.join("CodeSniffer.conf");
+    let mut data = comb_config::persistent::Data::default();
+    data.set(b"key", Some(b"original")).unwrap();
+    let source = data.encode().unwrap();
+    fs::write(&path, &source).unwrap();
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o444)).unwrap();
+    let writable = fs::OpenOptions::new().write(true).open(&path).is_ok();
+    for args in [
+        vec![
+            "--runtime-set",
+            "key",
+            "temporary",
+            "--config-set",
+            "key",
+            "changed",
+        ],
+        vec![
+            "--runtime-set",
+            "key",
+            "temporary",
+            "--config-delete",
+            "key",
+        ],
+    ] {
+        let output = Command::new(&bin)
+            .args(args)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(0));
+        assert!(output.stderr.is_empty());
+        assert_eq!(fs::read(&path).unwrap(), source);
+    }
+    for args in [
+        ["--config-set", "key", "changed"].as_slice(),
+        ["--config-delete", "key"].as_slice(),
+    ] {
+        let output = Command::new(&bin)
+            .args(args)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(if writable { 0 } else { 16 }));
+        if writable {
+            assert!(output.stderr.is_empty());
+        } else {
+            assert!(output.stdout.is_empty());
+            let mut expected = b"ERROR: Config file ".to_vec();
+            expected.extend_from_slice(path.as_os_str().as_encoded_bytes());
+            expected.extend_from_slice(b" is not writable\n\n\n");
+            assert_eq!(output.stderr, expected);
+            assert_eq!(fs::read(&path).unwrap(), source);
+        }
+    }
+}
+
 #[test]
 fn stored_presentation_is_used_by_help_and_cli_can_override_it() {
     let (_d, root, bin) = package();

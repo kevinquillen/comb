@@ -1020,7 +1020,8 @@ pub(crate) fn persistent_data(root: &Path, artifacts: &Path) -> Result<process::
     )
 }
 
-/// Run config commands against disposable Config source copies with one writable mount.
+/// Run disposable Config copies under the host UID/GID so permission checks are
+/// comparable with native execution. Only the fixture mount permits writes.
 pub(crate) fn config_commands(
     root: &Path,
     workspace: &Path,
@@ -1031,12 +1032,19 @@ pub(crate) fn config_commands(
         return Err(Error::Invalid("invalid config command mode".into()));
     }
     let lock = load(root)?;
+    let user = format!(
+        "{}:{}",
+        String::from_utf8_lossy(&output(Command::new("id").arg("-u"))?).trim(),
+        String::from_utf8_lossy(&output(Command::new("id").arg("-g"))?).trim()
+    );
     record(
         Command::new("docker")
             .args([
                 "run",
                 "--rm",
                 "--init",
+                "--user",
+                &user,
                 "--network",
                 "none",
                 "--security-opt",

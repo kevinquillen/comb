@@ -188,3 +188,16 @@ references, truncated tags, comments/CDATA, supported declaration errors and mix
 recovery. Unicode/BOM, repeated CDATA terminators and a later newline verify
 positions. Both modes compare complete streams/status/config bytes without source
 execution. See [ADR 0044](../../docs/adr/0044-xml-lexical-diagnostics.md).
+
+Two read-only configuration transactions add 22 observations across PHPCS and
+PHPCBF, bringing the command corpus to 265 transactions and 582 observations.
+They cover show, set, delete, unchanged-value writes, absent-key deletes and
+runtime-protected keys. Both processes run under the host UID/GID. Preflight
+requires a non-truncating write-open to fail on each disposable read-only config;
+a privileged or incompatible filesystem reports a blocker rather than a pass.
+The suite compares full streams/status/config bytes and verifies permissions stay
+read-only. The native Unix regression also checks exact stderr and unchanged bytes
+with PHP absent from PATH; environments that can write the file exercise successful
+writes instead. This is Linux permission evidence, not live macOS/Windows PHP
+parity. Existing native behavior already matched the oracle, including three
+trailing newlines on write errors. No runtime formatting change was needed.
