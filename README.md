@@ -87,6 +87,7 @@ cargo xtask upstream capture
 cargo xtask upstream cli-data --check
 cargo xtask inventory --check
 cargo xtask coverage --check
+cargo xtask status --check
 cargo xtask parity --suite cli-info
 cargo xtask parity --suite config-discovery
 cargo xtask parity --suite xml-model
@@ -161,6 +162,8 @@ failures. See
 
 See [the M1 audit](docs/m1-audit.md) for current CLI gaps and evidence boundaries,
 and [the exit checklist](docs/m1-exit-checklist.md) for the remaining acceptance work.
+The [generated status](docs/status.md) shows declared state and recorded evidence;
+follow [the maintenance workflow](docs/status-maintenance.md) when changing it.
 See [the roadmap](docs/roadmap.md) for completed foundations and the remaining
 implementation milestones.
 

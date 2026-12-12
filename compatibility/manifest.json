@@ -31167,5 +31167,15 @@
     "retained_comparisons": 2333,
     "new_runtime_or_parity_test_results": false,
     "limitations": ["M1 and the complete configuration gate remain incomplete", "No new native compatibility, platform or performance claim"]
+  },
+  "status_tracking": {
+    "status": "partial",
+    "scope": "Generated declared coverage and M1 acceptance states with explicit input review and CI freshness checks; no runtime/parity or prose-semantic guarantee",
+    "implementation_path": "crates/xtask/src/status.rs",
+    "document": "docs/status-maintenance.md",
+    "generated_status": "docs/status.md",
+    "review_record": "compatibility/status-review.json",
+    "check_command": "cargo xtask status --check",
+    "limitations": ["Input fingerprints force review but do not establish semantic accuracy", "Recorded evidence remains historical; generation does not rerun tests", "Git enumeration and regular repository-local files are required"]
   }
 }

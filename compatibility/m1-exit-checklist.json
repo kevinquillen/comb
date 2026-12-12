@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "70578e94ed8259693f4e673bd453e88ecd152d7f03ea19ff3d4dbf56384c5af0",
+  "reviewed_main": "0bf91f782338366a52b31853177db4d34b2143a830609fb73917a527e305b012",
   "purpose": "Bounded acceptance work packages; no requirements waived and no runtime compatibility change",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -71,7 +71,7 @@
     "mismatches": 0,
     "unit_integration": 230,
     "doctests": 18,
-    "evidence_use": "Reused prior verified results; no new runtime or differential test run in this documentation audit",
+    "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
       "crates/config/src/ruleset/xml.rs",
       "crates/config/src/ruleset/mod.rs",
@@ -169,12 +169,15 @@
       "acceptance": [
         "Reconcile current deviations, all 49 CLI entries and source-feature dependencies without marking parent features passing from subset evidence.",
         "Retain the approved native INI rejection and native no-PHP/security contract. Do not treat other unimplemented XML or filesystem cases as approved exceptions.",
-        "Resolve any additional compatibility/security decision explicitly and retain regression evidence for its chosen behavior."
+        "Resolve any additional compatibility/security decision explicitly and retain regression evidence for its chosen behavior.",
+        "Run the status freshness check for each slice and review summaries after implementation/fixture changes; fingerprints do not prove semantic correctness."
       ],
       "references": [
         "compatibility/manifest.json",
         "docs/adr/0039-php-ini-native-boundary.md",
-        "docs/m1-audit.md"
+        "docs/m1-audit.md",
+        "crates/xtask/src/status.rs",
+        "docs/status-maintenance.md"
       ]
     },
     {

@@ -1,5 +1,9 @@
 # Implementation roadmap
 
+See [generated project status](status.md) for current declared counts and acceptance
+item states. Its [maintenance workflow](status-maintenance.md) keeps review and
+historical evidence separate from fresh test results.
+
 Comb is in M1, CLI and configuration. Native linting and fixing are not implemented.
 The Phase Zero foundations are established: pinned upstream/runtime, license and
 inventory records, oracle tests, differential tooling, CI and an upstream-only
