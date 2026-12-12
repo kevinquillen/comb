@@ -5,6 +5,11 @@ bbdc3d0532623e21838b7041a4364383a8126f96. M1 remains incomplete. It reconciles
 implementation and test references for all 49 help-inventoried CLI entries; it
 does not add runtime behavior or establish complete CLI compatibility.
 
+For current closeout requirements, use the [M1 exit checklist](m1-exit-checklist.md).
+It consolidates the remaining work after PR #48 without changing compatibility
+requirements or feature pass status. The implementation notes below retain their
+original checkpoints; their observation counts are not cumulative current results.
+
 The manifest previously left 44 entries unstarted, despite settings and persistent
 command slices already having landed. After linking successful retained witnesses,
 42 entries were partial and 7 remained unstarted at that checkpoint. Native -i
@@ -121,28 +126,18 @@ makes no stream-level parity claim. It is excluded from successful suite counts.
 
 ## Remaining acceptance work
 
-1. Review remaining prefix/context combinations beyond the focused terminal suite.
-   Modeled settings/targets now reach terminal actions in order, including tested
-   short clusters, malformed values, runtime effects, file lists and stdin state.
-   Preserve the new regressions while auditing unimplemented contexts and platform
-   differences; do not infer exhaustive constructor/terminal equivalence.
-2. Apply the accepted native PHP INI limitation in [ADR 0039](adr/0039-php-ini-native-boundary.md) and retain explicit boundaries
-   for bootstrap/filter/interactive/explain/generator execution.
-   Metadata validation and later executable effects are separate. Arbitrary PHP
-   execution stays unsupported natively. Any compatibility policy decision must
-   be explicit; the user approved rejecting INI, not silently skipping
-   an upstream feature. Explain needs registry work; output/fixing needs M5-M6.
-3. Complete the XML/runtime/environment/security and platform audit against the
-   actual source and fixtures. Existing bounds and rejected special path/entity
-   contexts remain recorded deviations. Windows stdin, interactive/delayed input,
-   full installed-standard diagnostics and runtime XML packaging need explicit
-   coverage or a documented dependency. Linux oracle results do not establish
-   live macOS/Windows PHP equivalence.
-4. Review the complete M1 matrix and required differential gate before declaring
-   completion. Parent source features remain partial, including unresolved registry
-   bindings and full diagnostics. The all-suite parity command still reports its
-   implementation blocker. No date, percentage or fixed PR count follows from
-   this list.
+The [current numbered exit checklist](m1-exit-checklist.md) tracks seven work
+packages: CLI/constructor coverage, XML semantics/diagnostics, filesystem/startup
+failures, environment/platform behavior, development standard layout, compatibility
+reconciliation and the complete configuration gate. Its
+[machine-readable record](../compatibility/m1-exit-checklist.json) contains explicit
+acceptance requirements and source references. These are work packages, not a PR
+estimate or permission to waive remaining edge cases.
+
+The user-approved INI limitation remains separate from unapproved incompatibilities.
+Native execution dependencies keep their existing milestone owners; configuration
+input and startup errors remain M1 requirements. Parent features stay partial until
+their whole behavior passes, and the global all-suite blocker remains visible.
 
 ## Evidence and validation boundaries
 
