@@ -32,6 +32,7 @@ fn document_start_diagnostic(source: &[u8]) -> Option<XmlDiagnostic> {
         }
     }
     Some(XmlDiagnostic {
+        fatal: true,
         line,
         column,
         message: if source.is_empty() {
@@ -107,7 +108,9 @@ pub(super) fn collect(source: &[u8]) -> Vec<XmlDiagnostic> {
     if let Some(detail) = document_start_diagnostic(source) {
         return vec![detail];
     }
-    structural(source).unwrap_or_default()
+    structural(source)
+        .filter(|details| details.iter().any(|detail| detail.fatal))
+        .unwrap_or_default()
 }
 
 /// Construct a non-validating lexical reader for bounded diagnostic recovery.
@@ -220,6 +223,7 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                     return None;
                 }
                 diagnostics.push(XmlDiagnostic {
+                    fatal: true,
                     line,
                     column,
                     message: "Extra content at the end of the document".into(),
@@ -238,8 +242,14 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                     &mut cursor,
                     &mut diagnostics,
                 )?;
-                let declarations =
-                    namespaces::declarations(&tag_name, &attributes, &stack, &mut namespace_work)?;
+                let declarations = namespaces::declarations(
+                    &tag_name,
+                    &attributes,
+                    &stack,
+                    &mut namespace_work,
+                    &mut cursor,
+                    &mut diagnostics,
+                )?;
                 if attributes.stopped {
                     return Some(diagnostics);
                 }
@@ -263,6 +273,7 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                 if opening.name != closing {
                     let (line, column) = cursor.advance(after)?;
                     diagnostics.push(XmlDiagnostic {
+                        fatal: true,
                         line,
                         column,
                         message: format!(
@@ -323,10 +334,11 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
             Event::CData(_) if stack.is_empty() => return None,
             Event::Comment(_) | Event::CData(_) => (),
             Event::Eof => {
-                if diagnostics.is_empty()
+                if !diagnostics.iter().any(|detail| detail.fatal)
                     && let Some(opening) = stack.last()
                 {
                     diagnostics.push(XmlDiagnostic {
+                        fatal: true,
                         line,
                         column,
                         message: format!(
@@ -346,4 +358,15 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    /// A valid document with namespace warnings must never acquire an invalid-XML list.
+    #[test]
+    fn warning_only_documents_have_no_fatal_diagnostic_projection() {
+        let source =
+            br#"<ruleset xmlns:m="urn:m" xmlns:n="urn:m"><rule m:a="1" n:a="2"/></ruleset>"#;
+        assert!(super::collect(source).is_empty());
+    }
 }

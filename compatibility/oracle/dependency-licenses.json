@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Locked third-party Rust workspace dependencies for native CLI metadata, XML input parsing, Unix stdin readiness, and development tooling; Composer packages are oracle-only. No native analysis is implemented.",
+  "scope": "Locked third-party Rust workspace dependencies for native CLI metadata, XML input parsing, Unix stdin readiness, and development tooling; Composer packages are oracle-only. The reviewed libxml2 duplicate-checking translation has its own source/notice record. No native analysis is implemented.",
   "rust": [
     {
       "name": "anyhow",
@@ -885,6 +885,19 @@
       "license": [
         "BSD-3-Clause"
       ]
+    }
+  ],
+  "translated_sources": [
+    {
+      "name": "libxml2 parser.c duplicate attribute classification",
+      "version": "2.13.9",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/GNOME/libxml2/v2.13.9/parser.c",
+      "source_sha256": "44ae0f100afb329149dd284976a4e187623ab89b43087c7f43f4d80f3af48191",
+      "license_file": "compatibility/oracle/LIBXML2-LICENSE.txt",
+      "license_sha256": "c99aae1afe013e50b8b3701e089222b351258043c3025b64053a233fd25b4be7",
+      "implementation": "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
+      "scope": "Altered Rust duplicate-classification translation; no native libxml runtime dependency. Oracle LIBXML_DOTTED_VERSION observed2.13.9; upstream/oracle pins unchanged."
     }
   ]
 }

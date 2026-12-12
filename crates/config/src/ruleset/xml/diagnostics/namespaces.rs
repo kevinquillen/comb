@@ -1,7 +1,10 @@
 //! Conservative namespace preflight for diagnostic recovery, never XML acceptance.
+//! Duplicate classification is an altered Rust translation of libxml2 2.13.9
+//! parser.c, Copyright (C) 1998-2012 Daniel Veillard. Its MIT notice is retained
+//! in compatibility/oracle/LIBXML2-LICENSE.txt; no libxml runtime is linked.
 use super::OpenTag;
 use quick_xml::XmlVersion;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 const XML_URI: &str = "http://www.w3.org/XML/1998/namespace";
 const XMLNS_URI: &str = "http://www.w3.org/2000/xmlns/";
@@ -36,30 +39,34 @@ pub(super) fn bound(name: &str, local: &BTreeMap<String, String>, stack: &[OpenT
 }
 
 /// Resolve declarations completed by lexical recovery before a fatal construct.
-/// Failed declaration values and namespace warnings keep the whole list unmapped.
+/// Failed declarations and unreviewed warning paths keep the whole list unmapped.
+/// First compare each expanded name to its original prefix. Libxml performs a
+/// second QName pass only after multiple alias errors without a raw duplicate;
+/// preserving that condition avoids changing repeated-alias error counts/order.
 pub(super) fn declarations(
     name: &str,
     recovery: &super::lexical::AttributeRecovery<'_>,
     stack: &[OpenTag],
     work: &mut usize,
+    cursor: &mut super::Position<'_>,
+    output: &mut Vec<super::XmlDiagnostic>,
 ) -> Option<BTreeMap<String, String>> {
     if recovery.failed_namespace {
         return None;
     }
     let mut local = BTreeMap::new();
-    if !name.contains(':')
-        && recovery.attributes.iter().all(|attribute| {
-            attribute.key.as_ref() != b"xmlns" && !attribute.key.as_ref().contains(&b':')
+    let namespace_context = name.contains(':')
+        || recovery.attributes.iter().any(|attribute| {
+            attribute.key.as_ref() == b"xmlns" || attribute.key.as_ref().contains(&b':')
         })
-        && stack.iter().all(|tag| tag.declarations.is_empty())
-    {
-        return Some(local);
-    }
+        || stack.iter().any(|tag| !tag.declarations.is_empty());
     let mut attributes = Vec::new();
     for attribute in &recovery.attributes {
-        *work = work.checked_add(1)?;
-        if *work > super::super::MAX_NODES {
-            return None;
+        if namespace_context {
+            *work = work.checked_add(1)?;
+            if *work > super::super::MAX_NODES {
+                return None;
+            }
         }
         let key = super::name(attribute.key.as_ref())?.to_owned();
         let prefix = if key == "xmlns" {
@@ -87,19 +94,56 @@ pub(super) fn declarations(
         }
     }
     bound(name, &local, stack)?;
-    let mut expanded = BTreeMap::new();
+    let mut first = BTreeMap::new();
+    let mut raw_errors = 0;
+    let mut alias_errors = 0;
     for key in &attributes {
-        if let Some((prefix, suffix)) = key.split_once(':') {
-            let uri = binding(prefix, &local, stack)?;
+        let (prefix, suffix, uri) = if let Some((prefix, suffix)) = key.split_once(':') {
             if prefix == "xmlns" {
                 return None;
             }
-            if let Some(previous) = expanded.insert((uri, suffix), key)
-                && previous != key
-            {
-                return None;
+            (prefix, suffix, Some(binding(prefix, &local, stack)?))
+        } else {
+            ("", key.as_str(), None)
+        };
+        match first.entry((uri, suffix)) {
+            std::collections::btree_map::Entry::Vacant(entry) => {
+                entry.insert(prefix);
+            }
+            std::collections::btree_map::Entry::Occupied(entry) => {
+                if *entry.get() == prefix {
+                    super::lexical::emit(
+                        cursor,
+                        output,
+                        recovery.end,
+                        format!("Attribute {key} redefined"),
+                    )?;
+                    raw_errors += 1;
+                } else {
+                    super::lexical::warning(
+                        cursor,
+                        output,
+                        recovery.end,
+                        format!("Namespaced Attribute {suffix} in '{}' redefined", uri?),
+                    )?;
+                    alias_errors += 1;
+                }
             }
         }
     }
+    if raw_errors == 0 && alias_errors > 1 {
+        let mut raw = BTreeSet::new();
+        for key in &attributes {
+            if key.contains(':') && !raw.insert(key) {
+                super::lexical::emit(
+                    cursor,
+                    output,
+                    recovery.end,
+                    format!("Attribute {key} redefined"),
+                )?;
+            }
+        }
+    }
+    super::lexical::finish(name, recovery, cursor, output)?;
     Some(local)
 }

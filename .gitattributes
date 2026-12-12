@@ -9,6 +9,7 @@ docs/** -text
 compatibility/** -text
 .github/workflows/** -text
 README.md -text
+THIRD_PARTY_NOTICES.md -text
 Cargo.toml -text
 Cargo.lock -text
 rust-toolchain.toml -text

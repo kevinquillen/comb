@@ -1,7 +1,7 @@
 //! Verified lexical error recovery; no entity resolver or execution is available.
 use super::{Position, XmlDiagnostic, name, valid_char, whitespace};
 use quick_xml::{events::attributes::Attribute, name::QName};
-use std::{borrow::Cow, collections::BTreeSet};
+use std::borrow::Cow;
 
 /// Append a bounded diagnostic at an original-source byte boundary.
 /// Returns None on the message bound or an invalid/retreating UTF-8 boundary.
@@ -16,6 +16,7 @@ pub(super) fn emit(
     }
     let (line, column) = cursor.advance(offset)?;
     output.push(XmlDiagnostic {
+        fatal: true,
         line,
         column,
         message: message.into(),
@@ -175,28 +176,51 @@ pub(super) fn reference(
     })
 }
 
-/// Emit the observed fatal start-tag cascade without inventing EOF detail.
+/// Mark a fatal attribute construct, deferring final tag detail until name checks.
 fn construct(
     cursor: &mut Position<'_>,
     output: &mut Vec<XmlDiagnostic>,
     offset: usize,
-    tag: &str,
-    line: usize,
-    duplicates: &[&str],
+    recovery: &mut AttributeRecovery<'_>,
 ) -> Option<()> {
     emit(cursor, output, offset, "attributes construct error")?;
-    for key in duplicates {
-        emit(cursor, output, offset, format!("Attribute {key} redefined"))?;
+    recovery.end = offset;
+    recovery.unfinished = true;
+    Some(())
+}
+
+/// Append a nonfatal namespace warning; collection requires a separate fatal error.
+pub(super) fn warning(
+    cursor: &mut Position<'_>,
+    output: &mut Vec<XmlDiagnostic>,
+    offset: usize,
+    message: String,
+) -> Option<()> {
+    emit(cursor, output, offset, message)?;
+    output.last_mut()?.fatal = false;
+    Some(())
+}
+
+/// Emit deferred unfinished-tag detail after ordered raw/expanded-name issues.
+pub(super) fn finish(
+    tag: &str,
+    recovery: &AttributeRecovery<'_>,
+    cursor: &mut Position<'_>,
+    output: &mut Vec<XmlDiagnostic>,
+) -> Option<()> {
+    if recovery.unfinished {
+        emit(
+            cursor,
+            output,
+            recovery.end,
+            format!(
+                "Couldn't find end of Start Tag {} line {}",
+                super::local_name(tag),
+                recovery.line
+            ),
+        )?;
     }
-    emit(
-        cursor,
-        output,
-        offset,
-        format!(
-            "Couldn't find end of Start Tag {} line {line}",
-            super::local_name(tag)
-        ),
-    )
+    Some(())
 }
 
 /// Completed attributes and fatal stopping state from one bounded lexical pass.
@@ -205,6 +229,9 @@ pub(super) struct AttributeRecovery<'a> {
     pub attributes: Vec<Attribute<'a>>,
     pub stopped: bool,
     pub failed_namespace: bool,
+    pub line: usize,
+    pub end: usize,
+    pub unfinished: bool,
 }
 
 /// Recover attribute diagnostics over one original start-tag range.
@@ -220,30 +247,24 @@ pub(super) fn attributes<'a>(
 ) -> Option<AttributeRecovery<'a>> {
     let (line, _) = cursor.advance(before)?;
     let mut at = before.checked_add(1 + tag.len())?;
-    let mut seen = BTreeSet::new();
-    let mut duplicates = Vec::new();
     let mut recovery = AttributeRecovery {
         attributes: Vec::new(),
         stopped: false,
         failed_namespace: false,
+        line,
+        end: before,
+        unfinished: false,
     };
     loop {
         at = space(source, at);
         if at >= after {
             if !recovery.attributes.is_empty() {
-                construct(cursor, output, at, tag, line, &duplicates)?;
+                construct(cursor, output, at, &mut recovery)?;
                 recovery.stopped = true;
                 return Some(recovery);
             }
-            emit(
-                cursor,
-                output,
-                at,
-                format!(
-                    "Couldn't find end of Start Tag {} line {line}",
-                    super::local_name(tag)
-                ),
-            )?;
+            recovery.end = at;
+            recovery.unfinished = true;
             recovery.stopped = true;
             return Some(recovery);
         }
@@ -268,7 +289,7 @@ pub(super) fn attributes<'a>(
             if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
                 continue;
             }
-            construct(cursor, output, at, tag, line, &duplicates)?;
+            construct(cursor, output, at, &mut recovery)?;
             recovery.stopped = true;
             return Some(recovery);
         }
@@ -280,7 +301,7 @@ pub(super) fn attributes<'a>(
             if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
                 continue;
             }
-            construct(cursor, output, at, tag, line, &duplicates)?;
+            construct(cursor, output, at, &mut recovery)?;
             recovery.stopped = true;
             return Some(recovery);
         }
@@ -299,7 +320,7 @@ pub(super) fn attributes<'a>(
                     at = result.end;
                     if result.zero {
                         recovery.failed_namespace |= namespace;
-                        construct(cursor, output, at, tag, line, &duplicates)?;
+                        construct(cursor, output, at, &mut recovery)?;
                         recovery.stopped = true;
                         return Some(recovery);
                     }
@@ -312,7 +333,7 @@ pub(super) fn attributes<'a>(
         if at >= after {
             recovery.failed_namespace |= namespace;
             emit(cursor, output, after, "AttValue: ' expected")?;
-            construct(cursor, output, after, tag, line, &duplicates)?;
+            construct(cursor, output, after, &mut recovery)?;
             recovery.stopped = true;
             return Some(recovery);
         }
@@ -324,21 +345,16 @@ pub(super) fn attributes<'a>(
             value: Cow::Borrowed(source.get(value_start..at)?),
         });
         at += 1;
-        if !seen.insert(key) {
-            duplicates.push(key);
-        }
         if source
             .get(at)
             .is_some_and(|b| !whitespace(*b) && !b"/>".contains(b))
         {
-            construct(cursor, output, at, tag, line, &duplicates)?;
+            construct(cursor, output, at, &mut recovery)?;
             recovery.stopped = true;
             return Some(recovery);
         }
     }
-    for key in duplicates {
-        emit(cursor, output, at, format!("Attribute {key} redefined"))?;
-    }
+    recovery.end = at;
     Some(recovery)
 }
 
@@ -466,7 +482,7 @@ pub(super) fn unfinished(
         let end = scan_attribute_name(source, before + 1)?;
         let tag = std::str::from_utf8(source.get(before + 1..end)?).ok()?;
         let recovery = attributes(source, before, source.len(), tag, cursor, output)?;
-        super::namespaces::declarations(tag, &recovery, stack, namespace_work)?;
+        super::namespaces::declarations(tag, &recovery, stack, namespace_work, cursor, output)?;
     } else {
         return None;
     }

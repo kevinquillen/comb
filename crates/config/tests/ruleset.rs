@@ -426,6 +426,15 @@ fn namespace_declarations_and_incomplete_tags_keep_exact_diagnostics() {
     }
 }
 
+/// Namespace alias warnings retain their position inside a fatal attribute cascade.
+#[test]
+fn expanded_attribute_warnings_precede_unfinished_tag_detail() {
+    let source =
+        br#"<ruleset xmlns:m="urn:m" xmlns:n="urn:m"><m:custom m:a="1" n:a="2" b=no/></ruleset>"#;
+    let error = ruleset::parse(Path::new("rules.xml"), source).unwrap_err();
+    assert_eq!(error.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 70: AttValue: \" or ' expected\n- On line 1, column 70: attributes construct error\n- On line 1, column 70: Namespaced Attribute a in 'urn:m' redefined\n- On line 1, column 70: Couldn't find end of Start Tag custom line 1");
+}
+
 /// Malformed duplicate input cannot retain more than the attribute recovery budget.
 #[test]
 fn namespace_recovery_bounds_completed_attribute_records() {
@@ -443,11 +452,11 @@ fn namespace_recovery_bounds_completed_attribute_records() {
 fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
     for source in [
         "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
-        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\" q:a=\"3\"></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:m=\"urn:n\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=no a=\"x\"/></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom q:a=\"x\" b=no/></ruleset>",
-        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"x\" n:a=\"y\" b=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"x\" n:a=\"y\" q:a=\"z\" b=no/></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=\"unterminated",
         "<ruleset xmlns:m=\"urn:m\"><q:custom",
         "<ruleset xmlns=\"relative\"",
