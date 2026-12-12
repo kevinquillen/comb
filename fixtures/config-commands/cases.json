@@ -5560,6 +5560,356 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"&#0;\"/></ruleset>"
+    },
+    {
+      "id": "xml-scope-root-prefixed",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\" name=no/>"
+    },
+    {
+      "id": "xml-scope-root-plain",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" name=no/>"
+    },
+    {
+      "id": "xml-scope-child-local",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><m:custom xmlns:m=\"urn:m\" a=no/></ruleset>"
+    },
+    {
+      "id": "xml-scope-root-default",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"https://example.invalid/schema\" name=no/>"
+    },
+    {
+      "id": "xml-scope-root-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<规则:ruleset xmlns:规则=\"urn:m\" name=no/>"
+    },
+    {
+      "id": "xml-scope-child-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><规则:名称 xmlns:规则=\"urn:m\" 属性=no/></ruleset>"
+    },
+    {
+      "id": "xml-scope-open-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom"
+    },
+    {
+      "id": "xml-scope-quote-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"unterminated"
+    },
+    {
+      "id": "xml-scope-qualified-quote-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=\"unterminated"
+    },
+    {
+      "id": "xml-scope-close-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom></m:custom"
+    },
+    {
+      "id": "xml-scope-mismatched-close-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom></m:other"
+    },
+    {
+      "id": "xml-scope-unicode-quote-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:规则=\"urn:m\"><规则:名称 属性=\"unterminated"
+    },
+    {
+      "id": "xml-scope-duplicates-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"y\" b=\"unterminated"
+    },
+    {
+      "id": "xml-scope-root-quote-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\" name=\"unterminated"
+    },
+    {
+      "id": "xml-scope-root-open-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\""
+    },
+    {
+      "id": "xml-scope-root-http",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"https://example.invalid/schema\" name=no/>"
+    },
+    {
+      "id": "xml-scope-escaped-uri",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:me&#x74;adata\" name=no/>"
+    },
+    {
+      "id": "xml-scope-rebound",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:outer\"><m:custom xmlns:m=\"urn:inner\" a=no/></ruleset>"
+    },
+    {
+      "id": "xml-scope-default-reset",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"urn:outer\"><m:custom xmlns:m=\"urn:m\" xmlns=\"\" a=no/></ruleset>"
+    },
+    {
+      "id": "xml-scope-qualified-missing-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\" m:a/>"
+    },
+    {
+      "id": "xml-scope-bom-multiline",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<m:ruleset xmlns:m=\"urn:m\">\r\n<m:custom xmlns:q=\"urn:q\" a=no/>\r\n</m:ruleset>"
+    },
+    {
+      "id": "xml-scope-inherited-http-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/schema\"><m:custom a=\"unterminated"
+    },
+    {
+      "id": "xml-scope-plain-quoted-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\""
+    },
+    {
+      "id": "xml-scope-plain-duplicate-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\" name=\"y\""
+    },
+    {
+      "id": "xml-scope-child-quoted-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\""
     }
   ]
 }
