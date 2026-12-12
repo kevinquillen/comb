@@ -264,3 +264,13 @@ See [ADR 0044](adr/0044-xml-lexical-diagnostics.md). Namespaces, alternate encod
 versions and remaining unverified grammar retain explicit native failures. Full
 XML error parity, filesystem/startup and environment/platform acceptance remain
 open; M1 is incomplete.
+
+## XML namespace metadata follow-up
+
+Valid namespace declarations and bound qualified attributes now remain ordered,
+source-aware metadata. Thirteen model layouts and three planning layouts address
+26 and six initial mismatches respectively. Prefix scopes, defaults/resets and
+schema aliases are supported without schema/PHP execution. See
+[ADR 0045](adr/0045-xml-namespace-metadata.md). Qualified directive names, unsupported
+bindings and full namespace diagnostic recovery still fail explicitly; M1 remains
+incomplete, including filesystem/startup and platform/environment acceptance.

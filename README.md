@@ -126,7 +126,7 @@ integration remains pending. Inputs, file bytes and symlinks are specified in th
 [discovery fixtures](fixtures/config-discovery/README.md). XML interpretation,
 persistent config, unprivileged permissions, and platform parity remain pending.
 
-The `xml-model` suite compares 66 ordered-input observations with SimpleXML and
+The `xml-model` suite compares 92 ordered-input observations with SimpleXML and
 the pinned mode predicate, including four unchanged upstream fixtures. It checks
 unresolved values and malformed-input rejection, not include resolution, property
 coercion, execution, or XML CLI diagnostics. See the
@@ -149,7 +149,7 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 420 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 426 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
@@ -323,3 +323,9 @@ Reviewed XML lexical errors also retain attribute cascades, entity/reference
 messages, truncated tags/comments/CDATA and supported declaration diagnostics.
 No entity resolver or PHP fallback runs. Unverified syntax keeps explicit native
 errors; see [ADR 0044](docs/adr/0044-xml-lexical-diagnostics.md).
+
+Namespace declarations, default resets, schema-prefix aliases and bound qualified
+attributes are retained as source-aware metadata. Qualified local names do not
+become PHPCS settings, and schema locations are never fetched. Qualified directive
+names and unsupported bindings still fail explicitly. See
+[ADR 0045](docs/adr/0045-xml-namespace-metadata.md), including the new Directive field.

@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred ten small original layouts run in both PHPCS modes for 420
+Two hundred thirteen small original layouts run in both PHPCS modes for 426
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -210,3 +210,11 @@ selection metadata; FileList class/path resolution and execution remain separate
 Three bootstrap layouts capture raw path-list arguments, bare syntax and mode
 filters. Effective paths/errors are compared in argument-settings. This probe
 intercepts Config calls and does not resolve or include bootstrap files itself.
+
+Three namespace layouts expand the suite to 213 layouts and 426 observations.
+Actual processRuleset compares include/config/argument ordering and mode filtering
+with bound qualified metadata, schema-prefix aliases and default namespace resets.
+Qualified local names do not override unqualified PHPCS settings or references.
+No schema is fetched or PHP fixture code registered. Namespace metadata source
+ranges remain native-unit evidence, not fields in this planning projection; see
+[ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
