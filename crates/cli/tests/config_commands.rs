@@ -17,6 +17,47 @@ fn package() -> (tempfile::TempDir, PathBuf, PathBuf) {
     (d, root, bin)
 }
 
+/// Value-required options reject bare syntax, while bare report controls are
+/// named report selectors. Unknown spellings must fail before a later terminal.
+#[test]
+fn option_dispatch_spellings_preserve_errors_and_report_fallback_without_php() {
+    let (_d, root, bin) = package();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    for token in [
+        "--extensions",
+        "--stdin-path",
+        "--report",
+        "--colors=",
+        "--runtime-set=",
+        "--help=",
+        "---version",
+    ] {
+        let output = Command::new(&bin)
+            .args([token, "--version"])
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16), "{token}");
+        assert!(output.stdout.is_empty(), "{token}");
+        assert_eq!(output.stderr, format!("ERROR: option \"{token}\" not known{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    }
+    for token in ["--report-width", "--report-file", "--report-", "-vvv"] {
+        let output = Command::new(&bin)
+            .args([token, "--version"])
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(0), "{token}");
+        assert!(output.stderr.is_empty(), "{token}");
+        assert!(output.stdout.starts_with(b"PHP_CodeSniffer version"));
+    }
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
 #[test]
 fn native_requests_load_xml_after_validation_without_php_execution() {
     let (_d, root, bin) = package();
