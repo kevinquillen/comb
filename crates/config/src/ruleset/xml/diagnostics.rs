@@ -173,9 +173,14 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
                     reader = recovery_reader(source.get(base..)?);
                     continue;
                 }
-                if let Some(closing) =
-                    lexical::unfinished(source, before, &mut cursor, &mut diagnostics)?
-                {
+                if let Some(closing) = lexical::unfinished(
+                    source,
+                    before,
+                    &mut cursor,
+                    &mut diagnostics,
+                    &stack,
+                    &mut namespace_work,
+                )? {
                     let opening = stack.pop()?;
                     if opening.name != closing {
                         lexical::emit(
@@ -225,15 +230,17 @@ fn structural(source: &[u8]) -> Option<Vec<XmlDiagnostic>> {
         match event {
             Event::Start(token) | Event::Empty(token) => {
                 let tag_name = name(token.name().as_ref())?.to_owned();
-                let declarations = namespaces::declarations(&token, &stack, &mut namespace_work)?;
-                if lexical::attributes(
+                let attributes = lexical::attributes(
                     source,
                     before,
                     after,
                     &tag_name,
                     &mut cursor,
                     &mut diagnostics,
-                )? {
+                )?;
+                let declarations =
+                    namespaces::declarations(&tag_name, &attributes, &stack, &mut namespace_work)?;
+                if attributes.stopped {
                     return Some(diagnostics);
                 }
                 seen_root = true;
