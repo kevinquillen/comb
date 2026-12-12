@@ -2654,6 +2654,41 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "xsi-opaque-include",
+      "files": {
+        "root.xml": "<ruleset xmlns:xsi=\"urn:root\" xsi:noNamespaceSchemaLocation=\"never-fetch.xsd\"><config name=\"fixture_value\" value=\"outer\"/><rule ref=\"child.xml\"/></ruleset>",
+        "child.xml": "<ruleset xmlns:xsi=\"urn:child\"><arg name=\"parallel\" value=\"8\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "xsi-qualified-mode-metadata",
+      "files": {
+        "root.xml": "<ruleset xmlns:xsi=\"urn:metadata\"><arg name=\"parallel\" value=\"2\" xsi:phpcs-only=\"true\"/><arg name=\"encoding\" value=\"ASCII\" phpcbf-only=\"true\" xsi:phpcbf-only=\"false\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "bare-xml-explicit-cwd",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><arg name=\"parallel\" value=\"4\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "bare-directory-explicit-cwd",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"standard\"/></ruleset>",
+        "standard/ruleset.xml": "<ruleset><arg name=\"parallel\" value=\"4\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }
