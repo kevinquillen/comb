@@ -285,3 +285,10 @@ Config::restoreDefaults, each with empty, zero and nonempty strings. Both comman
 modes add 84 observations, bringing this suite to 956. The reviewed key/value
 index is compatibility/constructor-defaults.json. Cross-setting and CLI/XML
 protection combinations remain separate coverage work.
+
+Forty-two override layouts exercise all fourteen persisted defaults with CLI
+overrides, late Config batches and actual XML arguments. Both modes add 84
+matching observations, bringing argument-settings to 1,040 comparisons. Severity
+and standard assignments retain their distinct overwrite behavior, while ordinary
+protected settings retain the earlier CLI value. Quiet/progress and warning
+controls keep their upstream interactions.

@@ -3,11 +3,13 @@
 Queue reviewed on 2026-12-12 after PR #51. Each item advances the M1 exit checklist
 and carries its applicable differential verification. A work item can span several PRs.
 
-1. Verify persisted constructor defaults. This slice verifies isolated empty, zero
+1. Verify persisted constructor defaults. PR #52 verified isolated empty, zero
    and nonempty values for all fourteen settings read by restoreDefaults, adding
    84 matching observations in both command modes.
 2. Verify CLI overrides and protected-value precedence, including cross-setting
-   interactions and later XML batches.
+   interactions and later XML batches. The current slice verifies a fourteen-setting
+   matrix across CLI, late Config calls and actual XML arguments, adding 84
+   matching observations. Conditional error paths remain open.
 3. Complete constructor discovery and input-order coverage.
 4. Resolve XML namespace and qualified-name gaps.
 5. Complete declaration, encoding and malformed-XML diagnostics.
@@ -18,9 +20,9 @@ and carries its applicable differential verification. A work item can span sever
 10. Begin M2 with the tokenizer oracle and lossless token comparisons after M1
     acceptance closes.
 
-The selected broad checkpoint remains recorded in generated project status. This
-slice's focused evidence records 956 argument-settings comparisons with zero
-mismatches. CLI overrides and protection interactions are the next active task.
+The selected broad checkpoint remains recorded in generated project status. The current
+focused evidence records 1,040 argument-settings comparisons with zero mismatches.
+Constructor discovery and input ordering are the next active task.
 
 See [the default-case index](../compatibility/constructor-defaults.json),
 [focused evidence](../compatibility/baselines/constructor-defaults.json) and
