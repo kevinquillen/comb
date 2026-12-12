@@ -444,6 +444,48 @@ fn namespace_metadata_preserves_qualified_names_values_and_scope_without_setting
     assert_eq!(escaped.lexical(uri), Some(b"urn:meta&amp;data".as_slice()));
 }
 
+/// The xsi spelling retains compatibility views without imposing a schema URI.
+#[test]
+fn xsi_namespace_uri_is_opaque_metadata_with_lossless_compatibility_views() {
+    for uri in ["urn:metadata", "urn:meta&amp;data", "not a URI"] {
+        let source = format!(
+            "<ruleset xsi:noNamespaceSchemaLocation=\"never-fetch.xsd\" xmlns:xsi=\"{uri}\" name=\"visible\"><rule xsi:ref=\"hidden\" ref=\"A\"/></ruleset>"
+        );
+        let document = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap();
+        let root = &document.root;
+        assert_eq!(root.setting(SettingName::Name).unwrap().decoded, b"visible");
+        let metadata = &root.namespace_attributes;
+        assert_eq!(metadata[0].name, b"xsi:noNamespaceSchemaLocation");
+        assert_eq!(metadata[1].name, b"xmlns:xsi");
+        for (name, index) in [
+            (SettingName::SchemaLocation, 0),
+            (SettingName::SchemaNamespace, 1),
+        ] {
+            assert_eq!(root.setting(name).unwrap(), &metadata[index].value);
+        }
+        assert_eq!(document.lexical(&metadata[1].value), Some(uri.as_bytes()));
+        assert_eq!(
+            metadata[1].value.decoded,
+            uri.replace("&amp;", "&").as_bytes()
+        );
+        assert_eq!(
+            root.children[0]
+                .setting(SettingName::Reference)
+                .unwrap()
+                .decoded,
+            b"A"
+        );
+        assert_eq!(document.source, source.as_bytes());
+    }
+    for source in [
+        br#"<ruleset xsi:noNamespaceSchemaLocation="unbound.xsd"/>"#.as_slice(),
+        br#"<ruleset xmlns:xsi=""/>"#,
+        br#"<ruleset xmlns:xsi="http://www.w3.org/XML/1998/namespace"/>"#,
+    ] {
+        assert!(ruleset::parse(Path::new("rules.xml"), source).is_err());
+    }
+}
+
 #[test]
 fn namespace_attributes_may_precede_declarations_and_empty_child_bindings_do_not_leak() {
     let document = ruleset::parse(Path::new("rules.xml"),br#"<ruleset s:noNamespaceSchemaLocation="never-fetch.xsd" xmlns:s="http://www.w3.org/2001/XMLSchema-instance"><rule xmlns:p="urn:p" p:ref="ignored"/></ruleset>"#).unwrap();

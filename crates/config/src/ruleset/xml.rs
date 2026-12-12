@@ -341,15 +341,6 @@ impl Context<'_> {
                     "setting is unsupported on this directive",
                 ));
             }
-            if setting.name == SettingName::SchemaNamespace
-                && setting.value.decoded != b"http://www.w3.org/2001/XMLSchema-instance"
-            {
-                return Err(self.error(
-                    ErrorKind::Unsupported,
-                    offset,
-                    "unsupported schema namespace binding",
-                ));
-            }
         }
         if node.setting(SettingName::SchemaLocation).is_some()
             && node.setting(SettingName::SchemaNamespace).is_none()
