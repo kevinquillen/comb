@@ -45,14 +45,33 @@ impl Scope {
     }
 }
 
-/// Keep the verified unqualified ASCII prefix/local-name subset explicit.
+/// XML 1.0 Fifth Edition NameStartChar ranges, excluding the namespace colon.
+/// Unicode character categories alone would accept a different name grammar.
+fn name_start(character: char) -> bool {
+    matches!(character,
+        'A'..='Z' | '_' | 'a'..='z'
+        | '\u{c0}'..='\u{d6}' | '\u{d8}'..='\u{f6}' | '\u{f8}'..='\u{2ff}'
+        | '\u{370}'..='\u{37d}' | '\u{37f}'..='\u{1fff}'
+        | '\u{200c}'..='\u{200d}' | '\u{2070}'..='\u{218f}'
+        | '\u{2c00}'..='\u{2fef}' | '\u{3001}'..='\u{d7ff}'
+        | '\u{f900}'..='\u{fdcf}' | '\u{fdf0}'..='\u{fffd}'
+        | '\u{10000}'..='\u{effff}')
+}
+
+/// Validate a UTF-8 NCName with distinct initial and continuation characters.
+/// Matching retains exact code points without Unicode normalization.
 fn ncname(value: &[u8]) -> bool {
-    value
-        .first()
-        .is_some_and(|b| b.is_ascii_alphabetic() || *b == b'_')
-        && value
-            .iter()
-            .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(b))
+    let Ok(value) = std::str::from_utf8(value) else {
+        return false;
+    };
+    let mut characters = value.chars();
+    characters.next().is_some_and(name_start)
+        && characters.all(|character| {
+            name_start(character)
+                || matches!(character,
+            '-' | '.' | '0'..='9' | '\u{b7}' | '\u{300}'..='\u{36f}'
+            | '\u{203f}'..='\u{2040}')
+        })
 }
 
 /// Identify declaration and qualified attributes before ordinary PHPCS settings.
@@ -93,8 +112,14 @@ pub(super) fn declarations(
             .normalized_value(XmlVersion::Explicit1_0)
             .map_err(|e| context.error(ErrorKind::Malformed, offset, e))?;
         let uri = uri.as_bytes();
-        if (!prefix.is_empty() && !ncname(prefix))
-            || prefix == b"xmlns"
+        if !prefix.is_empty() && !ncname(prefix) {
+            return Err(context.error(
+                ErrorKind::Malformed,
+                offset,
+                "invalid XML namespace prefix",
+            ));
+        }
+        if prefix == b"xmlns"
             || (!prefix.is_empty() && uri.is_empty())
             || (prefix == b"xml" && uri != XML_URI)
             || (prefix != b"xml" && uri == XML_URI)
@@ -140,9 +165,9 @@ pub(super) fn validate_attribute(
     let (prefix, suffix) = (&name[..at], &name[at + 1..]);
     if !ncname(prefix) || !ncname(suffix) {
         return Err(context.error(
-            ErrorKind::Unsupported,
+            ErrorKind::Malformed,
             offset,
-            "unsupported XML qualified attribute name",
+            "invalid XML qualified attribute name",
         ));
     }
     if prefix == b"xmlns" || local.contains(prefix) || parent.contains(prefix) {
@@ -157,4 +182,25 @@ pub(super) fn validate_attribute(
         offset,
         "unbound XML attribute prefix",
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ncname;
+
+    /// Continuation-only characters cannot start a name, and separators/invalid
+    /// UTF-8 must not become accepted through character decoding.
+    #[test]
+    fn unicode_names_keep_initial_character_and_encoding_constraints() {
+        for suffix in ["\u{b7}", "\u{300}", "\u{36f}", "\u{203f}", "\u{2040}"] {
+            assert!(!ncname(suffix.as_bytes()));
+            assert!(ncname(format!("a{suffix}").as_bytes()));
+        }
+        for value in ["", "a:b", "1name", "-name", "a b", "\u{e000}", "\u{f0000}"] {
+            assert!(!ncname(value.as_bytes()), "{value:?}");
+        }
+        assert!(!ncname(&[0xed, 0xa0, 0x80]));
+        assert!(ncname("规则".as_bytes()));
+        assert!(ncname("\u{10000}".as_bytes()));
+    }
 }

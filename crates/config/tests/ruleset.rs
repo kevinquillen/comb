@@ -5,6 +5,36 @@ use comb_config::{
     ruleset::{self, ErrorKind, Kind, Mode, PropertyForm, SettingName},
 };
 
+/// Unicode-qualified metadata keeps exact byte names, values and lexical ranges.
+#[test]
+fn unicode_namespace_metadata_retains_names_and_unqualified_lookup() {
+    let source = "<ruleset xmlns:规则=\"urn:metadata\" 规则:名称=\"hidden&amp;value\" name=\"visible\"><rule 规则:ref=\"hidden\" ref=\"A\"/></ruleset>";
+    let document = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap();
+    assert_eq!(
+        document.root.namespace_attributes[0].name,
+        "xmlns:规则".as_bytes()
+    );
+    let metadata = &document.root.namespace_attributes[1];
+    assert_eq!(metadata.name, "规则:名称".as_bytes());
+    assert_eq!(metadata.value.decoded, b"hidden&value");
+    assert_eq!(
+        document.lexical(&metadata.value),
+        Some(b"hidden&amp;value".as_slice())
+    );
+    assert_eq!(
+        document.root.setting(SettingName::Name).unwrap().decoded,
+        b"visible"
+    );
+    assert_eq!(
+        document.root.children[0]
+            .setting(SettingName::Reference)
+            .unwrap()
+            .decoded,
+        b"A"
+    );
+    assert_eq!(document.source, source.as_bytes());
+}
+
 #[test]
 fn ordered_directives_preserve_duplicates_source_and_relative_base() {
     let source = br#"<ruleset name='A &amp; B'><rule ref='./one.xml'/><arg name='colors'/><rule ref='./one.xml'/></ruleset>"#;
