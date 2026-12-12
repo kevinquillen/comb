@@ -875,23 +875,27 @@ fn native_namespace_rulesets_load_without_schema_or_php_execution() {
     let (_d, root, bin) = package();
     let sentinel = b"<?php file_put_contents('namespace-ran', 'unexpected');\n";
     fs::write(root.join("sentinel.php"), sentinel).unwrap();
-    let source = br#"<ruleset xmlns:m="urn:metadata" xmlns:s="http://www.w3.org/2001/XMLSchema-instance" s:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" m:value="invalid"/><rule m:ref="Missing.Sniff.Rule"/></ruleset>"#;
-    fs::write(root.join("namespace.xml"), source).unwrap();
-    let output = Command::new(&bin)
-        .arg("--standard=namespace.xml")
-        .current_dir(&root)
-        .env("PATH", &root)
-        .stdin(Stdio::null())
-        .output()
-        .unwrap();
-    assert_eq!(output.status.code(), Some(16));
-    assert!(output.stdout.is_empty());
-    assert!(
-        String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"),
-        "{output:?}"
-    );
-    assert!(!root.join("namespace-ran").exists());
-    assert_eq!(fs::read(root.join("namespace.xml")).unwrap(), source);
-    assert_eq!(fs::read(root.join("sentinel.php")).unwrap(), sentinel);
-    assert!(!root.join("CodeSniffer.conf").exists());
+    for source in [
+        br#"<ruleset xmlns:m="urn:metadata" xmlns:s="http://www.w3.org/2001/XMLSchema-instance" s:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" m:value="invalid"/><rule m:ref="Missing.Sniff.Rule"/></ruleset>"#.as_slice(),
+        br#"<ruleset xmlns:xsi="urn:metadata" xsi:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" xsi:value="invalid"/><rule xsi:ref="Missing.Sniff.Rule"/></ruleset>"#,
+    ] {
+        fs::write(root.join("namespace.xml"), source).unwrap();
+        let output = Command::new(&bin)
+            .arg("--standard=namespace.xml")
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(16));
+        assert!(output.stdout.is_empty());
+        assert!(
+            String::from_utf8_lossy(&output.stderr).contains("Native analysis is not implemented"),
+            "{output:?}"
+        );
+        assert!(!root.join("namespace-ran").exists());
+        assert_eq!(fs::read(root.join("namespace.xml")).unwrap(), source);
+        assert_eq!(fs::read(root.join("sentinel.php")).unwrap(), sentinel);
+        assert!(!root.join("CodeSniffer.conf").exists());
+    }
 }

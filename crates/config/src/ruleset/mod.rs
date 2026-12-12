@@ -78,7 +78,11 @@ pub enum SettingName {
     Namespace,
     CheckOnly,
     FixOnly,
+    /// Compatibility view of the root `xmlns:xsi` attribute, with an opaque URI.
+    /// Its presence does not request schema validation or require a particular URI.
     SchemaNamespace,
+    /// Compatibility view of the root `xsi:noNamespaceSchemaLocation` attribute.
+    /// The value remains metadata regardless of the declared `xsi` namespace URI.
     SchemaLocation,
 }
 
