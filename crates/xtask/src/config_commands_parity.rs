@@ -274,6 +274,35 @@ const ATTRIBUTE_ERRORS: &[&str] = &[
     "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"&#0;\"/></ruleset>",
 ];
 
+/// Reviewed current-tag namespace declarations and incomplete qualified XML.
+const SCOPE_ERRORS: &[&str] = &[
+    "<m:ruleset xmlns:m=\"urn:m\" name=no/>",
+    "<ruleset xmlns:m=\"urn:m\" name=no/>",
+    "<ruleset><m:custom xmlns:m=\"urn:m\" a=no/></ruleset>",
+    "<ruleset xmlns=\"https://example.invalid/schema\" name=no/>",
+    "<规则:ruleset xmlns:规则=\"urn:m\" name=no/>",
+    "<ruleset><规则:名称 xmlns:规则=\"urn:m\" 属性=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"unterminated",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=\"unterminated",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom></m:custom",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom></m:other",
+    "<ruleset xmlns:规则=\"urn:m\"><规则:名称 属性=\"unterminated",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"y\" b=\"unterminated",
+    "<m:ruleset xmlns:m=\"urn:m\" name=\"unterminated",
+    "<m:ruleset xmlns:m=\"urn:m\"",
+    "<m:ruleset xmlns:m=\"https://example.invalid/schema\" name=no/>",
+    "<m:ruleset xmlns:m=\"urn:me&#x74;adata\" name=no/>",
+    "<ruleset xmlns:m=\"urn:outer\"><m:custom xmlns:m=\"urn:inner\" a=no/></ruleset>",
+    "<ruleset xmlns=\"urn:outer\"><m:custom xmlns:m=\"urn:m\" xmlns=\"\" a=no/></ruleset>",
+    "<m:ruleset xmlns:m=\"urn:m\" m:a/>",
+    "﻿<m:ruleset xmlns:m=\"urn:m\">\r\n<m:custom xmlns:q=\"urn:q\" a=no/>\r\n</m:ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/schema\"><m:custom a=\"unterminated",
+    "<ruleset name=\"x\"",
+    "<ruleset name=\"x\" name=\"y\"",
+    "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\"",
+];
+
 /// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
 /// The isolated installation has no standard markers, initial config or other
 /// inputs, and the only command selects this file before any XML-driven execution.
@@ -284,7 +313,8 @@ fn safe_xml_error(case: &Case) -> bool {
             || LEXICAL_ERRORS.contains(&source.as_str())
             || QUALIFIED_ERRORS.contains(&source.as_str())
             || URI_ERRORS.contains(&source.as_str())
-            || ATTRIBUTE_ERRORS.contains(&source.as_str()))
+            || ATTRIBUTE_ERRORS.contains(&source.as_str())
+            || SCOPE_ERRORS.contains(&source.as_str()))
             && source.len() <= 4096
     }) && case.installed_catalog
         && case.standard_markers.is_empty()
@@ -797,8 +827,8 @@ mod tests {
 #[cfg(test)]
 mod xml_error_tests {
     use super::{
-        ATTRIBUTE_ERRORS, Case, LEXICAL_ERRORS, QUALIFIED_ERRORS, TAG_ERRORS, URI_ERRORS,
-        safe_xml_error,
+        ATTRIBUTE_ERRORS, Case, LEXICAL_ERRORS, QUALIFIED_ERRORS, SCOPE_ERRORS, TAG_ERRORS,
+        URI_ERRORS, safe_xml_error,
     };
 
     /// Even syntactically valid XML must never reach this negative-only oracle path.
@@ -824,6 +854,7 @@ mod xml_error_tests {
             .chain(QUALIFIED_ERRORS)
             .chain(URI_ERRORS)
             .chain(ATTRIBUTE_ERRORS)
+            .chain(SCOPE_ERRORS)
         {
             case.xml_error = Some((*source).into());
             assert!(safe_xml_error(&case));
