@@ -1,0 +1,30 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "42 isolated persisted-default cases, 84 new observations; constructor interactions remain open",
+  "runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797086790554385993-4155168",
+      "summary": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 956,
+        "oracle_only": true
+      },
+      "context_sha256": "98a28cd75bcd3025d5aac572135667e004654475022d168ba1464fa8df0b20dc",
+      "summary_sha256": "bcfe755e27a51c63b6f609bc41e3f249e3a4b20e46147d4c168ef3e06b5d0c04"
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797086790575716713-4155167",
+      "summary": {
+        "failures": 0,
+        "native_comparisons": 956,
+        "oracle_cases": 956,
+        "oracle_only": false
+      },
+      "context_sha256": "a16775c448d4b1f076be21032ca90b06c1f8d69a5623018654abb650d4659f85",
+      "summary_sha256": "92d181600aefd57270b7136a715a9b0b37b6760f384f644b24d3641131012c69"
+    }
+  ],
+  "fixture_sha256": "21c376ba21ac3b58ec17efeb690a9a606020f9c2175fcfe1d4adcf2dda6b746b",
+  "source_sha256": "8a49983258d72f076bff62064794383fc154c7ace6c87f8eddcaa6431188147a"
+}
