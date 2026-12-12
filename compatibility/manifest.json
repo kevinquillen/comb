@@ -31261,7 +31261,7 @@
     ],
     "limitations": [
       "Empty authorities/ports, out-of-range ports, IPvFuture/scoped literals, non-ASCII IRIs and broader opaque forms remain unmapped",
-      "Warning-bearing namespace URI syntax and current-tag declaration/attribute recovery remain incomplete",
+      "Warning-bearing namespace URI syntax and failed declaration recovery remain incomplete",
       "Parser metadata acceptance and URI identity are unchanged; no schema/DNS/resource fetching",
       "Linux live oracle evidence does not establish platform/ecosystem parity; M1 remains incomplete"
     ]
@@ -31287,9 +31287,34 @@
       "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
     ],
     "limitations": [
-      "Current-tag namespace declarations with malformed attributes and incomplete namespace start tags remain unmapped",
+      "Failed namespace declaration attributes and unverified namespace warning sequences remain unmapped",
       "Earlier unbound/expanded-duplicate namespace warnings and full namespace recovery remain incomplete",
       "No external entities, extension execution or dependency/pin changes; M1-02 stays partial",
+      "Linux live oracle evidence does not establish platform/ecosystem parity"
+    ]
+  },
+  "m1_namespace_declaration_recovery": {
+    "status": "partial",
+    "scope": "Shared completed lexical attributes for current-tag namespace declarations before failures and incomplete bound namespace tags; parser acceptance unchanged",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml/diagnostics.rs",
+      "crates/config/src/ruleset/xml/diagnostics/lexical.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces.rs"
+    ],
+    "document": "docs/adr/0048-namespace-declaration-recovery.md",
+    "evidence": "compatibility/baselines/namespace-declaration-recovery.json",
+    "initial_command_mismatches": 44,
+    "fixture_layouts": 25,
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::namespace_declarations_and_incomplete_tags_keep_exact_diagnostics",
+      "crates/config/tests/ruleset.rs::namespace_recovery_bounds_completed_attribute_records",
+      "crates/config/tests/ruleset.rs::namespace_diagnostic_recovery_refuses_unverified_warning_sequences",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "limitations": [
+      "Failed declaration attributes, unverified bindings/URIs and namespace warning sequences remain unmapped",
+      "At most100000 completed attributes per lexical pass; existing cumulative namespace/source/depth/node/message limits apply",
+      "No native acceptance, dependency/pin or execution-policy change; M1-02 stays partial",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
   }

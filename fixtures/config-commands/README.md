@@ -240,3 +240,13 @@ entity stopping points, EOF, HTTP scope and Unicode/CRLF names. Initial parity
 had 42 mismatches; one layout already matched. Preflight admits exact negative
 strings only, including rejection of appended/unreviewed context. See
 [ADR 0047](../../docs/adr/0047-xml-attribute-recovery.md).
+
+
+Twenty-five namespace declaration/EOF layouts bring the corpus to 389 transactions
+and 830 observations. They cover valid declarations before later ordinary syntax
+failures, local/rebound/default bindings, incomplete qualified opening/closing
+names and values, quoted-attribute EOF, duplicates and Unicode/BOM/CRLF positions.
+The first 22 layouts exposed 44 mismatches. Three later EOF controls verify an
+additional construct error after completed attributes. Exact negative-only
+preflight remains in force. See
+[ADR 0048](../../docs/adr/0048-namespace-declaration-recovery.md).

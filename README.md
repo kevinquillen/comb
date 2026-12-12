@@ -345,6 +345,8 @@ recovery remain incomplete. See
 
 XML attributes require separating whitespace, including inside inert metadata.
 Reviewed malformed attributes under inherited namespace bindings preserve ordered
-PHPCS diagnostic cascades and prior duplicate errors. Current-tag declarations
-with malformed attributes and full namespace warning recovery remain incomplete.
-See [ADR 0047](docs/adr/0047-xml-attribute-recovery.md).
+PHPCS diagnostic cascades and prior duplicate errors. Completed current-tag
+declarations and incomplete bound namespace tags also retain reviewed diagnostics.
+Failed declarations and full namespace warning recovery remain incomplete. See
+[ADR 0047](docs/adr/0047-xml-attribute-recovery.md) and
+[ADR 0048](docs/adr/0048-namespace-declaration-recovery.md).

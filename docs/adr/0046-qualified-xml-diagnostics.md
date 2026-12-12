@@ -60,8 +60,8 @@ Compact initial/final evidence is retained in
 
 ## Remaining work
 
-Complete namespace warning/error recovery, unverified URI forms and malformed
-namespace attributes still need differential verification. Declaration/encoding
+Complete namespace warning/error recovery, unverified URI forms and failed
+namespace declaration attributes still need differential verification. Declaration/encoding
 and unknown ordinary XML behavior also remain open under M1-02. This is scoped
 Linux oracle evidence, not full libxml, platform, ecosystem or M1 acceptance.
 
@@ -99,7 +99,7 @@ leave XML bytes unchanged, and keep unverified warning/URI forms unmapped.
 Malformed attribute constructs under inherited bindings now have reviewed mapped
 recovery, including missing values and whitespace and duplicate-before-fatal
 ordering. The current tag must declare no namespaces; completed preceding
-attributes must not introduce unbound/expanded-duplicate warnings. Current-tag
-namespace declarations with malformed attributes and incomplete namespace tags
-still need coverage. [ADR 0047](0047-xml-attribute-recovery.md) also records the
+attributes must not introduce unbound/expanded-duplicate warnings. Completed current-tag declarations and incomplete bound namespace tags now have
+shared lexical recovery under [ADR 0048](0048-namespace-declaration-recovery.md).
+Failed declarations and unverified namespace warning paths still need coverage. [ADR 0047](0047-xml-attribute-recovery.md) also records the
 native missing-separator acceptance fix and its failing baseline.

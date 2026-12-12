@@ -370,7 +370,7 @@ and mixed lexical diagnostics. Recovery retains raw QName mismatch detection,
 libxml's displayed-name distinctions, Unicode columns and ordered messages.
 A conservative namespace guard leaves warning-bearing/unverified contexts
 unmapped. Common absolute URI authority/path/query/escape forms now have coverage.
-Unverified URI forms and malformed namespace attributes still need coverage. Parser acceptance is unchanged. See
+Unverified URI forms and failed namespace declaration attributes still need coverage. Parser acceptance is unchanged. See
 [ADR 0046](adr/0046-qualified-xml-diagnostics.md); M1-02 remains partial.
 
 
@@ -380,6 +380,16 @@ Native parsing now rejects adjacent quoted attributes that require whitespace,
 including inside inert metadata. Three model layouts exposed six validity
 mismatches. Twenty-two CLI layouts exposed 42 output mismatches for inherited
 namespace attribute syntax and duplicate-before-fatal cascades. Those scoped
-cases now match, while current-tag namespace declarations with malformed
-attributes, incomplete namespace tags and warning recovery remain open. See
+cases now match. Completed declarations and incomplete bound namespace tags
+have the follow-up coverage below; failed declarations and warning recovery remain open. See
 [ADR 0047](adr/0047-xml-attribute-recovery.md); M1-02 remains partial.
+
+
+## Completed namespace declaration recovery follow-up
+
+Lexical recovery and namespace validation now share completed borrowed attribute
+records. Valid declarations before later syntax errors, incomplete qualified tags
+and quoted-attribute EOF have scoped exact diagnostics. Twenty-five command
+layouts cover those paths; the initial 22 exposed 44 mismatches. Failed namespace
+declarations, warning-bearing bindings/aliases and unverified URI forms remain
+open. See [ADR 0048](adr/0048-namespace-declaration-recovery.md); no M1 promotion.
