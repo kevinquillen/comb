@@ -320,3 +320,33 @@ Final validation for these two fixes passed 230 unit/integration tests, 18 docte
 and all nine implemented focused suites: 2,333 comparisons, zero mismatches. The
 full parity command still reports its unimplemented-suite blocker. These results
 do not establish completed M1 or ecosystem compatibility.
+
+## Primary parser dispatch witness map
+
+The [M1-01 map](../compatibility/m1-cli-coverage.json) records pinned Config source
+anchors for all 49 inventory entries and 83 curated fixture receipts in both modes.
+These counts describe per-feature references: a shared fixture can support several
+entries, and reference counts are not added to parity comparison totals.
+It distinguishes projected settings from complete process output/status evidence;
+INI remains an approved rejection with known mismatches. It does not assert every
+token in a fixture is reached or every conditional is covered. Review of source
+and actual fixture argv selected the primary receipts, rather than copying the
+first manifest reference (which can be a default or an earlier terminal action).
+
+Thirty-five full-process spelling layouts add 70 matching observations. The
+configuration command suite now contains 300 transactions/652 observations. Bare
+value-required options reject, while bare report-width/report-file and empty named
+report syntax follow the upstream named-report branch. Both mode outputs/status
+and persistent bytes compare. Existing native behavior matched all new cases; no
+runtime fix was needed. A native no-PHP regression checks exact errors and positive
+controls on the platform test matrix. Status checks validate map inventory/modes,
+case identities and transaction steps; upstream anchors still need pinned review.
+
+The [new evidence record](../compatibility/baselines/cli-dispatch-coverage.json)
+retains the initial oracle/native observations, final focused suite summaries and
+source/tool/executable provenance. All 166 mode-specific mapped receipts were
+verified against actual successful final observations.
+
+The map is a starting point for conditional/protection/error paths and constructor
+phase reconciliation. M1-01 stays partial; none of the other acceptance gaps is
+closed by this coverage work.

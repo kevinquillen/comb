@@ -201,3 +201,13 @@ with PHP absent from PATH; environments that can write the file exercise success
 writes instead. This is Linux permission evidence, not live macOS/Windows PHP
 parity. Existing native behavior already matched the oracle, including three
 trailing newlines on write errors. No runtime formatting change was needed.
+
+Thirty-five primary dispatch layouts expand the corpus to 300 transactions and
+652 observations. Nineteen value-required bare names, ten assignment spellings of
+exact switches and two triple-hyphen forms must reject before a later version
+request. Four positive controls exercise bare report-width/report-file/empty-name
+report selectors and a verbosity cluster. Bare report controls follow the named
+report fallback; they are not missing-value errors. The oracle verified all cases
+and existing native behavior already matched. The preflight admits only the exact
+reviewed rejection spellings, not arbitrary prefixes. A portable native process
+regression checks representative exact errors and positive controls without PHP.

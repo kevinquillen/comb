@@ -38,7 +38,9 @@ merging unchanged content does not invalidate a review.
 
 `cargo xtask status --check` never writes. It validates the upstream pin, CLI
 inventory/counts, acceptance items, references, recorded checkpoint digest/counts,
-reviewed input bytes and generated page. CI runs it alongside the coverage check.
+reviewed input bytes and generated page. When a primary CLI dispatch map is
+selected, its inventory, modes, fixture IDs and step references are also checked.
+Upstream anchors and actual fixture reachability still require source review. CI runs it alongside the coverage check.
 Missing review metadata, changed inputs, invalid claims or stale output fail.
 
 `cargo xtask status` repairs the generated page only when its review inputs still
@@ -72,6 +74,6 @@ never treats a successful status check as passing runtime/parity tests.
 
 The ignored local `STATUS.md` should start with the current branch/PR, milestone,
 validation results and next action. Keep older entries below a clearly labeled
-history section. Update that header at session end and link the tracked generated
-page/checklist; do not leave an old session header looking current. CI does not
+history section. Refresh the header when starting and finishing a slice, including
+the previous PR being merged, and link the tracked generated page/checklist; do not leave an old session header looking current. CI does not
 depend on this local file. Public status must remain in tracked metadata and docs.

@@ -12,17 +12,16 @@ the detailed CLI table and historical implementation checkpoints.
 
 ## Recorded evidence
 
-The latest retained checkpoint has 2,333 comparisons across nine focused suites,
-with zero mismatches, plus 230 native unit/integration tests and 18 doctests. Those
-are prior results from [the XML startup slice](../compatibility/baselines/xml-startup-compatibility.json),
-not new runs performed by this documentation audit. The audit verified its eight
-recorded source-file hashes against the merged tree. Native CI tests on three
-operating systems and the Linux PHP oracle provide different kinds of evidence;
-they do not establish live PHP equivalence on macOS and Windows.
+The selected checkpoint and its digest are recorded in the machine-readable
+checklist and summarized by [project status](status.md). Each checkpoint describes
+its own suite scope, counts and source/runtime provenance. Retained observations
+are not fresh results merely because the status page was regenerated. Native CI
+and Linux PHP comparisons remain different from live macOS/Windows PHP parity.
 
-The CLI inventory has 48 partial entries and one unstarted entry. None is passing.
-The unstarted INI entry has an approved explicit rejection policy, not a parity
-pass. Feature counts and passing fixture counts are not a completion percentage.
+The INI entry has an approved explicit rejection policy, not a parity pass.
+Feature counts and passing fixtures are not completion percentages. Current
+counts come from the manifest through the generated page, rather than duplicated
+numeric prose here.
 
 For current generated counts and item states, use [project status](status.md).
 Follow [the maintenance workflow](status-maintenance.md) after implementation or
@@ -104,8 +103,9 @@ warnings-denied Rustdoc, inventory/coverage checks and the complete applicable
 configuration/platform differential gate. Evidence needs exact commands, pin,
 runtime, source/executable hashes, failures, skips and approved differences.
 
-The next implementation task is M1-01's branch-to-fixture reconciliation. Identify
-the missing configuration witnesses before selecting more isolated edge cases;
+M1-01 now has a [primary dispatch witness map](../compatibility/m1-cli-coverage.json).
+Next, extend it through protected-value and validation branches and constructor
+default/discovery/input phases before selecting further isolated fixes;
 keep M1-02 through M1-05 open while their evidence is incomplete. The next major
 technical risk after configuration closeout is M2 tokenization, followed by the
 serial engine and a dependency-complete rule subset needed for useful linting.
