@@ -225,6 +225,29 @@ const QUALIFIED_ERRORS: &[&str] = &[
     "<ruleset xmlns:xml=\"http://www.w3.org/XML/1998/namespace\"><xml:rule></xml:arg></ruleset>",
 ];
 
+/// Reviewed malformed XML with absolute hierarchical namespace URI metadata.
+const URI_ERRORS: &[&str] = &[
+    "<ruleset xmlns:m=\"http://example.invalid/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/schema.xsd\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"HTTPS://EXAMPLE.invalid/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"http://example.invalid:8080/a/b\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/a%20b?x=1&amp;y=2#part\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/?q=%C3%A9\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/path?x=1#fragment\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/./../schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid./schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://fixture@example.invalid/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://[::1]:8080/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://exam%70le.invalid/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://fixture%40name:sample@example.invalid/schema\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/schema?x=1&amp;y=2\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns=\"https://example.invalid/schema\"><rule></arg></ruleset>",
+    "<ruleset xmlns:m=\"urn:outer\"><m:custom xmlns:m=\"https://example.invalid/schema\"><m:nested/></m:other></ruleset>",
+    "<ruleset xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\"><rule></arg></ruleset>",
+    "﻿<ruleset xmlns:规则=\"https://example.invalid/schema?q=%C3%A9\">\r\n<规则:名称></规则:属性>\r\n</ruleset>",
+];
+
 /// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
 /// The isolated installation has no standard markers, initial config or other
 /// inputs, and the only command selects this file before any XML-driven execution.
@@ -233,7 +256,8 @@ fn safe_xml_error(case: &Case) -> bool {
         (!source.contains('<')
             || TAG_ERRORS.contains(&source.as_str())
             || LEXICAL_ERRORS.contains(&source.as_str())
-            || QUALIFIED_ERRORS.contains(&source.as_str()))
+            || QUALIFIED_ERRORS.contains(&source.as_str())
+            || URI_ERRORS.contains(&source.as_str()))
             && source.len() <= 4096
     }) && case.installed_catalog
         && case.standard_markers.is_empty()
@@ -745,7 +769,7 @@ mod tests {
 
 #[cfg(test)]
 mod xml_error_tests {
-    use super::{Case, LEXICAL_ERRORS, QUALIFIED_ERRORS, TAG_ERRORS, safe_xml_error};
+    use super::{Case, LEXICAL_ERRORS, QUALIFIED_ERRORS, TAG_ERRORS, URI_ERRORS, safe_xml_error};
 
     /// Even syntactically valid XML must never reach this negative-only oracle path.
     #[test]
@@ -768,6 +792,7 @@ mod xml_error_tests {
             .iter()
             .chain(LEXICAL_ERRORS)
             .chain(QUALIFIED_ERRORS)
+            .chain(URI_ERRORS)
         {
             case.xml_error = Some((*source).into());
             assert!(safe_xml_error(&case));
