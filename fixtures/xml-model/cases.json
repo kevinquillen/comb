@@ -656,6 +656,24 @@
       "path": "config/café/phpcs.xml",
       "xml": "<ruleset xmlns:m=\"urn:metadata\"><m:custom><1bad/></m:custom></ruleset>",
       "expected_valid": false
+    },
+    {
+      "id": "attribute-missing-space",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\"b=\"y\"/></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "attribute-qualified-missing-space",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=\"x\"m:b=\"y\"/></ruleset>",
+      "expected_valid": false
+    },
+    {
+      "id": "attribute-plain-missing-space",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset name=\"x\"namespace=\"y\"/>",
+      "expected_valid": false
     }
   ]
 }
