@@ -5910,6 +5910,370 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\""
+    },
+    {
+      "id": "xml-expanded-tag-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>"
+    },
+    {
+      "id": "xml-expanded-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-raw-before-alias",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom a=\"1\" a=\"2\" m:b=\"1\" n:b=\"2\" c=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-alias-before-raw",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:b=\"1\" n:b=\"2\" a=\"1\" a=\"2\" c=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" a=\"&missing;\"/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-cdata",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\">]]></m:custom></ruleset>"
+    },
+    {
+      "id": "xml-expanded-premature-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\">"
+    },
+    {
+      "id": "xml-expanded-quoted-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\""
+    },
+    {
+      "id": "xml-expanded-unclosed-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" b=\"unterminated"
+    },
+    {
+      "id": "xml-expanded-root-attributes",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-expanded-current-declarations",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><m:custom xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-rebound",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:other\"><m:custom xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-unqualified-distinct",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom a=\"0\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-three-prefixes",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" p:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-repeat-first",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" m:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-repeat-last",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-raw-first",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" m:a=\"2\" n:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\">\r\n<m:custom m:属性=\"1\" n:属性=\"2\" b=no/>\r\n</ruleset>"
+    },
+    {
+      "id": "xml-expanded-escaped-uri",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:&#109;\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-http-uri",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/ns?x=1&amp;y=2\" xmlns:n=\"https://example.invalid/ns?x=1&amp;y=2\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-different-uri",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:other\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-percent-identity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/name\" xmlns:n=\"https://example.invalid/%6eame\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-second-pass-suppressed",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" m:a=\"1\" n:a=\"2\" n:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-second-pass-after-alias",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" n:a=\"1\" n:a=\"2\" p:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-later-first-raw",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" n:a=\"1\" m:a=\"2\" n:a=\"3\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-expanded-other-raw-suppresses",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=\"1\" b=\"2\" c=no/></ruleset>"
     }
   ]
 }

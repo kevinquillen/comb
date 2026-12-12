@@ -303,6 +303,36 @@ const SCOPE_ERRORS: &[&str] = &[
     "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\"",
 ];
 
+/// Reviewed expanded-attribute warnings accompanied by fatal XML syntax errors.
+const EXPANDED_ERRORS: &[&str] = &[
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom a=\"1\" a=\"2\" m:b=\"1\" n:b=\"2\" c=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:b=\"1\" n:b=\"2\" a=\"1\" a=\"2\" c=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" a=\"&missing;\"/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\">]]></m:custom></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\">",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\"",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" b=\"unterminated",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\"><rule></arg></ruleset>",
+    "<ruleset><m:custom xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:other\"><m:custom xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom a=\"0\" m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" p:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" m:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" m:a=\"2\" n:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\">\r\n<m:custom m:属性=\"1\" n:属性=\"2\" b=no/>\r\n</ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:&#109;\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/ns?x=1&amp;y=2\" xmlns:n=\"https://example.invalid/ns?x=1&amp;y=2\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:other\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"https://example.invalid/name\" xmlns:n=\"https://example.invalid/%6eame\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" m:a=\"1\" n:a=\"2\" n:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" n:a=\"1\" n:a=\"2\" p:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"0\" n:a=\"1\" m:a=\"2\" n:a=\"3\" b=no/></ruleset>",
+    "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=\"1\" b=\"2\" c=no/></ruleset>",
+];
+
 /// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
 /// The isolated installation has no standard markers, initial config or other
 /// inputs, and the only command selects this file before any XML-driven execution.
@@ -314,7 +344,8 @@ fn safe_xml_error(case: &Case) -> bool {
             || QUALIFIED_ERRORS.contains(&source.as_str())
             || URI_ERRORS.contains(&source.as_str())
             || ATTRIBUTE_ERRORS.contains(&source.as_str())
-            || SCOPE_ERRORS.contains(&source.as_str()))
+            || SCOPE_ERRORS.contains(&source.as_str())
+            || EXPANDED_ERRORS.contains(&source.as_str()))
             && source.len() <= 4096
     }) && case.installed_catalog
         && case.standard_markers.is_empty()
@@ -827,8 +858,8 @@ mod tests {
 #[cfg(test)]
 mod xml_error_tests {
     use super::{
-        ATTRIBUTE_ERRORS, Case, LEXICAL_ERRORS, QUALIFIED_ERRORS, SCOPE_ERRORS, TAG_ERRORS,
-        URI_ERRORS, safe_xml_error,
+        ATTRIBUTE_ERRORS, Case, EXPANDED_ERRORS, LEXICAL_ERRORS, QUALIFIED_ERRORS, SCOPE_ERRORS,
+        TAG_ERRORS, URI_ERRORS, safe_xml_error,
     };
 
     /// Even syntactically valid XML must never reach this negative-only oracle path.
@@ -855,6 +886,7 @@ mod xml_error_tests {
             .chain(URI_ERRORS)
             .chain(ATTRIBUTE_ERRORS)
             .chain(SCOPE_ERRORS)
+            .chain(EXPANDED_ERRORS)
         {
             case.xml_error = Some((*source).into());
             assert!(safe_xml_error(&case));

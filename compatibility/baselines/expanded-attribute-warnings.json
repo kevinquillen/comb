@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Expanded-name alias diagnostics in verified malformed single-document XML; warning-only validity and native parser acceptance unchanged; other namespace warnings and cross-document aggregation remain incomplete",
+  "initial_cli_layouts": 22,
+  "final_cli_layouts": 26,
+  "model_layouts": 3,
+  "initial_command_mismatches": 40,
+  "initial_model_mismatches": 0,
+  "initial_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797112808068843219-351176",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 874,
+        "oracle_only": true
+      },
+      "context_sha256": "7d94e153e6fab570be2443f442369d3665cce02b5c5cfd8b6396a623854558c5",
+      "summary_sha256": "84b335c200c6693d1845631dcc56073d597b6d3d6c445e8ef71c0ea05429af40"
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797112808092735773-351177",
+      "result": {
+        "failures": 40,
+        "native_comparisons": 874,
+        "oracle_cases": 874,
+        "oracle_only": false
+      },
+      "context_sha256": "597190a42a36cd212a8d6857948154a54afb3c07a86f78b956f9c18dfac56b52",
+      "summary_sha256": "974d8c44ed33bf0f303808fcad0dc12a049ceee9e9f5e0263a5e551661b28823"
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797112807856545813-351179",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 230,
+        "oracle_only": true,
+        "suite": "xml-model"
+      },
+      "context_sha256": "db9f0176b2a894074df3aecb92956a5de608fb557d887b8bb84a77b2f3a3d7aa",
+      "summary_sha256": "5a9202abb78993b607507a67be3c1ddf133eeaf0dc254e7745883dfad9cde59d"
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797112808010022020-351178",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 230,
+        "oracle_cases": 230,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "5e4312960645ebcc0e36035aef3eeb3958cb0b7f8c87a226a6310e00e2c1b18c",
+      "summary_sha256": "38387847801a5744cf5071d80f5dea5706add4777029fb6129e0f40f9946cc48"
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797112933563200870-358211",
+      "result": {
+        "failures": 2,
+        "native_comparisons": 874,
+        "oracle_cases": 874,
+        "oracle_only": false
+      },
+      "context_sha256": "be31999e4e2cc7be343d77a19fa8322233f382ee602768a001c5c29508db658d",
+      "summary_sha256": "e161b4c2fdb6a152ef7d4509b80e03edc0e7759e6b9a3f031bcef0c7ffa00b48"
+    }
+  ],
+  "final_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797113357297076319-375056",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 230,
+        "oracle_cases": 230,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "1d96638dd585bcef62dd4eaf19803b0fe485e57613bf6b359de090543f157d58",
+      "summary_sha256": "38387847801a5744cf5071d80f5dea5706add4777029fb6129e0f40f9946cc48",
+      "provenance": {
+        "input_sha256": {
+          "array-elements": "871e95195a77b3061fe980b5942b201ca6936708372bfda154df9dd220857c22",
+          "attribute-missing-space": "a19af19acda9ddc79a298bff5ba85ca921837ddc1d06ea2639399c588431655b",
+          "attribute-normalization": "35c273f88d9be0fec2370193e35ed4771c5a72e5ed40ef4da354e1f91b1f7b53",
+          "attribute-plain-missing-space": "71a94b025f4dfdb987dd4ff46efe9e6ab52e47b0928f495840b34d5113f9badf",
+          "attribute-qualified-missing-space": "0c5227a066dcf15fd650ba1fc0102788acba89e3160094798053378155b2de29",
+          "bom": "14f10d855de9fcefec9c65306f12039dce6dd9102b032b4f624997352d2dfb5e",
+          "bom-empty-child": "75eed7b692cac73dc360ae3a6f572e2d4f9e966517ad4791d006372a33bc9575",
+          "conditional-modes": "b42e25de623f4fe3dc05e22fe2324cfa33d0ef964f8b7db5c7afc8380c94822e",
+          "declaration-extra-setting": "617659b15f089144df7705681d24baebccd770da8045005173b1ffe41f10d2de",
+          "declaration-order-invalid": "537541d0a2aaef729a6b947395f1499963741d31256c904c54d8d28ddcb853cb",
+          "declaration-standalone-invalid": "ae6e642d2223c393b276136d77cf6a79feef405b95c52de157a4ceb8a09fe3ff",
+          "declaration-standalone-valid": "78621dfd94252601d06d2494924417945f5a949c1bff0db45eaeff46aba68de5",
+          "duplicate-attribute": "02e5677f3f91ab03b48781499a96dd876d65cb4b62b9343d58ee064d86f57310",
+          "empty": "94170335c372961b447e44e8388f7ad09770398a310218cb6348132a5b3e33f4",
+          "empty-input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded-warning-modes": "1af06550aba5d305fe2f160eb1d20e6fd12f7a5f844a9a350a311d5799799a14",
+          "expanded-warning-only": "8ac6e332146cfbcf4c780d643be31d0f7ba09b4b43a46d448ef73280f9d3c4b4",
+          "expanded-warning-root": "683190ad5c9c78f9fa4240ecabd266074f3c4b86c0b17c5bde096036688eaf4e",
+          "illegal-character": "a41e882e09f868f4e22807541c9be67c1a84f3dc19e7843a075653337274cbe4",
+          "invalid-attribute-numeric-reference": "94992c90ad41cc0e80a655c0e2ed08c90747d3d6f7491d75640c31702ec1f0f8",
+          "invalid-comment": "17e47bf90f9ea9e46fa0806b5bbfb3a0d61b018df79d194daadae75ef2542302",
+          "invalid-numeric-reference": "611237ec49290dbba0e07cdf46ab9e8fa1697984e7a0f2abb0d8b54ef24cd083",
+          "legacy-array-retained": "96123deb2ec9cdb93f6e860365b322048013c2b15305b917fe4c34d2689203fb",
+          "mismatched-close": "be00b9ae50ba20af67a1ac9abd5aa0802d183eca3c28643fe1dde6cacd2a8970",
+          "missing-and-empty": "eb675462560cd986de403db3f3e5c0a3168b4bd89af081189e8436bcc59faeaa",
+          "multiple-roots": "b8c10cd3f030c80ae1d94d90aff1bff215e90f42655d610e1aa91b1a5c372cef",
+          "namespace-before-declaration": "ce3dd3e1af936a8d2d3f8192344880ea5e221e72f4c0c79835ce42f2e9b55046",
+          "namespace-child-declaration": "45a0fbd29bcd5883ba92bc53467e5ddd36544b7dff7bc1bd4a98db5338b432a1",
+          "namespace-default": "149ad8a0a05d141cecd8dcdddfec8ccc7e26f7671c79d529998d658ace8b2aa6",
+          "namespace-default-qualified": "dbad448dc782859a6186fb722685cf123fcdabbe41df65df38c00fd77c80609b",
+          "namespace-default-reset": "c6b2caee03743a6c28e4f0054652a593f8d286507e4525d3d004053fb44f75f4",
+          "namespace-expanded-duplicate": "d1eda61fefa693803f82ada85ea3fbb8a0e5bed723c1a77b0f6c5f95e3b38f9b",
+          "namespace-inherited": "9b4488f1b1bcff2401de44ca04161bcd74dd57dd68387287194431b6b4512d9c",
+          "namespace-invalid-start-200b": "068734c1fae768d4c80741c2dd1844f36953f3d4f8c3c909939050f55469d569",
+          "namespace-invalid-start-200e": "b1b2f9a91089bb4662f873b26ea8550a2e8e0b251a39d3da2fd8711af0c3ed3e",
+          "namespace-invalid-start-2190": "bc94c06ff1365ffb96ccc069b7986349451f65db830fc189cfc1587be66fbff5",
+          "namespace-invalid-start-300": "d939a17e6b86d59ece3c4c6646d7cac4f9a226f893d37567df9a7672eaff5771",
+          "namespace-invalid-start-3000": "ef92120d32ecfcb34304608e3d9cb66fd4b57bf29958362ac7996e73b143e217",
+          "namespace-invalid-start-37e": "37e646e1ba7661d76869cde35d5c0bc8a2069be31119c9d35688f2f9c4036a2b",
+          "namespace-invalid-start-e000": "b65d7cd4a1577f80a3ac38c392062759f8501888f51a0f30328e864fdc321431",
+          "namespace-invalid-start-f0000": "2c07083539218bb1c48f17980469d73af943ece05e7c6a6b6c86c3fa1d0a1e33",
+          "namespace-invalid-start-fdd0": "b293eba74cb293b60a0f829918db7cbf53095965e8546778d327c05160160bda",
+          "namespace-qualified-settings": "28fe5c473076100754520751b85e78bbb69dc9a10262f711832566066982d704",
+          "namespace-rebound": "8f28a95d9ba27d15321dc3d29d35f0026125df7f9f83cb4b628e766ad2603c07",
+          "namespace-schema-alias": "ee422f9536b4004ec4ac2886d44d199ca9929799c8c20ffbbbd201c4687fe21e",
+          "namespace-unicode-declaration-order": "5049248779232d404260a6f89c73dca04fb2b1b59e8b85b8c15c9464c06a1884",
+          "namespace-unicode-inherited": "32e574de5070f7a119bd411b0015db2d26beab70d13d4a000a7a511a5cfe1cd5",
+          "namespace-unicode-local": "2a11a13257cee438e919dbbb0db7d39ca289545b1aa738876fa7bbca35fe7f32",
+          "namespace-unicode-rebound": "12723623ab7fb0208d48a6878a965d6492dec7a335f4ccecd0dde7da8d39e3a7",
+          "namespace-unicode-start-10000": "f99e3ab760a845121370edf9f54ae8f2daeac1661901c4b38a5dfa4e128e72f1",
+          "namespace-unicode-start-1fff": "9fa1a65e3634ecb310a1259a391a08d7bf4dbe8697a1e072e50b9841c97e6d1c",
+          "namespace-unicode-start-200c": "7ca8a9af1cb8c0fc6759d55f24990fa8dfe642a9d1679c22d34427acc887f1b4",
+          "namespace-unicode-start-200d": "652275999d582e6161ec1028eabc040b377478eab8a2ea10bb3086207dd2efa1",
+          "namespace-unicode-start-2070": "5d117a44e91e798509dc3573f34847981417b3b2fb676b00c540367384ed81d7",
+          "namespace-unicode-start-218f": "2c2fcd2a2ca631f4da4e874fb64752018b24168c7d6477cbc9e5c8f63c083b51",
+          "namespace-unicode-start-2c00": "459ba561170808e56aa1e5cd4d4d82bd0e17f57763cff81b431bdbe81e134d47",
+          "namespace-unicode-start-2fef": "a7ad15404f7f9e0d933f345f0555af60aa1c064687a75ea2456c80ab110f2973",
+          "namespace-unicode-start-2ff": "0ce87fd05cf004a2f8d2ee886b35adbbfad632c62eaadd558788f615502eb214",
+          "namespace-unicode-start-3001": "1284d89be404994ee15a7999530b333db86b0239a158f9da6564a44bccbfde70",
+          "namespace-unicode-start-370": "096f32fe1a8354dc90965862e2908dd775d6f459f980a9fc84dd44c10fee085e",
+          "namespace-unicode-start-37d": "ab7f319050762068bfb9920d99670c69d73e0ada255daeeaf50b302415e16a84",
+          "namespace-unicode-start-37f": "eb36945283ff6ec2f828fbeba7ed65e5bb2ea9339ac43e26fef72df13334466d",
+          "namespace-unicode-start-c0": "d5a39325024434d6946bbf96568795fab2f64cd971a6ff8488d542ff6ba90abc",
+          "namespace-unicode-start-d6": "18f02d1305dc17558ccd2eb7e4ece14b0989bed2b720a69c0cafca1b37617585",
+          "namespace-unicode-start-d7ff": "e9f820a5cac612d8ab68d8a4ef443bb8bf49aa48c68e8d165547b7c43f9a60d6",
+          "namespace-unicode-start-d8": "44281d3f54cd8cbbe06d869a65f278bb51e6e902ef52be71991214d3b88bb469",
+          "namespace-unicode-start-effff": "6332ca7cbda9e6189f46d009a7894750dc500b5d5f901346c5ae20437246da45",
+          "namespace-unicode-start-f6": "726e0c181ea58c2c0eb9fa10e44bf3318f37402c92410e9e93c709a555bfa210",
+          "namespace-unicode-start-f8": "5f6ac456a09d27f20fcac78997c0a838c48c268aa3f2aa1e5a078c72e74149e8",
+          "namespace-unicode-start-f900": "10fcf67e1a61b51a779dfb8d60e6734ee5aa29e34644cb35d1fad247cb7d9290",
+          "namespace-unicode-start-fdcf": "1ed422ad72c5ad087119711692f2ededd62f80b3f0bce3924c26f1aadc6b8c3f",
+          "namespace-unicode-start-fdf0": "f650ca1ab82eb95693ff4397d326b62adcbf3dfb90bd99fe9c3cd11ac79b25f1",
+          "namespace-unicode-start-fffd": "c1970d68dcb7fcfe8ea190f17b65b96d3393b87109519f3e2449cf424fe1cca2",
+          "namespace-unicode-tail-203f": "4f4ac94344d31bcf299b561c899de2aaf35dbf3c1c7e5d7ac601047ed9ad3a17",
+          "namespace-unicode-tail-2040": "989d0a6d0402eed505449de914a5ab177db756c8f13d430dc2530de07f267be0",
+          "namespace-unicode-tail-300": "b55dab0134200f13cbf2bed44fbc9c1a762022c7f58b2378cdb9d7601eb2202b",
+          "namespace-unicode-tail-36f": "4f1df4a67533800d73609c1372175a246d41e4dc824e96c9ff08029ce8ee631d",
+          "namespace-unicode-tail-b7": "34e4edf7a14c260975f4804f348c5f9aca3e31366f3a8f6142f722a3a855fddd",
+          "namespace-unused": "937829142b35cbc21cbf46a0285eaaddc135ae654c10c0ffbd94076651cf4b39",
+          "namespace-uri-warning": "d57dcff0b7277c58080ec36c5341d73e02603875585fb1c21eb185616af68575",
+          "namespace-xml-lang": "b7bac2118fe8194dcc121cb93c883a75403f3a9ffa6f603ee0d81194a3e5a081",
+          "no-php-execution": "f28dcd38b8bb8de4b173fb9fbbe89b0e31aa4f019c09ea753b1b0a3f8940f847",
+          "ordered-duplicates": "6eff0f7c5e196f7a880df06111fd5401c05caaf3edd72eb0ba554a818168d77a",
+          "patterns": "6257a6197a35221c469943ff10749b0c8433b65fbae88df0b5b68125144668f2",
+          "qualified-custom-subtree": "c52cce50515eda5dfcbcbd13fede5d35d053b32097d2fa7992f1bec902246e86",
+          "qualified-mode-attribute": "6b2334235cdd1ddcdb0a5cdb9f42bbf5b6040f93ad2898ba9d50778c2f7ae26c",
+          "qualified-nested-controls": "f8007da58add591564735c30acd970bd340e380e634cf7f6aaebb5164e7159bb",
+          "qualified-root": "55061024037d2bd5dc8100ea9dad3589bb4bc69e3f00eb868e12ef3619c3ef76",
+          "qualified-root-default": "3cc0da5dcd4afb4914aaff3637f38957af16fb152edac84751cf9456fa65df32",
+          "qualified-root-unicode": "1bc8e4a6c7db1bdf9875d4de2bab3f09910f69f499fd0b1d893195b880b1817b",
+          "qualified-root-xml": "a811e965094831f8e2c5932a9d677414754ffbdb2f0d991cad141bd5b1bfa77f",
+          "qualified-rule": "78c5c74606de6933bb304f3fb9d18a9d485c47e7729eafb0da1fdb35eefefc6a",
+          "qualified-same-uri": "a620fbf7f1647fbe30d9ae1e8376ae7ef12015a56830b6bca9bcf78bf811de24",
+          "qualified-subtree-entity": "f2f0cace32ee412045ddda9db81ed104ed25a2defd555e7872d4f616076da889",
+          "qualified-subtree-invalid-name": "f609ab7fbabe190ea425bcbf8d728cbbaf42762dcff58bb57f860c40b5d3fd13",
+          "qualified-subtree-local-default": "cd2c479070928717b8f1d28a20c2034fa89ebce6c7c66cae37bee16771d00b61",
+          "qualified-subtree-malformed": "be687f53494db995b943b1d816ca708cb60b84b43ad9cea06baec03d485fed69",
+          "qualified-subtree-unicode": "1fd8a24afdab088673a619171e72d6db3f356a356936d4d97cffe5d3f6a8842c",
+          "relative-references": "7323ba1460293f1c82b92afbf13f0dce8b9f7db14a6d96b3892d35b7ec5ae93d",
+          "schema-metadata": "a63cf37516b51d467536302ab6d3bf03b5fa563d8d232dbdbe59ba35e4f6c410",
+          "text-and-cdata": "15c21cfebd178ac3de71cfed7fd398d3249cffbd5c7d0bdc5b2bb164911efa40",
+          "unclosed": "2df1e171fab14d796a23c268643075b80d514e15d41a57c9897ff115e65cc391",
+          "undefined-entity": "4319c8208770c32853c90d16580ea9aa5ab1d408adac8ca41357742acfc93637",
+          "unquoted-attribute": "f7a42ae01bb1a3d63ae2748be05328fb41f21aea6fd8d6ce34b32401e1ecb066",
+          "upstream-processrulesetshouldprocesselement": "ce5389367bbbf58d04f9dbed9d8b781f2827605eeb981c37db01a04fbc75fc50",
+          "upstream-processruleshouldprocesselement": "cad5d037eb0f3beab37322842cd64a322ca4d57fc5e87c97d6187ca96267ab5f",
+          "upstream-propertytypehandling": "83d544e3c995c4639d0594b89fab018971ae56b54c00f0b77659cab494ebda83",
+          "upstream-ruleinclusion": "c7b0339f313d93f9114881e9b03cbb2f09b77f62b5dd1f32e86c089da6257b1a",
+          "xsi-child-rebinding": "d3fcb1adc9be9d9417a727f449e789544ebd062f2bd470f355cffef3390e6496",
+          "xsi-escaped-uri": "349ff73f086138bac04d6a6b947829b05d42ff4e37fb7c0e5ab5ff955fdb4911",
+          "xsi-location-before-binding": "1a683f67efe493d60a5380f96e996138845642da586b86c6bfcda6cdabb0ad4f",
+          "xsi-opaque-location": "413385bdae9d5203d6535c64118f05f70b6b00f83b5297cb660dd12dfe509865",
+          "xsi-opaque-uri": "9aa963d080f7a0e584f8863ebc484416c93181f45a9f452f8e652c1d666802c0",
+          "xsi-same-uri-alias": "4f1f329a99bf305a3f1a3e220df32bd19a5fca7e44ef89059d6f913740eca587",
+          "xsi-uri-warning": "6f3c7d1094ae88c70a42dc7adb6a0daa615b80febaa3fc407d366cf32f7521d9"
+        },
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": false,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "33096c202027cb6862378b1dc5b44708727cc892ece4440175dcd42dc8c0e454",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797113356927600125-375057",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 450,
+        "oracle_cases": 450,
+        "oracle_only": false
+      },
+      "context_sha256": "8ca82b91dfebf2c84156639b930662e0af0ae2e0d44cebc0472002fc3d45aa94",
+      "summary_sha256": "dcae7f6d05bda4c130a0b1ee032a886ba1b134607958677a2da6e03604f895d5",
+      "provenance": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "8eccf450e65b30b7e1aff2cdcdfea6a303c5f4d93ce179dd0e7a53a9645d8958",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797113356884907530-375061",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "context_sha256": "bb40a5556578426fcc2f96c08db3212f2b1a57aed426fca7631cea6482e21d3e",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b",
+      "provenance": {
+        "adapter_sha256": "2af5706d5508c1f5c0699a4cadc50363183a2cd206f92977ee36890c1d9cf7ee",
+        "oracle_only": false,
+        "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+        "suite_sha256": "c35c26d6629c8f8119614eadab2cf8442835f49a4bc9082574faef4aa8ee6c77",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797113357069021755-375060",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 882,
+        "oracle_cases": 882,
+        "oracle_only": false
+      },
+      "context_sha256": "8dc383e0c3735417b8634a393b5ee8098aca466081a839d06679d0bd1c06cb8c",
+      "summary_sha256": "f0a61acf73b0620673f3167f69bbab66fac729acea0d498c4915a82f9c3d4ba5",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "0045076fc605cd643be5490bfed6dd23fe615fe83b36c8e4c7b451afda5e35a6",
+          "phpcs": "3a36bd3fab9a05aa63d0f4c2f1eb3e1d9a512f437f3e8ad1b2dc101f7a465668"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "cc0397d0783436af8264e78e9923e7a05f795c4815abd66ffe52a5be73c4d6f4",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-cli-info-1797113356985020659-375063",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context_sha256": "8f49d0a7457634282091013ae84fe369d9f8363326ab4e7a0c58d78d8353375d",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914",
+      "provenance": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "0045076fc605cd643be5490bfed6dd23fe615fe83b36c8e4c7b451afda5e35a6",
+          "phpcs": "3a36bd3fab9a05aa63d0f4c2f1eb3e1d9a512f437f3e8ad1b2dc101f7a465668"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797113356969986654-375062",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "context_sha256": "a02ec4b5691c4bf4d3453ac84daec62e53eb8b071b4b8fedacbe9ee4c0ac105c",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db",
+      "provenance": {
+        "adapter_sha256": "ad53654218798757c9dac1d11cd32469d829987bb2e7ccbbf4e304fca69954c8",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Structural project/standard selection and installed-name filesystem enumeration; no full CLI, XML interpretation, details parsing or native analysis claim.",
+        "stdin": "closed",
+        "suite_sha256": "a1ca5bc4d0cb38af844186dd422eb4302b6865ebee879a8e168476e9c2fadc36",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797113356027851404-375058",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "context_sha256": "e10edbf3a6be7204752bf30349fbe330205124b1b18b86489d2e52d18b39f1cb",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1",
+      "provenance": {
+        "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+        "oracle_only": false,
+        "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+        "suite_sha256": "be01bda2b2eff5151f83fd2bc8f482e4d78d252f4819343cf514f1ada818976c",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797113356907671648-375064",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 1064,
+        "oracle_cases": 1064,
+        "oracle_only": false
+      },
+      "context_sha256": "5cdcc570797b2a91b2f05f212651f466e756171e34e558c15ae7905e039a91c4",
+      "summary_sha256": "1275d98baf557751ca2640a281ed0946746dd4e693ce327d8930f1876a5035db",
+      "provenance": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "596a77e7ac73fd0f43a10b687f4e1247f35f59418f91dd756f8778aa42ed7b82",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797113357062628714-375059",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "context_sha256": "61d6e3a721ac6923d306b5d3bac2e7a4b6988c36e3a846ba3f815754810e8c3d",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7",
+      "provenance": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": false,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "e1dea1640a99777fbe8a578e7d8b1afd1c48db337dc63b8fba2c9e6a0b13d7e3"
+      }
+    }
+  ],
+  "source_sha256": {
+    "crates/config/src/ruleset/mod.rs": "a63c1abb68b137c37eb2d613b5ede6dfd41ea32849abbf4813be24010eabd4dd",
+    "crates/config/src/ruleset/xml/diagnostics.rs": "96523f269629f331a7ee004ff0f840f73d4b2578af0a17965cc4507c2b1ca6fa",
+    "crates/config/src/ruleset/xml/diagnostics/lexical.rs": "02a462073a1af8382630e9804645a1fa3891d8c0502c106f210a83135e5d6b4e",
+    "crates/config/src/ruleset/xml/diagnostics/namespaces.rs": "147921554a0a4eca9adb9613f793b87b432cf189daa375d9f2d6a3b601231a97",
+    "crates/config/tests/ruleset.rs": "6b4ed1ea11fb8f0869f482a73eee94da0eece0cf70eef01b36fd8a723f0d1575",
+    "crates/cli/tests/config_commands.rs": "c56cf9baf6a07536961310efa779ed83362f5553b26ecfff55f9873ab743c3a6",
+    "crates/xtask/src/config_commands_parity.rs": "8251f32cfd00c064bec39020deb3fe061c3c7b18de3929f1cb29423c53522ac9",
+    "fixtures/config-commands/cases.json": "cc0397d0783436af8264e78e9923e7a05f795c4815abd66ffe52a5be73c4d6f4",
+    "fixtures/xml-model/cases.json": "33096c202027cb6862378b1dc5b44708727cc892ece4440175dcd42dc8c0e454",
+    ".gitattributes": "36cd9598b934221484ff7bdbab5635e6645f0fc7f4f18b0d4529fa22cc93a7ae",
+    "THIRD_PARTY_NOTICES.md": "50464fcfca21ee5945e97b3acbda8786a67f632e9b573b7c3d4e54814706c00d",
+    "compatibility/oracle/dependency-licenses.json": "6ed43591eed7d04b8317c1cf58279a5904f6f0c3753753c70061868337019751",
+    "compatibility/oracle/LIBXML2-LICENSE.txt": "c99aae1afe013e50b8b3701e089222b351258043c3025b64053a233fd25b4be7"
+  },
+  "libxml_reference": {
+    "name": "libxml2 parser.c duplicate attribute classification",
+    "version": "2.13.9",
+    "license": "MIT",
+    "source": "https://raw.githubusercontent.com/GNOME/libxml2/v2.13.9/parser.c",
+    "source_sha256": "44ae0f100afb329149dd284976a4e187623ab89b43087c7f43f4d80f3af48191",
+    "license_file": "compatibility/oracle/LIBXML2-LICENSE.txt",
+    "license_sha256": "c99aae1afe013e50b8b3701e089222b351258043c3025b64053a233fd25b4be7",
+    "implementation": "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
+    "scope": "Altered Rust duplicate-classification translation; no native libxml runtime dependency. Oracle LIBXML_DOTTED_VERSION observed2.13.9; upstream/oracle pins unchanged."
+  },
+  "gates": {
+    "unit_integration": 252,
+    "doctests": 19,
+    "failed": 0,
+    "ignored": 0,
+    "full_parity": "blocked: complete configuration and engine suites remain unimplemented"
+  },
+  "final_comparisons": 2965,
+  "final_mismatches": 0
+}
