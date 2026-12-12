@@ -368,6 +368,14 @@ fn qualified_tag_diagnostics_preserve_libxml_names_and_columns() {
     }
 }
 
+/// Common hierarchical namespace URIs do not obscure an exact tag diagnostic.
+#[test]
+fn hierarchical_namespace_uri_retains_exact_tag_diagnostics() {
+    let source = br#"<ruleset xmlns:m="http://example.invalid/schema"><m:rule></m:arg></ruleset>"#;
+    let failure = ruleset::parse(Path::new("rules.xml"), source).unwrap_err();
+    assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 66: Opening and ending tag mismatch: rule line 1 and arg");
+}
+
 /// Warning-bearing or unverified namespace contexts cannot yield partial exact messages.
 #[test]
 fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
@@ -379,7 +387,14 @@ fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
         "<ruleset xmlns:m=\"urn:m\"><m:custom",
         "<ruleset xmlns=\"relative\"",
         "<ruleset xmlns:m=\"urn:m\"><m:custom><q:unknown></m:custom></ruleset>",
-        "<ruleset xmlns:m=\"https://example.invalid/schema\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://[broken\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid/a%ZZ\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid/path#part#other\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid:bad/schema\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid/has space\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://example.invalid/schema[part]\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"file:///schema\"><rule></arg></ruleset>",
+        "<ruleset xmlns:m=\"https://[v1.unverified]/schema\"><rule></arg></ruleset>",
     ] {
         let failure = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
         assert!(failure.phpcs_message(b"\n").is_none(), "{source}");

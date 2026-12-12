@@ -5,31 +5,7 @@ use std::collections::BTreeMap;
 
 const XML_URI: &str = "http://www.w3.org/XML/1998/namespace";
 const XMLNS_URI: &str = "http://www.w3.org/2000/xmlns/";
-
-/// Admit a conservative absolute URI subset and the built-in XML namespace URI.
-/// Authority, paths, query strings and escapes require separate warning/recovery
-/// evidence; these forms remain parser metadata without mapped diagnostics here.
-fn uri(value: &str) -> bool {
-    if value == XML_URI {
-        return true;
-    }
-    let Some((scheme, rest)) = value.split_once(':') else {
-        return false;
-    };
-    if !scheme
-        .as_bytes()
-        .first()
-        .is_some_and(u8::is_ascii_alphabetic)
-        || !scheme
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b"+.-".contains(&b))
-        || rest.is_empty()
-    {
-        return false;
-    }
-    rest.bytes()
-        .all(|byte| byte.is_ascii_alphanumeric() || b"-._~:".contains(&byte))
-}
+mod uri;
 
 /// Resolve a prefix from the current declarations or bounded ancestor frames.
 fn binding<'a>(
@@ -94,7 +70,7 @@ pub(super) fn declarations(
                 .into_owned();
             if prefix == "xmlns"
                 || (value.is_empty() && !prefix.is_empty())
-                || (!value.is_empty() && !uri(&value))
+                || (!value.is_empty() && !uri::valid(&value))
                 || (prefix == "xml" && value != XML_URI)
                 || (prefix != "xml" && value == XML_URI)
                 || value == XMLNS_URI

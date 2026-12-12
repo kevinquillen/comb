@@ -890,6 +890,12 @@ fn document_start_xml_errors_match_positions_without_php_execution() {
         ("", 1, 1, "Document is empty"),
         ("\r\n\ttext", 2, 2, "Start tag expected, '<' not found"),
         (
+            "<ruleset xmlns:m=\"http://example.invalid/schema\"><m:rule></m:arg></ruleset>",
+            1,
+            66,
+            "Opening and ending tag mismatch: rule line 1 and arg",
+        ),
+        (
             "<ruleset xmlns:m=\"urn:m\"><m:rule></m:arg></ruleset>",
             1,
             42,
