@@ -24,6 +24,8 @@ struct Suite {
 struct Case {
     id: String,
     initial: Option<Vec<(String, String)>>,
+    #[serde(default)]
+    read_only_config: bool,
     steps: Vec<Vec<String>>,
     expected_codes: Vec<i32>,
     #[serde(default)]
@@ -208,6 +210,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 .any(|s| s.is_empty() || s.iter().any(|s| s.contains('\0')))
         {
             return Err(Error::Invalid("invalid config command fixture".into()));
+        }
+        if c.read_only_config && c.initial.is_none() {
+            return Err(Error::Invalid(
+                "read-only fixture requires an initial config".into(),
+            ));
         }
         if (!c.installed_catalog && !c.standard_markers.is_empty())
             || c.standard_markers.iter().any(|name| {
@@ -455,6 +462,17 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         data.encode().map_err(|e| Error::Invalid(e.to_string()))?,
                     )?;
                 }
+                if c.read_only_config {
+                    let path = base.join("CodeSniffer.conf");
+                    let mut permissions = fs::metadata(&path)?.permissions();
+                    permissions.set_readonly(true);
+                    fs::set_permissions(&path, permissions)?;
+                    if fs::OpenOptions::new().write(true).open(&path).is_ok() {
+                        return Err(Error::Blocked(
+                            "read-only config is writable in this environment".into(),
+                        ));
+                    }
+                }
             }
         }
     }
@@ -462,7 +480,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         dir.join("context.json"),
         serde_json::to_vec_pretty(
-            &json!({"upstream_lock":lock,"oracle_only":oracle_only,"scope":"Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config","suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"standards_source_sha256":format!("{:x}",Sha256::digest(&standards_source)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/config-commands.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),"binary_sha256":{"phpcs":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcs"))?)),"phpcbf":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcbf"))?))}}),
+            &json!({"upstream_lock":lock,"oracle_only":oracle_only,"filesystem_identity":"Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison","scope":"Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config","suite_sha256":format!("{:x}",Sha256::digest(&bytes)),"standards_source_sha256":format!("{:x}",Sha256::digest(&standards_source)),"adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/config-commands.php"))?)),"xtask_sha256":format!("{:x}",Sha256::digest(fs::read(std::env::current_exe()?)?)),"binary_sha256":{"phpcs":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcs"))?)),"phpcbf":format!("{:x}",Sha256::digest(fs::read(bin_parent.join("phpcbf"))?))}}),
         )?,
     )?;
     let mut results = Vec::new();
@@ -543,6 +561,15 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 workspace.join(tool).join(&c.id),
                 dir.join("native").join(tool).join(&c.id),
             ] {
+                if c.read_only_config
+                    && !fs::metadata(base.join("CodeSniffer.conf"))?
+                        .permissions()
+                        .readonly()
+                {
+                    return Err(Error::Blocked(
+                        "read-only config permissions changed".into(),
+                    ));
+                }
                 if fs::read(base.join("src/Config.php"))? != config_source {
                     return Err(Error::Blocked("copied upstream source changed".into()));
                 }
@@ -611,6 +638,7 @@ mod tests {
         let mut case = Case {
             id: "guard".into(),
             initial: None,
+            read_only_config: false,
             steps: vec![vec!["--standard=Missing".into()]],
             expected_codes: vec![16],
             expected_cbf_codes: None,
@@ -659,6 +687,7 @@ mod xml_error_tests {
         let mut case = Case {
             id: "guard".into(),
             initial: None,
+            read_only_config: false,
             steps: vec![vec!["--standard=broken.xml".into()]],
             expected_codes: vec![16],
             expected_cbf_codes: None,

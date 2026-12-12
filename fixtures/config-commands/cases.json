@@ -4115,6 +4115,100 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset><description>]]>\n</description><rule></ruleset>"
+    },
+    {
+      "id": "read-only-config",
+      "initial": [
+        [
+          "key",
+          "original"
+        ]
+      ],
+      "read_only_config": true,
+      "steps": [
+        [
+          "--config-show"
+        ],
+        [
+          "--config-set",
+          "key",
+          "changed"
+        ],
+        [
+          "--config-delete",
+          "key"
+        ],
+        [
+          "--config-set",
+          "other",
+          "new"
+        ],
+        [
+          "--config-set",
+          "key",
+          "original"
+        ],
+        [
+          "--config-delete",
+          "absent"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0,
+        16,
+        16,
+        16,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "read-only-runtime-protection",
+      "initial": [
+        [
+          "key",
+          "original"
+        ]
+      ],
+      "read_only_config": true,
+      "steps": [
+        [
+          "--runtime-set",
+          "key",
+          "temporary",
+          "--config-set",
+          "key",
+          "changed"
+        ],
+        [
+          "--runtime-set",
+          "key",
+          "temporary",
+          "--config-delete",
+          "key"
+        ],
+        [
+          "--runtime-set",
+          "key",
+          "temporary",
+          "--config-set",
+          "other",
+          "changed"
+        ],
+        [
+          "--config-show"
+        ]
+      ],
+      "expected_codes": [
+        0,
+        0,
+        16,
+        0
+      ]
     }
   ]
 }
