@@ -66,8 +66,7 @@ metadata; the public parse and setting lookup signatures remain unchanged.
 
 ## Remaining boundary
 
-Qualified element names, unbound/reserved or empty
-prefixed bindings and complete namespace diagnostic recovery remain unsupported.
+Unbound/reserved or empty prefixed bindings and complete namespace diagnostic recovery remain unsupported.
 Default namespace resets are supported. Other unsupported XML, alternate encodings/versions and
 unverified lexical grammar still fail explicitly. XML schemas are not validated
 or fetched. This is scoped input/planning parity, not native analysis, full libxml
@@ -107,7 +106,7 @@ Forty-two new model layouts cover Unicode range endpoints, continuation-only
 characters, inherited/rebound prefixes, declaration order and invalid initials.
 They exposed 84 initial mismatches. One include/argument layout exposed two more.
 Malformed name grammar now produces a typed Malformed error. Reserved/empty/unbound
-binding boundaries and qualified directives remain open, along with full namespace
+binding boundaries remain open, along with full namespace
 CLI diagnostic mapping. The model compares structural settings and parse validity;
 exact metadata names/ranges have native assertions. A native process regression
 keeps schema sentinel bytes untouched with PHP absent from PATH.
@@ -115,3 +114,36 @@ keeps schema sentinel bytes untouched with PHP absent from PATH.
 The grammar references are [XML name productions](https://www.w3.org/TR/REC-xml/#NT-NameStartChar)
 and [namespace NCNames](https://www.w3.org/TR/REC-xml-names/#NT-NCName). The behavioral
 comparison remains pinned PHPCS and its SimpleXML runtime.
+
+## Follow-up: qualified roots and inert child subtrees
+
+The pinned Ruleset reader uses ordinary SimpleXML child/property lookup. Bound
+prefixed child elements are outside that view even when their URI equals the
+parent's default namespace URI. A bound prefixed ruleset root still exposes its
+ordinary children. Native parsing now reproduces those distinctions without
+discarding the input: Directive retains its raw xml_name, and prefixed children
+and all descendants carry Kind::NamespaceMetadata. All attributes on those nodes
+remain ordered namespace_attributes metadata, including ordinary attributes. Raw
+source and origin ranges preserve their position among ordinary directives.
+
+Directive::semantic_children provides the ordinary view used by include planning,
+arguments, patterns, overrides and property arrays. Hidden autoload, INI, config,
+file and rule elements therefore have no native execution/configuration effect.
+Unknown unprefixed descendants inside an inert subtree are retained metadata;
+unknown ordinary directives outside it still fail explicitly. Inert subtrees must
+still be well-formed, use valid names and bound prefixes, and obey all existing
+source/depth/node limits. Their ordinary attributes count toward the existing
+100,000 cumulative metadata-attribute budget. DTDs and entity loading stay disabled.
+
+This adds a Directive field and Kind variant, a Rust source API break for external
+struct literals and exhaustive matches. Kind::xml_name returns the documented
+#namespace-metadata role marker for inert nodes; Directive::xml_name contains the
+actual QName. Semantic lookup does not infer behavior from that marker or URI.
+
+Fourteen model layouts initially produced 28 native mismatches; seven actual
+planning layouts produced 14. Both oracle-only baselines passed. Model projection
+compares ordinary fields and validity, while native regressions verify raw
+metadata names/attributes/ranges, scope restoration, malformed input and resource
+limits. A no-PHP CLI test keeps a PHP sentinel unexecuted and bytes unchanged.
+Full namespace warning/recovery and CLI diagnostics remain open. Compact evidence:
+[qualified-elements.json](../../compatibility/baselines/qualified-elements.json).

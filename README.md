@@ -150,7 +150,7 @@ updates and raw lookup errors. XML processing is intercepted and PHP fixture
 files are never loaded. See [reference fixtures](fixtures/reference-lookup/README.md)
 for the scope and traversal limits. Finding a sniff does not enable analysis.
 
-The `ruleset-plan` suite compares 436 observations of XML processing, final sniff
+The `ruleset-plan` suite compares 450 observations of XML processing, final sniff
 ordering, raw patterns, exclusions, arguments, properties and overrides without
 registration or execution. See [plan fixtures](fixtures/ruleset-plan/README.md)
 for the supported subset and remaining limits.
@@ -330,6 +330,7 @@ errors; see [ADR 0044](docs/adr/0044-xml-lexical-diagnostics.md).
 
 Namespace declarations, default resets, schema-prefix aliases and bound qualified
 attributes are retained as source-aware metadata. Qualified local names do not
-become PHPCS settings, and schema locations are never fetched. Qualified directive
-names and unsupported bindings still fail explicitly. See
-[ADR 0045](docs/adr/0045-xml-namespace-metadata.md), including the new Directive field.
+become PHPCS settings, and schema locations are never fetched. Bound qualified roots
+expose ordinary child rules; prefixed child subtrees remain inert source-aware
+metadata. Unsupported bindings still fail explicitly. See
+[ADR 0045](docs/adr/0045-xml-namespace-metadata.md) for the model and Rust API changes.

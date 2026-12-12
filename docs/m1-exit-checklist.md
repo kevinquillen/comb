@@ -55,7 +55,7 @@ milestone merely because the case is difficult or uncommon.
 
 The remaining XML restrictions are real gaps. In particular, explicit rejection
 of a construct that PHPCS accepts is an incompatibility even when it fails safely.
-Qualified/non-ASCII names, unsupported bindings, declaration/encoding forms and
+Remaining namespace diagnostics, unsupported bindings, declaration/encoding forms and
 unmodeled diagnostics need implementation or an explicit reviewed decision. They
 are not automatically covered by the approved INI policy.
 
