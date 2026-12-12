@@ -266,8 +266,8 @@ Valid namespace declarations and bound qualified attributes now remain ordered,
 source-aware metadata. Thirteen model layouts and three planning layouts address
 26 and six initial mismatches respectively. Prefix scopes, defaults/resets and
 schema aliases are supported without schema/PHP execution. See
-[ADR 0045](adr/0045-xml-namespace-metadata.md). Qualified directive names, unsupported
-bindings and full namespace diagnostic recovery still fail explicitly; M1 remains
+[ADR 0045](adr/0045-xml-namespace-metadata.md). Bound qualified elements now have the metadata behavior documented below.
+Unsupported bindings and full namespace diagnostic recovery still fail explicitly; M1 remains
 incomplete, including filesystem/startup and platform/environment acceptance.
 
 ## Read-only persistent configuration acceptance
@@ -300,8 +300,8 @@ See [ADR 0045](adr/0045-xml-namespace-metadata.md) and the compact
 [evidence](../compatibility/baselines/xml-startup-compatibility.json).
 
 This removes the previously recorded canonical URI restriction. Unbound/reserved/
-empty-prefixed bindings, qualified directives, non-ASCII qualified names, full
-namespace diagnostics, filesystem/startup/platform acceptance and complete M1
+empty-prefixed bindings, full namespace diagnostics, filesystem/startup/platform
+acceptance and complete M1
 remain open. There is no schema validation or external resource resolution.
 
 ## Relative XML include loading follow-up
@@ -350,3 +350,14 @@ verified against actual successful final observations.
 The map is a starting point for conditional/protection/error paths and constructor
 phase reconciliation. M1-01 stays partial; none of the other acceptance gaps is
 closed by this coverage work.
+
+## Qualified XML element follow-up
+
+Bound prefixed roots now expose ordinary children. Prefixed child subtrees remain
+explicit metadata with raw QNames, ordered attributes and original source ranges;
+they do not become rule/config/argument/INI/autoload/file operations. Ordinary
+lookup uses Directive::semantic_children consistently, including property arrays
+and diagnostic overrides. Malformed metadata and resource limits still fail.
+See [ADR 0045](adr/0045-xml-namespace-metadata.md) and the
+[focused evidence](../compatibility/baselines/qualified-elements.json). Namespace
+error recovery, declarations/encodings and the remaining M1 gates stay incomplete.

@@ -27236,7 +27236,7 @@
       "unsupported": [
         "DTD declarations (including internal entities)",
         "Non-UTF-8 encodings and XML 1.1",
-        "Qualified directive names, unsupported namespace bindings, unknown unqualified settings/directives, and unmodeled nesting",
+        "Unsupported namespace bindings, unknown ordinary settings/directives, and unmodeled ordinary nesting",
         "Non-declaration processing instructions (no handler is modeled or executed)"
       ],
       "behavior": "Typed Unsupported errors; no implicit PHP fallback, external entity loading, or configuration execution.",
@@ -31122,11 +31122,10 @@
     },
     "api_change": "Directive adds namespace_attributes; external struct literals and exhaustive patterns must be updated",
     "limits": [
-      "100,000 attributes per element and 100,000 cumulative namespace attributes per document",
+      "100,000 attributes per element and 100,000 cumulative metadata attributes per document",
       "Existing 8 MiB source/128 depth/100,000 node bounds remain"
     ],
     "limitations": [
-      "Qualified element names remain unsupported",
       "Unbound/reserved/empty prefixed bindings and full namespace diagnostic recovery remain unsupported",
       "No schema validation/fetching, PHP/libxml dependency or fallback",
       "Namespace metadata names/order/spans are native-unit evidence, not independently projected by the oracle",
@@ -31195,6 +31194,32 @@
     "evidence": "compatibility/baselines/unicode-namespaces.json",
     "initial_model_mismatches": 84,
     "initial_plan_mismatches": 2,
-    "limitations": ["Qualified directives remain unsupported", "Full namespace warning/error recovery and CLI mapping remain incomplete", "Metadata names and ranges have native assertions; model projection compares ordinary fields and validity"]
+    "limitations": ["Full namespace warning/error recovery and CLI mapping remain incomplete", "Metadata names and ranges have native assertions; model projection compares ordinary fields and validity"]
+  },
+  "m1_qualified_xml_elements": {
+    "status": "partial",
+    "scope": "Bound qualified roots expose ordinary children; prefixed child subtrees remain inert, ordered source-aware metadata, including arbitrary descendant names/attributes",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/xml/namespaces.rs",
+      "crates/config/src/ruleset/mod.rs"
+    ],
+    "document": "docs/adr/0045-xml-namespace-metadata.md",
+    "evidence": "compatibility/baselines/qualified-elements.json",
+    "initial_model_mismatches": 28,
+    "initial_plan_mismatches": 14,
+    "api_change": "Directive adds xml_name and Kind adds NamespaceMetadata; external struct literals and exhaustive matches must be updated",
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::qualified_elements_preserve_source_and_do_not_become_settings",
+      "crates/config/tests/ruleset.rs::qualified_metadata_validates_nested_xml_and_restores_prefix_scope",
+      "crates/config/tests/ruleset.rs::namespace_metadata_count_has_an_explicit_resource_limit",
+      "crates/cli/tests/config_commands.rs::native_namespace_rulesets_load_without_schema_or_php_execution"
+    ],
+    "limitations": [
+      "Full namespace warning/error recovery and CLI diagnostic mapping remain incomplete",
+      "Unknown ordinary directives/settings, unsupported bindings, DTDs and alternate encodings still fail explicitly",
+      "Oracle projects ordinary fields/validity and actual planning, not independent raw metadata ranges",
+      "Linux live oracle evidence does not establish platform or ecosystem parity; M1 remains incomplete"
+    ]
   }
 }

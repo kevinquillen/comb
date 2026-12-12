@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred eighteen small original layouts run in both PHPCS modes for 436
+Two hundred twenty-five small original layouts run in both PHPCS modes for 450
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -233,3 +233,12 @@ changing global cwd. This handoff previously failed after a successful lookup.
 
 One Unicode namespace include layout brings the suite to 218 layouts and 436
 observations, retaining argument and include order without executing PHP fixtures.
+
+Seven qualified-element layouts exercise actual processRuleset behavior for
+prefixed roots and included roots, ignored rule/config/argument/INI/autoload/file
+directives, custom subtrees, same-URI aliases, array/property/override controls
+and leaf metadata. Oracle preflight continues to inspect the same ordinary
+SimpleXML child view as upstream; hidden XML remains well-formed, DTD-free input.
+No arbitrary PHP files are supplied. The native no-PHP process test independently
+keeps a referenced sentinel unchanged and unexecuted. This does not establish
+namespace diagnostic or executable extension parity.

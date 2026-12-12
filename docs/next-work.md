@@ -14,8 +14,9 @@ and carries its applicable differential verification. A work item can span sever
    file-list/stdin/project-discovery compositions now match in both modes. Live
    terminal and platform-specific behavior remains under item 8.
 4. Resolve XML namespace and qualified-name gaps. Unicode prefixes and qualified
-   attribute names now match the pinned parser on the reviewed range/scope corpus. Qualified
-   directive handling and namespace diagnostics remain open.
+   attribute names match the reviewed range/scope corpus. Bound qualified roots
+   and inert prefixed child subtrees now have matching model/planning coverage.
+   Namespace warning/error recovery and CLI diagnostics remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
 7. Verify the development standard catalog and bundled XML layout.
@@ -24,9 +25,9 @@ and carries its applicable differential verification. A work item can span sever
 10. Begin M2 with the tokenizer oracle and lossless token comparisons after M1
     acceptance closes.
 
-The selected broad checkpoint remains recorded in generated project status. The current
-focused evidence records 1,040 argument-settings comparisons with zero mismatches.
-XML namespace and qualified-name support is the next active task.
+The selected broad checkpoint and counts are recorded in [generated project
+status](status.md). Namespace diagnostics are the next active task; this queue
+does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),
 [focused evidence](../compatibility/baselines/constructor-defaults.json) and

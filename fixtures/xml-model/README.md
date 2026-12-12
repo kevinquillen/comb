@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 95 cases run in both PHPCS and PHPCBF modes, producing 190 comparisons.
+The 109 cases run in both PHPCS and PHPCBF modes, producing 218 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -24,8 +24,8 @@ check lexical bytes, source/path-base ranges, UTF-8 truncation, unsupported synt
 and explicit size/depth/node limits.
 
 The adapter currently supports UTF-8 XML 1.0. DTDs, processing instructions,
-alternate encodings, custom
-qualified directive names, unknown directives/settings, and unmodeled nesting fail explicitly.
+alternate encodings, unknown ordinary directives/settings, unsupported namespace
+bindings and unmodeled ordinary nesting fail explicitly.
 No schema is fetched, no external entity is loaded, and no PHP executes. The
 limits are 8 MiB of source, 128 nested elements, and 100,000 directive nodes.
 These limits and unsupported features are recorded in the compatibility manifest.
@@ -62,4 +62,10 @@ Forty-two Unicode namespace layouts verify all reviewed range endpoints, combini
 continuations, scope and declaration order, plus invalid initial characters.
 Parse validity and ordinary settings/mode projection are compared in both modes.
 The native metadata test separately verifies names and source ranges. Qualified
-attribute names retain Unicode bytes; qualified directive names remain unsupported.
+attribute names retain Unicode bytes. Qualified elements are covered below.
+
+Fourteen qualified-element layouts verify bound roots, built-in and Unicode
+prefixes, same-URI aliases, inert custom subtrees, property/array/mode controls,
+direct text and malformed hidden XML. The ordinary projection excludes prefixed
+subtrees exactly as SimpleXML does. Native regressions independently check their
+raw QNames, ordered attributes, source ranges and semantic-child filtering.

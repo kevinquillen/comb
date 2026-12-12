@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "32d31973d0b348efac3cb8a8f54ed4f882d25e39a327e468196927d617de8511",
+  "reviewed_main": "731d38d6b9114150c9329ffd048d385c3963860551f8b4195beceb9d18f32022",
   "purpose": "Bounded acceptance work packages; no requirements waived and no runtime compatibility change",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,16 +65,22 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/unicode-namespaces.json",
-    "sha256": "9a7ea7004f23096574467a560a0fe51bd72ded4aa871d242852c2b1273449d23",
-    "comparison_count": 2681,
+    "path": "compatibility/baselines/qualified-elements.json",
+    "sha256": "074c10fd707589541771e9de80d37caed376536fc0407ff9333838507c861e28",
+    "comparison_count": 2723,
     "mismatches": 0,
-    "unit_integration": 241,
-    "doctests": 18,
+    "unit_integration": 243,
+    "doctests": 19,
     "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
-      "crates/config/src/ruleset/xml/namespaces.rs",
       "crates/config/src/ruleset/mod.rs",
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/xml/namespaces.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/rules.rs",
+      "crates/config/src/ruleset/patterns.rs",
+      "crates/config/src/ruleset/arguments.rs",
+      "crates/xtask/src/xml_parity.rs",
       "crates/config/tests/ruleset.rs",
       "crates/cli/tests/config_commands.rs",
       "fixtures/xml-model/cases.json",
@@ -125,10 +131,12 @@
         "crates/config/src/ruleset/xml/namespaces.rs",
         "crates/config/src/ruleset/xml/diagnostics.rs",
         "docs/adr/0045-xml-namespace-metadata.md",
-        "compatibility/baselines/unicode-namespaces.json"
+        "compatibility/baselines/unicode-namespaces.json",
+        "compatibility/baselines/qualified-elements.json"
       ],
       "progress": {
-        "unicode_names": "Verified valid Unicode prefixes and qualified attribute local names, including range endpoints and invalid initial characters. Qualified directives and namespace diagnostic recovery remain open."
+        "unicode_names": "Verified Unicode prefix/local-name range endpoints and invalid initials; namespace diagnostic recovery remains open.",
+        "qualified_elements": "Bound qualified roots and inert prefixed child subtrees match 14 new model and seven actual planning layouts in both modes; raw source metadata and resource/malformed boundaries have native regressions. Namespace diagnostics remain open."
       }
     },
     {
