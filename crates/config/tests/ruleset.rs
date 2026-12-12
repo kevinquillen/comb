@@ -130,7 +130,7 @@ fn malformed_and_unsupported_features_fail_explicitly() {
         b"<ruleset><unknown/></ruleset>",
         b"<ruleset unexpected='x'/>",
         b"<?xml version='1.0' encoding='ISO-8859-1'?><ruleset/>",
-        b"<ruleset xmlns='https://example.invalid/custom'/>",
+        b"<p:ruleset xmlns:p='https://example.invalid/custom'/>",
     ] {
         assert_eq!(
             ruleset::parse(Path::new("rules.xml"), source)
@@ -404,4 +404,90 @@ fn declaration_errors_and_cdata_previews_keep_pinned_detail() {
             format!("ERROR: Ruleset rules.xml is not valid\r\n{detail}").as_bytes()
         );
     }
+}
+
+#[test]
+fn namespace_metadata_preserves_qualified_names_values_and_scope_without_setting_flags() {
+    let source = br#"<ruleset xmlns:p="urn:outer" name="visible" p:name="hidden"><rule xmlns:p="urn:inner" ref="A" p:phpcs-only="true"/><rule ref="B" p:ref="ignored"/></ruleset>"#;
+    let document = ruleset::parse(Path::new("rules.xml"), source).unwrap();
+    assert_eq!(
+        document.root.setting(SettingName::Name).unwrap().decoded,
+        b"visible"
+    );
+    let metadata = &document.root.namespace_attributes;
+    assert_eq!(metadata[0].name, b"xmlns:p");
+    assert_eq!(metadata[0].value.decoded, b"urn:outer");
+    assert_eq!(metadata[1].name, b"p:name");
+    assert_eq!(
+        document.lexical(&metadata[1].value),
+        Some(b"hidden".as_slice())
+    );
+    let first = &document.root.children[0];
+    assert_eq!(first.namespace_attributes[0].value.decoded, b"urn:inner");
+    assert!(first.setting(SettingName::CheckOnly).is_none());
+    assert!(first.applies_to(Mode::Check) && first.applies_to(Mode::Fix));
+    assert_eq!(
+        document.root.children[1]
+            .setting(SettingName::Reference)
+            .unwrap()
+            .decoded,
+        b"B"
+    );
+    assert_eq!(document.source, source);
+    let escaped = ruleset::parse(
+        Path::new("rules.xml"),
+        br#"<ruleset xmlns:p="urn:meta&amp;data" p:name="opaque"/>"#,
+    )
+    .unwrap();
+    let uri = &escaped.root.namespace_attributes[0].value;
+    assert_eq!(uri.decoded, b"urn:meta&data");
+    assert_eq!(escaped.lexical(uri), Some(b"urn:meta&amp;data".as_slice()));
+}
+
+#[test]
+fn namespace_attributes_may_precede_declarations_and_empty_child_bindings_do_not_leak() {
+    let document = ruleset::parse(Path::new("rules.xml"),br#"<ruleset s:noNamespaceSchemaLocation="never-fetch.xsd" xmlns:s="http://www.w3.org/2001/XMLSchema-instance"><rule xmlns:p="urn:p" p:ref="ignored"/></ruleset>"#).unwrap();
+    assert_eq!(
+        document.root.namespace_attributes[0].name,
+        b"s:noNamespaceSchemaLocation"
+    );
+    assert_eq!(document.root.namespace_attributes[1].name, b"xmlns:s");
+    let default = ruleset::parse(
+        Path::new("rules.xml"),
+        br#"<ruleset xmlns="urn:default"><rule xmlns=""/></ruleset>"#,
+    )
+    .unwrap();
+    assert_eq!(default.root.namespace_attributes[0].name, b"xmlns");
+    assert_eq!(
+        default.root.children[0].namespace_attributes[0]
+            .value
+            .decoded,
+        b""
+    );
+    for source in [
+        br#"<ruleset><rule xmlns:p="urn:p"/><rule p:ref="unbound"/></ruleset>"#.as_slice(),
+        br#"<ruleset><rule xmlns:p="urn:p"><properties p:name="metadata"/></rule><rule p:ref="unbound"/></ruleset>"#,
+        br#"<ruleset xmlns:p="urn:p"><p:rule/></ruleset>"#,
+        br#"<ruleset xmlns:xml="urn:wrong"/>"#,
+        br#"<ruleset xmlns:xmlns="urn:wrong"/>"#,
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Unsupported
+        );
+    }
+}
+
+/// Metadata work is bounded cumulatively, including closed sibling scopes.
+#[test]
+fn namespace_metadata_count_has_an_explicit_resource_limit() {
+    let source = format!(
+        "<ruleset xmlns:p='urn:p'>{}</ruleset>",
+        "<rule p:a='' p:b=''/>\n".repeat(50_000)
+    );
+    let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+    assert_eq!(error.kind, ErrorKind::ResourceLimit);
+    assert!(error.message.contains("namespace attribute limit"));
 }
