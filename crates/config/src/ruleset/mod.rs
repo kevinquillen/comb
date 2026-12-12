@@ -22,6 +22,8 @@ mod xml;
 /// Roles recognized by the pinned ruleset reader, before resolution or execution.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
+    /// A prefixed child or its descendants, outside ordinary PHPCS lookup.
+    NamespaceMetadata,
     Ruleset,
     Description,
     Rule,
@@ -42,9 +44,11 @@ pub enum Kind {
 }
 
 impl Kind {
-    /// Return the canonical upstream XML spelling of this directive role.
+    /// Return the canonical role spelling, or `#namespace-metadata` for inert nodes.
+    /// Use [`Directive::xml_name`] for the original element name.
     pub fn xml_name(self) -> &'static str {
         match self {
+            Self::NamespaceMetadata => "#namespace-metadata",
             Self::Ruleset => "ruleset",
             Self::Description => "description",
             Self::Rule => "rule",
@@ -138,11 +142,12 @@ pub enum PropertyForm {
     Array,
 }
 
-/// One namespace declaration or qualified attribute retained as opaque metadata.
+/// One attribute retained as opaque metadata.
 ///
 /// `name` is the original attribute name, including any namespace prefix. `value`
 /// retains decoded bytes and the original lexical range. These attributes do not
 /// become unqualified PHPCS settings, resolve schemas or invoke any callbacks.
+/// On [`Kind::NamespaceMetadata`] nodes this also includes ordinary attributes.
 ///
 /// ```
 /// use comb_config::ruleset;
@@ -169,9 +174,14 @@ pub struct NamespaceAttribute {
 /// every ruleset origin, but the reference is deliberately unresolved here.
 /// Namespace attributes remain ordered metadata; existing canonical xsi settings
 /// are compatibility views of the same source values, not additional directives.
+/// Prefixed child elements and every descendant remain inert namespace metadata,
+/// with raw names, attributes and source ranges. Use [`Self::semantic_children`]
+/// when applying PHPCS semantics, and [`Self::children`] when preserving input.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Directive {
     pub kind: Kind,
+    /// Original element QName, including its prefix, without normalization.
+    pub xml_name: Vec<u8>,
     pub settings: Vec<Setting>,
     pub namespace_attributes: Vec<NamespaceAttribute>,
     pub children: Vec<Directive>,
@@ -180,6 +190,27 @@ pub struct Directive {
 }
 
 impl Directive {
+    /// Iterate ordinary PHPCS-visible children in source order.
+    ///
+    /// Prefixed child subtrees remain in [`Self::children`] as source-aware
+    /// metadata. SimpleXML's ordinary child lookup excludes them even when
+    /// their namespace URI equals the parent's default namespace URI.
+    ///
+    /// ```
+    /// use comb_config::ruleset::parse;
+    /// use std::path::Path;
+    /// let document = parse(Path::new("rules.xml"),
+    ///     br#"<ruleset xmlns:m="urn:m"><m:rule ref="hidden"/><rule ref="shown"/></ruleset>"#)?;
+    /// assert_eq!(document.root.children.len(), 2);
+    /// assert_eq!(document.root.semantic_children().count(), 1);
+    /// # Ok::<(), comb_config::ruleset::Error>(())
+    /// ```
+    pub fn semantic_children(&self) -> impl Iterator<Item = &Directive> {
+        self.children
+            .iter()
+            .filter(|child| child.kind != Kind::NamespaceMetadata)
+    }
+
     /// Look up a setting without coalescing repeated child directives.
     pub fn setting(&self, name: SettingName) -> Option<&Value> {
         self.settings
@@ -325,10 +356,11 @@ impl std::error::Error for Error {}
 /// The adapter currently accepts UTF-8 XML 1.0 with the modeled directives and
 /// settings. Unknown syntax, processing instructions, and DTD declarations fail explicitly. Inputs
 /// are limited to 8 MiB, 128 nested elements, 100,000 directive nodes and 100,000
-/// cumulative namespace attributes, with at most 100,000 attributes per element.
+/// cumulative metadata attributes, with at most 100,000 attributes per element.
 /// Bound Unicode-qualified attributes and default/prefixed declarations remain
-/// ordered metadata. Namespace metadata never fetches schemas;
-/// qualified directive names and unbound/reserved attribute prefixes fail explicitly.
+/// ordered metadata. Bound prefixed roots expose ordinary child directives;
+/// prefixed child subtrees remain inert metadata. Unknown ordinary directives and
+/// unbound/reserved prefixes fail explicitly. Namespace metadata never fetches schemas.
 ///
 /// ```
 /// use comb_config::ruleset::{parse, Kind, SettingName};

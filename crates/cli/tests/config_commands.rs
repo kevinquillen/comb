@@ -917,6 +917,7 @@ fn native_namespace_rulesets_load_without_schema_or_php_execution() {
     let sentinel = b"<?php file_put_contents('namespace-ran', 'unexpected');\n";
     fs::write(root.join("sentinel.php"), sentinel).unwrap();
     for source in [
+        br#"<m:ruleset xmlns:m="urn:metadata"><m:autoload>sentinel.php</m:autoload><m:arg name="bootstrap" value="sentinel.php"/><m:ini name="unknown" value="invalid"/><m:custom arbitrary="x"><autoload>sentinel.php</autoload><rule ref="Missing"/></m:custom><arg name="parallel" value="2"><m:custom/></arg></m:ruleset>"#.as_slice(),
         br#"<ruleset xmlns:m="urn:metadata" xmlns:s="http://www.w3.org/2001/XMLSchema-instance" s:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" m:value="invalid"/><rule m:ref="Missing.Sniff.Rule"/></ruleset>"#.as_slice(),
         br#"<ruleset xmlns:xsi="urn:metadata" xsi:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" xsi:value="invalid"/><rule xsi:ref="Missing.Sniff.Rule"/></ruleset>"#,
         "<ruleset xmlns:规则=\"urn:metadata\" 规则:noNamespaceSchemaLocation=\"sentinel.php\"><arg name=\"parallel\" value=\"2\" 规则:value=\"invalid\"/><rule 规则:ref=\"Missing.Sniff.Rule\"/></ruleset>".as_bytes(),

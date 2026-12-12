@@ -652,7 +652,7 @@ impl State {
         let mut references = Vec::new();
         let mut global_patterns = Vec::new();
         let mut file_defaults = Vec::new();
-        for directive in &document.root.children {
+        for directive in document.root.semantic_children() {
             if directive.kind == Kind::File {
                 if self.planning.is_none() || !super::arguments::file_supported(directive) {
                     return Err(Error::Unsupported(path.clone()));
@@ -704,9 +704,9 @@ impl State {
                     let Some(reference) = directive.setting(SettingName::Reference) else {
                         continue;
                     };
-                    if !directive.children.is_empty()
+                    if directive.semantic_children().next().is_some()
                         && (self.planning.is_none()
-                            || directive.children.iter().any(|child| {
+                            || directive.semantic_children().any(|child| {
                                 !matches!(
                                     child.kind,
                                     Kind::Properties
@@ -789,8 +789,7 @@ impl State {
                 .include_message(&directive, &new_sniffs, &own_sniffs)
                 .map_err(Error::Rules)?;
             for exclude in directive
-                .children
-                .iter()
+                .semantic_children()
                 .filter(|child| child.kind == Kind::Exclude)
             {
                 let Some(name) = exclude.setting(SettingName::Name) else {

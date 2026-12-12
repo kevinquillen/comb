@@ -71,7 +71,7 @@ impl Selector {
         depth: usize,
     ) -> Vec<SelectedArgument> {
         let mut selected = Vec::new();
-        for directive in &document.root.children {
+        for directive in document.root.semantic_children() {
             if directive.kind != Kind::Argument || !directive.applies_to(mode) {
                 continue;
             }
@@ -128,7 +128,7 @@ impl Selector {
 /// Restrict planning to deferred flags that cannot change XML/reference traversal.
 /// All tokens still need Config validation and value application before execution.
 pub(super) fn supported(directive: &super::Directive) -> bool {
-    if !directive.children.is_empty() {
+    if directive.semantic_children().next().is_some() {
         return false;
     }
     if let Some(name) = directive.setting(SettingName::Name) {

@@ -111,7 +111,7 @@ impl Table {
         mode: Mode,
     ) -> Result<(), Error> {
         if rule.kind != Kind::Rule
-            || rule.children.iter().any(|c| {
+            || rule.semantic_children().any(|c| {
                 !matches!(
                     c.kind,
                     Kind::Properties
@@ -131,8 +131,7 @@ impl Table {
             return Ok(());
         }
         let group = rule
-            .children
-            .iter()
+            .semantic_children()
             .find(|c| c.kind == Kind::Properties)
             .filter(|c| c.applies_to(mode));
         let Some(reference) = rule.setting(SettingName::Reference) else {
@@ -155,8 +154,7 @@ impl Table {
         for code in targets {
             for kind in [Kind::Severity, Kind::MessageType, Kind::Message] {
                 if let Some(directive) = rule
-                    .children
-                    .iter()
+                    .semantic_children()
                     .find(|c| c.kind == kind)
                     .filter(|c| c.applies_to(mode))
                 {
@@ -164,7 +162,7 @@ impl Table {
                 }
             }
             if let Some(group) = group {
-                for property in &group.children {
+                for property in group.semantic_children() {
                     if property.kind != Kind::Property {
                         return Err(Error::Unsupported("unexpected child in properties"));
                     }
@@ -177,8 +175,7 @@ impl Table {
             }
             for kind in [Kind::ExcludePattern, Kind::IncludePattern] {
                 for directive in rule
-                    .children
-                    .iter()
+                    .semantic_children()
                     .filter(|c| c.kind == kind && c.applies_to(mode))
                 {
                     next.reserve()?;
@@ -290,7 +287,7 @@ impl Table {
 
     /// Interpret each override's first child, without trimming type or message text.
     fn assign_override(&mut self, code: &[u8], directive: &Directive) -> Result<(), Error> {
-        if !directive.children.is_empty() {
+        if directive.semantic_children().next().is_some() {
             return Err(Error::Unsupported("overrides require text-only directives"));
         }
         let value = &directive.text.decoded;
@@ -384,8 +381,8 @@ impl Table {
                 (true, Some(_)) => return Err(Error::MixedExtension),
                 _ => (Array::default(), requested),
             };
-            for element in &property.children {
-                if element.kind != Kind::Element || !element.children.is_empty() {
+            for element in property.semantic_children() {
+                if element.kind != Kind::Element || element.semantic_children().next().is_some() {
                     return Err(Error::Unsupported(
                         "array values require leaf element nodes",
                     ));
