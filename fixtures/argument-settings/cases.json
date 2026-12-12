@@ -5976,6 +5976,678 @@
         "child/rules.xml": "<ruleset><arg name='bootstrap' value='one.php'/></ruleset>"
       },
       "bootstrap_state": true
+    },
+    {
+      "id": "restore-default-standard-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "default_standard",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-default-standard-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "default_standard",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-default-standard-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-format-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_format",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-format-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_format",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-format-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-tab-width-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-tab-width-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-tab-width-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "tab_width",
+          "4"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-encoding-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "encoding",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-encoding-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "encoding",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-encoding-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "encoding",
+          "ASCII"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-severity-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "severity",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-severity-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "severity",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-severity-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "severity",
+          "7"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-error-severity-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "error_severity",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-error-severity-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "error_severity",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-error-severity-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "error_severity",
+          "8"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-warning-severity-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "warning_severity",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-warning-severity-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "warning_severity",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-warning-severity-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "warning_severity",
+          "9"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-warnings-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_warnings",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-warnings-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_warnings",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-warnings-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_warnings",
+          "false"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-width-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-width-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-report-width-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "report_width",
+          "060"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-progress-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_progress",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-progress-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_progress",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-show-progress-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "show_progress",
+          "false"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-quiet-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "quiet",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-quiet-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "quiet",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-quiet-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "quiet",
+          "false"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-colors-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-colors-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-colors-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "colors",
+          "false"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-cache-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "cache",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-cache-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "cache",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-cache-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "cache",
+          "false"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-parallel-empty",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "parallel",
+          ""
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-parallel-zero",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "parallel",
+          "0"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "restore-parallel-value",
+      "cli": [],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "initial_config": [
+        [
+          "parallel",
+          "8"
+        ]
+      ],
+      "selection_state": true,
+      "constructor": true
     }
   ]
 }

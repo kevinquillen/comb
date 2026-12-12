@@ -1,0 +1,217 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "method": "Config::restoreDefaults",
+  "scope": "Isolated empty, zero and nonempty persisted values through Config construction in both modes",
+  "cases": [
+    {
+      "key": "default_standard",
+      "case": "restore-default-standard-empty",
+      "value": ""
+    },
+    {
+      "key": "default_standard",
+      "case": "restore-default-standard-zero",
+      "value": "0"
+    },
+    {
+      "key": "default_standard",
+      "case": "restore-default-standard-value",
+      "value": "PSR1"
+    },
+    {
+      "key": "report_format",
+      "case": "restore-report-format-empty",
+      "value": ""
+    },
+    {
+      "key": "report_format",
+      "case": "restore-report-format-zero",
+      "value": "0"
+    },
+    {
+      "key": "report_format",
+      "case": "restore-report-format-value",
+      "value": "PERFORMANCE"
+    },
+    {
+      "key": "tab_width",
+      "case": "restore-tab-width-empty",
+      "value": ""
+    },
+    {
+      "key": "tab_width",
+      "case": "restore-tab-width-zero",
+      "value": "0"
+    },
+    {
+      "key": "tab_width",
+      "case": "restore-tab-width-value",
+      "value": "4"
+    },
+    {
+      "key": "encoding",
+      "case": "restore-encoding-empty",
+      "value": ""
+    },
+    {
+      "key": "encoding",
+      "case": "restore-encoding-zero",
+      "value": "0"
+    },
+    {
+      "key": "encoding",
+      "case": "restore-encoding-value",
+      "value": "ASCII"
+    },
+    {
+      "key": "severity",
+      "case": "restore-severity-empty",
+      "value": ""
+    },
+    {
+      "key": "severity",
+      "case": "restore-severity-zero",
+      "value": "0"
+    },
+    {
+      "key": "severity",
+      "case": "restore-severity-value",
+      "value": "7"
+    },
+    {
+      "key": "error_severity",
+      "case": "restore-error-severity-empty",
+      "value": ""
+    },
+    {
+      "key": "error_severity",
+      "case": "restore-error-severity-zero",
+      "value": "0"
+    },
+    {
+      "key": "error_severity",
+      "case": "restore-error-severity-value",
+      "value": "8"
+    },
+    {
+      "key": "warning_severity",
+      "case": "restore-warning-severity-empty",
+      "value": ""
+    },
+    {
+      "key": "warning_severity",
+      "case": "restore-warning-severity-zero",
+      "value": "0"
+    },
+    {
+      "key": "warning_severity",
+      "case": "restore-warning-severity-value",
+      "value": "9"
+    },
+    {
+      "key": "show_warnings",
+      "case": "restore-show-warnings-empty",
+      "value": ""
+    },
+    {
+      "key": "show_warnings",
+      "case": "restore-show-warnings-zero",
+      "value": "0"
+    },
+    {
+      "key": "show_warnings",
+      "case": "restore-show-warnings-value",
+      "value": "false"
+    },
+    {
+      "key": "report_width",
+      "case": "restore-report-width-empty",
+      "value": ""
+    },
+    {
+      "key": "report_width",
+      "case": "restore-report-width-zero",
+      "value": "0"
+    },
+    {
+      "key": "report_width",
+      "case": "restore-report-width-value",
+      "value": "060"
+    },
+    {
+      "key": "show_progress",
+      "case": "restore-show-progress-empty",
+      "value": ""
+    },
+    {
+      "key": "show_progress",
+      "case": "restore-show-progress-zero",
+      "value": "0"
+    },
+    {
+      "key": "show_progress",
+      "case": "restore-show-progress-value",
+      "value": "false"
+    },
+    {
+      "key": "quiet",
+      "case": "restore-quiet-empty",
+      "value": ""
+    },
+    {
+      "key": "quiet",
+      "case": "restore-quiet-zero",
+      "value": "0"
+    },
+    {
+      "key": "quiet",
+      "case": "restore-quiet-value",
+      "value": "false"
+    },
+    {
+      "key": "colors",
+      "case": "restore-colors-empty",
+      "value": ""
+    },
+    {
+      "key": "colors",
+      "case": "restore-colors-zero",
+      "value": "0"
+    },
+    {
+      "key": "colors",
+      "case": "restore-colors-value",
+      "value": "false"
+    },
+    {
+      "key": "cache",
+      "case": "restore-cache-empty",
+      "value": ""
+    },
+    {
+      "key": "cache",
+      "case": "restore-cache-zero",
+      "value": "0"
+    },
+    {
+      "key": "cache",
+      "case": "restore-cache-value",
+      "value": "false"
+    },
+    {
+      "key": "parallel",
+      "case": "restore-parallel-empty",
+      "value": ""
+    },
+    {
+      "key": "parallel",
+      "case": "restore-parallel-zero",
+      "value": "0"
+    },
+    {
+      "key": "parallel",
+      "case": "restore-parallel-value",
+      "value": "8"
+    }
+  ]
+}
