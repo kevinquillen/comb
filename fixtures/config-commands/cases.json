@@ -4986,6 +4986,272 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset xmlns:xml=\"http://www.w3.org/XML/1998/namespace\"><xml:rule></xml:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-http",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"http://example.invalid/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-https",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/schema.xsd\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-uppercase",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"HTTPS://EXAMPLE.invalid/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-port",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"http://example.invalid:8080/a/b\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-percent-query-fragment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/a%20b?x=1&amp;y=2#part\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-authority-only",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-query-only",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/?q=%C3%A9\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-query-fragment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/path?x=1#fragment\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-dot-segments",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/./../schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-trailing-dot-host",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid./schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-userinfo",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://fixture@example.invalid/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-ipv-six",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://[::1]:8080/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-escaped-host",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://exam%70le.invalid/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-escaped-userinfo",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://fixture%40name:sample@example.invalid/schema\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-xml-escaped",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/schema?x=1&amp;y=2\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-default",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"https://example.invalid/schema\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-rebound",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:outer\"><m:custom xmlns:m=\"https://example.invalid/schema\"><m:nested/></m:other></ruleset>"
+    },
+    {
+      "id": "xml-uri-schema-location",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-uri-unicode-bom",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<ruleset xmlns:规则=\"https://example.invalid/schema?q=%C3%A9\">\r\n<规则:名称></规则:属性>\r\n</ruleset>"
     }
   ]
 }
