@@ -31221,5 +31221,29 @@
       "Oracle projects ordinary fields/validity and actual planning, not independent raw metadata ranges",
       "Linux live oracle evidence does not establish platform or ecosystem parity; M1 remains incomplete"
     ]
+  },
+  "m1_qualified_xml_diagnostics": {
+    "status": "partial",
+    "scope": "Ordered CLI diagnostics for reviewed malformed bound-namespace XML; no parser acceptance change",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml/diagnostics.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
+      "crates/config/src/ruleset/xml/diagnostics/lexical.rs"
+    ],
+    "document": "docs/adr/0046-qualified-xml-diagnostics.md",
+    "evidence": "compatibility/baselines/qualified-xml-diagnostics.json",
+    "initial_command_mismatches": 40,
+    "fixture_layouts": 23,
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::qualified_tag_diagnostics_preserve_libxml_names_and_columns",
+      "crates/config/tests/ruleset.rs::namespace_diagnostic_recovery_refuses_unverified_warning_sequences",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "limitations": [
+      "Conservative absolute ASCII URI subset and built-in XML namespace only for mapped recovery; general URI metadata acceptance unchanged",
+      "Warning-bearing namespaces, broader URI forms, duplicate declarations and malformed namespace attributes remain unmapped",
+      "Unbound/reserved/empty-prefixed bindings retain explicit rejection; M1-02 remains incomplete",
+      "Linux live oracle evidence does not establish platform/ecosystem parity"
+    ]
   }
 }
