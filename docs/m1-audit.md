@@ -274,3 +274,20 @@ schema aliases are supported without schema/PHP execution. See
 [ADR 0045](adr/0045-xml-namespace-metadata.md). Qualified directive names, unsupported
 bindings and full namespace diagnostic recovery still fail explicitly; M1 remains
 incomplete, including filesystem/startup and platform/environment acceptance.
+
+## Read-only persistent configuration acceptance
+
+Two additional transactions add 22 matching observations, bringing the focused
+config command corpus to 582. Existing native behavior preserves the pinned
+read-only write diagnostic, including three trailing newlines, exit 16 and
+unchanged file bytes. Runtime-protected keys avoid writes; absent-key deletion and
+show still succeed. A native Unix regression checks exact stderr with PHP absent.
+The oracle now runs with the host UID/GID, and preflight blocks environments where
+the read-only fixture can still be opened for writing. Full streams, config bytes
+and retained read-only permissions are checked. See the compact evidence in
+[config-permission-acceptance.json](../compatibility/baselines/config-permission-acceptance.json).
+
+No native runtime change was required. Unreadable configs, inaccessible parents,
+other write failures, ACLs, race conditions, network filesystems and live
+macOS/Windows oracle acceptance remain unverified. This closes this narrow
+acceptance subset only; M1 and the all-suite parity gate remain incomplete.

@@ -31109,5 +31109,18 @@
       "Namespace metadata names/order/spans are native-unit evidence, not independently projected by the oracle",
       "Filesystem/startup/environment/platform acceptance and M1 remain incomplete"
     ]
+  },
+  "m1_config_permission_acceptance": {
+    "status": "partial",
+    "scope": "Existing read-only persistent configuration diagnostics and runtime-protected no-write behavior",
+    "implementation_path": ["crates/cli/src/configuration.rs"],
+    "upstream_source": ["src/Config.php::setConfigData"],
+    "test_ids": ["config-commands/phpcs/read-only-config/1", "config-commands/phpcbf/read-only-config/2", "config-commands/phpcs/read-only-runtime-protection/0"],
+    "evidence": "compatibility/baselines/config-permission-acceptance.json",
+    "limitations": [
+      "Linux host UID/GID oracle comparison only; privileged writable fixtures block the differential suite",
+      "Unreadable files, inaccessible parents, ACLs, other write failures and live macOS/Windows PHP equivalence remain unverified",
+      "No runtime behavior change or completed M1 gate"
+    ]
   }
 }
