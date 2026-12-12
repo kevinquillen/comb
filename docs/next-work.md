@@ -13,7 +13,9 @@ and carries its applicable differential verification. A work item can span sever
 3. Complete constructor discovery and input-order coverage. Twelve ordinary
    file-list/stdin/project-discovery compositions now match in both modes. Live
    terminal and platform-specific behavior remains under item 8.
-4. Resolve XML namespace and qualified-name gaps.
+4. Resolve XML namespace and qualified-name gaps. Unicode prefixes and qualified
+   attribute names now match the pinned parser on the reviewed range/scope corpus. Qualified
+   directive handling and namespace diagnostics remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
 7. Verify the development standard catalog and bundled XML layout.

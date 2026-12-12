@@ -31126,7 +31126,7 @@
       "Existing 8 MiB source/128 depth/100,000 node bounds remain"
     ],
     "limitations": [
-      "Qualified element names and non-ASCII qualified names remain unsupported",
+      "Qualified element names remain unsupported",
       "Unbound/reserved/empty prefixed bindings and full namespace diagnostic recovery remain unsupported",
       "No schema validation/fetching, PHP/libxml dependency or fallback",
       "Namespace metadata names/order/spans are native-unit evidence, not independently projected by the oracle",
@@ -31186,5 +31186,15 @@
     "implementation_path": ["crates/xtask/src/config_commands_parity.rs", "crates/xtask/src/status.rs"],
     "native_regression": "crates/cli/tests/config_commands.rs::option_dispatch_spellings_preserve_errors_and_report_fallback_without_php",
     "limitations": ["No native runtime fix was required", "Primary anchors do not establish exhaustive conditional/constructor coverage", "Projected settings do not establish downstream execution or platform parity", "INI retains explicit rejection and known mismatches; M1 remains incomplete"]
+  },
+  "m1_unicode_namespace_names": {
+    "status": "partial",
+    "scope": "UTF-8 XML 1.0 NCNames for namespace declarations and qualified attribute metadata; invalid name grammar is malformed",
+    "implementation_path": "crates/config/src/ruleset/xml/namespaces.rs",
+    "document": "docs/adr/0045-xml-namespace-metadata.md",
+    "evidence": "compatibility/baselines/unicode-namespaces.json",
+    "initial_model_mismatches": 84,
+    "initial_plan_mismatches": 2,
+    "limitations": ["Qualified directives remain unsupported", "Full namespace warning/error recovery and CLI mapping remain incomplete", "Metadata names and ranges have native assertions; model projection compares ordinary fields and validity"]
   }
 }

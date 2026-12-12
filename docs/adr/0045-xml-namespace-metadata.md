@@ -66,7 +66,7 @@ metadata; the public parse and setting lookup signatures remain unchanged.
 
 ## Remaining boundary
 
-Qualified element names, non-ASCII qualified names, unbound/reserved or empty
+Qualified element names, unbound/reserved or empty
 prefixed bindings and complete namespace diagnostic recovery remain unsupported.
 Default namespace resets are supported. Other unsupported XML, alternate encodings/versions and
 unverified lexical grammar still fail explicitly. XML schemas are not validated
@@ -94,3 +94,24 @@ Unbound, empty-prefixed and reserved bindings still fail explicitly. Raw metadat
 legacy views and spans have native-unit evidence; the oracle compares unqualified
 settings/children/mode and actual planning. Compact baseline/final provenance is in
 [xml-startup-compatibility.json](../../compatibility/baselines/xml-startup-compatibility.json).
+
+## Follow-up: Unicode namespace names
+
+Namespace prefixes and qualified attribute local names now use XML 1.0 Fifth
+Edition name ranges with the namespace colon excluded. Initial and continuation
+characters have distinct rules. The implementation retains original UTF-8 bytes,
+code points and lexical ranges. It applies the existing namespace binding checks
+and keeps qualified attributes as metadata.
+
+Forty-two new model layouts cover Unicode range endpoints, continuation-only
+characters, inherited/rebound prefixes, declaration order and invalid initials.
+They exposed 84 initial mismatches. One include/argument layout exposed two more.
+Malformed name grammar now produces a typed Malformed error. Reserved/empty/unbound
+binding boundaries and qualified directives remain open, along with full namespace
+CLI diagnostic mapping. The model compares structural settings and parse validity;
+exact metadata names/ranges have native assertions. A native process regression
+keeps schema sentinel bytes untouched with PHP absent from PATH.
+
+The grammar references are [XML name productions](https://www.w3.org/TR/REC-xml/#NT-NameStartChar)
+and [namespace NCNames](https://www.w3.org/TR/REC-xml-names/#NT-NCName). The behavioral
+comparison remains pinned PHPCS and its SimpleXML runtime.
