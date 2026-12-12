@@ -279,3 +279,9 @@ only Config/Ruleset metadata code runs, never Runner's include loop. Native test
 separately cover symlinks, raw missing-path bytes, rollback and cumulative limits.
 Live path cases use JSON-representable filenames; special home/archive/fd/NUL
 contexts retain explicit native unsupported boundaries.
+
+Forty-two isolated constructor cases cover the fourteen persisted defaults read by
+Config::restoreDefaults, each with empty, zero and nonempty strings. Both command
+modes add 84 observations, bringing this suite to 956. The reviewed key/value
+index is compatibility/constructor-defaults.json. Cross-setting and CLI/XML
+protection combinations remain separate coverage work.
