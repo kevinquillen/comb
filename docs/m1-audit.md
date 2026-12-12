@@ -404,3 +404,14 @@ no native libxml runtime dependency is added. Twenty-six negative CLI and three
 positive model layouts cover the reviewed boundary. Other namespace warnings,
 failed bindings/declarations and cross-document warning isolation acceptance remain open.
 See [ADR 0049](adr/0049-expanded-attribute-warnings.md); M1-02 stays partial.
+
+
+## Warning isolation across XML includes
+
+Eight full-process layouts verify cleared warnings after successful parent,
+intermediate and sibling parses, including repeated includes and Unicode paths.
+A failing document retains its own warning list. Existing native behavior matches,
+so no cross-document accumulation state is added. The command oracle admits only
+exact local chains ending in malformed XML; source bytes remain unchanged.
+See [ADR 0050](adr/0050-xml-warning-isolation.md). Other namespace classes and M1
+acceptance requirements remain open.

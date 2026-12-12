@@ -354,7 +354,9 @@ Failed declarations and full namespace warning recovery remain incomplete. See
 
 Reviewed expanded-name attribute warnings retain their order alongside fatal XML
 errors. Warnings alone never produce an invalid-XML diagnostic list. Native
-parsing still preserves valid metadata; broader warnings and cross-document
-warning isolation acceptance remain incomplete. See
-[ADR 0049](docs/adr/0049-expanded-attribute-warnings.md) and the retained libxml2
+parsing still preserves valid metadata. Successful-document warnings stay isolated
+from later include failures in the reviewed CLI matrix; broader namespace warning
+classes remain incomplete. See
+[ADR 0049](docs/adr/0049-expanded-attribute-warnings.md),
+[ADR 0050](docs/adr/0050-xml-warning-isolation.md) and the retained libxml2
 translation notice in [third-party notices](THIRD_PARTY_NOTICES.md).

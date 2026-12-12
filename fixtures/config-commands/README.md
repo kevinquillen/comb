@@ -259,3 +259,13 @@ entity/CDATA/tag/EOF failures. The first 22 exposed 40 output mismatches; two UR
 controls already matched. Four later controls verify the libxml2 conditional
 QName scan. Exact negative-only preflight remains unchanged in principle. See
 [ADR 0049](../../docs/adr/0049-expanded-attribute-warnings.md).
+
+
+Eight warning-isolation include layouts bring the corpus to 423 transactions and
+898 observations. Valid parent/intermediate/sibling XML can emit namespace
+warnings before a later local included file fails. Only the failing document's
+own warnings remain in its error list. Native behavior already matched. Preflight
+admits only exact roots plus complete auxiliary XML maps ending in a guaranteed
+parse failure; changed/additional files or execution context remain excluded.
+Both root and auxiliary bytes are checked unchanged. See
+[ADR 0050](../../docs/adr/0050-xml-warning-isolation.md).

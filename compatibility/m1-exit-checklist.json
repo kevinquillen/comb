@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "d204dd8237d17905d4aaf137497276f60b41c6ce6112f84a8df1f3848f84aa6f",
+  "reviewed_main": "e137a7eb3ee5a45894cfe6573c4cb1133ceac3881d3f8789e8008adb4db1e858",
   "purpose": "Bounded acceptance work packages with reviewed progress and evidence; no requirements waived or implied milestone completion",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -145,7 +145,9 @@
         "compatibility/baselines/expanded-attribute-warnings.json",
         "THIRD_PARTY_NOTICES.md",
         "compatibility/oracle/dependency-licenses.json",
-        "compatibility/oracle/LIBXML2-LICENSE.txt"
+        "compatibility/oracle/LIBXML2-LICENSE.txt",
+        "docs/adr/0050-xml-warning-isolation.md",
+        "compatibility/baselines/xml-warning-isolation.json"
       ],
       "progress": {
         "unicode_names": "Verified Unicode prefix/local-name range endpoints and invalid initials; namespace diagnostic recovery remains open.",
@@ -154,7 +156,8 @@
         "namespace_uri_diagnostics": "19 negative-only layouts cover absolute HTTP/HTTPS namespace URI authority/path/query/fragment/escapes, user info, IPv6 and XML compositions. Warning-bearing URIs, unverified URI forms and failed namespace declaration attributes remain open.",
         "xml_attributes": "Native parser rejects adjacent attributes without XML whitespace; three model layouts initially exposed six mismatches.22 CLI layouts cover inherited-scope malformed attributes and duplicate-before-fatal ordering, initially42 output mismatches. Failed declaration attributes and namespace warnings remain open.",
         "namespace_declaration_recovery": "25 negative CLI layouts cover completed current-tag declarations before later failures and incomplete bound namespace tags/values, including quoted-attribute EOF. Initial22 exposed44 mismatches. Failed declarations, unverified bindings/URIs and warning sequences remain open.",
-        "expanded_attribute_warnings": "26 negative CLI layouts verify known alias warnings alongside fatal errors, ordered raw/expanded duplicates and the conditional QName rescan.Three warning-only model layouts preserve acceptance. Initial22 CLI layouts exposed40 mismatches; model already matched. Other namespace warnings and cross-document aggregation remain open."
+        "expanded_attribute_warnings": "26 negative CLI layouts verify known alias warnings alongside fatal errors, ordered raw/expanded duplicates and the conditional QName rescan.Three warning-only model layouts preserve acceptance. Initial22 CLI layouts exposed40 mismatches; model already matched. Other namespace warnings and cross-document aggregation remain open.",
+        "warning_isolation": "Eight full-process local include layouts verify cleared successful-document warnings and the failing file's own diagnostics in both modes,16 new observations; existing native behavior matched. Failed namespace declaration/binding/URI warning classes remain open."
       }
     },
     {
