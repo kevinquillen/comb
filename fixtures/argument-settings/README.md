@@ -292,3 +292,10 @@ matching observations, bringing argument-settings to 1,040 comparisons. Severity
 and standard assignments retain their distinct overwrite behavior, while ordinary
 protected settings retain the earlier CLI value. Quiet/progress and warning
 controls keep their upstream interactions.
+
+Twelve constructor composition layouts add 24 matching observations, bringing
+argument-settings to 1,064. They combine project discovery, explicit standards,
+file lists, invalid targets, explicit stdin, implicit stdin and whitespace-only
+input. Missing list files still fail after stdin is selected; missing entries
+inside a readable list are skipped when stdin was selected earlier. Live terminal
+and delayed-input/platform behavior remain open.

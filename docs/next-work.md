@@ -10,7 +10,9 @@ and carries its applicable differential verification. A work item can span sever
    interactions and later XML batches. The current slice verifies a fourteen-setting
    matrix across CLI, late Config calls and actual XML arguments, adding 84
    matching observations. Conditional error paths remain open.
-3. Complete constructor discovery and input-order coverage.
+3. Complete constructor discovery and input-order coverage. Twelve ordinary
+   file-list/stdin/project-discovery compositions now match in both modes. Live
+   terminal and platform-specific behavior remains under item 8.
 4. Resolve XML namespace and qualified-name gaps.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
@@ -22,7 +24,7 @@ and carries its applicable differential verification. A work item can span sever
 
 The selected broad checkpoint remains recorded in generated project status. The current
 focused evidence records 1,040 argument-settings comparisons with zero mismatches.
-Constructor discovery and input ordering are the next active task.
+XML namespace and qualified-name support is the next active task.
 
 See [the default-case index](../compatibility/constructor-defaults.json),
 [focused evidence](../compatibility/baselines/constructor-defaults.json) and
