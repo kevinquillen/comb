@@ -2698,6 +2698,69 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "qualified-root",
+      "files": {
+        "root.xml": "<m:ruleset xmlns:m=\"urn:metadata\"><rule ref=\"./child.xml\"/><arg name=\"parallel\" value=\"2\"/></m:ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-ignored-execution",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><m:autoload>must-not-execute.php</m:autoload><m:ini name=\"unknown\" value=\"bad\"/><m:config name=\"installed_paths\" value=\"/must-not-read\"/><m:arg name=\"bootstrap\" value=\"must-not-execute.php\"/><m:rule ref=\"Missing.Sniff.Rule\"/><m:file>missing.php</m:file><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-opaque-subtree",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><m:custom arbitrary=\"x\"><autoload>must-not-execute.php</autoload><rule ref=\"Missing\"/><unknown a=\"b\"/></m:custom><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-same-uri",
+      "files": {
+        "root.xml": "<ruleset xmlns=\"urn:metadata\" xmlns:m=\"urn:metadata\"><m:rule ref=\"Missing\"/><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-child-root",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<规则:ruleset xmlns:规则=\"urn:metadata\"><description>child</description></规则:ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-property-controls",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><rule ref=\"./child.xml\"><m:severity>0</m:severity><severity>5<m:custom/>1</severity><properties><m:property name=\"hidden\" value=\"1\"/><property name=\"array\" type=\"array\"><m:element value=\"hidden\"/><element value=\"shown\"/></property></properties><m:exclude name=\"Missing\"/></rule></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "qualified-leaf-metadata",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><config name=\"fixture_value\" value=\"shown\"><m:custom arbitrary=\"x\"/></config><arg name=\"parallel\" value=\"2\"><m:custom/></arg><exclude-pattern>*/vendor/*<m:custom/></exclude-pattern><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset/>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }
