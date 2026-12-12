@@ -63,7 +63,6 @@ Existing resource limits apply to the complete warning/fatal list.
 ## Remaining work
 
 Unbound/reserved/empty bindings, failed declarations, namespace URI warnings and
-unverified URI forms still need recovery/acceptance work. Warnings from previously
-parsed documents are not yet aggregated into a later included-document failure.
+unverified URI forms still need recovery/acceptance work. Cross-document warning-buffer isolation still needs full CLI verification.
 This is scoped single-document Linux oracle evidence, not complete libxml,
 platform, ecosystem or M1 acceptance.

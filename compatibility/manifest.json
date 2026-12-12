@@ -31288,7 +31288,7 @@
     ],
     "limitations": [
       "Failed namespace declaration attributes and unverified namespace warning sequences remain unmapped",
-      "Earlier unbound namespace warnings, unverified URI/declaration contexts and cross-document warning aggregation remain incomplete",
+      "Earlier unbound namespace warnings, unverified URI/declaration contexts and cross-document warning isolation acceptance remain incomplete",
       "No external entities, extension execution or dependency/pin changes; M1-02 stays partial",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
@@ -31341,7 +31341,7 @@
     ],
     "limitations": [
       "Other namespace warning classes, failed bindings/declarations and unverified URI forms remain incomplete",
-      "Warnings from previously parsed documents are not yet aggregated into a later include failure",
+      "Cross-document warning-buffer isolation has not yet been verified with full CLI fixtures",
       "No native acceptance or runtime/registry dependency/pin change; source translation notice/digests retained",
       "Linux live oracle evidence does not establish platform/ecosystem parity; M1-02 remains partial"
     ]

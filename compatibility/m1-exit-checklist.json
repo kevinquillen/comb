@@ -66,7 +66,7 @@
   },
   "retained_checkpoint": {
     "path": "compatibility/baselines/expanded-attribute-warnings.json",
-    "sha256": "119ac9b7f73ea85b8aa5bdaa0e081583acc03ecbb70b2fa0f3b25f83b4c767ec",
+    "sha256": "3806f5631baad5f7e14de6d80f5d91ef5f99a1509a514433a150b58e3377526e",
     "comparison_count": 2965,
     "mismatches": 0,
     "unit_integration": 252,

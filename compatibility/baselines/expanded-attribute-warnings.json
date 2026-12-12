@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "scope": "Expanded-name alias diagnostics in verified malformed single-document XML; warning-only validity and native parser acceptance unchanged; other namespace warnings and cross-document aggregation remain incomplete",
+  "scope": "Expanded-name alias diagnostics in verified malformed single-document XML; warning-only validity and native parser acceptance unchanged; other namespace warnings and cross-document warning isolation remains unverified",
   "initial_cli_layouts": 22,
   "final_cli_layouts": 26,
   "model_layouts": 3,
