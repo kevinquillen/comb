@@ -21,7 +21,7 @@ differently and remain explicitly unsupported in this slice.
 Add ordered NamespaceAttribute metadata to Directive. Each entry retains the exact
 attribute name, decoded value and original lexical value range. Keep default and
 prefixed declarations, schema aliases and other bound qualified attributes without
-turning local names into PHPCS settings. The existing canonical xsi setting views
+turning local names into PHPCS settings. The existing xsi-spelled setting views
 remain available for compatibility; they refer to the same source values and are
 not additional directives. Original value origins preserve interleaving with
 ordinary settings, and Document::source retains the complete input.
@@ -68,9 +68,29 @@ metadata; the public parse and setting lookup signatures remain unchanged.
 
 Qualified element names, non-ASCII qualified names, unbound/reserved or empty
 prefixed bindings and complete namespace diagnostic recovery remain unsupported.
-Default namespace resets are supported. The prior canonical root xsi binding
-restriction remains. Other unsupported XML, alternate encodings/versions and
+Default namespace resets are supported. Other unsupported XML, alternate encodings/versions and
 unverified lexical grammar still fail explicitly. XML schemas are not validated
 or fetched. This is scoped input/planning parity, not native analysis, full libxml
 or ecosystem parity, or a completed M1 gate. Filesystem/startup and complete
 platform/environment acceptance remain open. Live oracle evidence is Linux only.
+
+## Follow-up: opaque xsi URIs
+
+The root xsi URI restriction was removed after seven additional SimpleXML layouts
+produced 14 native mismatches and two planning layouts produced four mismatches.
+PHPCS does not require the conventional schema URI for this prefix. Namespaces
+with other URIs, escaped URI bytes, declaration order, child rebindings and aliases
+retain the same unqualified PHPCS settings and mode behavior. A warning about URI
+syntax can still yield a parsed SimpleXML object; the reviewed warning case is
+model-only evidence and does not establish complete namespace warning parity.
+
+SchemaNamespace and SchemaLocation retain compatibility views of the root
+xmlns:xsi and xsi:noNamespaceSchemaLocation spellings, with the exact same Value
+and source origin as the ordered namespace metadata. Their names do not imply
+schema validation, URI interpretation or unqualified PHPCS semantics. The native
+process regression references a PHP sentinel as the schema location and reaches
+only the unavailable-analysis boundary without executing it or changing bytes.
+Unbound, empty-prefixed and reserved bindings still fail explicitly. Raw metadata,
+legacy views and spans have native-unit evidence; the oracle compares unqualified
+settings/children/mode and actual planning. Compact baseline/final provenance is in
+[xml-startup-compatibility.json](../../compatibility/baselines/xml-startup-compatibility.json).

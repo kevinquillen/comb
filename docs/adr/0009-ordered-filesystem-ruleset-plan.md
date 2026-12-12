@@ -47,3 +47,20 @@ Next configuration work: argument precedence, typed property/array semantics,
 rule overrides and exclusion behavior. Native registration and analysis remain
 separate gates. The user also requested CI repair after this branch is finished;
 that work follows in a separate branch.
+
+## Follow-up: relative ruleset selections
+
+Reference lookup preserves lexical paths and checks them against its explicit cwd.
+When that selection is an XML ruleset or a directory's ruleset.xml, planning now
+joins the selected path to the same cwd before loading. Absolute selections remain
+absolute. Dot-prefixed references already resolve from the including ruleset's
+parent. Loading previously canonicalized relative selections against the process
+cwd, which could fail after lookup succeeded or load an unrelated file there.
+No global chdir is used and the lookup result/reference bytes remain unchanged.
+
+Two bare file/directory layouts and the new xsi include layout exposed six
+mismatches after the URI fix. A separate native test checks conflicting cwd/parent
+file and directory targets in both modes and preserves the process cwd. Source
+canonicalization, traversal bounds, cycles, missing-target failures and explicit
+unsupported execution remain unchanged. Compact baseline/final evidence is in
+[xml-startup-compatibility.json](../../compatibility/baselines/xml-startup-compatibility.json).

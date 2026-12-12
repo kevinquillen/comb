@@ -291,3 +291,37 @@ No native runtime change was required. Unreadable configs, inaccessible parents,
 other write failures, ACLs, race conditions, network filesystems and live
 macOS/Windows oracle acceptance remain unverified. This closes this narrow
 acceptance subset only; M1 and the all-suite parity gate remain incomplete.
+
+## Opaque xsi namespace URI follow-up
+
+The adapter no longer requires the root xsi prefix to bind the conventional schema
+URI. Seven SimpleXML layouts exposed 14 native mismatches; two actual planning
+layouts exposed four. Bound xsi attributes remain metadata, including schema
+locations, without changing unqualified settings or mode flags. Native tests retain
+exact URI lexical bytes, decoded values, source origins and legacy setting views;
+the process regression keeps a referenced PHP sentinel unexecuted with PHP absent
+from PATH. Model/planning projections do not independently compare raw metadata.
+See [ADR 0045](adr/0045-xml-namespace-metadata.md) and the compact
+[evidence](../compatibility/baselines/xml-startup-compatibility.json).
+
+This removes the previously recorded canonical URI restriction. Unbound/reserved/
+empty-prefixed bindings, qualified directives, non-ASCII qualified names, full
+namespace diagnostics, filesystem/startup/platform acceptance and complete M1
+remain open. There is no schema validation or external resource resolution.
+
+## Relative XML include loading follow-up
+
+The xsi include regression also exposed a lookup/loading handoff bug. Bare file
+and directory references were found using the explicit cwd, then loaded using the
+process cwd. Planning now uses the lookup cwd for relative Ruleset selections.
+Two additional namespace-free differential layouts plus the xsi include resolve
+six remaining planning mismatches after the URI change. A native test verifies
+bare versus dotted paths with different targets and unchanged global cwd in both
+modes. See [ADR 0009](adr/0009-ordered-filesystem-ruleset-plan.md). The plan corpus
+now contains 217 layouts/434 observations. This does not complete filesystem or
+platform acceptance.
+
+Final validation for these two fixes passed 230 unit/integration tests, 18 doctests
+and all nine implemented focused suites: 2,333 comparisons, zero mismatches. The
+full parity command still reports its unimplemented-suite blocker. These results
+do not establish completed M1 or ecosystem compatibility.

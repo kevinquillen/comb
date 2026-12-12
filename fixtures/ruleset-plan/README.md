@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred thirteen small original layouts run in both PHPCS modes for 426
+Two hundred seventeen small original layouts run in both PHPCS modes for 434
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -218,3 +218,15 @@ Qualified local names do not override unqualified PHPCS settings or references.
 No schema is fetched or PHP fixture code registered. Namespace metadata source
 ranges remain native-unit evidence, not fields in this planning projection; see
 [ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
+
+Two xsi layouts expand the suite to 215 layouts and 430 observations. Non-schema
+xsi URIs remain metadata across an include and config/argument ordering; qualified
+mode attributes do not change the unqualified PHPCS mode filters. URI syntax
+warning behavior and raw metadata spans are outside this planning projection.
+
+Two bare file/directory include layouts expand the suite to 217 layouts and 434
+observations. The supplied cwd differs from the native process cwd. A relative
+Ruleset selection must be loaded from that supplied cwd, matching lookup, while
+dot-prefixed references retain their ruleset-parent base. Native tests distinguish
+bare and dotted paths with conflicting cwd/parent targets in both modes without
+changing global cwd. This handoff previously failed after a successful lookup.

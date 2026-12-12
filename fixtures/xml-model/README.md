@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 46 cases run in both PHPCS and PHPCBF modes, producing 92 comparisons.
+The 53 cases run in both PHPCS and PHPCBF modes, producing 106 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -50,3 +50,10 @@ they are not fields in the oracle projection. Schema locations remain data and
 no resolver is installed. Qualified element names and unbound/reserved/non-ASCII
 prefix contexts stay explicitly unsupported. See
 [ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
+
+Seven xsi layouts cover non-schema URI bindings, escaped URI spelling, declaration
+order, child rebinding, alias equivalence and a URI warning that still parses.
+Root xsi spellings remain opaque metadata and do not require the conventional
+schema URI. These cases compare SimpleXML-visible settings/children/modes; raw
+metadata/source ranges and compatibility views have separate native assertions.
+See the follow-up in [ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
