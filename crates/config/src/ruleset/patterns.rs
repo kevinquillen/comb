@@ -90,7 +90,7 @@ pub(super) fn declaration(directive: &super::Directive) -> Result<Pattern, super
     if !matches!(
         directive.kind,
         super::Kind::ExcludePattern | super::Kind::IncludePattern
-    ) || !directive.children.is_empty()
+    ) || directive.semantic_children().next().is_some()
     {
         return Err(super::rules::Error::Unsupported(
             "pattern declarations must be leaf include/exclude-pattern nodes",

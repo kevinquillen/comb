@@ -5,6 +5,46 @@ use comb_config::{
     ruleset::{self, ErrorKind, Kind, Mode, PropertyForm, SettingName},
 };
 
+/// Bound qualified roots expose ordinary children while prefixed subtrees stay inert.
+#[test]
+fn qualified_elements_preserve_source_and_do_not_become_settings() {
+    let source = br#"<m:ruleset xmlns:m="urn:metadata"><m:custom arbitrary="x&amp;y"><unknown z="1"><rule ref="Missing"/></unknown></m:custom><rule ref="A"/></m:ruleset>"#;
+    let document = ruleset::parse(Path::new("rules.xml"), source).unwrap();
+    assert_eq!(document.root.kind, Kind::Ruleset);
+    assert_eq!(document.root.xml_name, b"m:ruleset");
+    assert_eq!(document.root.children.len(), 2);
+    let metadata = &document.root.children[0];
+    assert_eq!(metadata.kind, Kind::NamespaceMetadata);
+    assert_eq!(metadata.xml_name, b"m:custom");
+    assert!(metadata.settings.is_empty());
+    assert_eq!(metadata.namespace_attributes[0].name, b"arbitrary");
+    assert_eq!(metadata.namespace_attributes[0].value.decoded, b"x&y");
+    assert_eq!(
+        document.lexical(&metadata.namespace_attributes[0].value),
+        Some(b"x&amp;y".as_slice())
+    );
+    assert_eq!(metadata.children[0].kind, Kind::NamespaceMetadata);
+    assert_eq!(metadata.children[0].xml_name, b"unknown");
+    assert_eq!(
+        metadata.children[0].children[0].kind,
+        Kind::NamespaceMetadata
+    );
+    assert_eq!(document.root.semantic_children().count(), 1);
+    assert_eq!(metadata.semantic_children().count(), 0);
+    let Origin::Ruleset { bytes, .. } = &metadata.origin else {
+        panic!("missing origin")
+    };
+    assert_eq!(&source[bytes.clone()], br#"<m:custom arbitrary="x&amp;y"><unknown z="1"><rule ref="Missing"/></unknown></m:custom>"#);
+    assert_eq!(
+        document.root.children[1]
+            .setting(SettingName::Reference)
+            .unwrap()
+            .decoded,
+        b"A"
+    );
+    assert_eq!(document.source, source);
+}
+
 /// Unicode-qualified metadata keeps exact byte names, values and lexical ranges.
 #[test]
 fn unicode_namespace_metadata_retains_names_and_unqualified_lookup() {
@@ -160,7 +200,7 @@ fn malformed_and_unsupported_features_fail_explicitly() {
         b"<ruleset><unknown/></ruleset>",
         b"<ruleset unexpected='x'/>",
         b"<?xml version='1.0' encoding='ISO-8859-1'?><ruleset/>",
-        b"<p:ruleset xmlns:p='https://example.invalid/custom'/>",
+        b"<p:ruleset/>",
     ] {
         assert_eq!(
             ruleset::parse(Path::new("rules.xml"), source)
@@ -539,7 +579,7 @@ fn namespace_attributes_may_precede_declarations_and_empty_child_bindings_do_not
     for source in [
         br#"<ruleset><rule xmlns:p="urn:p"/><rule p:ref="unbound"/></ruleset>"#.as_slice(),
         br#"<ruleset><rule xmlns:p="urn:p"><properties p:name="metadata"/></rule><rule p:ref="unbound"/></ruleset>"#,
-        br#"<ruleset xmlns:p="urn:p"><p:rule/></ruleset>"#,
+        br#"<ruleset><rule xmlns:p="urn:p"/><p:rule/></ruleset>"#,
         br#"<ruleset xmlns:xml="urn:wrong"/>"#,
         br#"<ruleset xmlns:xmlns="urn:wrong"/>"#,
     ] {
@@ -555,11 +595,45 @@ fn namespace_attributes_may_precede_declarations_and_empty_child_bindings_do_not
 /// Metadata work is bounded cumulatively, including closed sibling scopes.
 #[test]
 fn namespace_metadata_count_has_an_explicit_resource_limit() {
-    let source = format!(
-        "<ruleset xmlns:p='urn:p'>{}</ruleset>",
-        "<rule p:a='' p:b=''/>\n".repeat(50_000)
-    );
-    let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
-    assert_eq!(error.kind, ErrorKind::ResourceLimit);
-    assert!(error.message.contains("namespace attribute limit"));
+    for element in ["<rule p:a='' p:b=''/>\n", "<p:custom a='' b=''/>\n"] {
+        let source = format!(
+            "<ruleset xmlns:p='urn:p'>{}</ruleset>",
+            element.repeat(50_000)
+        );
+        let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(error.kind, ErrorKind::ResourceLimit);
+        assert!(error.message.contains("namespace attribute limit"));
+    }
+}
+
+/// Inert metadata still requires well-formed names, attributes and bound prefixes.
+#[test]
+fn qualified_metadata_validates_nested_xml_and_restores_prefix_scope() {
+    for source in [
+        br#"<ruleset xmlns:m="urn:m"><m:custom><1bad/></m:custom></ruleset>"#.as_slice(),
+        br#"<ruleset xmlns:m="urn:m"><m:custom 1bad="x"/></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom a="1" a="2"/></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom>&missing;</m:custom></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom><unknown></m:custom></ruleset>"#,
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Malformed
+        );
+    }
+    for source in [
+        br#"<ruleset><m:custom xmlns:m="urn:m"/><m:custom/></ruleset>"#.as_slice(),
+        br#"<ruleset xmlns:m="urn:m"><m:custom><q:unknown/></m:custom></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom><unknown q:a="x"/></m:custom></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom xmlns:q="urn:q"/><rule q:ref="x"/></ruleset>"#,
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Unsupported
+        );
+    }
 }

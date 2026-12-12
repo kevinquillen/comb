@@ -162,6 +162,8 @@ impl Context<'_> {
         token: &BytesStart<'_>,
         range: Range<usize>,
         scope: &namespaces::Scope,
+        root: bool,
+        metadata_parent: bool,
     ) -> Result<Frame, Error> {
         let begin = range.start
             + self.source[range.clone()]
@@ -174,29 +176,45 @@ impl Context<'_> {
                         "missing opening delimiter",
                     )
                 })?;
-        let kind = match token.name().as_ref() {
-            b"ruleset" => Kind::Ruleset,
-            b"description" => Kind::Description,
-            b"rule" => Kind::Rule,
-            b"properties" => Kind::Properties,
-            b"property" => Kind::Property,
-            b"element" => Kind::Element,
-            b"exclude" => Kind::Exclude,
-            b"severity" => Kind::Severity,
-            b"type" => Kind::MessageType,
-            b"message" => Kind::Message,
-            b"arg" => Kind::Argument,
-            b"config" => Kind::Config,
-            b"ini" => Kind::Ini,
-            b"file" => Kind::File,
-            b"exclude-pattern" => Kind::ExcludePattern,
-            b"include-pattern" => Kind::IncludePattern,
-            b"autoload" => Kind::Autoload,
-            _ => {
-                return Err(self.error(ErrorKind::Unsupported, begin, "unsupported XML directive"));
+        let declarations = namespaces::declarations(self, token, begin, scope)?;
+        let name = token.name();
+        namespaces::validate_element(self, name.as_ref(), &declarations, scope, begin)?;
+        let qualified = name.as_ref().contains(&b':');
+        let role = if root {
+            token.local_name().as_ref().to_vec()
+        } else {
+            name.as_ref().to_vec()
+        };
+        let kind = if metadata_parent || (qualified && !root) {
+            Kind::NamespaceMetadata
+        } else {
+            match role.as_slice() {
+                b"ruleset" => Kind::Ruleset,
+                b"description" => Kind::Description,
+                b"rule" => Kind::Rule,
+                b"properties" => Kind::Properties,
+                b"property" => Kind::Property,
+                b"element" => Kind::Element,
+                b"exclude" => Kind::Exclude,
+                b"severity" => Kind::Severity,
+                b"type" => Kind::MessageType,
+                b"message" => Kind::Message,
+                b"arg" => Kind::Argument,
+                b"config" => Kind::Config,
+                b"ini" => Kind::Ini,
+                b"file" => Kind::File,
+                b"exclude-pattern" => Kind::ExcludePattern,
+                b"include-pattern" => Kind::IncludePattern,
+                b"autoload" => Kind::Autoload,
+                _ => {
+                    return Err(self.error(
+                        ErrorKind::Unsupported,
+                        begin,
+                        "unsupported XML directive",
+                    ));
+                }
             }
         };
-        let declarations = namespaces::declarations(self, token, begin, scope)?;
         let mut cursor = begin + 1 + token.name().as_ref().len();
         let mut settings = Vec::new();
         let mut namespace_attributes = Vec::new();
@@ -234,14 +252,18 @@ impl Context<'_> {
                 .normalized_value(XmlVersion::Explicit1_0)
                 .map_err(|error| self.error(ErrorKind::Malformed, value_start, error))?;
             let value = self.value(&decoded, value_start..cursor)?;
-            if namespaces::is_metadata(attribute.key.as_ref()) {
-                namespaces::validate_attribute(
-                    self,
-                    attribute.key.as_ref(),
-                    &declarations,
-                    scope,
-                    begin,
-                )?;
+            if namespaces::is_metadata(attribute.key.as_ref()) || kind == Kind::NamespaceMetadata {
+                if namespaces::is_metadata(attribute.key.as_ref()) {
+                    namespaces::validate_attribute(
+                        self,
+                        attribute.key.as_ref(),
+                        &declarations,
+                        scope,
+                        begin,
+                    )?;
+                } else {
+                    namespaces::validate_unqualified(self, attribute.key.as_ref(), begin)?;
+                }
                 if namespace_attributes.len().saturating_add(scope.total()) >= MAX_NODES {
                     return Err(self.error(
                         ErrorKind::ResourceLimit,
@@ -288,6 +310,7 @@ impl Context<'_> {
         }
         let node = Directive {
             kind,
+            xml_name: name.as_ref().to_vec(),
             settings,
             namespace_attributes,
             children: Vec::new(),
@@ -353,7 +376,7 @@ impl Context<'_> {
     /// Validate directive nesting without merging or interpreting child values.
     fn finish(&self, frame: Frame, content_end: usize, end: usize) -> Result<Directive, Error> {
         let mut node = frame.node;
-        for child in &node.children {
+        for child in node.semantic_children() {
             let allowed = match node.kind {
                 Kind::Ruleset => matches!(
                     child.kind,
@@ -487,7 +510,15 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
                     ));
                 }
                 let empty = source.get(after.saturating_sub(2)..after) == Some(b"/>");
-                let frame = context.start(&token, before..after, &namespace_scope)?;
+                let frame = context.start(
+                    &token,
+                    before..after,
+                    &namespace_scope,
+                    stack.is_empty(),
+                    stack
+                        .last()
+                        .is_some_and(|frame: &Frame| frame.node.kind == Kind::NamespaceMetadata),
+                )?;
                 namespace_scope.enter(&frame);
                 if empty {
                     namespace_scope.leave(&frame).ok_or_else(|| {

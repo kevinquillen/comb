@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 const XML_URI: &[u8] = b"http://www.w3.org/XML/1998/namespace";
 const XMLNS_URI: &[u8] = b"http://www.w3.org/2000/xmlns/";
 
-/// Scoped prefix presence for opaque qualified attributes, not directive lookup.
+/// Scoped prefix presence for qualified XML names, not directive lookup.
 /// Counts avoid cloning ancestor URI maps; actual names/URIs stay in the model.
 #[derive(Default)]
 pub(super) struct Scope {
@@ -72,6 +72,53 @@ fn ncname(value: &[u8]) -> bool {
             '-' | '.' | '0'..='9' | '\u{b7}' | '\u{300}'..='\u{36f}'
             | '\u{203f}'..='\u{2040}')
         })
+}
+
+/// Validate an element QName against its own declarations and ancestor scope.
+/// URI identity does not turn a prefixed child into an ordinary directive.
+pub(super) fn validate_element(
+    context: &Context<'_>,
+    name: &[u8],
+    local: &BTreeSet<Vec<u8>>,
+    parent: &Scope,
+    offset: usize,
+) -> Result<(), Error> {
+    let Some(at) = name.iter().position(|byte| *byte == b':') else {
+        return if ncname(name) {
+            Ok(())
+        } else {
+            Err(context.error(ErrorKind::Malformed, offset, "invalid XML element name"))
+        };
+    };
+    let (prefix, suffix) = (&name[..at], &name[at + 1..]);
+    if !ncname(prefix) || !ncname(suffix) {
+        return Err(context.error(
+            ErrorKind::Malformed,
+            offset,
+            "invalid XML qualified element name",
+        ));
+    }
+    if prefix != b"xmlns" && (local.contains(prefix) || parent.contains(prefix)) {
+        return Ok(());
+    }
+    Err(context.error(
+        ErrorKind::Unsupported,
+        offset,
+        "unbound or reserved XML element prefix",
+    ))
+}
+
+/// Ordinary attributes on inert subtrees still obey XML's unqualified name grammar.
+pub(super) fn validate_unqualified(
+    context: &Context<'_>,
+    name: &[u8],
+    offset: usize,
+) -> Result<(), Error> {
+    if ncname(name) {
+        Ok(())
+    } else {
+        Err(context.error(ErrorKind::Malformed, offset, "invalid XML attribute name"))
+    }
 }
 
 /// Identify declaration and qualified attributes before ordinary PHPCS settings.
