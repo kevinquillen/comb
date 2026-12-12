@@ -32,8 +32,8 @@ in force. No entity resolver, schema fetch, URI normalization, PHP invocation or
 source mutation is introduced. Native parser acceptance is unchanged.
 
 Failed namespace declaration attributes, unknown/reserved/empty bindings,
-duplicate declarations, expanded-attribute alias warnings and unverified URI
-forms keep the complete list unmapped. An incomplete or later unread declaration
+duplicate declarations and unverified URI forms keep the complete list unmapped.
+Expanded-attribute alias warnings now have the scoped handling in ADR 0049. An incomplete or later unread declaration
 cannot establish a binding. Matching those warning/recovery paths remains work
 under M1-02, not an approved permanent incompatibility.
 
@@ -54,3 +54,11 @@ resource bound. Compact observations and provenance are in
 This is scoped Linux oracle evidence. It does not complete namespace/libxml,
 platform, ecosystem or M1 acceptance, and does not change the upstream pin or
 dependencies.
+
+
+## Follow-up: expanded-name warnings
+
+Completed records now also support ordered nonfatal alias diagnostics alongside
+verified fatal errors. Duplicate classification and warning-only safeguards are
+recorded in [ADR 0049](0049-expanded-attribute-warnings.md). Broader namespace
+warnings and cross-document aggregation remain open.

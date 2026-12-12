@@ -250,3 +250,12 @@ The first 22 layouts exposed 44 mismatches. Three later EOF controls verify an
 additional construct error after completed attributes. Exact negative-only
 preflight remains in force. See
 [ADR 0048](../../docs/adr/0048-namespace-declaration-recovery.md).
+
+
+Twenty-six expanded-attribute layouts bring the corpus to 415 transactions and
+882 observations. They preserve alias warnings alongside fatal errors, raw/alias
+ordering, repeated-prefix rescan conditions, URI identity and mixed attribute/
+entity/CDATA/tag/EOF failures. The first 22 exposed 40 output mismatches; two URI
+controls already matched. Four later controls verify the libxml2 conditional
+QName scan. Exact negative-only preflight remains unchanged in principle. See
+[ADR 0049](../../docs/adr/0049-expanded-attribute-warnings.md).

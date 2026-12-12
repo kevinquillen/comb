@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "4eb843fd95a134a896005e61c99cc410b882a6107c904680772046f93e3031ba",
+  "reviewed_main": "d204dd8237d17905d4aaf137497276f60b41c6ce6112f84a8df1f3848f84aa6f",
   "purpose": "Bounded acceptance work packages with reviewed progress and evidence; no requirements waived or implied milestone completion",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,21 +65,27 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/namespace-declaration-recovery.json",
-    "sha256": "3a14fcbe5cafb428f84ab2c095c0c0328a970b7d02e894d61c7d08f166688865",
-    "comparison_count": 2907,
+    "path": "compatibility/baselines/expanded-attribute-warnings.json",
+    "sha256": "119ac9b7f73ea85b8aa5bdaa0e081583acc03ecbb70b2fa0f3b25f83b4c767ec",
+    "comparison_count": 2965,
     "mismatches": 0,
-    "unit_integration": 250,
+    "unit_integration": 252,
     "doctests": 19,
     "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
+      "crates/config/src/ruleset/mod.rs",
       "crates/config/src/ruleset/xml/diagnostics.rs",
       "crates/config/src/ruleset/xml/diagnostics/lexical.rs",
       "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
       "crates/config/tests/ruleset.rs",
       "crates/cli/tests/config_commands.rs",
       "crates/xtask/src/config_commands_parity.rs",
-      "fixtures/config-commands/cases.json"
+      "fixtures/config-commands/cases.json",
+      "fixtures/xml-model/cases.json",
+      ".gitattributes",
+      "THIRD_PARTY_NOTICES.md",
+      "compatibility/oracle/dependency-licenses.json",
+      "compatibility/oracle/LIBXML2-LICENSE.txt"
     ]
   },
   "items": [
@@ -134,7 +140,12 @@
         "docs/adr/0047-xml-attribute-recovery.md",
         "compatibility/baselines/xml-attribute-recovery.json",
         "docs/adr/0048-namespace-declaration-recovery.md",
-        "compatibility/baselines/namespace-declaration-recovery.json"
+        "compatibility/baselines/namespace-declaration-recovery.json",
+        "docs/adr/0049-expanded-attribute-warnings.md",
+        "compatibility/baselines/expanded-attribute-warnings.json",
+        "THIRD_PARTY_NOTICES.md",
+        "compatibility/oracle/dependency-licenses.json",
+        "compatibility/oracle/LIBXML2-LICENSE.txt"
       ],
       "progress": {
         "unicode_names": "Verified Unicode prefix/local-name range endpoints and invalid initials; namespace diagnostic recovery remains open.",
@@ -142,7 +153,8 @@
         "qualified_diagnostics": "23 negative-only CLI layouts cover reviewed bound-namespace tag/attribute/lexical output, preserving QName mismatch detection, displayed names, Unicode columns and message order. Conservative guard leaves warning-bearing/broader URI/attribute recovery unmapped; M1-02 stays partial.",
         "namespace_uri_diagnostics": "19 negative-only layouts cover absolute HTTP/HTTPS namespace URI authority/path/query/fragment/escapes, user info, IPv6 and XML compositions. Warning-bearing URIs, unverified URI forms and failed namespace declaration attributes remain open.",
         "xml_attributes": "Native parser rejects adjacent attributes without XML whitespace; three model layouts initially exposed six mismatches.22 CLI layouts cover inherited-scope malformed attributes and duplicate-before-fatal ordering, initially42 output mismatches. Failed declaration attributes and namespace warnings remain open.",
-        "namespace_declaration_recovery": "25 negative CLI layouts cover completed current-tag declarations before later failures and incomplete bound namespace tags/values, including quoted-attribute EOF. Initial22 exposed44 mismatches. Failed declarations, unverified bindings/URIs and warning sequences remain open."
+        "namespace_declaration_recovery": "25 negative CLI layouts cover completed current-tag declarations before later failures and incomplete bound namespace tags/values, including quoted-attribute EOF. Initial22 exposed44 mismatches. Failed declarations, unverified bindings/URIs and warning sequences remain open.",
+        "expanded_attribute_warnings": "26 negative CLI layouts verify known alias warnings alongside fatal errors, ordered raw/expanded duplicates and the conditional QName rescan.Three warning-only model layouts preserve acceptance. Initial22 CLI layouts exposed40 mismatches; model already matched. Other namespace warnings and cross-document aggregation remain open."
       }
     },
     {
