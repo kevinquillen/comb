@@ -34,8 +34,8 @@ See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later
 
 ## Recorded evidence
 
-The [retained checkpoint](../compatibility/baselines/qualified-xml-diagnostics.json) records 2769 comparisons, 0 mismatches,
-245 unit/integration tests and 19 doctests. These are historical observations;
+The [retained checkpoint](../compatibility/baselines/namespace-uri-diagnostics.json) records 2807 comparisons, 0 mismatches,
+246 unit/integration tests and 19 doctests. These are historical observations;
 status generation does not rerun tests or establish current-source/platform parity.
 
 ## Review boundary

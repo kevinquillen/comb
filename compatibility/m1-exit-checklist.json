@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "30d00b7372616be89f7396d5ec6b58f2203c0e82b3a03e8c414e01338fd6c64c",
+  "reviewed_main": "d1e535585536e3d6897d2acaf85ad1ce97798a007f7752118e50d2c90af98170",
   "purpose": "Bounded acceptance work packages with reviewed progress and evidence; no requirements waived or implied milestone completion",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,19 +65,16 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/qualified-xml-diagnostics.json",
-    "sha256": "8ec49a62a0a666adb9cd135e044c7653946bea4671db32c446c8b6f109579be3",
-    "comparison_count": 2769,
+    "path": "compatibility/baselines/namespace-uri-diagnostics.json",
+    "sha256": "a05cceffa5c0d3c0d4e4a56172dea270a66d2bbf041ba64fe3311be26609cb9b",
+    "comparison_count": 2807,
     "mismatches": 0,
-    "unit_integration": 245,
+    "unit_integration": 246,
     "doctests": 19,
     "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
-      "crates/config/src/ruleset/mod.rs",
-      "crates/config/src/ruleset/xml/diagnostics.rs",
       "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
-      "crates/config/src/ruleset/xml/diagnostics/lexical.rs",
-      "crates/config/src/ruleset/xml/namespaces.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces/uri.rs",
       "crates/config/tests/ruleset.rs",
       "crates/cli/tests/config_commands.rs",
       "crates/xtask/src/config_commands_parity.rs",
@@ -131,12 +128,14 @@
         "compatibility/baselines/unicode-namespaces.json",
         "compatibility/baselines/qualified-elements.json",
         "docs/adr/0046-qualified-xml-diagnostics.md",
-        "compatibility/baselines/qualified-xml-diagnostics.json"
+        "compatibility/baselines/qualified-xml-diagnostics.json",
+        "compatibility/baselines/namespace-uri-diagnostics.json"
       ],
       "progress": {
         "unicode_names": "Verified Unicode prefix/local-name range endpoints and invalid initials; namespace diagnostic recovery remains open.",
         "qualified_elements": "Bound qualified roots and inert prefixed child subtrees match 14 new model and seven actual planning layouts in both modes; raw source metadata and resource/malformed boundaries have native regressions. Namespace diagnostics remain open.",
-        "qualified_diagnostics": "23 negative-only CLI layouts cover reviewed bound-namespace tag/attribute/lexical output, preserving QName mismatch detection, displayed names, Unicode columns and message order. Conservative guard leaves warning-bearing/broader URI/attribute recovery unmapped; M1-02 stays partial."
+        "qualified_diagnostics": "23 negative-only CLI layouts cover reviewed bound-namespace tag/attribute/lexical output, preserving QName mismatch detection, displayed names, Unicode columns and message order. Conservative guard leaves warning-bearing/broader URI/attribute recovery unmapped; M1-02 stays partial.",
+        "namespace_uri_diagnostics": "19 negative-only layouts cover absolute HTTP/HTTPS namespace URI authority/path/query/fragment/escapes, user info, IPv6 and XML compositions. Warning-bearing URIs, unverified URI forms and malformed namespace attributes remain open."
       }
     },
     {

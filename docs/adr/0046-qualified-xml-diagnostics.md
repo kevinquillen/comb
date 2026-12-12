@@ -25,14 +25,14 @@ status and unchanged configuration/XML bytes. XML acceptance remains the parser'
 responsibility; this does not admit any previously rejected XML construct.
 
 Before claiming a complete diagnostic list, check scoped namespace declarations,
-bindings and expanded-attribute uniqueness. The guard admits a conservative
-absolute ASCII URI subset: an alphabetic-initial scheme, followed by a nonempty
-sequence of letters, digits, hyphens, periods, underscores, tildes or colons. The
-built-in XML namespace URI is also admitted. Empty default namespace resets are
-supported. Declaration values are decoded before binding/identity checks.
+bindings and expanded-attribute uniqueness. The guard admits reviewed absolute opaque and hierarchical ASCII URI forms.
+Opaque bodies retain their conservative character subset. Hierarchical forms
+validate authority, path, query, fragment and percent escapes as described below.
+Empty default namespace resets are supported. Declaration values are decoded
+before binding/identity checks; URI percent escapes retain their lexical identity.
 
-URI authority/path/query/escape syntax, relative or warning-bearing URIs, duplicate
-declarations, reserved/unbound/empty-prefixed bindings, alias-expanded attribute
+Unverified URI forms, relative or warning-bearing URIs, duplicate declarations,
+reserved/unbound/empty-prefixed bindings, alias-expanded attribute
 duplicates and malformed namespace attribute constructs remain unmapped. Those
 contexts can introduce additional libxml warnings or different recovery paths;
 emitting only the structural error would falsely claim exact diagnostics.
@@ -60,7 +60,35 @@ Compact initial/final evidence is retained in
 
 ## Remaining work
 
-Complete namespace warning/error recovery, broader URI forms and malformed
+Complete namespace warning/error recovery, unverified URI forms and malformed
 namespace attributes still need differential verification. Declaration/encoding
 and unknown ordinary XML behavior also remain open under M1-02. This is scoped
 Linux oracle evidence, not full libxml, platform, ecosystem or M1 acceptance.
+
+
+## Follow-up: absolute hierarchical namespace URIs
+
+Nineteen additional negative-only layouts extend diagnostic evidence to HTTP/HTTPS
+URIs with hosts, ports, paths, queries, fragments, percent escapes, user information
+and IPv6 literals. Default namespaces, local rebindings, schema-location metadata
+and Unicode/BOM/CRLF source positions are covered. The initial fifteen layouts
+produced 30 native output mismatches; four later controls verify compositions.
+
+The local guard follows [RFC 3986 component boundaries](https://www.rfc-editor.org/rfc/rfc3986.html#section-3):
+optional user information, a nonempty registered name or IPv6 host, and an optional
+numeric port from 0 through 65535. Path, query and fragment use their distinct
+ASCII character classes with complete percent-escape triples. It performs no
+normalization, DNS, URI resolution, schema validation or fetching. The same URI
+bytes continue to determine namespace identity after XML decoding.
+
+Empty authorities, empty/out-of-range ports, IPvFuture, scoped IP literals,
+non-ASCII IRIs and broader opaque forms still lack mapped recovery. Malformed
+escapes, authorities, fragments and other warning-bearing URI syntax remain
+unmapped. These are explicit diagnostic coverage gaps; parser acceptance remains
+unchanged. This helper is private to diagnostic preflight and is not a general
+public URL validation API or an execution selector.
+
+[namespace-uri-diagnostics.json](../../compatibility/baselines/namespace-uri-diagnostics.json)
+retains initial/final observations, source/tool/binary hashes and gate results.
+Native regressions preserve exact HTTP-namespace failure output without PHP,
+leave XML bytes unchanged, and keep unverified warning/URI forms unmapped.

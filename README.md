@@ -337,6 +337,7 @@ metadata. Unsupported bindings still fail explicitly. See
 
 
 Bound qualified XML failures now preserve reviewed local-name/QName mismatch
-messages, Unicode columns and ordered recovery. Namespace warning sequences and
-broader URI/attribute recovery remain incomplete. See
+messages, Unicode columns and ordered recovery, including common HTTP/HTTPS
+namespace URI forms. Namespace warning sequences and unverified URI/attribute
+recovery remain incomplete. See
 [ADR 0046](docs/adr/0046-qualified-xml-diagnostics.md) for the exact boundary.
