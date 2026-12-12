@@ -4664,6 +4664,328 @@
       "expected_codes": [
         0
       ]
+    },
+    {
+      "id": "xml-qualified-same-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-qualified-missing-close-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:rule></rule></ruleset>"
+    },
+    {
+      "id": "xml-qualified-extra-close-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><rule></m:rule></ruleset>"
+    },
+    {
+      "id": "xml-qualified-different-prefix",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:n\"><m:rule></n:arg></ruleset>"
+    },
+    {
+      "id": "xml-qualified-root-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\"><rule></rule>"
+    },
+    {
+      "id": "xml-qualified-root-mismatch",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<m:ruleset xmlns:m=\"urn:m\"></ruleset>"
+    },
+    {
+      "id": "xml-qualified-custom-duplicate",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"1\" a=\"2\"/></ruleset>"
+    },
+    {
+      "id": "xml-qualified-qualified-duplicate",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><rule m:ref=\"1\" m:ref=\"2\"/></ruleset>"
+    },
+    {
+      "id": "xml-qualified-custom-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"&missing;\"/></ruleset>"
+    },
+    {
+      "id": "xml-qualified-custom-cdata",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom>]]></m:custom></ruleset>"
+    },
+    {
+      "id": "xml-qualified-nested-recovery",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom><unknown></m:custom></ruleset>"
+    },
+    {
+      "id": "xml-qualified-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:规则=\"urn:m\"><规则:名称></规则:属性></ruleset>"
+    },
+    {
+      "id": "xml-qualified-unicode-multiline",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:规则=\"urn:m\">\r\n<规则:名称>\r\n</规则:属性>\r\n</ruleset>"
+    },
+    {
+      "id": "xml-qualified-bom",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<ruleset xmlns:m=\"urn:m\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-qualified-builtin",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><xml:rule></xml:arg></ruleset>"
+    },
+    {
+      "id": "xml-qualified-default-reset",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"urn:default\" xmlns:m=\"urn:m\"><m:custom xmlns=\"\"><unknown></m:custom></ruleset>"
+    },
+    {
+      "id": "xml-qualified-binding-local",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><m:custom xmlns:m=\"urn:m\"></m:other></ruleset>"
+    },
+    {
+      "id": "xml-qualified-binding-rebound",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:outer\"><m:custom xmlns:m=\"urn:inner\"><m:nested/></m:other></ruleset>"
+    },
+    {
+      "id": "xml-qualified-alias-same-local",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:rule></n:rule></ruleset>"
+    },
+    {
+      "id": "xml-qualified-qualified-text-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom>&missing;</m:custom><rule></ruleset>"
+    },
+    {
+      "id": "xml-qualified-unicode-attribute",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom 属性=\"x\" 属性=\"y\"/></ruleset>"
+    },
+    {
+      "id": "xml-qualified-escaped-uri",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:me&#x74;adata\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-qualified-explicit-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:xml=\"http://www.w3.org/XML/1998/namespace\"><xml:rule></xml:arg></ruleset>"
     }
   ]
 }
