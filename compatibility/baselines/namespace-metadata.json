@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "SimpleXML-visible settings/mode/child behavior and actual ruleset planning with namespace metadata; raw metadata names/order/spans have native unit evidence, not independent differential projection",
+  "runtime": {
+    "php": "8.5.12",
+    "libxml": "2.13.9",
+    "os": "Linux"
+  },
+  "initial_model_mismatches": 26,
+  "initial_plan_mismatches": 6,
+  "final_comparisons": 2289,
+  "final_mismatches": 0,
+  "final_runs": [
+    {
+      "suite": "xml-model",
+      "raw_artifacts": ".artifacts/parity-xml-model-1797033892446733788-3628024",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 92,
+        "oracle_cases": 92,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "aa3244c89562492c0dc9793bc41da2f13396eee64952bc58d7bccf6593e02675",
+      "summary_sha256": "a244776281a2484bb8a891e7fa8023081479416fae95e60655760d07d4a7e8ef"
+    },
+    {
+      "suite": "ruleset-plan",
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797033892351462201-3628023",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 426,
+        "oracle_cases": 426,
+        "oracle_only": false
+      },
+      "context_sha256": "a13dd823b17835c046a59f2907d4a3853b0b86687dd2f41b44948717a1cc677c",
+      "summary_sha256": "a2c285d2f7c5e455028f757461525c18aa4a7c8552f5a6c0a4f32232916bcc72"
+    },
+    {
+      "suite": "config-commands",
+      "raw_artifacts": ".artifacts/parity-config-commands-1797033892858066938-3628029",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 560,
+        "oracle_cases": 560,
+        "oracle_only": false
+      },
+      "context_sha256": "b8b7124fddb70acd6fc2865236e7253b5e2c6cacba5a8a3f1d23260f2e6f1d01",
+      "summary_sha256": "7119ca0dde412ec66c73f43d80e0c3d603b407cdb0c7587ce5cc01d27643fe20"
+    },
+    {
+      "suite": "cli-info",
+      "raw_artifacts": ".artifacts/parity-cli-info-1797033892504724850-3628028",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context_sha256": "61653c82f893e6ad2e32088d433d5ce939c5f0872159381643ec2a0cfd6b4d85",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914"
+    },
+    {
+      "suite": "config-discovery",
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797033892512167683-3628026",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "context_sha256": "913f3cf528117d6ec028d113d311eea906d21e398888a47b86a2e7d76255717d",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db"
+    },
+    {
+      "suite": "xml-includes",
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797033891942225149-3628027",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "context_sha256": "df2e621d01b35bc24340a088c6a43f471a05aab5785cba3357743d6fd19809c8",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b"
+    },
+    {
+      "suite": "reference-lookup",
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797033893042614564-3628025",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "context_sha256": "09d35a2a2595053dc656b7d9e6123413ba7d1a0867a57daf51e494fc639a2a92",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1"
+    },
+    {
+      "suite": "argument-settings",
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797033892206149130-3628031",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 872,
+        "oracle_cases": 872,
+        "oracle_only": false
+      },
+      "context_sha256": "5ec6d38284380ea2396b969a7f3c15e2f04791652092f9aac087aa3d3fb589e7",
+      "summary_sha256": "edebe697278badcecdb046a79985d737febdb56576ee08ddcd78e20e6812b671"
+    },
+    {
+      "suite": "persistent-data",
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797033893203876999-3628030",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "context_sha256": "76433f9a77c1b3f8ff8eedb27ab7ccf4212e33c571272ac91d02ad1a2b5eda21",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7"
+    }
+  ],
+  "sha256": {
+    "upstream.lock.json": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+    "rust-toolchain.toml": "dad73043643ef4285aca2153b3f6e50dd70ebace44c4f913bcd1be2d4403717b",
+    "crates/config/src/ruleset/mod.rs": "73f97e2de3e37c027dcd9cf7b988eec2b700422f5d134a0758f12488b7c846f8",
+    "crates/config/src/ruleset/xml.rs": "c0cb44b97b3fec4e147f3d89326ebcac43b763f79fba5710bc57ee12f332183e",
+    "crates/config/src/ruleset/xml/namespaces.rs": "f8ff7fc333a5536b1e2b646639c04174ec8ef794c0c71ef00eb85a890a946791",
+    "fixtures/xml-model/cases.json": "0f731350c6750e290761e07e8be7819bc4b7d172b9ed4b054439a7f366d60560",
+    "fixtures/ruleset-plan/cases.json": "c41e0fc8c4066d9815852193e54fae5f3d67c9ead9788365cabeb0b7aee9b86e",
+    "compatibility/oracle/xml-model.php": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+    "compatibility/oracle/ruleset-plan.php": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+    "target/debug/phpcs": "1478af90bf643107d43525867bfa5dd0b87496c646adbad92495fe34c644c3f1",
+    "target/debug/phpcbf": "c1a21ed0a883c78f5dc1ea35c7584cc1faaf42e7d96ee503431c34ee689cc014",
+    "target/debug/comb-xtask": "b66bd491b84949af4b33ef56d6524af6e296882629a8ca90558b40b586090be3"
+  }
+}

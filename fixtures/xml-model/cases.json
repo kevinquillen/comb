@@ -200,6 +200,84 @@
       "path": "config/café/phpcs.xml",
       "xml": "﻿<ruleset name=\"BOM\"><rule/></ruleset>",
       "expected_valid": true
+    },
+    {
+      "id": "namespace-unused",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:p=\"urn:metadata\" name=\"Project\"><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-schema-alias",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:s=\"http://www.w3.org/2001/XMLSchema-instance\" s:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\" name=\"Alias\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-qualified-settings",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:p=\"urn:metadata\" p:name=\"hidden\" name=\"visible\"><rule p:ref=\"ignored\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-inherited",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:p=\"urn:metadata\"><rule ref=\"A\" p:phpcs-only=\"true\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-rebound",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:p=\"urn:outer\"><rule xmlns:p=\"urn:inner\" ref=\"A\" p:value=\"metadata\"/><rule ref=\"B\" p:value=\"outer\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-xml-lang",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xml:lang=\"en\"><description xml:space=\"preserve\">text</description></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-child-declaration",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset><rule xmlns:p=\"urn:metadata\" ref=\"A\" p:name=\"metadata\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-default",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns=\"urn:default\"><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-default-reset",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns=\"urn:default\"><rule xmlns=\"\" ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-expanded-duplicate",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:a=\"urn:p\" xmlns:b=\"urn:p\" a:name=\"one\" b:name=\"two\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-uri-warning",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:a=\"not a uri\" a:name=\"ignored\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-before-declaration",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset s:noNamespaceSchemaLocation=\"never-fetch.xsd\" xmlns:s=\"http://www.w3.org/2001/XMLSchema-instance\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-default-qualified",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns=\"urn:default\" xmlns:p=\"urn:default\" name=\"visible\" p:name=\"hidden\"><rule ref=\"A\" p:ref=\"ignored\"/></ruleset>",
+      "expected_valid": true
     }
   ]
 }
