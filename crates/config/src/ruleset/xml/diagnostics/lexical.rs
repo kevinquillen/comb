@@ -38,6 +38,18 @@ fn scan_name(source: &[u8], start: usize) -> Option<usize> {
     Some(end)
 }
 
+/// Consume a complete QName for attributes; entity-reference grammar stays separate.
+fn scan_attribute_name(source: &[u8], start: usize) -> Option<usize> {
+    let rest = source.get(start..)?;
+    let end = start
+        + rest
+            .iter()
+            .position(|b| whitespace(*b) || b"=<>/'\"".contains(b))
+            .unwrap_or(rest.len());
+    name(source.get(start..end)?)?;
+    Some(end)
+}
+
 /// Skip lexical XML whitespace without normalizing its original bytes.
 fn space(source: &[u8], mut at: usize) -> usize {
     while source.get(at).is_some_and(|b| whitespace(*b)) {
@@ -175,7 +187,10 @@ fn construct(
         cursor,
         output,
         offset,
-        format!("Couldn't find end of Start Tag {tag} line {line}"),
+        format!(
+            "Couldn't find end of Start Tag {} line {line}",
+            super::local_name(tag)
+        ),
     )
 }
 
@@ -200,14 +215,17 @@ pub(super) fn attributes(
                 cursor,
                 output,
                 at,
-                format!("Couldn't find end of Start Tag {tag} line {line}"),
+                format!(
+                    "Couldn't find end of Start Tag {} line {line}",
+                    super::local_name(tag)
+                ),
             )?;
             return Some(true);
         }
         if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
             break;
         }
-        let end = scan_name(source, at)?;
+        let end = scan_attribute_name(source, at)?;
         let key = std::str::from_utf8(source.get(at..end)?).ok()?;
         at = space(source, end);
         if source.get(at) != Some(&b'=') {
@@ -394,6 +412,9 @@ pub(super) fn unfinished(
                 .to_owned(),
         ));
     } else if rest.starts_with(b"<") && !rest.starts_with(b"<?") && !rest.starts_with(b"<!") {
+        if rest.contains(&b':') || rest.windows(5).any(|value| value == b"xmlns") {
+            return None;
+        }
         let end = scan_name(source, before + 1)?;
         let tag = std::str::from_utf8(source.get(before + 1..end)?).ok()?;
         attributes(source, before, source.len(), tag, cursor, output)?;

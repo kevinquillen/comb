@@ -881,7 +881,7 @@ fn missing_standard_diagnostics_list_catalog_without_usage_or_lossy_bytes() {
     }
 }
 
-/// Initial XML failures retain upstream positions and raw ruleset paths on stderr.
+/// XML failures retain upstream positions and raw ruleset paths without PHP.
 #[test]
 fn document_start_xml_errors_match_positions_without_php_execution() {
     let (_d, root, bin) = package();
@@ -889,6 +889,18 @@ fn document_start_xml_errors_match_positions_without_php_execution() {
     for (source, line, column, detail) in [
         ("", 1, 1, "Document is empty"),
         ("\r\n\ttext", 2, 2, "Start tag expected, '<' not found"),
+        (
+            "<ruleset xmlns:m=\"urn:m\"><m:rule></m:arg></ruleset>",
+            1,
+            42,
+            "Opening and ending tag mismatch: rule line 1 and arg",
+        ),
+        (
+            "<ruleset xmlns:规则=\"urn:m\"><规则:名称></规则:属性></ruleset>",
+            1,
+            42,
+            "Opening and ending tag mismatch: 名称 line 1 and 属性",
+        ),
     ] {
         let path = root.join("café.xml");
         fs::write(&path, source).unwrap();

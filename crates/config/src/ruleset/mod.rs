@@ -308,7 +308,7 @@ impl Error {
     /// Render a verified PHPCS XML message without short usage or trailing EOL.
     ///
     /// Verified document-start, tag, attribute and lexical failures have mapped
-    /// libxml detail. Other parser failures return `None`; callers retain
+    /// libxml detail, including a bounded warning-free namespace subset. Other parser failures return `None`; callers retain
     /// the explicit native failure rather than imply exact compatibility. The path
     /// remains raw platform bytes, and `eol` controls the header's line ending.
     /// This method does not read source, resolve entities or invoke PHP.
