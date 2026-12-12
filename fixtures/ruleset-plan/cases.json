@@ -2629,6 +2629,31 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "namespace-includes",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><config name=\"fixture_value\" value=\"visible\" m:value=\"hidden\"/><rule ref=\"./child.xml\" m:ref=\"Missing\"/><arg name=\"parallel\" value=\"2\" m:value=\"99\"/></ruleset>",
+        "child.xml": "<ruleset xmlns:s=\"http://www.w3.org/2001/XMLSchema-instance\" s:noNamespaceSchemaLocation=\"https://example.invalid/never-fetch.xsd\"><arg name=\"parallel\" value=\"8\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "namespace-default-arguments",
+      "files": {
+        "root.xml": "<ruleset xmlns=\"urn:default\"><arg name=\"parallel\" value=\"2\"/><arg xmlns=\"\" name=\"encoding\" value=\"ASCII\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
+    },
+    {
+      "id": "namespace-mode-attributes",
+      "files": {
+        "root.xml": "<ruleset xmlns:m=\"urn:metadata\"><arg name=\"parallel\" value=\"2\" m:phpcs-only=\"true\"/><arg name=\"encoding\" value=\"ASCII\" phpcbf-only=\"true\" m:phpcbf-only=\"false\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }

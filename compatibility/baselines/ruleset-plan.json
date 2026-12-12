@@ -1715,6 +1715,53 @@
         "phpcs": "4971d63f894f4d58a7b19010256b1a0a4857779894dddc9a99a00fc25ac9ac08",
         "phpcbf": "61b6f22a096c2261d94139da6f3121acd799739841eab241a98599bb4a1f96f7"
       }
+    },
+    "parity-ruleset-plan-1797033264122973161-3609865": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797033264122973161-3609865",
+      "context": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "c41e0fc8c4066d9815852193e54fae5f3d67c9ead9788365cabeb0b7aee9b86e",
+        "xtask_sha256": "6dadaea4956b5f9a4aaab0b5e28c1b9c748dedfe68ead560c4d4158adc6e9b5a"
+      },
+      "result": {
+        "failures": 6,
+        "native_comparisons": 426,
+        "oracle_cases": 426,
+        "oracle_only": false
+      },
+      "failing_cases": [
+        "ruleset-plan/phpcs/namespace-includes",
+        "ruleset-plan/phpcs/namespace-default-arguments",
+        "ruleset-plan/phpcs/namespace-mode-attributes",
+        "ruleset-plan/phpcbf/namespace-includes",
+        "ruleset-plan/phpcbf/namespace-default-arguments",
+        "ruleset-plan/phpcbf/namespace-mode-attributes"
+      ],
+      "original_context_sha256": "f90431d5f0f0bd4e895e39a4c52477bf262e1450dfe610e1c6d27c7476e173a6",
+      "original_summary_sha256": "31f8db4b0d5c18e3ce2a329ae65471118cf6a8f5f9e42dea3dd89d8f2396d793"
+    },
+    "parity-ruleset-plan-1797033892351462201-3628023": {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797033892351462201-3628023",
+      "context": {
+        "adapter_sha256": "01ae197aa6740eeb02eace8d95796068d4691da81e648605e69c6214a5d00004",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "c41e0fc8c4066d9815852193e54fae5f3d67c9ead9788365cabeb0b7aee9b86e",
+        "xtask_sha256": "b66bd491b84949af4b33ef56d6524af6e296882629a8ca90558b40b586090be3"
+      },
+      "result": {
+        "failures": 0,
+        "native_comparisons": 426,
+        "oracle_cases": 426,
+        "oracle_only": false
+      },
+      "failing_cases": [],
+      "original_context_sha256": "a13dd823b17835c046a59f2907d4a3853b0b86687dd2f41b44948717a1cc677c",
+      "original_summary_sha256": "a2c285d2f7c5e455028f757461525c18aa4a7c8552f5a6c0a4f32232916bcc72"
     }
   }
 }
