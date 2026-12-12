@@ -1,6 +1,44 @@
 use comb_config::ruleset::{Mode, includes};
 use std::fs;
 
+/// Lookup and loading must use the same explicit cwd without changing global cwd.
+/// Bare files/directories use cwd; dot-prefixed references use the ruleset parent.
+#[test]
+fn relative_xml_targets_keep_explicit_cwd_and_ruleset_parent_distinct() {
+    let d = tempfile::tempdir().unwrap();
+    let cwd = d.path().canonicalize().unwrap();
+    let parent = cwd.join("config");
+    fs::create_dir_all(parent.join("standard")).unwrap();
+    fs::create_dir(cwd.join("standard")).unwrap();
+    let paths = [
+        "child.xml",
+        "config/child.xml",
+        "standard/ruleset.xml",
+        "config/standard/ruleset.xml",
+    ];
+    for path in paths {
+        fs::write(cwd.join(path), b"<ruleset/>").unwrap();
+    }
+    let root = parent.join("root.xml");
+    fs::write(&root, b"<ruleset><rule ref='child.xml'/><rule ref='./child.xml'/><rule ref='standard'/><rule ref='./standard'/></ruleset>").unwrap();
+    let process_cwd = std::env::current_dir().unwrap();
+    for mode in [Mode::Check, Mode::Fix] {
+        let plan = includes::plan(&root, mode, &cwd, &cwd, None).unwrap();
+        let expected = std::iter::once(root.clone())
+            .chain(paths.iter().map(|path| cwd.join(path)))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            plan.resolution
+                .documents
+                .iter()
+                .map(|document| document.path.clone())
+                .collect::<Vec<_>>(),
+            expected
+        );
+        assert_eq!(std::env::current_dir().unwrap(), process_cwd);
+    }
+}
+
 #[test]
 fn own_sniffs_precede_references_and_repeated_visits_remain_ordered() {
     let d = tempfile::tempdir().unwrap();

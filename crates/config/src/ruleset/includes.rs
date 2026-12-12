@@ -445,6 +445,8 @@ impl State {
     }
 
     /// Expand an inclusion or exclusion with the same lookup history and resource budget.
+    /// Load relative ruleset selections against lookup's explicit cwd; dot-prefixed
+    /// references already have their ruleset-parent base resolved by lookup.
     fn expand(
         &mut self,
         reference: &str,
@@ -475,7 +477,10 @@ impl State {
             planning.history.push(directory);
         }
         let files = match lookup.selection {
-            super::references::Selection::Ruleset(path) => self.visit(&path, nested_depth)?,
+            super::references::Selection::Ruleset(path) => {
+                let path = registry.cwd.join(path);
+                self.visit(&path, nested_depth)?
+            }
             super::references::Selection::Sniffs(files) => files,
             super::references::Selection::InternalMessage(_) => Vec::new(),
         };
