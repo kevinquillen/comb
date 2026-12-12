@@ -7530,6 +7530,227 @@
       },
       "selection_state": true,
       "constructor": true
+    },
+    {
+      "id": "composition-list-project",
+      "cli": [
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-list-before-stdin",
+      "cli": [
+        "--file-list=list.txt",
+        "-"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-stdin-before-list",
+      "cli": [
+        "-",
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\nmissing.php\n"
+      }
+    },
+    {
+      "id": "composition-bad-list-before-stdin",
+      "cli": [
+        "--file-list=list.txt",
+        "-"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\nmissing.php\n"
+      }
+    },
+    {
+      "id": "composition-stdin-missing-list",
+      "cli": [
+        "-",
+        "--file-list=missing.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "composition-list-empty-explicit",
+      "cli": [
+        "--standard=",
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-list-named-standard",
+      "cli": [
+        "--standard=PSR1",
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-implicit-stdin-list",
+      "cli": [
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "stdin_hex": "3c3f706870206563686f20313b0a",
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-whitespace-stdin-list",
+      "cli": [
+        "--file-list=list.txt"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "stdin_hex": "200a09",
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-missing-target-before-stdin",
+      "cli": [
+        "missing.php",
+        "-"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "stdin_hex": "3c3f706870",
+      "file_lists": {
+        "list.txt": "one.php\n"
+      }
+    },
+    {
+      "id": "composition-stdin-skips-missing-target",
+      "cli": [
+        "-",
+        "missing.php"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "stdin_hex": "3c3f706870"
+    },
+    {
+      "id": "composition-empty-standard-stdin",
+      "cli": [
+        "--standard=",
+        "-"
+      ],
+      "batches": [],
+      "files": [
+        "one.php",
+        "phpcs.xml"
+      ],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true,
+      "stdin_hex": "3c3f706870"
     }
   ]
 }
