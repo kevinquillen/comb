@@ -31097,6 +31097,16 @@
     "evidence": "compatibility/baselines/namespace-metadata.json",
     "model_evidence": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1797033892446733788-3628024",
     "plan_evidence": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797033892351462201-3628023",
+    "xsi_uri_followup": {
+      "scope": "Bound root xsi URI is opaque; compatibility views preserve metadata values and origins",
+      "final_focused_comparisons": 2333,
+      "final_mismatches": 0,
+      "initial_model_mismatches": 14,
+      "initial_plan_mismatches": 4,
+      "evidence": "compatibility/baselines/xml-startup-compatibility.json",
+      "test_ids": ["xml-model/phpcs/xsi-opaque-uri", "xml-model/phpcbf/xsi-escaped-uri", "ruleset-plan/phpcs/xsi-opaque-include", "ruleset-plan/phpcbf/xsi-qualified-mode-metadata"],
+      "native_test": "crates/config/tests/ruleset.rs::xsi_namespace_uri_is_opaque_metadata_with_lossless_compatibility_views"
+    },
     "api_change": "Directive adds namespace_attributes; external struct literals and exhaustive patterns must be updated",
     "limits": [
       "100,000 attributes per element and 100,000 cumulative namespace attributes per document",
@@ -31105,7 +31115,7 @@
     "limitations": [
       "Qualified element names and non-ASCII qualified names remain unsupported",
       "Unbound/reserved/empty prefixed bindings and full namespace diagnostic recovery remain unsupported",
-      "Canonical root xsi binding restriction remains; no schema validation/fetching, PHP/libxml dependency or fallback",
+      "No schema validation/fetching, PHP/libxml dependency or fallback",
       "Namespace metadata names/order/spans are native-unit evidence, not independently projected by the oracle",
       "Filesystem/startup/environment/platform acceptance and M1 remain incomplete"
     ]
@@ -31122,5 +31132,16 @@
       "Unreadable files, inaccessible parents, ACLs, other write failures and live macOS/Windows PHP equivalence remain unverified",
       "No runtime behavior change or completed M1 gate"
     ]
+  },
+  "m1_relative_ruleset_loading": {
+    "status": "partial",
+    "scope": "Load relative Ruleset lookup selections against explicit cwd, preserving dotted ruleset-parent selection and absolute paths",
+    "document": "docs/adr/0009-ordered-filesystem-ruleset-plan.md",
+    "implementation_path": ["crates/config/src/ruleset/includes.rs"],
+    "upstream_source": ["src/Ruleset.php::expandRulesetReference", "src/Ruleset.php::processRuleset"],
+    "test_ids": ["ruleset-plan/phpcs/bare-xml-explicit-cwd", "ruleset-plan/phpcbf/bare-directory-explicit-cwd", "ruleset-plan/phpcs/xsi-opaque-include"],
+    "native_test": "crates/config/tests/plan.rs::relative_xml_targets_keep_explicit_cwd_and_ruleset_parent_distinct",
+    "evidence": "compatibility/baselines/xml-startup-compatibility.json",
+    "limitations": ["Scoped Linux oracle evidence; broader filesystem/startup/platform acceptance remains incomplete"]
   }
 }

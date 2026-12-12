@@ -80,3 +80,9 @@ host UID/GID; preflight requires actual write-open denial. Native read-only conf
 behavior already matched PHPCS. This is separate from the earlier unverified
 permission boundary and does not cover unreadable configs, inaccessible parents,
 ACLs, arbitrary filesystem errors or live macOS/Windows PHP execution.
+
+[XML startup compatibility evidence](xml-startup-compatibility.json) records the
+root xsi URI and explicit-cwd include fixes, their failing baselines, and final
+focused suite summaries with provenance. The structural oracle compares ordinary
+PHPCS-visible fields; metadata/source spans have separate native assertions.
+No full libxml, filesystem, platform or native-analysis parity is implied.
