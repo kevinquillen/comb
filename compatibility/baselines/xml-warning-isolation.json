@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Successful-document namespace warning isolation across eight reviewed local include chains, in both command modes; native behavior already matched",
+  "native_behavior_changed": false,
+  "new_layouts": 8,
+  "new_observations": 16,
+  "oracle_only": {
+    "raw_artifacts": ".artifacts/parity-config-commands-1797114161969823377-399422",
+    "result": {
+      "failures": 0,
+      "native_comparisons": 0,
+      "oracle_cases": 898,
+      "oracle_only": true
+    },
+    "context_sha256": "8c8f9fef695cad5b08f029bfcdb7a265d00fa4fa5f4662119f182f0f9a5d457f",
+    "summary_sha256": "20f25663f727a17fdfc85001a9a7083c5c27aed06a304d61dba40072addb1aa3",
+    "provenance": {
+      "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+      "binary_sha256": {
+        "phpcbf": "0045076fc605cd643be5490bfed6dd23fe615fe83b36c8e4c7b451afda5e35a6",
+        "phpcs": "3a36bd3fab9a05aa63d0f4c2f1eb3e1d9a512f437f3e8ad1b2dc101f7a465668"
+      },
+      "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+      "oracle_only": true,
+      "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+      "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+      "suite_sha256": "639acfe8da670a19fc6da67192c674c8ed03a460d2e3c752c7025264f6ebe84a",
+      "xtask_sha256": "8f28a446d78222095606ae47af9ce79b757572c3d9816ea56b9189dd8a0ec770"
+    }
+  },
+  "final_run": {
+    "raw_artifacts": ".artifacts/parity-config-commands-1797114597185848820-413703",
+    "result": {
+      "failures": 0,
+      "native_comparisons": 898,
+      "oracle_cases": 898,
+      "oracle_only": false
+    },
+    "context_sha256": "dabdcd397c1f384f54748dffe887bbf21afe68882b5c8fca92334fbb149c64af",
+    "summary_sha256": "27f54f9c33be2e862dc55ab507d3c135b797305d3e4858cccf136de2f9253d48",
+    "provenance": {
+      "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+      "binary_sha256": {
+        "phpcbf": "0045076fc605cd643be5490bfed6dd23fe615fe83b36c8e4c7b451afda5e35a6",
+        "phpcs": "3a36bd3fab9a05aa63d0f4c2f1eb3e1d9a512f437f3e8ad1b2dc101f7a465668"
+      },
+      "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+      "oracle_only": false,
+      "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+      "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+      "suite_sha256": "639acfe8da670a19fc6da67192c674c8ed03a460d2e3c752c7025264f6ebe84a",
+      "xtask_sha256": "8f28a446d78222095606ae47af9ce79b757572c3d9816ea56b9189dd8a0ec770"
+    }
+  },
+  "semantic_receipts": [
+    {
+      "mode": "phpcs",
+      "case": "parent-warning",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "child-warning",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 1
+    },
+    {
+      "mode": "phpcs",
+      "case": "nested-clean-root",
+      "error_target": "inputs/grandchild.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "nested-warnings",
+      "error_target": "inputs/grandchild.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "siblings",
+      "error_target": "inputs/second.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "repeated-sibling",
+      "error_target": "inputs/second.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "unicode-error",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcs",
+      "case": "unicode-path",
+      "error_target": "inputs/café.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "parent-warning",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "child-warning",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 1
+    },
+    {
+      "mode": "phpcbf",
+      "case": "nested-clean-root",
+      "error_target": "inputs/grandchild.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "nested-warnings",
+      "error_target": "inputs/grandchild.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "siblings",
+      "error_target": "inputs/second.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "repeated-sibling",
+      "error_target": "inputs/second.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "unicode-error",
+      "error_target": "inputs/child.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    },
+    {
+      "mode": "phpcbf",
+      "case": "unicode-path",
+      "error_target": "inputs/café.xml",
+      "code": 16,
+      "earlier_warnings_absent": true,
+      "current_document_alias_warnings": 0
+    }
+  ],
+  "source_sha256": {
+    "crates/xtask/src/config_commands_parity.rs": "a807cf5ce4d26501f1883d6f2e2e7e82e209a95dc5603181f7f4da26ea5acb3d",
+    "crates/cli/tests/config_commands.rs": "ff9c2ca2011d0a6eb854ba08040d3b15c6a014cc171df6d318852483725eb9bc",
+    "fixtures/config-commands/cases.json": "639acfe8da670a19fc6da67192c674c8ed03a460d2e3c752c7025264f6ebe84a"
+  },
+  "gates": {
+    "unit_integration": 254,
+    "doctests": 19,
+    "failed": 0,
+    "ignored": 0,
+    "full_parity": "blocked: complete configuration and engine suites remain unimplemented",
+    "other_focused_suites": "not rerun: native implementation and their adapters/fixtures unchanged; prior broad checkpoint remains historical"
+  }
+}

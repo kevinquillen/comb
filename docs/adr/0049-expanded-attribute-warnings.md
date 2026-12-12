@@ -63,6 +63,7 @@ Existing resource limits apply to the complete warning/fatal list.
 ## Remaining work
 
 Unbound/reserved/empty bindings, failed declarations, namespace URI warnings and
-unverified URI forms still need recovery/acceptance work. Cross-document warning-buffer isolation still needs full CLI verification.
+unverified URI forms still need recovery/acceptance work. The reviewed local include warning-buffer isolation matrix is verified in
+[ADR 0050](0050-xml-warning-isolation.md).
 This is scoped single-document Linux oracle evidence, not complete libxml,
 platform, ecosystem or M1 acceptance.

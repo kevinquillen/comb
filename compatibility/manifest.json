@@ -31288,7 +31288,7 @@
     ],
     "limitations": [
       "Failed namespace declaration attributes and unverified namespace warning sequences remain unmapped",
-      "Earlier unbound namespace warnings, unverified URI/declaration contexts and cross-document warning isolation acceptance remain incomplete",
+      "Earlier unbound namespace warnings and unverified URI/declaration contexts remain incomplete",
       "No external entities, extension execution or dependency/pin changes; M1-02 stays partial",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
@@ -31341,9 +31341,28 @@
     ],
     "limitations": [
       "Other namespace warning classes, failed bindings/declarations and unverified URI forms remain incomplete",
-      "Cross-document warning-buffer isolation has not yet been verified with full CLI fixtures",
+      "Reviewed eight-chain local include warning isolation is verified separately; other namespace warning classes remain open",
       "No native acceptance or runtime/registry dependency/pin change; source translation notice/digests retained",
       "Linux live oracle evidence does not establish platform/ecosystem parity; M1-02 remains partial"
+    ]
+  },
+  "m1_xml_warning_isolation": {
+    "status": "partial",
+    "scope": "Eight reviewed local include chains verify warning-buffer isolation and current failing-document diagnostics in both modes; native behavior already matched",
+    "implementation_path": "crates/xtask/src/config_commands_parity.rs",
+    "document": "docs/adr/0050-xml-warning-isolation.md",
+    "evidence": "compatibility/baselines/xml-warning-isolation.json",
+    "fixture_layouts": 8,
+    "new_observations": 16,
+    "native_behavior_changed": false,
+    "native_tests": [
+      "crates/xtask/src/config_commands_parity.rs::xml_error_tests::warning_isolation_guard_rejects_changed_inputs_and_execution_context",
+      "crates/cli/tests/config_commands.rs::included_xml_errors_do_not_retain_parent_namespace_warnings"
+    ],
+    "limitations": [
+      "Other namespace warning classes, failed bindings/declarations and unverified URI forms remain open",
+      "Focused898 command comparisons are a new run; prior2965 broad checkpoint remains historical, not summed or relabeled",
+      "Linux live oracle evidence does not establish platform/ecosystem parity; M1 remains incomplete"
     ]
   }
 }

@@ -18,9 +18,9 @@ and carries its applicable differential verification. A work item can span sever
    and inert prefixed child subtrees now have matching model/planning coverage.
    Reviewed bound-namespace CLI tag/attribute diagnostics now match, including
    common absolute HTTP/HTTPS URI forms. Unverified URI forms, warning/error
-   recovery, failed namespace declaration attributes and cross-document warning
-   aggregation remain open. Expanded-name alias warnings now render alongside
-   verified fatal errors within one document. Completed
+   recovery and failed namespace declaration attributes remain open. Expanded-name alias warnings now render alongside
+   verified fatal errors within one document. Eight local include layouts verify
+   successful-document warning isolation without a native state change. Completed
    declarations before later failures and incomplete bound namespace tags now
    have reviewed CLI coverage, alongside separator rejection.
 5. Complete declaration, encoding and malformed-XML diagnostics.
