@@ -160,22 +160,39 @@ before XML parsing, PHP registration or analysis.
 
 Document-start XML CLI formatting follows pinned Ruleset::processRuleset and
 Runner::init. Mapped libxml message/position behavior is independently observed
-through unchanged PHPCS processes; no libxml source is bundled or translated.
+through unchanged PHPCS processes; the duplicate-checking translation is
+attributed below.
 The existing PHPCS BSD-3-Clause notices apply to the CLI formatting translation.
 
 Ordered XML tag diagnostic formatting follows pinned Ruleset::processRuleset and
 Runner routing. Libxml recovery messages and positions are independently observed
 through unchanged PHPCS processes. The implementation uses the existing quick-xml
-dependency and does not bundle or translate libxml source. Existing PHPCS notices
-apply to translated formatting behavior.
+dependency and attributes its duplicate-checking translation below. Existing
+PHPCS notices apply to translated formatting behavior.
 
 XML lexical/attribute diagnostic formatting follows pinned Ruleset::processRuleset
 and Runner routing. Cascades, entity-reference errors, declaration messages and
 CDATA recovery are independently observed from pinned libxml through unchanged
-PHPCS processes. No libxml source or runtime dependency is bundled. Existing
-PHPCS notices apply to translated CLI formatting behavior.
+PHPCS processes. No libxml runtime dependency is linked; duplicate-checking
+attribution follows below. Existing PHPCS notices apply to translated CLI
+formatting behavior.
 
 XML namespace metadata follows independently observed SimpleXML attribute/child
 views and pinned Ruleset configuration traversal. Qualified metadata retains its
-source without invoking a schema or namespace handler. No libxml source or runtime
-dependency is bundled; existing PHPCS notices apply to the translated traversal.
+source without invoking a schema or namespace handler. No libxml runtime
+dependency is linked; existing PHPCS notices apply to the translated traversal.
+
+
+Expanded-name XML attribute duplicate classification in
+`crates/config/src/ruleset/xml/diagnostics/namespaces.rs` is an altered Rust
+translation of libxml2 2.13.9 `parser.c` attribute checks in `xmlParseStartTag2`.
+The oracle image reports `LIBXML_DOTTED_VERSION` 2.13.9. This includes the
+conditional second QName scan after multiple namespace alias errors. The code
+uses safe Rust collections and does not link or invoke libxml at runtime.
+
+Copyright (C) 1998-2012 Daniel Veillard. All Rights Reserved.
+
+The complete MIT permission/disclaimer notice is retained in
+[LIBXML2-LICENSE.txt](compatibility/oracle/LIBXML2-LICENSE.txt).
+Source and notice digests are recorded in
+[dependency-licenses.json](compatibility/oracle/dependency-licenses.json).

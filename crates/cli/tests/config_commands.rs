@@ -890,6 +890,12 @@ fn document_start_xml_errors_match_positions_without_php_execution() {
         ("", 1, 1, "Document is empty"),
         ("\r\n\ttext", 2, 2, "Start tag expected, '<' not found"),
         (
+            "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" b=no/></ruleset>",
+            1,
+            70,
+            "AttValue: \" or ' expected\n- On line 1, column 70: attributes construct error\n- On line 1, column 70: Namespaced Attribute a in 'urn:m' redefined\n- On line 1, column 70: Couldn't find end of Start Tag custom line 1",
+        ),
+        (
             "<m:ruleset xmlns:m=\"urn:m\" name=no/>",
             1,
             33,

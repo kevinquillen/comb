@@ -285,9 +285,11 @@ pub enum ErrorKind {
 }
 
 /// One verified libxml syntax diagnostic, with one-based line and column.
-/// This is deliberately absent for unmapped malformed XML and unsupported syntax.
+/// Namespace warnings render only alongside a verified fatal XML diagnostic.
+/// Unmapped malformed XML and unsupported syntax retain native detail.
 #[derive(Debug)]
 pub(crate) struct XmlDiagnostic {
+    pub fatal: bool,
     pub line: usize,
     pub column: usize,
     pub message: String,
@@ -308,7 +310,8 @@ impl Error {
     /// Render a verified PHPCS XML message without short usage or trailing EOL.
     ///
     /// Verified document-start, tag, attribute and lexical failures have mapped
-    /// libxml detail, including a bounded warning-free namespace subset. Other parser failures return `None`; callers retain
+    /// libxml detail, including reviewed namespace warnings when a fatal XML
+    /// failure is verified. Other parser failures return `None`; callers retain
     /// the explicit native failure rather than imply exact compatibility. The path
     /// remains raw platform bytes, and `eol` controls the header's line ending.
     /// This method does not read source, resolve entities or invoke PHP.
