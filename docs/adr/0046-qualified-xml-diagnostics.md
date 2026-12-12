@@ -92,3 +92,14 @@ public URL validation API or an execution selector.
 retains initial/final observations, source/tool/binary hashes and gate results.
 Native regressions preserve exact HTTP-namespace failure output without PHP,
 leave XML bytes unchanged, and keep unverified warning/URI forms unmapped.
+
+
+## Follow-up: inherited namespace attribute syntax
+
+Malformed attribute constructs under inherited bindings now have reviewed mapped
+recovery, including missing values and whitespace and duplicate-before-fatal
+ordering. The current tag must declare no namespaces; completed preceding
+attributes must not introduce unbound/expanded-duplicate warnings. Current-tag
+namespace declarations with malformed attributes and incomplete namespace tags
+still need coverage. [ADR 0047](0047-xml-attribute-recovery.md) also records the
+native missing-separator acceptance fix and its failing baseline.

@@ -31241,7 +31241,7 @@
     ],
     "limitations": [
       "Reviewed absolute opaque/hierarchical ASCII URI forms for mapped recovery; unverified URI forms and general URI metadata acceptance unchanged",
-      "Warning-bearing namespaces, broader URI forms, duplicate declarations and malformed namespace attributes remain unmapped",
+      "Warning-bearing namespaces, unverified URI forms, duplicate declarations and malformed current-tag namespace declarations remain unmapped",
       "Unbound/reserved/empty-prefixed bindings retain explicit rejection; M1-02 remains incomplete",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
@@ -31261,9 +31261,36 @@
     ],
     "limitations": [
       "Empty authorities/ports, out-of-range ports, IPvFuture/scoped literals, non-ASCII IRIs and broader opaque forms remain unmapped",
-      "Warning-bearing namespace URI syntax and malformed namespace attribute recovery remain incomplete",
+      "Warning-bearing namespace URI syntax and current-tag declaration/attribute recovery remain incomplete",
       "Parser metadata acceptance and URI identity are unchanged; no schema/DNS/resource fetching",
       "Linux live oracle evidence does not establish platform/ecosystem parity; M1 remains incomplete"
+    ]
+  },
+  "m1_xml_attribute_recovery": {
+    "status": "partial",
+    "scope": "Reject missing attribute whitespace in ordinary/inert XML; preserve inherited-namespace malformed attribute cascades and prior duplicate errors",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/xml/diagnostics/lexical.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces.rs"
+    ],
+    "document": "docs/adr/0047-xml-attribute-recovery.md",
+    "evidence": "compatibility/baselines/xml-attribute-recovery.json",
+    "initial_model_mismatches": 6,
+    "initial_command_mismatches": 42,
+    "cli_layouts": 22,
+    "model_layouts": 3,
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::xml_attributes_require_whitespace_separators",
+      "crates/config/tests/ruleset.rs::namespace_attribute_cascades_preserve_duplicate_order",
+      "crates/config/tests/ruleset.rs::namespace_diagnostic_recovery_refuses_unverified_warning_sequences",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "limitations": [
+      "Current-tag namespace declarations with malformed attributes and incomplete namespace start tags remain unmapped",
+      "Earlier unbound/expanded-duplicate namespace warnings and full namespace recovery remain incomplete",
+      "No external entities, extension execution or dependency/pin changes; M1-02 stays partial",
+      "Linux live oracle evidence does not establish platform/ecosystem parity"
     ]
   }
 }

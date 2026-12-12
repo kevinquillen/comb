@@ -18,7 +18,9 @@ and carries its applicable differential verification. A work item can span sever
    and inert prefixed child subtrees now have matching model/planning coverage.
    Reviewed bound-namespace CLI tag/attribute diagnostics now match, including
    common absolute HTTP/HTTPS URI forms. Unverified URI forms, warning/error
-   recovery and malformed namespace attributes remain open.
+   recovery, current-tag declarations with malformed attributes and incomplete
+   namespace tags remain open. Inherited-scope attribute syntax and separator
+   rejection now have reviewed model/CLI coverage.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
 7. Verify the development standard catalog and bundled XML layout.
@@ -28,7 +30,7 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Remaining namespace warnings and malformed-attribute diagnostics are the next active task; this queue
+status](status.md). Remaining namespace warnings and current-tag declaration diagnostics are the next active task; this queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),

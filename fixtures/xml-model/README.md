@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 109 cases run in both PHPCS and PHPCBF modes, producing 218 comparisons.
+The 112 cases run in both PHPCS and PHPCBF modes, producing 224 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -69,3 +69,9 @@ prefixes, same-URI aliases, inert custom subtrees, property/array/mode controls,
 direct text and malformed hidden XML. The ordinary projection excludes prefixed
 subtrees exactly as SimpleXML does. Native regressions independently check their
 raw QNames, ordered attributes, source ranges and semantic-child filtering.
+
+
+Three missing-separator layouts verify that adjacent quoted attributes reject,
+including inside inert metadata. They initially exposed six native validity
+mismatches. Native parsing now enforces XML whitespace before each attribute.
+See [ADR 0047](../../docs/adr/0047-xml-attribute-recovery.md).
