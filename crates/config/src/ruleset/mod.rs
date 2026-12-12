@@ -134,6 +134,28 @@ pub enum PropertyForm {
     Array,
 }
 
+/// One namespace declaration or qualified attribute retained as opaque metadata.
+///
+/// `name` is the original attribute name, including any namespace prefix. `value`
+/// retains decoded bytes and the original lexical range. These attributes do not
+/// become unqualified PHPCS settings, resolve schemas or invoke any callbacks.
+///
+/// ```
+/// use comb_config::ruleset;
+/// use std::path::Path;
+/// let document = ruleset::parse(Path::new("rules.xml"),
+///     br#"<ruleset xmlns:m="urn:metadata" m:name="opaque"/>"#)?;
+/// let attribute = &document.root.namespace_attributes[1];
+/// assert_eq!(attribute.name, b"m:name");
+/// assert_eq!(document.lexical(&attribute.value), Some(b"opaque".as_slice()));
+/// # Ok::<(), comb_config::ruleset::Error>(())
+/// ```
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NamespaceAttribute {
+    pub name: Vec<u8>,
+    pub value: Value,
+}
+
 /// A source-aware directive retaining ordered settings, children, and direct text.
 ///
 /// Text is the concatenation of direct text/CDATA children, excluding text inside
@@ -141,10 +163,13 @@ pub enum PropertyForm {
 /// syntax and comments. XML comments remain in Document::source. A rule reference
 /// may name a sniff or include another ruleset; its relative base is retained in
 /// every ruleset origin, but the reference is deliberately unresolved here.
+/// Namespace attributes remain ordered metadata; existing canonical xsi settings
+/// are compatibility views of the same source values, not additional directives.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Directive {
     pub kind: Kind,
     pub settings: Vec<Setting>,
+    pub namespace_attributes: Vec<NamespaceAttribute>,
     pub children: Vec<Directive>,
     pub text: Value,
     pub origin: Origin,
@@ -295,7 +320,11 @@ impl std::error::Error for Error {}
 /// network, entity resolver, PHP, or autoload operation is performed.
 /// The adapter currently accepts UTF-8 XML 1.0 with the modeled directives and
 /// settings. Unknown syntax, processing instructions, and DTD declarations fail explicitly. Inputs
-/// are limited to 8 MiB, 128 nested elements, and 100,000 directive nodes.
+/// are limited to 8 MiB, 128 nested elements, 100,000 directive nodes and 100,000
+/// cumulative namespace attributes, with at most 100,000 attributes per element.
+/// Bound ASCII-qualified attributes and default/prefixed declarations remain
+/// ordered metadata. Namespace metadata never fetches schemas;
+/// qualified directive names and unbound/reserved attribute prefixes fail explicitly.
 ///
 /// ```
 /// use comb_config::ruleset::{parse, Kind, SettingName};

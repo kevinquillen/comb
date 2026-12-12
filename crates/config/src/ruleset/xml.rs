@@ -10,6 +10,7 @@ use super::{Directive, Document, Error, ErrorKind, Kind, Setting, SettingName, V
 use crate::Origin;
 
 mod diagnostics;
+mod namespaces;
 
 const MAX_BYTES: usize = 8 * 1024 * 1024;
 const MAX_DEPTH: usize = 128;
@@ -22,10 +23,12 @@ struct Context<'a> {
     base: PathBuf,
 }
 
-/// An open directive with the byte offset where its original inner source starts.
+/// An open directive with its original inner offset and locally declared prefixes.
+/// Prefix scope ends when the frame closes; URI values remain in node metadata.
 struct Frame {
     node: Directive,
     content_start: usize,
+    declarations: std::collections::BTreeSet<Vec<u8>>,
 }
 
 /// Recognize only XML's four whitespace bytes, not PHP or Unicode whitespace.
@@ -151,9 +154,15 @@ impl Context<'_> {
 
     /// Read validated token attributes and locate their exact original value ranges.
     ///
-    /// quick-xml validates attribute syntax/duplicates and supplies raw value lengths.
-    /// The cursor only recovers source spans; it is not a second XML parser.
-    fn start(&self, token: &BytesStart<'_>, range: Range<usize>) -> Result<Frame, Error> {
+    /// quick-xml validates attribute syntax and supplies raw value lengths;
+    /// namespace preflight checks duplicates before this ordered pass. The cursor
+    /// recovers source spans without acting as another XML parser.
+    fn start(
+        &self,
+        token: &BytesStart<'_>,
+        range: Range<usize>,
+        scope: &namespaces::Scope,
+    ) -> Result<Frame, Error> {
         let begin = range.start
             + self.source[range.clone()]
                 .iter()
@@ -187,31 +196,13 @@ impl Context<'_> {
                 return Err(self.error(ErrorKind::Unsupported, begin, "unsupported XML directive"));
             }
         };
+        let declarations = namespaces::declarations(self, token, begin, scope)?;
         let mut cursor = begin + 1 + token.name().as_ref().len();
         let mut settings = Vec::new();
-        for attribute in token.attributes() {
+        let mut namespace_attributes = Vec::new();
+        for attribute in token.attributes().with_checks(false) {
             let attribute =
                 attribute.map_err(|error| self.error(ErrorKind::Malformed, cursor, error))?;
-            let name = match attribute.key.as_ref() {
-                b"name" => SettingName::Name,
-                b"value" => SettingName::Value,
-                b"ref" => SettingName::Reference,
-                b"key" => SettingName::Key,
-                b"type" => SettingName::Type,
-                b"extend" => SettingName::Extend,
-                b"namespace" => SettingName::Namespace,
-                b"phpcs-only" => SettingName::CheckOnly,
-                b"phpcbf-only" => SettingName::FixOnly,
-                b"xmlns:xsi" => SettingName::SchemaNamespace,
-                b"xsi:noNamespaceSchemaLocation" => SettingName::SchemaLocation,
-                _ => {
-                    return Err(self.error(
-                        ErrorKind::Unsupported,
-                        cursor,
-                        "unsupported XML setting or namespace",
-                    ));
-                }
-            };
             self.skip_space(&mut cursor);
             cursor += attribute.key.as_ref().len();
             self.skip_space(&mut cursor);
@@ -242,15 +233,63 @@ impl Context<'_> {
             let decoded = attribute
                 .normalized_value(XmlVersion::Explicit1_0)
                 .map_err(|error| self.error(ErrorKind::Malformed, value_start, error))?;
-            settings.push(Setting {
-                name,
-                value: self.value(&decoded, value_start..cursor)?,
-            });
+            let value = self.value(&decoded, value_start..cursor)?;
+            if namespaces::is_metadata(attribute.key.as_ref()) {
+                namespaces::validate_attribute(
+                    self,
+                    attribute.key.as_ref(),
+                    &declarations,
+                    scope,
+                    begin,
+                )?;
+                if namespace_attributes.len().saturating_add(scope.total()) >= MAX_NODES {
+                    return Err(self.error(
+                        ErrorKind::ResourceLimit,
+                        begin,
+                        "XML namespace attribute limit exceeded",
+                    ));
+                }
+                namespace_attributes.push(super::NamespaceAttribute {
+                    name: attribute.key.as_ref().to_vec(),
+                    value: value.clone(),
+                });
+                if kind == Kind::Ruleset {
+                    let legacy = match attribute.key.as_ref() {
+                        b"xmlns:xsi" => Some(SettingName::SchemaNamespace),
+                        b"xsi:noNamespaceSchemaLocation" => Some(SettingName::SchemaLocation),
+                        _ => None,
+                    };
+                    if let Some(name) = legacy {
+                        settings.push(Setting { name, value });
+                    }
+                }
+            } else {
+                let name = match attribute.key.as_ref() {
+                    b"name" => SettingName::Name,
+                    b"value" => SettingName::Value,
+                    b"ref" => SettingName::Reference,
+                    b"key" => SettingName::Key,
+                    b"type" => SettingName::Type,
+                    b"extend" => SettingName::Extend,
+                    b"namespace" => SettingName::Namespace,
+                    b"phpcs-only" => SettingName::CheckOnly,
+                    b"phpcbf-only" => SettingName::FixOnly,
+                    _ => {
+                        return Err(self.error(
+                            ErrorKind::Unsupported,
+                            begin,
+                            "unsupported XML setting or namespace",
+                        ));
+                    }
+                };
+                settings.push(Setting { name, value });
+            }
             cursor += 1;
         }
         let node = Directive {
             kind,
             settings,
+            namespace_attributes,
             children: Vec::new(),
             text: Value {
                 decoded: Vec::new(),
@@ -262,6 +301,7 @@ impl Context<'_> {
         Ok(Frame {
             node,
             content_start: range.end,
+            declarations,
         })
     }
 
@@ -424,6 +464,7 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
     let mut reader = Reader::from_reader(source);
     reader.config_mut().check_comments = true;
     let mut stack = Vec::new();
+    let mut namespace_scope = namespaces::Scope::default();
     let mut root = None;
     let mut declared = false;
     let mut nodes = 0;
@@ -455,8 +496,12 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
                     ));
                 }
                 let empty = source.get(after.saturating_sub(2)..after) == Some(b"/>");
-                let frame = context.start(&token, before..after)?;
+                let frame = context.start(&token, before..after, &namespace_scope)?;
+                namespace_scope.enter(&frame);
                 if empty {
+                    namespace_scope.leave(&frame).ok_or_else(|| {
+                        context.error(ErrorKind::Malformed, before, "invalid XML namespace scope")
+                    })?;
                     let node = context.finish(frame, after, after)?;
                     attach(&context, &mut stack, &mut root, node, before)?;
                 } else {
@@ -466,6 +511,9 @@ pub(super) fn parse(path: &Path, source: &[u8]) -> Result<Document, Error> {
             Event::End(_) => {
                 let frame = stack.pop().ok_or_else(|| {
                     context.error(ErrorKind::Malformed, before, "unexpected closing tag")
+                })?;
+                namespace_scope.leave(&frame).ok_or_else(|| {
+                    context.error(ErrorKind::Malformed, before, "invalid XML namespace scope")
                 })?;
                 let node = context.finish(frame, before, after)?;
                 attach(&context, &mut stack, &mut root, node, before)?;
