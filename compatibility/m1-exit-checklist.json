@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "0bf91f782338366a52b31853177db4d34b2143a830609fb73917a527e305b012",
+  "reviewed_main": "361e5c62136a5280d326ada52004004b4cce4133a863130b038386fcda26d3ee",
   "purpose": "Bounded acceptance work packages; no requirements waived and no runtime compatibility change",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,11 +65,11 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/xml-startup-compatibility.json",
-    "sha256": "ec96c02a2904fc4358a9efbf9c7ccbb596f6543407bf298e02386c7d1a882812",
-    "comparison_count": 2333,
+    "path": "compatibility/baselines/cli-dispatch-coverage.json",
+    "sha256": "bec92f1d415651a4962b7202abc541627f06a0682b2fda67ec9eaed6dd37774a",
+    "comparison_count": 2403,
     "mismatches": 0,
-    "unit_integration": 230,
+    "unit_integration": 239,
     "doctests": 18,
     "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
@@ -96,8 +96,14 @@
       "references": [
         "crates/cli/src/configuration.rs",
         "crates/config/src/ruleset/settings.rs",
-        "docs/m1-audit.md"
-      ]
+        "docs/m1-audit.md",
+        "compatibility/m1-cli-coverage.json"
+      ],
+      "progress": {
+        "primary_dispatch": "Mapped all 49 inventory entries to pinned upstream anchors; 48 have primary receipts in both modes and INI retains its approved rejection policy.",
+        "new_boundary_cases": "31 unknown spellings and four positive report/verbosity controls, 70 new full-process observations. Existing native behavior matched the oracle.",
+        "remaining": "Conditional/protected-value/error-validation branches and constructor phases are not exhaustively mapped; keep M1-01 partial."
+      }
     },
     {
       "id": "M1-02",
@@ -214,5 +220,6 @@
     "M8": "Composer/release packaging and cross-target distribution",
     "M9": "Ecosystem standard dependency closures and real-project parity",
     "M10": "Optional TOML after core parity"
-  }
+  },
+  "cli_coverage_map": "compatibility/m1-cli-coverage.json"
 }

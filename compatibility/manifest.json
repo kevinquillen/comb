@@ -31177,5 +31177,14 @@
     "review_record": "compatibility/status-review.json",
     "check_command": "cargo xtask status --check",
     "limitations": ["Input fingerprints force review but do not establish semantic accuracy", "Recorded evidence remains historical; generation does not rerun tests", "Git enumeration and regular repository-local files are required"]
+  },
+  "m1_cli_dispatch_coverage": {
+    "status": "partial",
+    "scope": "Primary dispatch anchors for 49 CLI entries; 83 curated receipts in both modes plus exact spelling rejection/report-fallback regressions",
+    "map": "compatibility/m1-cli-coverage.json",
+    "evidence": "compatibility/baselines/cli-dispatch-coverage.json",
+    "implementation_path": ["crates/xtask/src/config_commands_parity.rs", "crates/xtask/src/status.rs"],
+    "native_regression": "crates/cli/tests/config_commands.rs::option_dispatch_spellings_preserve_errors_and_report_fallback_without_php",
+    "limitations": ["No native runtime fix was required", "Primary anchors do not establish exhaustive conditional/constructor coverage", "Projected settings do not establish downstream execution or platform parity", "INI retains explicit rejection and known mismatches; M1 remains incomplete"]
   }
 }

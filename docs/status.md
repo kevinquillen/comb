@@ -28,12 +28,14 @@ Counts describe declared coverage, not measured completion percentages.
 | M1-06 | partial | Compatibility decisions and evidence reconciliation |
 | M1-07 | open | Complete configuration acceptance gate |
 
+The [primary CLI dispatch map](../compatibility/m1-cli-coverage.json) has 49 entries and 83 fixture receipts in both modes. It does not establish exhaustive conditional/constructor coverage.
+
 See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later milestone dependencies.
 
 ## Recorded evidence
 
-The [retained checkpoint](../compatibility/baselines/xml-startup-compatibility.json) records 2333 comparisons, 0 mismatches,
-230 unit/integration tests and 18 doctests. These are historical observations;
+The [retained checkpoint](../compatibility/baselines/cli-dispatch-coverage.json) records 2403 comparisons, 0 mismatches,
+239 unit/integration tests and 18 doctests. These are historical observations;
 status generation does not rerun tests or establish current-source/platform parity.
 
 ## Review boundary
