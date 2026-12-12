@@ -5252,6 +5252,314 @@
       ],
       "installed_catalog": true,
       "xml_error": "﻿<ruleset xmlns:规则=\"https://example.invalid/schema?q=%C3%A9\">\r\n<规则:名称></规则:属性>\r\n</ruleset>"
+    },
+    {
+      "id": "xml-attribute-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-qualified-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-missing-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-qualified-missing-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-missing-equals",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a \"x\"/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-qualified-missing-equals",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a \"x\"/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-missing-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\"b=\"y\"/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-qualified-missing-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=\"x\"m:b=\"y\"/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-duplicate-before-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"y\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-duplicates-before-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" b=\"x\" a=\"y\" b=\"y\" c=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-entity-before-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"&missing;\" b=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-value-end",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=>"
+    },
+    {
+      "id": "xml-attribute-missing-value-end",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a/>"
+    },
+    {
+      "id": "xml-attribute-qualified-value-end",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom m:a=>"
+    },
+    {
+      "id": "xml-attribute-unicode-multiline",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:规则=\"urn:m\">\r\n<规则:名称 属性=no/>\r\n</ruleset>"
+    },
+    {
+      "id": "xml-attribute-http-scope",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"https://example.invalid/schema\"><m:custom a=no/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-plain-missing-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\"namespace=\"y\"/>"
+    },
+    {
+      "id": "xml-attribute-plain-duplicate-missing-space",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\"name=\"y\"/>"
+    },
+    {
+      "id": "xml-attribute-plain-duplicate-before-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\" name=\"y\" namespace=no/>"
+    },
+    {
+      "id": "xml-attribute-plain-duplicates-before-unquoted",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"x\" namespace=\"a\" name=\"y\" namespace=\"b\" other=no/>"
+    },
+    {
+      "id": "xml-attribute-duplicate-before-zero",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"y\" b=\"&#0;\"/></ruleset>"
+    },
+    {
+      "id": "xml-attribute-duplicate-value-zero",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"x\" a=\"&#0;\"/></ruleset>"
     }
   ]
 }
