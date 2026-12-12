@@ -82,6 +82,42 @@ fn safe_missing_standard(case: &Case) -> bool {
         })
 }
 
+/// Reviewed unknown spellings fail before the trailing version terminal.
+/// Exact admission cannot turn arbitrary prefixes into executable oracle requests.
+const DISPATCH_REJECTIONS: &[&str] = &[
+    "--standard",
+    "--extensions",
+    "--parallel",
+    "--severity",
+    "--error-severity",
+    "--warning-severity",
+    "--basepath",
+    "--report",
+    "--tab-width",
+    "--file-list",
+    "--stdin-path",
+    "--ignore",
+    "--exclude",
+    "--sniffs",
+    "--encoding",
+    "--suffix",
+    "--generator",
+    "--bootstrap",
+    "--filter",
+    "--help=",
+    "--version=",
+    "--colors=",
+    "--no-colors=",
+    "--no-cache=",
+    "--ignore-annotations=",
+    "--config-set=",
+    "--config-delete=",
+    "--config-show=",
+    "--runtime-set=",
+    "---",
+    "---version",
+];
+
 /// Reviewed malformed tag documents contain no executable directives or references.
 /// Exact admission keeps this negative oracle path separate from arbitrary XML.
 const TAG_ERRORS: &[&str] = &[
@@ -321,23 +357,25 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     at += 1;
                     continue;
                 }
-                if matches!(
-                    arg.as_str(),
-                    "--config-set"
-                        | "--config-delete"
-                        | "--config-show"
-                        | "--config-show=value"
-                        | "--help"
-                        | "--version"
-                        | "--bogus"
-                        | "--encoding"
-                        | "--suffix"
-                        | "--generator"
-                        | "--bootstrap"
-                        | "--filter"
-                        | "--interactive"
-                        | "--explain"
-                ) {
+                if DISPATCH_REJECTIONS.contains(&arg.as_str())
+                    || matches!(
+                        arg.as_str(),
+                        "--config-set"
+                            | "--config-delete"
+                            | "--config-show"
+                            | "--config-show=value"
+                            | "--help"
+                            | "--version"
+                            | "--bogus"
+                            | "--encoding"
+                            | "--suffix"
+                            | "--generator"
+                            | "--bootstrap"
+                            | "--filter"
+                            | "--interactive"
+                            | "--explain"
+                    )
+                {
                     terminal = true;
                     break;
                 }

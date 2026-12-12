@@ -4209,6 +4209,461 @@
         16,
         0
       ]
+    },
+    {
+      "id": "dispatch-bare-standard",
+      "initial": null,
+      "steps": [
+        [
+          "--standard",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-extensions",
+      "initial": null,
+      "steps": [
+        [
+          "--extensions",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-parallel",
+      "initial": null,
+      "steps": [
+        [
+          "--parallel",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-severity",
+      "initial": null,
+      "steps": [
+        [
+          "--severity",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-error-severity",
+      "initial": null,
+      "steps": [
+        [
+          "--error-severity",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-warning-severity",
+      "initial": null,
+      "steps": [
+        [
+          "--warning-severity",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-basepath",
+      "initial": null,
+      "steps": [
+        [
+          "--basepath",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-report",
+      "initial": null,
+      "steps": [
+        [
+          "--report",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-tab-width",
+      "initial": null,
+      "steps": [
+        [
+          "--tab-width",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-file-list",
+      "initial": null,
+      "steps": [
+        [
+          "--file-list",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-stdin-path",
+      "initial": null,
+      "steps": [
+        [
+          "--stdin-path",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-ignore",
+      "initial": null,
+      "steps": [
+        [
+          "--ignore",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-exclude",
+      "initial": null,
+      "steps": [
+        [
+          "--exclude",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-sniffs",
+      "initial": null,
+      "steps": [
+        [
+          "--sniffs",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-encoding",
+      "initial": null,
+      "steps": [
+        [
+          "--encoding",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-suffix",
+      "initial": null,
+      "steps": [
+        [
+          "--suffix",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-generator",
+      "initial": null,
+      "steps": [
+        [
+          "--generator",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-bootstrap",
+      "initial": null,
+      "steps": [
+        [
+          "--bootstrap",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-bare-filter",
+      "initial": null,
+      "steps": [
+        [
+          "--filter",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-help",
+      "initial": null,
+      "steps": [
+        [
+          "--help=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-version",
+      "initial": null,
+      "steps": [
+        [
+          "--version=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-colors",
+      "initial": null,
+      "steps": [
+        [
+          "--colors=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-no-colors",
+      "initial": null,
+      "steps": [
+        [
+          "--no-colors=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-no-cache",
+      "initial": null,
+      "steps": [
+        [
+          "--no-cache=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-ignore-annotations",
+      "initial": null,
+      "steps": [
+        [
+          "--ignore-annotations=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-config-set",
+      "initial": null,
+      "steps": [
+        [
+          "--config-set=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-config-delete",
+      "initial": null,
+      "steps": [
+        [
+          "--config-delete=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-config-show",
+      "initial": null,
+      "steps": [
+        [
+          "--config-show=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-assigned-runtime-set",
+      "initial": null,
+      "steps": [
+        [
+          "--runtime-set=",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-three-hyphens",
+      "initial": null,
+      "steps": [
+        [
+          "---",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-three-hyphens-version",
+      "initial": null,
+      "steps": [
+        [
+          "---version",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ]
+    },
+    {
+      "id": "dispatch-named-width",
+      "initial": null,
+      "steps": [
+        [
+          "--report-width",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "dispatch-named-file",
+      "initial": null,
+      "steps": [
+        [
+          "--report-file",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "dispatch-named-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--report-",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
+    },
+    {
+      "id": "dispatch-verbosity-cluster",
+      "initial": null,
+      "steps": [
+        [
+          "-vvv",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ]
     }
   ]
 }
