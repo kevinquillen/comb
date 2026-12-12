@@ -1,6 +1,6 @@
 //! Conservative namespace preflight for diagnostic recovery, never XML acceptance.
 use super::OpenTag;
-use quick_xml::{XmlVersion, events::BytesStart};
+use quick_xml::XmlVersion;
 use std::collections::BTreeMap;
 
 const XML_URI: &str = "http://www.w3.org/XML/1998/namespace";
@@ -35,34 +35,32 @@ pub(super) fn bound(name: &str, local: &BTreeMap<String, String>, stack: &[OpenT
     Some(())
 }
 
-/// Retain warning-free bindings and reject ambiguous expanded-attribute duplicates.
-/// Malformed attributes may use verified inherited bindings when the current tag
-/// declares no namespaces. Completed attributes before a fatal construct still
-/// need binding/expanded-name checks to avoid omitting namespace warnings.
+/// Resolve declarations completed by lexical recovery before a fatal construct.
+/// Failed declaration values and namespace warnings keep the whole list unmapped.
 pub(super) fn declarations(
-    token: &BytesStart<'_>,
+    name: &str,
+    recovery: &super::lexical::AttributeRecovery<'_>,
     stack: &[OpenTag],
     work: &mut usize,
 ) -> Option<BTreeMap<String, String>> {
+    if recovery.failed_namespace {
+        return None;
+    }
     let mut local = BTreeMap::new();
-    if !token.as_ref().contains(&b':')
-        && !token.as_ref().windows(5).any(|value| value == b"xmlns")
+    if !name.contains(':')
+        && recovery.attributes.iter().all(|attribute| {
+            attribute.key.as_ref() != b"xmlns" && !attribute.key.as_ref().contains(&b':')
+        })
         && stack.iter().all(|tag| tag.declarations.is_empty())
     {
         return Some(local);
     }
     let mut attributes = Vec::new();
-    let has_declaration = token.as_ref().windows(5).any(|value| value == b"xmlns");
-    for attribute in token.attributes().with_checks(false) {
+    for attribute in &recovery.attributes {
         *work = work.checked_add(1)?;
         if *work > super::super::MAX_NODES {
             return None;
         }
-        let attribute = match attribute {
-            Ok(attribute) => attribute,
-            Err(_) if !has_declaration => break,
-            Err(_) => return None,
-        };
         let key = super::name(attribute.key.as_ref())?.to_owned();
         let prefix = if key == "xmlns" {
             Some("")
@@ -88,7 +86,7 @@ pub(super) fn declarations(
             attributes.push(key);
         }
     }
-    bound(super::name(token.name().as_ref())?, &local, stack)?;
+    bound(name, &local, stack)?;
     let mut expanded = BTreeMap::new();
     for key in &attributes {
         if let Some((prefix, suffix)) = key.split_once(':') {

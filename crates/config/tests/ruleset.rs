@@ -401,6 +401,43 @@ fn namespace_attribute_cascades_preserve_duplicate_order() {
     assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 50: AttValue: \" or ' expected\n- On line 1, column 50: attributes construct error\n- On line 1, column 50: Attribute a redefined\n- On line 1, column 50: Couldn't find end of Start Tag custom line 1");
 }
 
+/// Completed declarations remain visible when later attributes or tags end abruptly.
+#[test]
+fn namespace_declarations_and_incomplete_tags_keep_exact_diagnostics() {
+    for (source, detail) in [
+        (
+            "<m:ruleset xmlns:m=\"urn:m\" name=no/>",
+            "- On line 1, column 33: AttValue: \" or ' expected\n- On line 1, column 33: attributes construct error\n- On line 1, column 33: Couldn't find end of Start Tag ruleset line 1",
+        ),
+        (
+            "<ruleset xmlns:m=\"urn:m\"><m:custom",
+            "- On line 1, column 35: Couldn't find end of Start Tag custom line 1",
+        ),
+        (
+            "<ruleset xmlns:规则=\"urn:m\"><规则:名称 属性=\"unterminated",
+            "- On line 1, column 50: AttValue: ' expected\n- On line 1, column 50: attributes construct error\n- On line 1, column 50: Couldn't find end of Start Tag 名称 line 1",
+        ),
+    ] {
+        let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(
+            error.phpcs_message(b"\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\n{detail}").as_bytes()
+        );
+    }
+}
+
+/// Malformed duplicate input cannot retain more than the attribute recovery budget.
+#[test]
+fn namespace_recovery_bounds_completed_attribute_records() {
+    let source = format!(
+        "<ruleset xmlns:m='urn:m'><m:custom {}b=no/></ruleset>",
+        "a='x' ".repeat(100_001)
+    );
+    let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+    assert_eq!(error.kind, ErrorKind::Malformed);
+    assert!(error.phpcs_message(b"\n").is_none());
+}
+
 /// Warning-bearing or unverified namespace contexts cannot yield partial exact messages.
 #[test]
 fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
@@ -408,11 +445,11 @@ fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
         "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:m=\"urn:n\"><rule></arg></ruleset>",
-        "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=\"urn:q\" a=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=no a=\"x\"/></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom q:a=\"x\" b=no/></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"x\" n:a=\"y\" b=no/></ruleset>",
-        "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"unterminated",
-        "<ruleset xmlns:m=\"urn:m\"><m:custom",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=\"unterminated",
+        "<ruleset xmlns:m=\"urn:m\"><q:custom",
         "<ruleset xmlns=\"relative\"",
         "<ruleset xmlns:m=\"urn:m\"><m:custom><q:unknown></m:custom></ruleset>",
         "<ruleset xmlns:m=\"https://[broken\"><rule></arg></ruleset>",

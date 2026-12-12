@@ -1,6 +1,7 @@
 //! Verified lexical error recovery; no entity resolver or execution is available.
 use super::{Position, XmlDiagnostic, name, valid_char, whitespace};
-use std::collections::BTreeSet;
+use quick_xml::{events::attributes::Attribute, name::QName};
+use std::{borrow::Cow, collections::BTreeSet};
 
 /// Append a bounded diagnostic at an original-source byte boundary.
 /// Returns None on the message bound or an invalid/retreating UTF-8 boundary.
@@ -198,23 +199,42 @@ fn construct(
     )
 }
 
+/// Completed attributes and fatal stopping state from one bounded lexical pass.
+/// Raw values stay borrowed; only namespace declarations need XML decoding.
+pub(super) struct AttributeRecovery<'a> {
+    pub attributes: Vec<Attribute<'a>>,
+    pub stopped: bool,
+    pub failed_namespace: bool,
+}
+
 /// Recover attribute diagnostics over one original start-tag range.
-/// Returns true when libxml stops at a fatal attribute construct; false continues.
-pub(super) fn attributes(
-    source: &[u8],
+/// Retain completed lexical attributes alongside the observed stopping point.
+/// Failed declarations remain explicit so namespace preflight cannot infer bindings.
+pub(super) fn attributes<'a>(
+    source: &'a [u8],
     before: usize,
     after: usize,
     tag: &str,
     cursor: &mut Position<'_>,
     output: &mut Vec<XmlDiagnostic>,
-) -> Option<bool> {
+) -> Option<AttributeRecovery<'a>> {
     let (line, _) = cursor.advance(before)?;
     let mut at = before.checked_add(1 + tag.len())?;
     let mut seen = BTreeSet::new();
     let mut duplicates = Vec::new();
+    let mut recovery = AttributeRecovery {
+        attributes: Vec::new(),
+        stopped: false,
+        failed_namespace: false,
+    };
     loop {
         at = space(source, at);
         if at >= after {
+            if !recovery.attributes.is_empty() {
+                construct(cursor, output, at, tag, line, &duplicates)?;
+                recovery.stopped = true;
+                return Some(recovery);
+            }
             emit(
                 cursor,
                 output,
@@ -224,15 +244,18 @@ pub(super) fn attributes(
                     super::local_name(tag)
                 ),
             )?;
-            return Some(true);
+            recovery.stopped = true;
+            return Some(recovery);
         }
         if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
             break;
         }
         let end = scan_attribute_name(source, at)?;
         let key = std::str::from_utf8(source.get(at..end)?).ok()?;
+        let namespace = key == "xmlns" || key.starts_with("xmlns:");
         at = space(source, end);
         if source.get(at) != Some(&b'=') {
+            recovery.failed_namespace |= namespace;
             emit(
                 cursor,
                 output,
@@ -246,19 +269,23 @@ pub(super) fn attributes(
                 continue;
             }
             construct(cursor, output, at, tag, line, &duplicates)?;
-            return Some(true);
+            recovery.stopped = true;
+            return Some(recovery);
         }
         at = space(source, at + 1);
         let quote = source.get(at).copied();
         if !matches!(quote, Some(b'\'' | b'"')) {
+            recovery.failed_namespace |= namespace;
             emit(cursor, output, at, "AttValue: \" or ' expected")?;
             if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
                 continue;
             }
             construct(cursor, output, at, tag, line, &duplicates)?;
-            return Some(true);
+            recovery.stopped = true;
+            return Some(recovery);
         }
         at += 1;
+        let value_start = at;
         while at < after && source.get(at).copied() != quote {
             match source[at] {
                 b'<' => emit(
@@ -271,8 +298,10 @@ pub(super) fn attributes(
                     let result = reference(source, at, cursor, output)?;
                     at = result.end;
                     if result.zero {
+                        recovery.failed_namespace |= namespace;
                         construct(cursor, output, at, tag, line, &duplicates)?;
-                        return Some(true);
+                        recovery.stopped = true;
+                        return Some(recovery);
                     }
                     continue;
                 }
@@ -281,10 +310,19 @@ pub(super) fn attributes(
             at += 1;
         }
         if at >= after {
+            recovery.failed_namespace |= namespace;
             emit(cursor, output, after, "AttValue: ' expected")?;
             construct(cursor, output, after, tag, line, &duplicates)?;
-            return Some(true);
+            recovery.stopped = true;
+            return Some(recovery);
         }
+        if recovery.attributes.len() >= super::super::MAX_NODES {
+            return None;
+        }
+        recovery.attributes.push(Attribute {
+            key: QName(key.as_bytes()),
+            value: Cow::Borrowed(source.get(value_start..at)?),
+        });
         at += 1;
         if !seen.insert(key) {
             duplicates.push(key);
@@ -294,13 +332,14 @@ pub(super) fn attributes(
             .is_some_and(|b| !whitespace(*b) && !b"/>".contains(b))
         {
             construct(cursor, output, at, tag, line, &duplicates)?;
-            return Some(true);
+            recovery.stopped = true;
+            return Some(recovery);
         }
     }
     for key in duplicates {
         emit(cursor, output, at, format!("Attribute {key} redefined"))?;
     }
-    Some(false)
+    Some(recovery)
 }
 
 /// Parse a fully quoted declaration value in the otherwise supported UTF-8 grammar.
@@ -388,6 +427,8 @@ pub(super) fn unfinished(
     before: usize,
     cursor: &mut Position<'_>,
     output: &mut Vec<XmlDiagnostic>,
+    stack: &[super::OpenTag],
+    namespace_work: &mut usize,
 ) -> Option<Option<String>> {
     let rest = source.get(before..)?;
     if let Some(body) = rest.strip_prefix(b"<!--") {
@@ -409,7 +450,9 @@ pub(super) fn unfinished(
         };
         emit(cursor, output, source.len(), message)?;
     } else if rest.starts_with(b"</") {
-        let end = scan_name(source, before + 2)?;
+        let end = scan_attribute_name(source, before + 2)?;
+        let closing = std::str::from_utf8(source.get(before + 2..end)?).ok()?;
+        super::namespaces::bound(closing, &std::collections::BTreeMap::new(), stack)?;
         if space(source, end) != source.len() {
             return None;
         }
@@ -420,12 +463,10 @@ pub(super) fn unfinished(
                 .to_owned(),
         ));
     } else if rest.starts_with(b"<") && !rest.starts_with(b"<?") && !rest.starts_with(b"<!") {
-        if rest.contains(&b':') || rest.windows(5).any(|value| value == b"xmlns") {
-            return None;
-        }
-        let end = scan_name(source, before + 1)?;
+        let end = scan_attribute_name(source, before + 1)?;
         let tag = std::str::from_utf8(source.get(before + 1..end)?).ok()?;
-        attributes(source, before, source.len(), tag, cursor, output)?;
+        let recovery = attributes(source, before, source.len(), tag, cursor, output)?;
+        super::namespaces::declarations(tag, &recovery, stack, namespace_work)?;
     } else {
         return None;
     }
