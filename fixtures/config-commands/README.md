@@ -231,3 +231,12 @@ schema metadata and Unicode/BOM/CRLF positions. Fifteen initial layouts exposed
 appended or arbitrary XML remains excluded. URI syntax is inspected as data only,
 with no network lookup or schema fetching. See
 [ADR 0046](../../docs/adr/0046-qualified-xml-diagnostics.md#follow-up-absolute-hierarchical-namespace-uris).
+
+
+Twenty-two malformed attribute layouts bring the corpus to 364 transactions and
+780 observations. They cover inherited namespace contexts, plain/qualified missing
+values/assignments/whitespace, duplicate-before-fatal ordering, numeric-zero and
+entity stopping points, EOF, HTTP scope and Unicode/CRLF names. Initial parity
+had 42 mismatches; one layout already matched. Preflight admits exact negative
+strings only, including rejection of appended/unreviewed context. See
+[ADR 0047](../../docs/adr/0047-xml-attribute-recovery.md).

@@ -341,3 +341,10 @@ messages, Unicode columns and ordered recovery, including common HTTP/HTTPS
 namespace URI forms. Namespace warning sequences and unverified URI/attribute
 recovery remain incomplete. See
 [ADR 0046](docs/adr/0046-qualified-xml-diagnostics.md) for the exact boundary.
+
+
+XML attributes require separating whitespace, including inside inert metadata.
+Reviewed malformed attributes under inherited namespace bindings preserve ordered
+PHPCS diagnostic cascades and prior duplicate errors. Current-tag declarations
+with malformed attributes and full namespace warning recovery remain incomplete.
+See [ADR 0047](docs/adr/0047-xml-attribute-recovery.md).
