@@ -36,8 +36,9 @@ pub(super) fn bound(name: &str, local: &BTreeMap<String, String>, stack: &[OpenT
 }
 
 /// Retain warning-free bindings and reject ambiguous expanded-attribute duplicates.
-/// Malformed attribute syntax in namespace contexts stays unmapped; lexical-only
-/// recovery without namespaces retains its independently verified behavior.
+/// Malformed attributes may use verified inherited bindings when the current tag
+/// declares no namespaces. Completed attributes before a fatal construct still
+/// need binding/expanded-name checks to avoid omitting namespace warnings.
 pub(super) fn declarations(
     token: &BytesStart<'_>,
     stack: &[OpenTag],
@@ -51,12 +52,17 @@ pub(super) fn declarations(
         return Some(local);
     }
     let mut attributes = Vec::new();
+    let has_declaration = token.as_ref().windows(5).any(|value| value == b"xmlns");
     for attribute in token.attributes().with_checks(false) {
         *work = work.checked_add(1)?;
         if *work > super::super::MAX_NODES {
             return None;
         }
-        let attribute = attribute.ok()?;
+        let attribute = match attribute {
+            Ok(attribute) => attribute,
+            Err(_) if !has_declaration => break,
+            Err(_) => return None,
+        };
         let key = super::name(attribute.key.as_ref())?.to_owned();
         let prefix = if key == "xmlns" {
             Some("")

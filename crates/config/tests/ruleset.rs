@@ -376,6 +376,31 @@ fn hierarchical_namespace_uri_retains_exact_tag_diagnostics() {
     assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 66: Opening and ending tag mismatch: rule line 1 and arg");
 }
 
+/// Adjacent quoted attributes require XML whitespace, including inert metadata.
+#[test]
+fn xml_attributes_require_whitespace_separators() {
+    for source in [
+        br#"<ruleset name="x"namespace="y"/>"#.as_slice(),
+        br#"<ruleset xmlns:m="urn:m"><m:custom a="x"b="y"/></ruleset>"#,
+        br#"<ruleset xmlns:m="urn:m"><m:custom m:a="x"m:b="y"/></ruleset>"#,
+    ] {
+        assert_eq!(
+            ruleset::parse(Path::new("rules.xml"), source)
+                .unwrap_err()
+                .kind,
+            ErrorKind::Malformed
+        );
+    }
+}
+
+/// Prior duplicates appear between the fatal construct and its unfinished-tag detail.
+#[test]
+fn namespace_attribute_cascades_preserve_duplicate_order() {
+    let source = br#"<ruleset xmlns:m="urn:m"><m:custom a="x" a="y" b=no/></ruleset>"#;
+    let failure = ruleset::parse(Path::new("rules.xml"), source).unwrap_err();
+    assert_eq!(failure.phpcs_message(b"\n").unwrap(), b"ERROR: Ruleset rules.xml is not valid\n- On line 1, column 50: AttValue: \" or ' expected\n- On line 1, column 50: attributes construct error\n- On line 1, column 50: Attribute a redefined\n- On line 1, column 50: Couldn't find end of Start Tag custom line 1");
+}
+
 /// Warning-bearing or unverified namespace contexts cannot yield partial exact messages.
 #[test]
 fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
@@ -383,7 +408,10 @@ fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
         "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:m=\"urn:n\"><rule></arg></ruleset>",
-        "<ruleset xmlns:m=\"urn:m\"><m:custom a=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=\"urn:q\" a=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom q:a=\"x\" b=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"x\" n:a=\"y\" b=no/></ruleset>",
+        "<ruleset xmlns:m=\"urn:m\"><m:custom a=\"unterminated",
         "<ruleset xmlns:m=\"urn:m\"><m:custom",
         "<ruleset xmlns=\"relative\"",
         "<ruleset xmlns:m=\"urn:m\"><m:custom><q:unknown></m:custom></ruleset>",

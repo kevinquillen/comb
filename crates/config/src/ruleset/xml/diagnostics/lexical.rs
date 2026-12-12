@@ -181,8 +181,12 @@ fn construct(
     offset: usize,
     tag: &str,
     line: usize,
+    duplicates: &[&str],
 ) -> Option<()> {
     emit(cursor, output, offset, "attributes construct error")?;
+    for key in duplicates {
+        emit(cursor, output, offset, format!("Attribute {key} redefined"))?;
+    }
     emit(
         cursor,
         output,
@@ -233,12 +237,15 @@ pub(super) fn attributes(
                 cursor,
                 output,
                 at,
-                format!("Specification mandates value for attribute {key}"),
+                format!(
+                    "Specification mandates value for attribute {}",
+                    super::local_name(key)
+                ),
             )?;
             if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
                 continue;
             }
-            construct(cursor, output, at, tag, line)?;
+            construct(cursor, output, at, tag, line, &duplicates)?;
             return Some(true);
         }
         at = space(source, at + 1);
@@ -248,7 +255,7 @@ pub(super) fn attributes(
             if source.get(at) == Some(&b'>') || source.get(at..at + 2) == Some(b"/>") {
                 continue;
             }
-            construct(cursor, output, at, tag, line)?;
+            construct(cursor, output, at, tag, line, &duplicates)?;
             return Some(true);
         }
         at += 1;
@@ -264,7 +271,7 @@ pub(super) fn attributes(
                     let result = reference(source, at, cursor, output)?;
                     at = result.end;
                     if result.zero {
-                        construct(cursor, output, at, tag, line)?;
+                        construct(cursor, output, at, tag, line, &duplicates)?;
                         return Some(true);
                     }
                     continue;
@@ -275,7 +282,7 @@ pub(super) fn attributes(
         }
         if at >= after {
             emit(cursor, output, after, "AttValue: ' expected")?;
-            construct(cursor, output, after, tag, line)?;
+            construct(cursor, output, after, tag, line, &duplicates)?;
             return Some(true);
         }
         at += 1;
@@ -286,7 +293,8 @@ pub(super) fn attributes(
             .get(at)
             .is_some_and(|b| !whitespace(*b) && !b"/>".contains(b))
         {
-            return None;
+            construct(cursor, output, at, tag, line, &duplicates)?;
+            return Some(true);
         }
     }
     for key in duplicates {

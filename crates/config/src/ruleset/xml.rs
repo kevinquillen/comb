@@ -221,7 +221,15 @@ impl Context<'_> {
         for attribute in token.attributes().with_checks(false) {
             let attribute =
                 attribute.map_err(|error| self.error(ErrorKind::Malformed, cursor, error))?;
+            let before_space = cursor;
             self.skip_space(&mut cursor);
+            if cursor == before_space {
+                return Err(self.error(
+                    ErrorKind::Malformed,
+                    cursor,
+                    "missing whitespace before XML attribute",
+                ));
+            }
             cursor += attribute.key.as_ref().len();
             self.skip_space(&mut cursor);
             if self.source.get(cursor) != Some(&b'=') {
