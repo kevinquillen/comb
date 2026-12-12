@@ -6648,6 +6648,888 @@
       ],
       "selection_state": true,
       "constructor": true
+    },
+    {
+      "id": "override-default-standard-cli",
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ],
+      "cli": [
+        "--standard=PSR2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-default-standard-late",
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ],
+      "cli": [
+        "--standard=PSR2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--standard=PSR12"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-format-cli",
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ]
+      ],
+      "cli": [
+        "--report=json"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-format-late",
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ]
+      ],
+      "cli": [
+        "--report=json"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--report=full"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-tab-width-cli",
+      "initial_config": [
+        [
+          "tab_width",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--tab-width=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-tab-width-late",
+      "initial_config": [
+        [
+          "tab_width",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--tab-width=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--tab-width=6"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-encoding-cli",
+      "initial_config": [
+        [
+          "encoding",
+          "ASCII"
+        ]
+      ],
+      "cli": [
+        "--encoding=UTF-8"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-encoding-late",
+      "initial_config": [
+        [
+          "encoding",
+          "ASCII"
+        ]
+      ],
+      "cli": [
+        "--encoding=UTF-8"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--encoding=ASCII"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-severity-cli",
+      "initial_config": [
+        [
+          "severity",
+          "7"
+        ]
+      ],
+      "cli": [
+        "--severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-severity-late",
+      "initial_config": [
+        [
+          "severity",
+          "7"
+        ]
+      ],
+      "cli": [
+        "--severity=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--severity=9"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-error-severity-cli",
+      "initial_config": [
+        [
+          "error_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--error-severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-error-severity-late",
+      "initial_config": [
+        [
+          "error_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--error-severity=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--error-severity=9"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-warning-severity-cli",
+      "initial_config": [
+        [
+          "warning_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--warning-severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-warning-severity-late",
+      "initial_config": [
+        [
+          "warning_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--warning-severity=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--warning-severity=9"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-warnings-cli",
+      "initial_config": [
+        [
+          "show_warnings",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-w"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-warnings-late",
+      "initial_config": [
+        [
+          "show_warnings",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-w"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-n"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-width-cli",
+      "initial_config": [
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "cli": [
+        "--report-width=80"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-width-late",
+      "initial_config": [
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "cli": [
+        "--report-width=80"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--report-width=120"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-progress-cli",
+      "initial_config": [
+        [
+          "show_progress",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-p"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-progress-late",
+      "initial_config": [
+        [
+          "show_progress",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-p"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-q"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-quiet-cli",
+      "initial_config": [
+        [
+          "quiet",
+          "1"
+        ]
+      ],
+      "cli": [
+        "-q"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-quiet-late",
+      "initial_config": [
+        [
+          "quiet",
+          "1"
+        ]
+      ],
+      "cli": [
+        "-q"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "-vp"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-colors-cli",
+      "initial_config": [
+        [
+          "colors",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-colors"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-colors-late",
+      "initial_config": [
+        [
+          "colors",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-colors"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--colors"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-cache-cli",
+      "initial_config": [
+        [
+          "cache",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-cache"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-cache-late",
+      "initial_config": [
+        [
+          "cache",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-cache"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--cache"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-parallel-cli",
+      "initial_config": [
+        [
+          "parallel",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--parallel=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-parallel-late",
+      "initial_config": [
+        [
+          "parallel",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--parallel=2"
+      ],
+      "batches": [
+        {
+          "cwd": "",
+          "args": [
+            "--parallel=6"
+          ]
+        }
+      ],
+      "files": [],
+      "directories": [],
+      "xml": {},
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-default-standard-xml",
+      "initial_config": [
+        [
+          "default_standard",
+          "PSR1"
+        ]
+      ],
+      "cli": [
+        "--standard=PSR2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"standard\" value=\"PSR12\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-format-xml",
+      "initial_config": [
+        [
+          "report_format",
+          "PERFORMANCE"
+        ]
+      ],
+      "cli": [
+        "--report=json"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"report\" value=\"full\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-tab-width-xml",
+      "initial_config": [
+        [
+          "tab_width",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--tab-width=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"tab-width\" value=\"6\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-encoding-xml",
+      "initial_config": [
+        [
+          "encoding",
+          "ASCII"
+        ]
+      ],
+      "cli": [
+        "--encoding=UTF-8"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"encoding\" value=\"ASCII\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-severity-xml",
+      "initial_config": [
+        [
+          "severity",
+          "7"
+        ]
+      ],
+      "cli": [
+        "--severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"severity\" value=\"9\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-error-severity-xml",
+      "initial_config": [
+        [
+          "error_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--error-severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"error-severity\" value=\"9\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-warning-severity-xml",
+      "initial_config": [
+        [
+          "warning_severity",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--warning-severity=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"warning-severity\" value=\"9\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-warnings-xml",
+      "initial_config": [
+        [
+          "show_warnings",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-w"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value=\"n\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-report-width-xml",
+      "initial_config": [
+        [
+          "report_width",
+          "60"
+        ]
+      ],
+      "cli": [
+        "--report-width=80"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"report-width\" value=\"120\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-show-progress-xml",
+      "initial_config": [
+        [
+          "show_progress",
+          "0"
+        ]
+      ],
+      "cli": [
+        "-p"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value=\"q\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-quiet-xml",
+      "initial_config": [
+        [
+          "quiet",
+          "1"
+        ]
+      ],
+      "cli": [
+        "-q"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg value=\"vp\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-colors-xml",
+      "initial_config": [
+        [
+          "colors",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-colors"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"colors\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-cache-xml",
+      "initial_config": [
+        [
+          "cache",
+          "1"
+        ]
+      ],
+      "cli": [
+        "--no-cache"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"cache\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
+    },
+    {
+      "id": "override-parallel-xml",
+      "initial_config": [
+        [
+          "parallel",
+          "8"
+        ]
+      ],
+      "cli": [
+        "--parallel=2"
+      ],
+      "batches": [],
+      "files": [],
+      "directories": [],
+      "xml": {
+        "root.xml": "<ruleset><arg name=\"parallel\" value=\"6\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true
     }
   ]
 }
