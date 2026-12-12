@@ -674,6 +674,24 @@
       "path": "config/café/phpcs.xml",
       "xml": "<ruleset name=\"x\"namespace=\"y\"/>",
       "expected_valid": false
+    },
+    {
+      "id": "expanded-warning-only",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "expanded-warning-root",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:a=\"1\" n:a=\"2\"><rule ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "expanded-warning-modes",
+      "path": "config/café/phpcs.xml",
+      "xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule ref=\"A\" m:a=\"1\" n:a=\"2\" phpcs-only=\"true\"/></ruleset>",
+      "expected_valid": true
     }
   ]
 }
