@@ -211,3 +211,13 @@ report fallback; they are not missing-value errors. The oracle verified all case
 and existing native behavior already matched. The preflight admits only the exact
 reviewed rejection spellings, not arbitrary prefixes. A portable native process
 regression checks representative exact errors and positive controls without PHP.
+
+
+Twenty-three qualified XML diagnostic layouts bring the corpus to 323 transactions
+and 698 observations. Twenty initial layouts exposed 40 native output mismatches;
+three later controls cover Unicode attributes, escaped URIs and explicit xml
+bindings. All xml_error inputs remain exact negative-only preflight strings.
+The suite compares complete streams/status/config bytes and checks unchanged XML.
+Names, namespace scope, aliases, BOM/CRLF columns, duplicate attributes and mixed
+recovery are exercised. Warning-bearing or unverified namespace contexts retain
+explicit native errors. See [ADR 0046](../../docs/adr/0046-qualified-xml-diagnostics.md).

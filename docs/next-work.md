@@ -16,7 +16,8 @@ and carries its applicable differential verification. A work item can span sever
 4. Resolve XML namespace and qualified-name gaps. Unicode prefixes and qualified
    attribute names match the reviewed range/scope corpus. Bound qualified roots
    and inert prefixed child subtrees now have matching model/planning coverage.
-   Namespace warning/error recovery and CLI diagnostics remain open.
+   Reviewed bound-namespace CLI tag/attribute diagnostics now match. Broader URI
+   forms, warning/error recovery and malformed namespace attributes remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
 7. Verify the development standard catalog and bundled XML layout.
@@ -26,7 +27,7 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Namespace diagnostics are the next active task; this queue
+status](status.md). Remaining namespace warning/URI diagnostics are the next active task; this queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),

@@ -361,3 +361,14 @@ and diagnostic overrides. Malformed metadata and resource limits still fail.
 See [ADR 0045](adr/0045-xml-namespace-metadata.md) and the
 [focused evidence](../compatibility/baselines/qualified-elements.json). Namespace
 error recovery, declarations/encodings and the remaining M1 gates stay incomplete.
+
+
+## Qualified XML diagnostic follow-up
+
+Twenty-three negative-only command layouts cover bound namespace tag/attribute
+and mixed lexical diagnostics. Recovery retains raw QName mismatch detection,
+libxml's displayed-name distinctions, Unicode columns and ordered messages.
+A conservative namespace guard leaves warning-bearing/unverified contexts
+unmapped. URI authority/path/query/escape syntax and malformed namespace
+attributes still need coverage. Parser acceptance is unchanged. See
+[ADR 0046](adr/0046-qualified-xml-diagnostics.md); M1-02 remains partial.

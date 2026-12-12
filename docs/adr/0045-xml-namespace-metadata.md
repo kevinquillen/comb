@@ -147,3 +147,11 @@ metadata names/attributes/ranges, scope restoration, malformed input and resourc
 limits. A no-PHP CLI test keeps a PHP sentinel unexecuted and bytes unchanged.
 Full namespace warning/recovery and CLI diagnostics remain open. Compact evidence:
 [qualified-elements.json](../../compatibility/baselines/qualified-elements.json).
+
+
+## Follow-up: scoped qualified diagnostics
+
+Reviewed qualified tag, duplicate-attribute and mixed lexical errors now have
+mapped PHPCS output. Namespace warning/error recovery and broader URI/attribute
+forms remain incomplete. [ADR 0046](0046-qualified-xml-diagnostics.md) describes
+the conservative diagnostic guard and its unchanged acceptance boundary.

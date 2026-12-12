@@ -334,3 +334,9 @@ become PHPCS settings, and schema locations are never fetched. Bound qualified r
 expose ordinary child rules; prefixed child subtrees remain inert source-aware
 metadata. Unsupported bindings still fail explicitly. See
 [ADR 0045](docs/adr/0045-xml-namespace-metadata.md) for the model and Rust API changes.
+
+
+Bound qualified XML failures now preserve reviewed local-name/QName mismatch
+messages, Unicode columns and ordered recovery. Namespace warning sequences and
+broader URI/attribute recovery remain incomplete. See
+[ADR 0046](docs/adr/0046-qualified-xml-diagnostics.md) for the exact boundary.
