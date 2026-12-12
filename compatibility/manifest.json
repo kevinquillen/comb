@@ -27232,7 +27232,7 @@
     {
       "id": "xml-input-subset",
       "status": "partial",
-      "scope": "Unresolved library XML input adapter; not exposed as native analysis.",
+      "scope": "Ordered XML input metadata and native startup integration; native analysis remains unavailable.",
       "unsupported": [
         "DTD declarations (including internal entities)",
         "Non-UTF-8 encodings and XML 1.1",
@@ -27244,9 +27244,15 @@
         "source_bytes": 8388608,
         "element_depth": 128,
         "directive_nodes": 100000,
-        "behavior": "Explicit ResourceLimit error rather than skipped work."
+        "behavior": "Explicit ResourceLimit error rather than skipped work.",
+        "namespace_attributes_per_element": 100000,
+        "cumulative_namespace_attributes": 100000
       },
-      "diagnostics": "Library parser errors expose categories and byte offsets; PHPCS CLI XML messages/line-column/exit status are not implemented or claimed."
+      "diagnostics": "Library errors retain typed categories and byte offsets. Reviewed document-start, tag and lexical CLI diagnostics preserve PHPCS messages/positions/streams/exit status; namespace and other unmodeled error contexts remain incomplete.",
+      "evidence": [
+        "compatibility/baselines/xml-lexical-diagnostics.json",
+        "compatibility/baselines/xml-startup-compatibility.json"
+      ]
     },
     {
       "id": "bounded-sniff-directory-selection",
@@ -27264,7 +27270,7 @@
     {
       "id": "bounded-ordered-ruleset-plan",
       "status": "partial",
-      "scope": "Opt-in non-executable plain-rule plan; strict include APIs remain fail-closed.",
+      "scope": "Non-executable ordered filesystem plan with modeled properties, overrides, exclusions, patterns and deferred arguments; strict include APIs retain their separate fail-closed boundary.",
       "behavior": "Any cycle, lookup/read failure, unsupported operation or exhausted bound returns no partial plan. PHP is never loaded.",
       "limits": {
         "active_documents": 64,
@@ -27273,22 +27279,29 @@
         "cumulative_own_and_rule_path_selections": 100000
       },
       "unsupported": [
-        "Rule children, properties, exclusions, overrides and executable directives",
-        "Internal.* operations and implicit four-part message filtering",
-        "Native registration/dispatch and complete CLI diagnostics"
+        "Native sniff registration, property schemas and class-default binding",
+        "Pattern compilation/matching, diagnostic emission and other executable effects",
+        "Full startup CLI diagnostic aggregation and remaining unmodeled configuration contexts"
       ],
-      "diagnostics": "Successful planning is differentially checked; unsupported/cycle/source-origin/new-sniff checks are native-unit scope."
+      "diagnostics": "Scoped planning metadata, including Internal.* declarations and implicit four-part severity selection, is differentially checked. Resource limits, transactional failures and source origins have native-unit evidence; full runtime effects and CLI error aggregation remain incomplete.",
+      "evidence": [
+        "compatibility/baselines/ruleset-plan.json",
+        "compatibility/baselines/xml-startup-compatibility.json"
+      ]
     },
     {
       "id": "deferred-xml-argument-subset",
       "status": "partial",
-      "scope": "Raw alias/depth selection and deferred batch order, not effective Config settings.",
-      "behavior": "A reviewed traversal-independent argument subset is retained as byte-preserving batches. Unknown/executable/traversal-affecting options fail the plan. Values remain deferred and must be validated/applied before execution. Strict include APIs reject active args.",
+      "scope": "Raw source-aware XML argument batches; supported effective settings are applied separately by settings::apply_plan and native startup.",
+      "behavior": "The selector retains raw ordered argument batches and conditional file defaults. The supported settings layer applies CLI protection, coercion and precedence; unknown/executable contexts still fail explicitly. Strict include APIs reject active arguments.",
       "oracle_boundary": "Actual processRuleset uses a Config subclass capturing setCommandLineValues; only trusted constructor options are applied. argv is compared in hex, preserving bytes.",
       "unimplemented": [
-        "Protected CLI defaults",
-        "Effective scalar precedence and value/path coercion",
-        "Application to native CLI settings"
+        "Complete unsupported-context and platform/constructor equivalence",
+        "Downstream analysis, registry, report, fixer, cache and worker effects"
+      ],
+      "evidence": [
+        "compatibility/baselines/argument-settings.json",
+        "compatibility/baselines/xml-startup-compatibility.json"
       ]
     },
     {
@@ -31143,5 +31156,16 @@
     "native_test": "crates/config/tests/plan.rs::relative_xml_targets_keep_explicit_cwd_and_ruleset_parent_distinct",
     "evidence": "compatibility/baselines/xml-startup-compatibility.json",
     "limitations": ["Scoped Linux oracle evidence; broader filesystem/startup/platform acceptance remains incomplete"]
+  },
+  "m1_exit_audit": {
+    "status": "partial",
+    "as_of": "2026-12-12",
+    "document": "docs/m1-exit-checklist.md",
+    "checklist": "compatibility/m1-exit-checklist.json",
+    "scope": "Reconcile current deviations and track seven M1 closeout work packages without waiving requirements or changing feature statuses",
+    "retained_evidence": "compatibility/baselines/xml-startup-compatibility.json",
+    "retained_comparisons": 2333,
+    "new_runtime_or_parity_test_results": false,
+    "limitations": ["M1 and the complete configuration gate remain incomplete", "No new native compatibility, platform or performance claim"]
   }
 }

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-12",
+  "milestone": "M1",
+  "status": "incomplete",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "reviewed_main": "70578e94ed8259693f4e673bd453e88ecd152d7f03ea19ff3d4dbf56384c5af0",
+  "purpose": "Bounded acceptance work packages; no requirements waived and no runtime compatibility change",
+  "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
+  "cli_inventory": {
+    "feature_ids": [
+      "cli:-",
+      "cli:a",
+      "cli:basepath",
+      "cli:bootstrap",
+      "cli:cache",
+      "cli:colors",
+      "cli:config-delete",
+      "cli:config-set",
+      "cli:config-show",
+      "cli:e",
+      "cli:encoding",
+      "cli:error-severity",
+      "cli:exclude",
+      "cli:extensions",
+      "cli:file",
+      "cli:file-list",
+      "cli:filter",
+      "cli:generator",
+      "cli:h",
+      "cli:i",
+      "cli:ignore",
+      "cli:ignore-annotations",
+      "cli:l",
+      "cli:m",
+      "cli:n",
+      "cli:no-cache",
+      "cli:no-colors",
+      "cli:p",
+      "cli:parallel",
+      "cli:php-ini",
+      "cli:q",
+      "cli:report",
+      "cli:report-file",
+      "cli:report-report",
+      "cli:report-width",
+      "cli:runtime-set",
+      "cli:s",
+      "cli:severity",
+      "cli:sniffs",
+      "cli:standard",
+      "cli:stdin-path",
+      "cli:suffix",
+      "cli:tab-width",
+      "cli:v",
+      "cli:version",
+      "cli:vv",
+      "cli:vvv",
+      "cli:w",
+      "cli:warning-severity"
+    ],
+    "status_counts": {
+      "partial": 48,
+      "unstarted": 1
+    }
+  },
+  "retained_checkpoint": {
+    "path": "compatibility/baselines/xml-startup-compatibility.json",
+    "sha256": "ec96c02a2904fc4358a9efbf9c7ccbb596f6543407bf298e02386c7d1a882812",
+    "comparison_count": 2333,
+    "mismatches": 0,
+    "unit_integration": 230,
+    "doctests": 18,
+    "evidence_use": "Reused prior verified results; no new runtime or differential test run in this documentation audit",
+    "verified_source_files": [
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/mod.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/tests/ruleset.rs",
+      "crates/config/tests/plan.rs",
+      "crates/cli/tests/config_commands.rs",
+      "fixtures/xml-model/cases.json",
+      "fixtures/ruleset-plan/cases.json"
+    ]
+  },
+  "items": [
+    {
+      "id": "M1-01",
+      "title": "CLI and constructor branch coverage",
+      "status": "partial",
+      "acceptance": [
+        "Map the pinned Config constructor/parser branches to reviewed fixtures for all 49 CLI inventory entries in both command modes.",
+        "Cover reached terminal actions, parameter ownership, first-error ordering, runtime/persistent protection and stdin/file-list ordering.",
+        "Close uncovered configuration branches with differential regressions; retain execution dependencies under their owning milestones."
+      ],
+      "references": [
+        "crates/cli/src/configuration.rs",
+        "crates/config/src/ruleset/settings.rs",
+        "docs/m1-audit.md"
+      ]
+    },
+    {
+      "id": "M1-02",
+      "title": "XML input semantics and diagnostics",
+      "status": "partial",
+      "acceptance": [
+        "Enumerate accepted and rejected XML forms against pinned SimpleXML/Ruleset behavior, including qualified names, namespace bindings, declarations, encodings, unknown directives/settings and nesting.",
+        "Resolve unapproved mismatches in supported configuration behavior and complete ordered CLI XML diagnostic coverage for the reviewed contract.",
+        "Keep external entity resolution disabled and resource failures explicit; link every intentional deviation to its rationale and approval where needed."
+      ],
+      "references": [
+        "crates/config/src/ruleset/xml.rs",
+        "crates/config/src/ruleset/xml/namespaces.rs",
+        "crates/config/src/ruleset/xml/diagnostics.rs",
+        "docs/adr/0045-xml-namespace-metadata.md"
+      ]
+    },
+    {
+      "id": "M1-03",
+      "title": "Filesystem and startup failure behavior",
+      "status": "partial",
+      "acceptance": [
+        "Exercise missing, unreadable and non-file configuration/ruleset paths; inaccessible parents, failed writes, symlinks and installed-root failures in disposable fixtures.",
+        "Compare stdout/stderr, raw paths, exit status, error ordering and unchanged bytes, including multiple missing references and configuration error aggregation.",
+        "Keep registry/class-binding errors attributed to M3 while retaining filesystem reference lookup and startup diagnostics in M1."
+      ],
+      "references": [
+        "crates/cli/src/configuration.rs",
+        "crates/config/src/ruleset/includes.rs",
+        "crates/config/src/ruleset/references.rs",
+        "compatibility/baselines/config-permission-acceptance.json"
+      ]
+    },
+    {
+      "id": "M1-04",
+      "title": "Environment, stdin and platform acceptance",
+      "status": "partial",
+      "acceptance": [
+        "Define a finite environment matrix for closed/open/delayed pipe input and terminal input, width/color/locale, cwd, path spelling, separators, symlinks and line endings.",
+        "Verify applicable M1 behavior on Linux, macOS and Windows. Record OS-native PHPCS/PHP provenance when asserting platform-specific equivalence; Linux Docker observations cannot establish it.",
+        "Keep unavailable comparators and unimplemented Windows/interactive stdin behavior visible as blockers rather than successful native matrix tests."
+      ],
+      "references": [
+        "crates/cli/src/configuration.rs",
+        "crates/cli/src/lib.rs",
+        "crates/config/src/ruleset/settings.rs",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "id": "M1-05",
+      "title": "Development runtime standard catalog and XML layout",
+      "status": "open",
+      "acceptance": [
+        "Specify the native development installation layout and source of pinned, licensed bundled XML data independently of the ignored oracle checkout.",
+        "Verify named/default standard resolution and -i against that layout, plus explicit project XML and configured third-party roots.",
+        "Keep release archives, Composer launchers, signing and cross-target binary distribution under M8; their absence cannot silently remove M1 standard-discovery requirements."
+      ],
+      "references": [
+        "crates/config/src/ruleset/standards.rs",
+        "crates/config/src/startup.rs",
+        "docs/adr/0034-installed-standards-command.md"
+      ]
+    },
+    {
+      "id": "M1-06",
+      "title": "Compatibility decisions and evidence reconciliation",
+      "status": "partial",
+      "acceptance": [
+        "Reconcile current deviations, all 49 CLI entries and source-feature dependencies without marking parent features passing from subset evidence.",
+        "Retain the approved native INI rejection and native no-PHP/security contract. Do not treat other unimplemented XML or filesystem cases as approved exceptions.",
+        "Resolve any additional compatibility/security decision explicitly and retain regression evidence for its chosen behavior."
+      ],
+      "references": [
+        "compatibility/manifest.json",
+        "docs/adr/0039-php-ini-native-boundary.md",
+        "docs/m1-audit.md"
+      ]
+    },
+    {
+      "id": "M1-07",
+      "title": "Complete configuration acceptance gate",
+      "status": "open",
+      "acceptance": [
+        "Implement or identify a configuration-wide acceptance matrix/runner closing M1-01 through M1-06, with one reviewable result/provenance record and no silently skipped cases.",
+        "Run formatting, Clippy, workspace tests/doctests, warnings-denied Rustdoc, inventory/coverage and the complete applicable M1 differential/platform gate on the final state.",
+        "Keep parity --suite all blocked until its complete project suites exist. A focused-suite pass or the INI decision alone must not be reported as M1 completion."
+      ],
+      "references": [
+        "crates/xtask/src/main.rs",
+        "docs/testing.md",
+        "docs/m1-audit.md"
+      ]
+    }
+  ],
+  "approved_native_limits": [
+    {
+      "id": "php-ini",
+      "decision": "Explicitly reject native -d and XML ini; known incompatibility, no PHP fallback",
+      "reference": "docs/adr/0039-php-ini-native-boundary.md",
+      "does_not_complete_m1": true
+    }
+  ],
+  "later_milestones": {
+    "M2": "Lossless tokenizer and PHPCS token metadata",
+    "M3": "Registry, property schema/default binding, rule dependencies, file/annotation/pattern execution and serial dispatch",
+    "M4": "Native bundled sniff implementations and exact diagnostic behavior",
+    "M5": "Reports, generators and remaining report/CLI execution effects",
+    "M6": "Fixer changesets, fixed bytes, convergence and write behavior",
+    "M7": "Cache and worker execution/equivalence",
+    "M8": "Composer/release packaging and cross-target distribution",
+    "M9": "Ecosystem standard dependency closures and real-project parity",
+    "M10": "Optional TOML after core parity"
+  }
+}
