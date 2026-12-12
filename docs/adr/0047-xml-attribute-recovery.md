@@ -22,12 +22,13 @@ This supplements token/attribute syntax validation and applies equally to ordina
 settings and inert metadata. Adjacent attributes now produce a typed Malformed
 failure instead of a successful document.
 
-Extend diagnostic preflight for malformed attributes when the current tag has no
-namespace declarations. The element and completed attributes before the failed
-construct must use verified inherited or built-in bindings. Earlier unbound or
+For diagnostic preflight, the element and completed attributes before the failed
+construct must use verified bindings. Completed declarations on the current tag
+now come from the same lexical records under ADR 0048. Earlier unbound or
 alias-expanded duplicate attributes keep recovery unmapped because they can add
-namespace warnings. Current-tag declarations, incomplete namespace start tags
-and unverified warning paths remain separate gaps.
+namespace warnings. Completed current-tag declarations and incomplete bound namespace tags now use
+the shared lexical records described in ADR 0048. Failed declarations and
+unverified warning paths remain separate gaps.
 
 Preserve the pinned missing-value attribute local name and missing-separator
 construct failure. A fatal attribute construct emits earlier duplicate errors
@@ -52,6 +53,7 @@ unchanged XML bytes. Compact initial/final observations and provenance are in
 
 Existing input/depth/node/attribute/message bounds stay in force. No dependency,
 upstream pin, external entity policy or executable-extension boundary changes.
-Current-tag namespace declarations with malformed attributes, incomplete namespace
-tags and full namespace warning recovery remain open under M1-02. Linux oracle
+Failed namespace declarations and unverified namespace warning recovery remain
+open under M1-02; [ADR 0048](0048-namespace-declaration-recovery.md) extends the
+reviewed current-tag declaration and incomplete-tag behavior. Linux oracle
 evidence does not establish full libxml, platform, ecosystem or M1 acceptance.
