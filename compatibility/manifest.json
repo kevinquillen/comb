@@ -27236,7 +27236,7 @@
       "unsupported": [
         "DTD declarations (including internal entities)",
         "Non-UTF-8 encodings and XML 1.1",
-        "Custom namespaces, unknown settings/directives, and unmodeled nesting",
+        "Qualified directive names, unsupported namespace bindings, unknown unqualified settings/directives, and unmodeled nesting",
         "Non-declaration processing instructions (no handler is modeled or executed)"
       ],
       "behavior": "Typed Unsupported errors; no implicit PHP fallback, external entity loading, or configuration execution.",
@@ -31035,6 +31035,79 @@
       "Existing source/depth/event/diagnostic bounds retain an explicit native error instead of partial mappings",
       "Filesystem/startup/environment/platform acceptance and M1 remain incomplete",
       "No PHP/libxml runtime dependency, entity resolver or silent fallback"
+    ]
+  },
+  "m1_xml_namespace_metadata": {
+    "status": "partial",
+    "scope": "Lossless namespace declarations and bound qualified attribute metadata; unqualified PHPCS lookup and mode behavior preserved",
+    "document": "docs/adr/0045-xml-namespace-metadata.md",
+    "implementation_path": [
+      "crates/config/src/ruleset/mod.rs",
+      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/xml/namespaces.rs"
+    ],
+    "upstream_source": [
+      "src/Ruleset.php::processRuleset",
+      "src/Ruleset.php::shouldProcessElement"
+    ],
+    "test_ids": [
+      "xml-model/phpcs/namespace-unused",
+      "xml-model/phpcs/namespace-schema-alias",
+      "xml-model/phpcs/namespace-qualified-settings",
+      "xml-model/phpcs/namespace-inherited",
+      "xml-model/phpcs/namespace-rebound",
+      "xml-model/phpcs/namespace-xml-lang",
+      "xml-model/phpcs/namespace-child-declaration",
+      "xml-model/phpcs/namespace-default",
+      "xml-model/phpcs/namespace-default-reset",
+      "xml-model/phpcs/namespace-expanded-duplicate",
+      "xml-model/phpcs/namespace-uri-warning",
+      "xml-model/phpcs/namespace-before-declaration",
+      "xml-model/phpcs/namespace-default-qualified",
+      "xml-model/phpcbf/namespace-unused",
+      "xml-model/phpcbf/namespace-schema-alias",
+      "xml-model/phpcbf/namespace-qualified-settings",
+      "xml-model/phpcbf/namespace-inherited",
+      "xml-model/phpcbf/namespace-rebound",
+      "xml-model/phpcbf/namespace-xml-lang",
+      "xml-model/phpcbf/namespace-child-declaration",
+      "xml-model/phpcbf/namespace-default",
+      "xml-model/phpcbf/namespace-default-reset",
+      "xml-model/phpcbf/namespace-expanded-duplicate",
+      "xml-model/phpcbf/namespace-uri-warning",
+      "xml-model/phpcbf/namespace-before-declaration",
+      "xml-model/phpcbf/namespace-default-qualified",
+      "ruleset-plan/phpcs/namespace-includes",
+      "ruleset-plan/phpcs/namespace-default-arguments",
+      "ruleset-plan/phpcs/namespace-mode-attributes",
+      "ruleset-plan/phpcbf/namespace-includes",
+      "ruleset-plan/phpcbf/namespace-default-arguments",
+      "ruleset-plan/phpcbf/namespace-mode-attributes"
+    ],
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::namespace_metadata_preserves_qualified_names_values_and_scope_without_setting_flags",
+      "crates/config/tests/ruleset.rs::namespace_attributes_may_precede_declarations_and_empty_child_bindings_do_not_leak",
+      "crates/config/tests/ruleset.rs::namespace_metadata_count_has_an_explicit_resource_limit",
+      "crates/cli/tests/config_commands.rs::native_namespace_rulesets_load_without_schema_or_php_execution"
+    ],
+    "initial_model_mismatches": 26,
+    "initial_plan_mismatches": 6,
+    "final_focused_comparisons": 2289,
+    "final_mismatches": 0,
+    "evidence": "compatibility/baselines/namespace-metadata.json",
+    "model_evidence": "compatibility/baselines/xml-model.json#/runs/parity-xml-model-1797033892446733788-3628024",
+    "plan_evidence": "compatibility/baselines/ruleset-plan.json#/runs/parity-ruleset-plan-1797033892351462201-3628023",
+    "api_change": "Directive adds namespace_attributes; external struct literals and exhaustive patterns must be updated",
+    "limits": [
+      "100,000 attributes per element and 100,000 cumulative namespace attributes per document",
+      "Existing 8 MiB source/128 depth/100,000 node bounds remain"
+    ],
+    "limitations": [
+      "Qualified element names and non-ASCII qualified names remain unsupported",
+      "Unbound/reserved/empty prefixed bindings and full namespace diagnostic recovery remain unsupported",
+      "Canonical root xsi binding restriction remains; no schema validation/fetching, PHP/libxml dependency or fallback",
+      "Namespace metadata names/order/spans are native-unit evidence, not independently projected by the oracle",
+      "Filesystem/startup/environment/platform acceptance and M1 remain incomplete"
     ]
   }
 }

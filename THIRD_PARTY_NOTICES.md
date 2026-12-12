@@ -174,3 +174,8 @@ and Runner routing. Cascades, entity-reference errors, declaration messages and
 CDATA recovery are independently observed from pinned libxml through unchanged
 PHPCS processes. No libxml source or runtime dependency is bundled. Existing
 PHPCS notices apply to translated CLI formatting behavior.
+
+XML namespace metadata follows independently observed SimpleXML attribute/child
+views and pinned Ruleset configuration traversal. Qualified metadata retains its
+source without invoking a schema or namespace handler. No libxml source or runtime
+dependency is bundled; existing PHPCS notices apply to the translated traversal.

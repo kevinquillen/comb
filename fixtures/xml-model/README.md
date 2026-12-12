@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 33 cases run in both PHPCS and PHPCBF modes, producing 66 comparisons.
+The 46 cases run in both PHPCS and PHPCBF modes, producing 92 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -25,7 +25,7 @@ and explicit size/depth/node limits.
 
 The adapter currently supports UTF-8 XML 1.0. DTDs, processing instructions,
 alternate encodings, custom
-namespaces, unknown directives/settings, and unmodeled nesting fail explicitly.
+qualified directive names, unknown directives/settings, and unmodeled nesting fail explicitly.
 No schema is fetched, no external entity is loaded, and no PHP executes. The
 limits are 8 MiB of source, 128 nested elements, and 100,000 directive nodes.
 These limits and unsupported features are recorded in the compatibility manifest.
@@ -40,3 +40,13 @@ A BOM-prefixed ruleset with an empty child verifies acceptance after translating
 quick-xml offsets back to original source bytes. Native regressions additionally
 check original root and attribute spans; the structural oracle does not compare
 Rust source ranges. See [ADR 0043](../../docs/adr/0043-xml-tag-diagnostics.md).
+
+Thirteen namespace layouts expand the suite to 46 inputs and 92 comparisons.
+They verify the SimpleXML-visible unqualified settings/children/mode behavior for
+declarations, defaults/resets, schema aliases, inherited/rebound prefixes, built-in
+xml attributes, declaration order and reviewed warning cases. Native namespace
+metadata names, values, order and source ranges have separate unit assertions;
+they are not fields in the oracle projection. Schema locations remain data and
+no resolver is installed. Qualified element names and unbound/reserved/non-ASCII
+prefix contexts stay explicitly unsupported. See
+[ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
