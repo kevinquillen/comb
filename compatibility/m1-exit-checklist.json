@@ -101,14 +101,16 @@
         "compatibility/constructor-defaults.json",
         "compatibility/baselines/constructor-defaults.json",
         "docs/next-work.md",
-        "compatibility/baselines/constructor-overrides.json"
+        "compatibility/baselines/constructor-overrides.json",
+        "compatibility/baselines/constructor-input-order.json"
       ],
       "progress": {
         "primary_dispatch": "Mapped all 49 inventory entries to pinned upstream anchors; 48 have primary receipts in both modes and INI retains its approved rejection policy.",
         "new_boundary_cases": "31 unknown spellings and four positive report/verbosity controls, 70 new full-process observations. Existing native behavior matched the oracle.",
         "remaining": "Conditional/protected-value/error-validation branches and constructor phases are not exhaustively mapped; keep M1-01 partial.",
         "persisted_defaults": "All 14 getConfigData reads in restoreDefaults have empty/zero/nonempty isolated constructor cases; 84 new observations matched. Interactions remain open.",
-        "override_matrix": "Fourteen persisted settings verified through CLI overrides, late Config batches and XML arguments. 84 new matching observations; argument-settings now1040. Conditional error paths remain open."
+        "override_matrix": "Fourteen persisted settings verified through CLI overrides, late Config batches and XML arguments. 84 new matching observations; argument-settings now1040. Conditional error paths remain open.",
+        "constructor_composition": "Twelve file-list/stdin/project-discovery compositions matched in both modes, including validation ordering and explicit-standard suppression. Live TTY/platform timing remains open."
       }
     },
     {

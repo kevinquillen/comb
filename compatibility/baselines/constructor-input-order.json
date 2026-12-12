@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Twelve ordinary constructor discovery/file-list/stdin composition cases in both modes; platform/TTY timing remains open",
+  "raw_artifacts": ".artifacts/parity-argument-settings-1797090758076754301-2069",
+  "summary": {
+    "failures": 0,
+    "native_comparisons": 1064,
+    "oracle_cases": 1064,
+    "oracle_only": false
+  },
+  "context_sha256": "bfa93937361b8d1086b4d408d872bb67cb61419f45429d43a176a03cc31ab014",
+  "summary_sha256": "1275d98baf557751ca2640a281ed0946746dd4e693ce327d8930f1876a5035db",
+  "fixture_sha256": "596a77e7ac73fd0f43a10b687f4e1247f35f59418f91dd756f8778aa42ed7b82"
+}
