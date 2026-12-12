@@ -320,6 +320,258 @@
       "path": "config/café/phpcs.xml",
       "xml": "<ruleset xmlns:xsi=\"urn:metadata\" xmlns:m=\"urn:metadata\" xsi:name=\"hidden\" m:value=\"hidden\" name=\"Visible\"/>",
       "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-c0",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:À=\"urn:metadata\" À:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-d6",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:Ö=\"urn:metadata\" Ö:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-d8",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:Ø=\"urn:metadata\" Ø:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-f6",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:ö=\"urn:metadata\" ö:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-f8",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:ø=\"urn:metadata\" ø:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-2ff",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:˿=\"urn:metadata\" ˿:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-370",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:Ͱ=\"urn:metadata\" Ͱ:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-37d",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:ͽ=\"urn:metadata\" ͽ:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-37f",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:Ϳ=\"urn:metadata\" Ϳ:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-1fff",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:῿=\"urn:metadata\" ῿:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-200c",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:‌=\"urn:metadata\" ‌:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-200d",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:‍=\"urn:metadata\" ‍:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-2070",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:⁰=\"urn:metadata\" ⁰:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-218f",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:↏=\"urn:metadata\" ↏:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-2c00",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:Ⰰ=\"urn:metadata\" Ⰰ:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-2fef",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:⿯=\"urn:metadata\" ⿯:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-3001",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:、=\"urn:metadata\" 、:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-d7ff",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:퟿=\"urn:metadata\" ퟿:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-f900",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:豈=\"urn:metadata\" 豈:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-fdcf",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:﷏=\"urn:metadata\" ﷏:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-fdf0",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:ﷰ=\"urn:metadata\" ﷰ:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-fffd",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:�=\"urn:metadata\" �:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-10000",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:𐀀=\"urn:metadata\" 𐀀:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-start-effff",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:󯿿=\"urn:metadata\" 󯿿:name=\"hidden\" name=\"visible\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-tail-b7",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:p·=\"urn:metadata\" p·:name=\"hidden\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-tail-300",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:p̀=\"urn:metadata\" p̀:name=\"hidden\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-tail-36f",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:pͯ=\"urn:metadata\" pͯ:name=\"hidden\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-tail-203f",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:p‿=\"urn:metadata\" p‿:name=\"hidden\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-tail-2040",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:p⁀=\"urn:metadata\" p⁀:name=\"hidden\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-local",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:p=\"urn:metadata\" p:规则=\"opaque\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-inherited",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:规则=\"urn:outer\"><rule 规则:ref=\"hidden\" ref=\"A\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-rebound",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:规则=\"urn:outer\"><rule xmlns:规则=\"urn:inner\" 规则:ref=\"hidden\"/><rule 规则:name=\"outer\"/></ruleset>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-unicode-declaration-order",
+      "path": "rules.xml",
+      "xml": "<ruleset 规则:name=\"hidden\" xmlns:规则=\"urn:metadata\"/>",
+      "expected_valid": true
+    },
+    {
+      "id": "namespace-invalid-start-300",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:̀=\"urn:metadata\" ̀:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-37e",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:;=\"urn:metadata\" ;:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-200b",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:​=\"urn:metadata\" ​:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-200e",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:‎=\"urn:metadata\" ‎:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-2190",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:←=\"urn:metadata\" ←:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-3000",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:　=\"urn:metadata\" 　:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-e000",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:=\"urn:metadata\" :name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-fdd0",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:﷐=\"urn:metadata\" ﷐:name=\"hidden\"/>",
+      "expected_valid": false
+    },
+    {
+      "id": "namespace-invalid-start-f0000",
+      "path": "rules.xml",
+      "xml": "<ruleset xmlns:󰀀=\"urn:metadata\" 󰀀:name=\"hidden\"/>",
+      "expected_valid": false
     }
   ]
 }

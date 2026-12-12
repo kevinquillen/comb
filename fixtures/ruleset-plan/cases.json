@@ -2689,6 +2689,15 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "namespace-unicode-include",
+      "files": {
+        "root.xml": "<ruleset xmlns:规则=\"urn:metadata\"><rule ref=\"./child.xml\" 规则:ref=\"Missing\"/><arg name=\"parallel\" value=\"2\" 规则:phpcs-only=\"true\"/></ruleset>",
+        "child.xml": "<ruleset xmlns:δ=\"urn:metadata\"><arg name=\"encoding\" value=\"ASCII\" δ:value=\"hidden\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": []
     }
   ]
 }
