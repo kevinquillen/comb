@@ -946,6 +946,35 @@ fn document_start_xml_errors_match_positions_without_php_execution() {
     }
 }
 
+/// Successful-document warnings do not leak into an included XML failure without PHP.
+#[test]
+fn included_xml_errors_do_not_retain_parent_namespace_warnings() {
+    let (_d, root, bin) = package();
+    let parent = br#"<ruleset xmlns:m="urn:m" xmlns:n="urn:m" m:parent="1" n:parent="2"><rule ref="./inputs/error.xml"/></ruleset>"#;
+    let child = b"<ruleset><rule></arg></ruleset>";
+    fs::create_dir_all(root.join("inputs")).unwrap();
+    fs::write(root.join("warning.xml"), parent).unwrap();
+    let path = root.join("inputs/error.xml");
+    fs::write(&path, child).unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=warning.xml")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    let mut expected = b"ERROR: Ruleset ".to_vec();
+    expected.extend_from_slice(path.canonicalize().unwrap().as_os_str().as_encoded_bytes());
+    expected.extend_from_slice(format!(" is not valid{eol}- On line 1, column 22: Opening and ending tag mismatch: rule line 1 and arg{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    assert_eq!(output.stderr, expected);
+    assert_eq!(fs::read(root.join("warning.xml")).unwrap(), parent);
+    assert_eq!(fs::read(path).unwrap(), child);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
 /// Namespace metadata reaches startup without executing or resolving schema bytes.
 #[test]
 fn native_namespace_rulesets_load_without_schema_or_php_execution() {

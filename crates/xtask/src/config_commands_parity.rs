@@ -333,26 +333,115 @@ const EXPANDED_ERRORS: &[&str] = &[
     "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=\"1\" b=\"2\" c=no/></ruleset>",
 ];
 
-/// Admit bounded missing-tag documents or an exact reviewed malformed-tag corpus.
-/// The isolated installation has no standard markers, initial config or other
-/// inputs, and the only command selects this file before any XML-driven execution.
-fn safe_xml_error(case: &Case) -> bool {
-    case.xml_error.as_ref().is_some_and(|source| {
-        (!source.contains('<')
-            || TAG_ERRORS.contains(&source.as_str())
-            || LEXICAL_ERRORS.contains(&source.as_str())
-            || QUALIFIED_ERRORS.contains(&source.as_str())
-            || URI_ERRORS.contains(&source.as_str())
-            || ATTRIBUTE_ERRORS.contains(&source.as_str())
-            || SCOPE_ERRORS.contains(&source.as_str())
-            || EXPANDED_ERRORS.contains(&source.as_str()))
-            && source.len() <= 4096
-    }) && case.installed_catalog
+/// Exact local XML chains whose final file fails before extension registration.
+const INCLUDED_XML_ERRORS: &[(&str, &[(&str, &str)])] = &[
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[("inputs/child.xml", "<ruleset><rule></arg></ruleset>")],
+    ),
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[(
+            "inputs/child.xml",
+            "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:current=\"1\" n:current=\"2\"></arg></ruleset>",
+        )],
+    ),
+    (
+        "<ruleset><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[
+            (
+                "inputs/child.xml",
+                "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:child=\"1\" n:child=\"2\"><rule ref=\"./grandchild.xml\"/></ruleset>",
+            ),
+            ("inputs/grandchild.xml", "<ruleset><rule></arg></ruleset>"),
+        ],
+    ),
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[
+            (
+                "inputs/child.xml",
+                "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:child=\"1\" n:child=\"2\"><rule ref=\"./grandchild.xml\"/></ruleset>",
+            ),
+            ("inputs/grandchild.xml", "<ruleset><rule></arg></ruleset>"),
+        ],
+    ),
+    (
+        "<ruleset><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/second.xml\"/></ruleset>",
+        &[
+            (
+                "inputs/first.xml",
+                "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:prior=\"1\" n:prior=\"2\"/></ruleset>",
+            ),
+            ("inputs/second.xml", "<ruleset><rule></arg></ruleset>"),
+        ],
+    ),
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/second.xml\"/></ruleset>",
+        &[
+            (
+                "inputs/first.xml",
+                "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:prior=\"1\" n:prior=\"2\"/></ruleset>",
+            ),
+            ("inputs/second.xml", "<ruleset><rule></arg></ruleset>"),
+        ],
+    ),
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[(
+            "inputs/child.xml",
+            "<ruleset xmlns:规则=\"urn:m\"><规则:名称></规则:属性></ruleset>",
+        )],
+    ),
+    (
+        "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/café.xml\"/></ruleset>",
+        &[("inputs/café.xml", "not XML")],
+    ),
+];
+
+/// Require the isolated catalog and fixed single XML-selection command.
+fn xml_error_context(case: &Case) -> bool {
+    case.installed_catalog
         && case.standard_markers.is_empty()
-        && case.input_files.is_empty()
         && case.initial.is_none()
         && !case.missing_standard
         && case.steps == [vec!["--standard=broken.xml".to_owned()]]
+}
+
+/// Admit complete reviewed include chains, never arbitrary XML or extra files.
+/// Every literal chain ends in a malformed local file before sniff registration.
+fn safe_xml_include_error(case: &Case) -> bool {
+    xml_error_context(case)
+        && case.xml_error.as_ref().is_some_and(|root| {
+            INCLUDED_XML_ERRORS.iter().any(|(source, files)| {
+                root == source
+                    && case.input_files.len() == files.len()
+                    && files.iter().all(|(path, contents)| {
+                        case.input_files
+                            .get(*path)
+                            .is_some_and(|value| value == contents)
+                    })
+            })
+        })
+}
+
+/// Admit exact malformed documents or reviewed local chains ending in failure.
+/// Valid standalone XML, extra inputs and other execution contexts stay excluded.
+fn safe_xml_error(case: &Case) -> bool {
+    safe_xml_include_error(case)
+        || (xml_error_context(case)
+            && case.input_files.is_empty()
+            && case.xml_error.as_ref().is_some_and(|source| {
+                (!source.contains('<')
+                    || TAG_ERRORS.contains(&source.as_str())
+                    || LEXICAL_ERRORS.contains(&source.as_str())
+                    || QUALIFIED_ERRORS.contains(&source.as_str())
+                    || URI_ERRORS.contains(&source.as_str())
+                    || ATTRIBUTE_ERRORS.contains(&source.as_str())
+                    || SCOPE_ERRORS.contains(&source.as_str())
+                    || EXPANDED_ERRORS.contains(&source.as_str()))
+                    && source.len() <= 4096
+            }))
 }
 
 /// Compare actual binaries and exact output/status/files with isolated pinned Config.
@@ -430,13 +519,14 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             }
         }
         for (name, contents) in &c.input_files {
-            if !name.starts_with("inputs/")
-                || !Path::new(name)
-                    .components()
-                    .all(|p| matches!(p, std::path::Component::Normal(_)))
-                || contents
-                    .lines()
-                    .any(|line| !matches!(line, "src/Config.php" | "." | "missing.php" | ""))
+            if !safe_xml_include_error(c)
+                && (!name.starts_with("inputs/")
+                    || !Path::new(name)
+                        .components()
+                        .all(|p| matches!(p, std::path::Component::Normal(_)))
+                    || contents
+                        .lines()
+                        .any(|line| !matches!(line, "src/Config.php" | "." | "missing.php" | "")))
             {
                 return Err(Error::Invalid("unsafe command input fixture".into()));
             }
@@ -862,7 +952,54 @@ mod xml_error_tests {
         TAG_ERRORS, URI_ERRORS, safe_xml_error,
     };
 
-    /// Even syntactically valid XML must never reach this negative-only oracle path.
+    /// Include fixtures admit exact data-only chains and reject altered sources/context.
+    #[test]
+    fn warning_isolation_guard_rejects_changed_inputs_and_execution_context() {
+        let suite: super::Suite =
+            serde_json::from_str(include_str!("../../../fixtures/config-commands/cases.json"))
+                .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| case.id.starts_with("xml-isolation-"))
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 8);
+        for mut case in cases {
+            assert!(safe_xml_error(&case));
+            case.steps[0].push("--version".into());
+            assert!(!safe_xml_error(&case));
+            case.steps[0].pop();
+            case.initial = Some(vec![]);
+            assert!(!safe_xml_error(&case));
+            case.initial = None;
+            case.standard_markers
+                .push("src/Standards/Fixture/ruleset.xml".into());
+            assert!(!safe_xml_error(&case));
+            case.standard_markers.clear();
+            let original = case.input_files.clone();
+            case.input_files.clear();
+            assert!(!safe_xml_error(&case));
+            case.input_files = original.clone();
+            case.input_files
+                .values_mut()
+                .next()
+                .unwrap()
+                .push_str("<autoload>must-not-execute.php</autoload>");
+            assert!(!safe_xml_error(&case));
+            case.input_files = original.clone();
+            case.input_files
+                .insert("inputs/run.php".into(), "<?php exit(0);".into());
+            assert!(!safe_xml_error(&case));
+            case.input_files = original;
+            case.xml_error
+                .as_mut()
+                .unwrap()
+                .push_str("<autoload>must-not-execute.php</autoload>");
+            assert!(!safe_xml_error(&case));
+        }
+    }
+
+    /// Standalone valid XML must never reach this negative-only oracle path.
     #[test]
     fn document_start_fixture_guard_rejects_xml_and_unreviewed_contexts() {
         let mut case = Case {

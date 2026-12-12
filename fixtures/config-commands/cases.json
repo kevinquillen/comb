@@ -6274,6 +6274,146 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=\"1\" b=\"2\" c=no/></ruleset>"
+    },
+    {
+      "id": "xml-isolation-parent-warning",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-child-warning",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:current=\"1\" n:current=\"2\"></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-nested-clean-root",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:child=\"1\" n:child=\"2\"><rule ref=\"./grandchild.xml\"/></ruleset>",
+        "inputs/grandchild.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-nested-warnings",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:child=\"1\" n:child=\"2\"><rule ref=\"./grandchild.xml\"/></ruleset>",
+        "inputs/grandchild.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-siblings",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/second.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/first.xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:prior=\"1\" n:prior=\"2\"/></ruleset>",
+        "inputs/second.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-repeated-sibling",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/first.xml\"/><rule ref=\"./inputs/second.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/first.xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:prior=\"1\" n:prior=\"2\"/></ruleset>",
+        "inputs/second.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-unicode-error",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset xmlns:规则=\"urn:m\"><规则:名称></规则:属性></ruleset>"
+      }
+    },
+    {
+      "id": "xml-isolation-unicode-path",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" m:parent=\"1\" n:parent=\"2\"><rule ref=\"./inputs/café.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/café.xml": "not XML"
+      }
     }
   ]
 }
