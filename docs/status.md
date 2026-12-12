@@ -34,8 +34,8 @@ See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later
 
 ## Recorded evidence
 
-The [retained checkpoint](../compatibility/baselines/cli-dispatch-coverage.json) records 2403 comparisons, 0 mismatches,
-239 unit/integration tests and 18 doctests. These are historical observations;
+The [retained checkpoint](../compatibility/baselines/unicode-namespaces.json) records 2681 comparisons, 0 mismatches,
+241 unit/integration tests and 18 doctests. These are historical observations;
 status generation does not rerun tests or establish current-source/platform parity.
 
 ## Review boundary

@@ -1,6 +1,6 @@
 # Ordered ruleset plan fixtures
 
-Two hundred seventeen small original layouts run in both PHPCS modes for 434
+Two hundred eighteen small original layouts run in both PHPCS modes for 436
 observations. XML
 contents are specified in cases.json; every listed sniff file is generated with
 fixed inert text. No PHP fixture source or extension code is supplied.
@@ -230,3 +230,6 @@ Ruleset selection must be loaded from that supplied cwd, matching lookup, while
 dot-prefixed references retain their ruleset-parent base. Native tests distinguish
 bare and dotted paths with conflicting cwd/parent targets in both modes without
 changing global cwd. This handoff previously failed after a successful lookup.
+
+One Unicode namespace include layout brings the suite to 218 layouts and 436
+observations, retaining argument and include order without executing PHP fixtures.

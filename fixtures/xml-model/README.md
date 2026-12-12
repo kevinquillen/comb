@@ -1,7 +1,7 @@
 # Unresolved XML model fixtures
 
 This suite covers the XML input boundary before ruleset resolution or execution.
-The 53 cases run in both PHPCS and PHPCBF modes, producing 106 comparisons.
+The 95 cases run in both PHPCS and PHPCBF modes, producing 190 comparisons.
 Four inputs reference unchanged fixtures from the pinned upstream checkout;
 the remaining inputs are original compact strings in `cases.json`.
 
@@ -47,7 +47,7 @@ declarations, defaults/resets, schema aliases, inherited/rebound prefixes, built
 xml attributes, declaration order and reviewed warning cases. Native namespace
 metadata names, values, order and source ranges have separate unit assertions;
 they are not fields in the oracle projection. Schema locations remain data and
-no resolver is installed. Qualified element names and unbound/reserved/non-ASCII
+no resolver is installed. Qualified element names and unbound/reserved
 prefix contexts stay explicitly unsupported. See
 [ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
 
@@ -57,3 +57,9 @@ Root xsi spellings remain opaque metadata and do not require the conventional
 schema URI. These cases compare SimpleXML-visible settings/children/modes; raw
 metadata/source ranges and compatibility views have separate native assertions.
 See the follow-up in [ADR 0045](../../docs/adr/0045-xml-namespace-metadata.md).
+
+Forty-two Unicode namespace layouts verify all reviewed range endpoints, combining
+continuations, scope and declaration order, plus invalid initial characters.
+Parse validity and ordinary settings/mode projection are compared in both modes.
+The native metadata test separately verifies names and source ranges. Qualified
+attribute names retain Unicode bytes; qualified directive names remain unsupported.

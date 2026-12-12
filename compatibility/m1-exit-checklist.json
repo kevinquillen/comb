@@ -65,19 +65,17 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/cli-dispatch-coverage.json",
-    "sha256": "bec92f1d415651a4962b7202abc541627f06a0682b2fda67ec9eaed6dd37774a",
-    "comparison_count": 2403,
+    "path": "compatibility/baselines/unicode-namespaces.json",
+    "sha256": "9a7ea7004f23096574467a560a0fe51bd72ded4aa871d242852c2b1273449d23",
+    "comparison_count": 2681,
     "mismatches": 0,
-    "unit_integration": 239,
+    "unit_integration": 241,
     "doctests": 18,
     "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
     "verified_source_files": [
-      "crates/config/src/ruleset/xml.rs",
+      "crates/config/src/ruleset/xml/namespaces.rs",
       "crates/config/src/ruleset/mod.rs",
-      "crates/config/src/ruleset/includes.rs",
       "crates/config/tests/ruleset.rs",
-      "crates/config/tests/plan.rs",
       "crates/cli/tests/config_commands.rs",
       "fixtures/xml-model/cases.json",
       "fixtures/ruleset-plan/cases.json"
@@ -126,8 +124,12 @@
         "crates/config/src/ruleset/xml.rs",
         "crates/config/src/ruleset/xml/namespaces.rs",
         "crates/config/src/ruleset/xml/diagnostics.rs",
-        "docs/adr/0045-xml-namespace-metadata.md"
-      ]
+        "docs/adr/0045-xml-namespace-metadata.md",
+        "compatibility/baselines/unicode-namespaces.json"
+      ],
+      "progress": {
+        "unicode_names": "Verified valid Unicode prefixes and qualified attribute local names, including range endpoints and invalid initial characters. Qualified directives and namespace diagnostic recovery remain open."
+      }
     },
     {
       "id": "M1-03",
