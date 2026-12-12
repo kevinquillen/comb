@@ -369,6 +369,6 @@ Twenty-three negative-only command layouts cover bound namespace tag/attribute
 and mixed lexical diagnostics. Recovery retains raw QName mismatch detection,
 libxml's displayed-name distinctions, Unicode columns and ordered messages.
 A conservative namespace guard leaves warning-bearing/unverified contexts
-unmapped. URI authority/path/query/escape syntax and malformed namespace
-attributes still need coverage. Parser acceptance is unchanged. See
+unmapped. Common absolute URI authority/path/query/escape forms now have coverage.
+Unverified URI forms and malformed namespace attributes still need coverage. Parser acceptance is unchanged. See
 [ADR 0046](adr/0046-qualified-xml-diagnostics.md); M1-02 remains partial.

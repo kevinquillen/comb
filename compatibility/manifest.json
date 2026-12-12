@@ -31240,10 +31240,30 @@
       "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
     ],
     "limitations": [
-      "Conservative absolute ASCII URI subset and built-in XML namespace only for mapped recovery; general URI metadata acceptance unchanged",
+      "Reviewed absolute opaque/hierarchical ASCII URI forms for mapped recovery; unverified URI forms and general URI metadata acceptance unchanged",
       "Warning-bearing namespaces, broader URI forms, duplicate declarations and malformed namespace attributes remain unmapped",
       "Unbound/reserved/empty-prefixed bindings retain explicit rejection; M1-02 remains incomplete",
       "Linux live oracle evidence does not establish platform/ecosystem parity"
+    ]
+  },
+  "m1_namespace_uri_diagnostics": {
+    "status": "partial",
+    "scope": "Mapped diagnostics with reviewed absolute hierarchical namespace URI metadata; no network/normalization or parser acceptance change",
+    "implementation_path": "crates/config/src/ruleset/xml/diagnostics/namespaces/uri.rs",
+    "document": "docs/adr/0046-qualified-xml-diagnostics.md",
+    "evidence": "compatibility/baselines/namespace-uri-diagnostics.json",
+    "fixture_layouts": 19,
+    "initial_command_mismatches": 30,
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::hierarchical_namespace_uri_retains_exact_tag_diagnostics",
+      "crates/config/tests/ruleset.rs::namespace_diagnostic_recovery_refuses_unverified_warning_sequences",
+      "crates/cli/tests/config_commands.rs::document_start_xml_errors_match_positions_without_php_execution"
+    ],
+    "limitations": [
+      "Empty authorities/ports, out-of-range ports, IPvFuture/scoped literals, non-ASCII IRIs and broader opaque forms remain unmapped",
+      "Warning-bearing namespace URI syntax and malformed namespace attribute recovery remain incomplete",
+      "Parser metadata acceptance and URI identity are unchanged; no schema/DNS/resource fetching",
+      "Linux live oracle evidence does not establish platform/ecosystem parity; M1 remains incomplete"
     ]
   }
 }

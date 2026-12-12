@@ -221,3 +221,13 @@ The suite compares complete streams/status/config bytes and checks unchanged XML
 Names, namespace scope, aliases, BOM/CRLF columns, duplicate attributes and mixed
 recovery are exercised. Warning-bearing or unverified namespace contexts retain
 explicit native errors. See [ADR 0046](../../docs/adr/0046-qualified-xml-diagnostics.md).
+
+
+Nineteen hierarchical namespace URI layouts bring the corpus to 342 transactions
+and 736 observations. They verify HTTP/HTTPS authority/path/query/fragment and
+percent escapes, user information, IPv6, default namespaces, local rebindings,
+schema metadata and Unicode/BOM/CRLF positions. Fifteen initial layouts exposed
+30 output mismatches. The exact negative-only URI corpus is admitted by preflight;
+appended or arbitrary XML remains excluded. URI syntax is inspected as data only,
+with no network lookup or schema fetching. See
+[ADR 0046](../../docs/adr/0046-qualified-xml-diagnostics.md#follow-up-absolute-hierarchical-namespace-uris).
