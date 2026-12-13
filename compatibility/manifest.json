@@ -31364,5 +31364,28 @@
       "Focused898 command comparisons are a new run; prior2965 broad checkpoint remains historical, not summed or relabeled",
       "Linux live oracle evidence does not establish platform/ecosystem parity; M1 remains incomplete"
     ]
+  },
+  "m1_relative_namespace_diagnostics": {
+    "status": "partial",
+    "scope": "Reviewed relative default namespace warnings alongside fatal XML failures; prefixed relative bindings stay quiet and native acceptance is unchanged",
+    "implementation_path": [
+      "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
+      "crates/config/src/ruleset/xml/diagnostics/namespaces/uri.rs",
+      "crates/config/src/ruleset/xml/diagnostics/lexical.rs"
+    ],
+    "document": "docs/adr/0051-relative-namespace-diagnostics.md",
+    "evidence": "compatibility/baselines/relative-namespace-diagnostics.json",
+    "fixture_layouts": 20,
+    "initial_command_mismatches": 38,
+    "native_tests": [
+      "crates/config/tests/ruleset.rs::relative_default_namespace_warnings_keep_source_order_and_positions",
+      "crates/config/src/ruleset/xml/diagnostics.rs::tests::warning_only_documents_have_no_fatal_diagnostic_projection",
+      "crates/cli/tests/config_commands.rs::native_relative_namespace_warning_precedes_fatal_xml_error"
+    ],
+    "limitations": [
+      "Failed declarations, unbound/reserved bindings and invalid/unreviewed URI diagnostics remain incomplete",
+      "No native acceptance, execution-policy, runtime dependency or oracle/upstream pin changes",
+      "Live Linux evidence does not establish platform/ecosystem parity; M1-02 remains partial"
+    ]
   }
 }

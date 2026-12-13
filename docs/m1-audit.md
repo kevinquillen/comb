@@ -415,3 +415,15 @@ so no cross-document accumulation state is added. The command oracle admits only
 exact local chains ending in malformed XML; source bytes remain unchanged.
 See [ADR 0050](adr/0050-xml-warning-isolation.md). Other namespace classes and M1
 acceptance requirements remain open.
+
+## Relative namespace URI diagnostics
+
+Twenty malformed layouts verify default relative-URI warnings before later
+lexical/tag/EOF errors, quiet relative prefixed bindings, expanded-name alias
+identity and nested/reset/inherited scope. Source positions retain Unicode,
+BOM and CRLF behavior. Initial execution exposed 38 mismatches across the 40 new
+observations; final paired execution matches. Native XML acceptance is unchanged,
+warnings alone remain valid and no URI is fetched. Exact negative-only oracle
+admission and malformed/resource regressions remain in place. See
+[ADR 0051](adr/0051-relative-namespace-diagnostics.md). Failed declarations/bindings,
+invalid/unreviewed URI diagnostics and the other M1 acceptance areas remain open.
