@@ -1,0 +1,17 @@
+[package]
+name = "comb-tokenizer"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Lossless raw PHP token streams for Comb's native pipeline"
+
+[dependencies]
+mago-syntax.workspace = true
+mago-syntax-core.workspace = true
+mago-database.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
