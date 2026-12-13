@@ -6963,6 +6963,280 @@
       "installed_catalog": true,
       "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/><arg name=\"parallel\" value=\"bad\"/></ruleset>",
       "input_files": {}
+    },
+    {
+      "id": "cached-config-type",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-legacy",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-combined",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties><type>INVALID</type></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-rules",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>first</type></rule><rule ref=\"Missing.Two.Sniff\"><type>second</type></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-properties",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-reserved",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Internal\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-reserved-case",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"iNtErNaL\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-reserved-exclude",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><exclude name=\"Internal\"/></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-internal-type",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Internal.NoCodeFound\"><type>invalid</type></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-mode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type phpcs-only=\"true\">invalid</type><properties phpcbf-only=\"true\"><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-fatal-child",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "cached-config-file-default",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule><file>missing.php</file></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-nested",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.Parent.Sniff\"><type>parent</type></rule><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule ref=\"Missing.Child.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>"
+      }
+    },
+    {
+      "id": "cached-config-whitespace-type",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type> WaRnInG </type></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-valid-type-legacy",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>warning</type><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-hidden-settings",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><type phpcs-only=\"false\">invalid</type><properties phpcbf-only=\"false\"><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-empty-array-value",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"\" type=\"array\" value=\"\"/></properties></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "cached-config-duplicate-properties",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+      "input_files": {}
     }
   ]
 }
