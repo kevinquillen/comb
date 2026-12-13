@@ -7455,6 +7455,219 @@
       "standard_markers": [
         "src/Standards/Fixture/ruleset.xml"
       ]
+    },
+    {
+      "id": "symlink-standard-dangling",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/dangling.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/placeholder": ""
+      },
+      "symlinks": {
+        "inputs/dangling.xml": "missing.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-wrong-target-extension",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/target.php": ""
+      },
+      "symlinks": {
+        "inputs/alias.xml": "real/target.php"
+      }
+    },
+    {
+      "id": "symlink-standard-xml-target-extension",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias.php"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/target.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias.php": "real/target.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-directory-without-ruleset",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/placeholder": ""
+      },
+      "symlinks": {
+        "inputs/alias": "real"
+      }
+    },
+    {
+      "id": "symlink-standard-directory-invalid-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/ruleset.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias": "real"
+      }
+    },
+    {
+      "id": "symlink-standard-file-invalid-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/target.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias.xml": "real/target.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-chain-invalid-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/target.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias.xml": "second.xml",
+        "inputs/second.xml": "real/target.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-directory-nonfile-ruleset",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/ruleset.xml/placeholder": ""
+      },
+      "symlinks": {
+        "inputs/alias": "real"
+      }
+    },
+    {
+      "id": "symlink-standard-include-invalid-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/root.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/root.xml": "<ruleset><rule ref='./alias.xml'/></ruleset>",
+        "inputs/real/target.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias.xml": "real/target.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-validation-before-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias,inputs/dangling.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/ruleset.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias": "real",
+        "inputs/dangling.xml": "missing.xml"
+      }
+    },
+    {
+      "id": "symlink-standard-terminal-before-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/alias.xml",
+          "--version"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "input_files": {
+        "inputs/real/target.xml": "not XML"
+      },
+      "symlinks": {
+        "inputs/alias.xml": "real/target.xml"
+      }
     }
   ]
 }

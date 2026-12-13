@@ -317,3 +317,13 @@ files, extra XML, execution flags and installed-root changes are rejected. Exist
 native behavior already matched. These Linux observations do not verify unreadable
 files or macOS/Windows PHP behavior. See the
 [retained evidence](../../compatibility/baselines/nonfile-standard-validation.json).
+
+
+Eleven exact symlink layouts add 22 observations, bringing this suite to 1,054
+comparisons. They cover dangling links, physical target extensions, file/directory/
+chained aliases, canonical invalid-XML paths, included aliases, non-file ruleset.xml
+and validation/terminal ordering. Native behavior already matched. Only reviewed
+inert argv/files/link maps are accepted; all regular paths precede links and both
+input bytes and link targets are checked afterward. These are Linux CLI comparisons,
+not platform-native PHP or general symlink acceptance. See
+[the evidence](../../compatibility/baselines/symlink-standard-startup.json).
