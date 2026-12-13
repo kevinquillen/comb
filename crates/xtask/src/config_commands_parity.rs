@@ -35,6 +35,8 @@ struct Case {
     #[serde(default)]
     installed_catalog: bool,
     #[serde(default)]
+    bundled_catalog: bool,
+    #[serde(default)]
     missing_standard: bool,
     #[serde(default)]
     xml_error: Option<String>,
@@ -43,6 +45,27 @@ struct Case {
 }
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Admit bundled XML only for exact informational requests ending before XML loading.
+fn safe_bundled_catalog(case: &Case) -> bool {
+    if !case.installed_catalog
+        || case.read_only_config
+        || case.missing_standard
+        || case.xml_error.is_some()
+        || !case.input_files.is_empty()
+        || case.steps.len() != 1
+    {
+        return false;
+    }
+    let args = case.steps[0].iter().map(String::as_str).collect::<Vec<_>>();
+    if case.initial.is_none() && case.standard_markers.is_empty() {
+        return matches!(args.as_slice(), ["-i"] | ["--standard=psr12", "-i"]);
+    }
+    case.initial.as_ref().is_some_and(|values| {
+        values.as_slice() == [("installed_paths".into(), "./inputs/extra".into())]
+    }) && case.standard_markers == ["inputs/extra/Custom/ruleset.xml"]
+        && args == ["-i"]
 }
 
 /// Admit only guaranteed Runner validation failures before XML or PHP loading.
@@ -426,6 +449,7 @@ const INCLUDED_XML_ERRORS: &[(&str, &[(&str, &str)])] = &[
 /// Require the isolated catalog and fixed single XML-selection command.
 fn xml_error_context(case: &Case) -> bool {
     case.installed_catalog
+        && !case.bundled_catalog
         && case.standard_markers.is_empty()
         && case.initial.is_none()
         && !case.missing_standard
@@ -482,6 +506,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     let bytes = fs::read(root.join("fixtures/config-commands/cases.json"))?;
     let suite: Suite = serde_json::from_slice(&bytes)?;
     let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
+    if suite.cases.iter().any(|case| case.bundled_catalog) {
+        crate::dev_catalog::validate(root)?;
+    }
     if suite.upstream_commit != lock["upstream"]["commit"] || suite.cases.is_empty() {
         return Err(Error::Invalid("invalid config command suite pin".into()));
     }
@@ -500,6 +527,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 .any(|s| s.is_empty() || s.iter().any(|s| s.contains('\0')))
         {
             return Err(Error::Invalid("invalid config command fixture".into()));
+        }
+        if c.bundled_catalog && !safe_bundled_catalog(c) {
+            return Err(Error::Invalid("unsafe bundled catalog command".into()));
         }
         if c.read_only_config && c.initial.is_none() {
             return Err(Error::Invalid(
@@ -721,6 +751,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 if c.installed_catalog {
                     fs::create_dir_all(base.join("src/Util"))?;
                     fs::write(base.join("src/Util/Standards.php"), &standards_source)?;
+                    if c.bundled_catalog {
+                        crate::dev_catalog::materialize(&base, false)?;
+                    }
                     for name in &c.standard_markers {
                         let file = base.join(name);
                         fs::create_dir_all(
@@ -870,6 +903,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                     if fs::read(base.join("src/Util/Standards.php"))? != standards_source {
                         return Err(Error::Blocked("copied Standards source changed".into()));
                     }
+                    if c.bundled_catalog {
+                        crate::dev_catalog::materialize(&base, true)?;
+                    }
                     for name in &c.standard_markers {
                         if fs::read(base.join(name))? != b"INERT_STANDARD_MARKER\n" {
                             return Err(Error::Blocked("installed marker changed".into()));
@@ -923,7 +959,40 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Case, safe_missing_standard};
+    use super::{Case, safe_bundled_catalog, safe_missing_standard};
+
+    /// Full retained XML is admitted only behind exact non-executing list requests.
+    #[test]
+    fn bundled_catalog_guard_rejects_execution_and_changed_contexts() {
+        let suite: super::Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/config-commands/cases.json"
+        ))
+        .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| case.bundled_catalog)
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 3);
+        for mut case in cases {
+            assert!(safe_bundled_catalog(&case));
+            case.steps[0].push("--bootstrap=src/Config.php".into());
+            assert!(!safe_bundled_catalog(&case));
+            case.steps[0].pop();
+            case.xml_error = Some("<ruleset/>".into());
+            assert!(!safe_bundled_catalog(&case));
+            case.xml_error = None;
+            case.input_files
+                .insert("inputs/run.php".into(), "<?php exit(0);".into());
+            assert!(!safe_bundled_catalog(&case));
+            case.input_files.clear();
+            case.installed_catalog = false;
+            assert!(!safe_bundled_catalog(&case));
+            case.installed_catalog = true;
+            case.initial = Some(vec![("installed_paths".into(), "../outside".into())]);
+            assert!(!safe_bundled_catalog(&case));
+        }
+    }
 
     /// Invalid fixtures must never let the oracle reach XML or extension execution.
     #[test]
@@ -937,6 +1006,7 @@ mod tests {
             expected_cbf_codes: None,
             input_files: Default::default(),
             installed_catalog: true,
+            bundled_catalog: false,
             missing_standard: true,
             xml_error: None,
             standard_markers: vec![],
@@ -1036,6 +1106,7 @@ mod xml_error_tests {
             expected_cbf_codes: None,
             input_files: Default::default(),
             installed_catalog: true,
+            bundled_catalog: false,
             missing_standard: false,
             xml_error: Some("not XML".into()),
             standard_markers: vec![],
