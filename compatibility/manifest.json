@@ -31508,5 +31508,17 @@
       "Unreadable/config/permission/symlink/installed-root failures remain open",
       "Linux oracle only; no platform equivalence, feature promotion or M1 completion"
     ]
+  },
+  "m1_unreadable_config_decision": {
+    "status": "partial",
+    "scope": "Known unreadable regular config mismatch under Linux; no runtime change or approved waiver",
+    "document": "docs/adr/0056-unreadable-config-php-failure.md",
+    "evidence": "compatibility/baselines/unreadable-config-probe.json",
+    "known_mismatches": 2,
+    "decision": "Pending user approval; native explicit error16 differs from pinned PHP TypeError255",
+    "limitations": [
+      "Only --version in both modes probed",
+      "M1-03 and M1 remain incomplete; no platform or general permission acceptance"
+    ]
   }
 }

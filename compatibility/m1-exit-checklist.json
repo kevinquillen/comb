@@ -181,14 +181,17 @@
         "compatibility/baselines/cached-configuration-diagnostics.json",
         "crates/config/src/ruleset/diagnostics.rs",
         "crates/config/tests/cached_diagnostics.rs",
-        "compatibility/baselines/nonfile-standard-validation.json"
+        "compatibility/baselines/nonfile-standard-validation.json",
+        "docs/adr/0056-unreadable-config-php-failure.md",
+        "compatibility/baselines/unreadable-config-probe.json"
       ],
       "progress": {
         "missing_reference_aggregation": "Fourteen exact full-process layouts add 28 observations for ordered/duplicate/mode-filtered/nested/repeated/excluded/raw-reference failures and later fatal XML/file input priority. Initial28 observations all mismatched. Startup finalizes cached missing paths after deferred XML settings; public successful plans do not expose blocking state.",
         "planning": "Six additional planning layouts verify plural errors, nested/selected-root order, exclusions and an inert selected sniff path. Existing singular error shapes are retained; explicit expected message counts prevent filtered/partial oracle lists.",
         "remaining": "General collector behavior, registration-time errors/warnings/notices/deprecations, unmodeled bindings, verbosity transcripts and broader filesystem/startup/platform acceptance remain open. No full aggregation acceptance claim.",
         "cached_configuration_diagnostics": "Four reviewed pre-registration classes retain all messages in processing order across includes/exclusions and expanded targets. Eighteen command/eight planning layouts add52 observations, initially50 mismatches; inactive controls already matched. Earlier invalid-type/missing-reference mismatches now match in both modes. Public table mutation preserves first-error rollback; internal preparation collects errors before finalized startup reporting.",
-        "nonfile_validation": "Twelve exact missing/non-file standard layouts add24 full-process observations in both modes, already matching. XML-like directory names, non-file ruleset.xml, wrong/backup suffixes, absent/file parents and validation-before-loading are verified. Unreadable/permission cases remain open."
+        "nonfile_validation": "Twelve exact missing/non-file standard layouts add24 full-process observations in both modes, already matching. XML-like directory names, non-file ruleset.xml, wrong/backup suffixes, absent/file parents and validation-before-loading are verified. Unreadable/permission cases remain open.",
+        "unreadable_config_decision": "Known mismatch in both modes: owner-unreadable literal config makes pinned PHP fclose(false) throw TypeError and exit255, while native emits explicit unreadable-config error and exits16. ADR0056 is proposed, not approved; permission acceptance remains open."
       }
     },
     {

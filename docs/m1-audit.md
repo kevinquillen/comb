@@ -497,3 +497,13 @@ is validated first. Exact fixture admission and input-byte checks preserve oracl
 safety. See [the evidence](../compatibility/baselines/nonfile-standard-validation.json).
 Unreadable config/XML, permission failures, symlinks and platform-native oracle
 acceptance remain open. M1-03 is partial and M1 remains incomplete.
+
+
+## Unreadable persistent configuration decision
+
+A real unreadable-file probe found a known mismatch in both command modes. Pinned
+PHP 8.5.12 throws an uncaught TypeError from upstream Common::isReadable's
+fclose(false), exiting255 before the intended config error. Native Comb emits
+its explicit unreadable-config error and exits16. Both leave the literal config
+unchanged. [ADR0056](adr/0056-unreadable-config-php-failure.md) records the proposed
+tradeoff and evidence; no deviation is approved and M1-03 remains partial.
