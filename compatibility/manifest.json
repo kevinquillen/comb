@@ -31601,5 +31601,20 @@
       "PHP/native differences retained separately, not counted as passing parity",
       "Metadata/write/root compositions and M1 acceptance remain open"
     ]
+  },
+  "integration_first_execution": {
+    "status": "partial",
+    "scope": "User-approved implementation sequencing only; no new native runtime capability or milestone completion",
+    "approved_on": "2026-12-13",
+    "document": "docs/adr/0059-integration-first-execution.md",
+    "next_work": "docs/next-work.md",
+    "m1_status": "incomplete",
+    "next": "M2 actual tokenizer oracle and lossless tokens, followed by first serial engine/native rule/diagnostic integration path",
+    "limits": [
+      "Existing M1 and later acceptance gates remain required",
+      "Oracle-only baseline is not native parity",
+      "Real-project source workloads are not framework-specific standard parity",
+      "No implicit PHP fallback, unsupported-work omission or unmeasured speed claims"
+    ]
   }
 }

@@ -4,7 +4,10 @@ See [generated project status](status.md) for current declared counts and accept
 item states. Its [maintenance workflow](status-maintenance.md) keeps review and
 historical evidence separate from fresh test results.
 
-Comb is in M1, CLI and configuration. Native linting and fixing are not implemented.
+M1 CLI/configuration remains incomplete. Work now starts toward M2 tokenization
+and the first M3-M5 integration path under the user-approved
+[integration-first order](adr/0059-integration-first-execution.md). Native linting
+and fixing are not implemented.
 The Phase Zero foundations are established: pinned upstream/runtime, license and
 inventory records, oracle tests, differential tooling, CI and an upstream-only
 benchmark baseline. This does not establish native compatibility or a speedup.
