@@ -1,6 +1,6 @@
 # ADR 0056: Unreadable persistent configuration and the pinned PHP failure
 
-Status: Proposed; user decision required
+Status: Accepted, 2026-12-13
 
 ## Observed behavior
 
@@ -18,8 +18,8 @@ unreadable-file error is never reached in these observations.
 
 Existing native Comb instead prints ERROR: Config file <path> is not readable
 to stderr and exits 16, with empty stdout. It does not execute PHP or mutate config.
-This is a known mismatch in both modes, not a passing permission case or an
-approved deviation. Runtime and oracle source remain unchanged.
+This is a known mismatch in both modes. The decision below approves the native
+failure as a documented deviation, not PHP parity. Oracle source remains unchanged.
 
 Raw stream bytes, source/binary digests and identities are retained in
 [unreadable-config-probe.json](../../compatibility/baselines/unreadable-config-probe.json).
@@ -37,13 +37,28 @@ has no new acceptance claim.
    launcher/probe frames and runtime-specific stack formatting map to a native
    binary. No such mapping or general PHP crash emulation exists today.
 
-Recommendation: option 1, with focused regressions and the deviation retained in
-the manifest. No oracle version change, silent fallback or permission bypass is
-proposed. This recommendation is pending; it does not itself authorize a waiver
-or close M1-03.
-
 ## Decision
 
-Pending user review. Repository instructions require stopping for a compatibility
-tradeoff. The current explicit native behavior is unchanged while the decision is
-pending; the observed mismatch stays visible.
+On 2026-12-13 the user approved option 1 and specified that configuration Comb
+cannot parse must fail gracefully with a helpful error. Keep the existing
+unreadable-config error, empty stdout and exit 16 in both command modes. Do not
+imitate the PHP crash, bypass permissions, ignore the config or invoke PHP.
+Revisit the comparison when an explicitly approved upstream/runtime pin update
+fixes the crash; no pin change is part of this decision.
+
+For malformed or executable literal persistent config, identify the raw file path
+alongside the existing parser reason and byte offset. Never echo configuration
+contents. Failure precedes informational actions and persistent writes; config
+bytes remain unchanged. This does not permit silently skipping XML directives or
+waive unrelated XML semantic/diagnostic mismatches.
+
+Native regressions cover actual denied Unix reads for help/version/show/set/delete
+in both modes, and malformed/executable data before version/set on all platforms.
+The permission regression requires a genuinely unprivileged process and fails
+explicitly if the fixture remains readable. It restores fixture permissions after
+observation. Windows permission acceptance remains open; the portable malformed
+config regression does not establish it.
+
+The historical probe remains unchanged. Current regression/build evidence is in
+[graceful-config-failures.json](../../compatibility/baselines/graceful-config-failures.json).
+M1-03 and M1 remain incomplete; this decision resolves only the recorded behavior.
