@@ -769,10 +769,16 @@ impl State {
         let remaining = 16 * 1024 * 1024 - self.bytes;
         let mut source = Vec::new();
         std::fs::File::open(&path)
-            .map_err(Error::Io)?
+            .map_err(|source| Error::Read {
+                path: path.clone(),
+                source,
+            })?
             .take(remaining + 1)
             .read_to_end(&mut source)
-            .map_err(Error::Io)?;
+            .map_err(|source| Error::Read {
+                path: path.clone(),
+                source,
+            })?;
         self.bytes += source.len() as u64;
         if self.bytes > 16 * 1024 * 1024 {
             return Err(Error::Limit);
@@ -1040,6 +1046,13 @@ pub enum Error {
     NoStandards,
     Config(crate::persistent::Error),
     Io(std::io::Error),
+    /// Opening or reading XML failed; no partial document or plan is returned.
+    Read {
+        /// Canonical source path, retained without UTF-8 conversion.
+        path: PathBuf,
+        /// Underlying filesystem failure, available through Error::source.
+        source: std::io::Error,
+    },
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
     Reference(super::references::Error),
@@ -1071,6 +1084,9 @@ impl std::fmt::Display for Error {
             Self::NoStandards => f.write_str("no coding standards were selected"),
             Self::Config(error) => write!(f, "cannot apply ruleset config: {error}"),
             Self::Io(error) => write!(f, "cannot read included ruleset: {error}"),
+            Self::Read { path, source } => {
+                write!(f, "cannot read ruleset {}: {source}", path.display())
+            }
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
             Self::Reference(error) => write!(f, "{error}"),
@@ -1157,6 +1173,7 @@ impl std::error::Error for Error {
         match self {
             Self::Config(error) => Some(error),
             Self::Io(error) => Some(error),
+            Self::Read { source, .. } => Some(source),
             Self::Xml(error) => Some(error),
             Self::Lookup(error) => Some(error),
             Self::Reference(error) => Some(error),

@@ -90,6 +90,15 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
                 ));
             }
             if let comb_config::startup::LoadError::Plan(
+                comb_config::ruleset::includes::Error::Read { path, source },
+            ) = &e
+            {
+                let mut message = b"ERROR: Cannot read ruleset ".to_vec();
+                message.extend_from_slice(path.as_os_str().as_encoded_bytes());
+                message.extend_from_slice(format!(": {source}").as_bytes());
+                return Ok(error(command, &message, b"", b""));
+            }
+            if let comb_config::startup::LoadError::Plan(
                 comb_config::ruleset::includes::Error::Xml(xml),
             ) = &e
                 && let Some(message) = xml.phpcs_message(eol().as_bytes())
