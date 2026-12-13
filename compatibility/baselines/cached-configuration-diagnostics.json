@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Four reviewed pre-registration configuration error classes; ordered/raw/multiline cached messages, public mutation rollback and fatal startup priority; exact full CLI rendering only after settings with zero selected sniff paths; nine focused Linux suites, not complete M1/platform acceptance",
+  "new_command_layouts": 18,
+  "new_planning_layouts": 8,
+  "new_observations": 52,
+  "initial_command_mismatches": 34,
+  "initial_planning_mismatches": 16,
+  "initial_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797127669722115756-621865",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 1008,
+        "oracle_only": true
+      },
+      "context_sha256": "8b7cfb897fee96cdc4b4c7cee0f1e67dade53c6ccca3fc0f1ceef53f0f2901aa",
+      "summary_sha256": "3ff2966dd1f33961ffe2209bd817e50eb7bee3e11202b89d7f1711badbf77c76",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "393d047640dcbf3f7767c309e210a6f401c6326ce38304b6142d8a40de9fede6",
+          "phpcs": "88e3f24e355977548a58c8961e17d3a58c70401e01839eb88b6490c6344a5b5b"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ccbd7e2ca48f2d9689a97cea279623305672845b253b5f39bf34dcffbea6a818",
+        "xtask_sha256": "4ebf399fd7db4cb8955b5ed1987c19d3b84fe2f1d7acfa9611a9be6fba966bc9"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797127669921293446-621866",
+      "result": {
+        "failures": 34,
+        "native_comparisons": 1008,
+        "oracle_cases": 1008,
+        "oracle_only": false
+      },
+      "context_sha256": "054b080b38632bbdf9beb332a16446f1e9002b6e74742b00bed69ac938f64744",
+      "summary_sha256": "b81e7a577ca56bb0aa399469987b082fc23bf8602d06174939bf96911dd498ae",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "393d047640dcbf3f7767c309e210a6f401c6326ce38304b6142d8a40de9fede6",
+          "phpcs": "88e3f24e355977548a58c8961e17d3a58c70401e01839eb88b6490c6344a5b5b"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ccbd7e2ca48f2d9689a97cea279623305672845b253b5f39bf34dcffbea6a818",
+        "xtask_sha256": "4ebf399fd7db4cb8955b5ed1987c19d3b84fe2f1d7acfa9611a9be6fba966bc9"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797127669938779803-621864",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 478,
+        "oracle_only": true
+      },
+      "context_sha256": "f3992fe78dae9001f44203623453cf60236c8a047727026c1f35914b7c23a8dc",
+      "summary_sha256": "9bb1586849d4dfb7dbb0456f53a86aa5c2e1daca87460a25738e18ed707280e1",
+      "provenance": {
+        "adapter_sha256": "49941545048706333966bb37c9937f59d42cd57750a5e6835c5a847ec623730e",
+        "oracle_only": true,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "e7c693589f9576dd4ddd04b4bdd4cdf302eb39f9d2b4b2ec2d56cac1aeb4d827",
+        "xtask_sha256": "4ebf399fd7db4cb8955b5ed1987c19d3b84fe2f1d7acfa9611a9be6fba966bc9"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797127669857095031-621867",
+      "result": {
+        "failures": 16,
+        "native_comparisons": 478,
+        "oracle_cases": 478,
+        "oracle_only": false
+      },
+      "context_sha256": "ae47502be8e0b16920400f73fc2fbe8f7cca486eec1ff310b4e218dabcadc8ef",
+      "summary_sha256": "72b48b399663be0d491e6d075cc7f13e6cb6d9910f847c2c7a1176a76e552d84",
+      "provenance": {
+        "adapter_sha256": "49941545048706333966bb37c9937f59d42cd57750a5e6835c5a847ec623730e",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "e7c693589f9576dd4ddd04b4bdd4cdf302eb39f9d2b4b2ec2d56cac1aeb4d827",
+        "xtask_sha256": "4ebf399fd7db4cb8955b5ed1987c19d3b84fe2f1d7acfa9611a9be6fba966bc9"
+      }
+    }
+  ],
+  "final_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-argument-settings-1797129028427851292-651717",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 1064,
+        "oracle_cases": 1064,
+        "oracle_only": false
+      },
+      "context_sha256": "f98aea971c20ff39a1f4967ff1e9e41fafc73c61ba1e32586be5a28e45cfb8d0",
+      "summary_sha256": "1275d98baf557751ca2640a281ed0946746dd4e693ce327d8930f1876a5035db",
+      "provenance": {
+        "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+        "oracle_only": false,
+        "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "596a77e7ac73fd0f43a10b687f4e1247f35f59418f91dd756f8778aa42ed7b82",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-cli-info-1797129028232894755-651714",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 86,
+        "oracle_cases": 86,
+        "oracle_only": false,
+        "suite": "cli-info"
+      },
+      "context_sha256": "731ebcd9b448a1e18692d46d3a763d72dea56f922565eb56d2428bf12e65671b",
+      "summary_sha256": "8a198a6202717ac580825c96a4bdc9c8def3c21d0126b12b58e08ecd3a299914",
+      "provenance": {
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "TERM": "dumb"
+        },
+        "native_binaries_sha256": {
+          "phpcbf": "e3fad81ec2fd221b9146806ba6c24c60ae7fbd87f9a0b40a98af53666a1d6cd2",
+          "phpcs": "1b3dadc2c03cab19c3d3fcaeba5c8dfd628d98cf36caa59a0308ff6ab6d1e762"
+        },
+        "oracle_only": false,
+        "scope": "early informational exits and unknown-option errors with supported presentation flags only",
+        "stdin": "closed",
+        "suite_sha256": "445dda4aff13837278c8217c0627b7d486f682c0666ea4beb86ad2a4ba989b06"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797129027690404412-651716",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 1008,
+        "oracle_cases": 1008,
+        "oracle_only": false
+      },
+      "context_sha256": "942978d5198c03d4557dffd365d3778bf6db12bf27b684498712d9ce1b3111e5",
+      "summary_sha256": "fbff7d911ac71dd9e85f380b535852713b42c1144ab29955fd2d3989a5b5cadc",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "e3fad81ec2fd221b9146806ba6c24c60ae7fbd87f9a0b40a98af53666a1d6cd2",
+          "phpcs": "1b3dadc2c03cab19c3d3fcaeba5c8dfd628d98cf36caa59a0308ff6ab6d1e762"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "ccbd7e2ca48f2d9689a97cea279623305672845b253b5f39bf34dcffbea6a818",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-discovery-1797129028155650135-651720",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 61,
+        "oracle_cases": 61,
+        "oracle_only": false,
+        "suite": "config-discovery"
+      },
+      "context_sha256": "e670e5bfa8bc775711b0d8cd5e0e981ec3940384aba907cc03cd393d9e29432b",
+      "summary_sha256": "a4a6cdc8ef186301bb291f3064db31bdbe81b735f0d6ef96c5dd561f2061d0db",
+      "provenance": {
+        "adapter_sha256": "ad53654218798757c9dac1d11cd32469d829987bb2e7ccbbf4e304fca69954c8",
+        "comparison": "structural library selection, no output normalization",
+        "oracle_only": false,
+        "scope": "Structural project/standard selection and installed-name filesystem enumeration; no full CLI, XML interpretation, details parsing or native analysis claim.",
+        "stdin": "closed",
+        "suite_sha256": "a1ca5bc4d0cb38af844186dd422eb4302b6865ebee879a8e168476e9c2fadc36",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-persistent-data-1797129028072158459-651719",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 22,
+        "oracle_cases": 22,
+        "oracle_only": false
+      },
+      "context_sha256": "78fbc7e0a2c9b51767f8b8425f4c0ae36217c39598dd436d726a5be4bdb7b233",
+      "summary_sha256": "22f7c5218b3209b4009c40e1f5f99774090f4e02b99ae6bb9c78da6e80fc07d7",
+      "provenance": {
+        "adapter_sha256": "c1964755b73b7af423f9e189a0a210d5b86590cb3157ee456dbd3c60b6d4469c",
+        "oracle_only": false,
+        "scope": "Literal string-valued array data and byte-exact Config writer format; no file loading/writes, runtime protection, CLI or PHP execution by native code",
+        "suite_sha256": "ff02776a68958b72a16f133da94462ba06a3ad65d63788b86359888f895c6474",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-reference-lookup-1797129028219337791-651721",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 96,
+        "oracle_cases": 96,
+        "oracle_only": false
+      },
+      "context_sha256": "a4f153e314ea82ce6ce02b38cee51dc644451a9764bf5ef6ec51f60ac077c1f5",
+      "summary_sha256": "1c9769477539c8fe3fa556e1011fa30967d717b304dafdf2af0c4ec242e59dc1",
+      "provenance": {
+        "adapter_sha256": "6716af7180a7d5246e5a32920cb2c3b7099ab6c0e71e3889aefa524752b5a095",
+        "oracle_only": false,
+        "scope": "Filesystem reference selection, directory expansion and history updates only; XML processing intercepted, no PHP loaded",
+        "suite_sha256": "be01bda2b2eff5151f83fd2bc8f482e4d78d252f4819343cf514f1ada818976c",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-ruleset-plan-1797129028298472645-651715",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 478,
+        "oracle_cases": 478,
+        "oracle_only": false
+      },
+      "context_sha256": "6531c6db6dbe953a3c594b0e9acfd4db6482481c6efd0af138a879bcb5a130c1",
+      "summary_sha256": "7c9ff1c60a5be06c1a86dfeb192d41942e0760aad7a97bf187c66bd2c4fac455",
+      "provenance": {
+        "adapter_sha256": "49941545048706333966bb37c9937f59d42cd57750a5e6835c5a847ec623730e",
+        "oracle_only": false,
+        "scope": "Filesystem plan with raw file-pattern settings, exclusions, arguments, properties and overrides; no regex compilation, path matching, native diagnostics or property binding",
+        "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+        "suite_sha256": "e7c693589f9576dd4ddd04b4bdd4cdf302eb39f9d2b4b2ec2d56cac1aeb4d827",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-xml-includes-1797129028155244403-651718",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 74,
+        "oracle_cases": 74,
+        "oracle_only": false
+      },
+      "context_sha256": "46c8ef466feb87fc7a83ebf56b1d61d4b8b2d9767baad1db8e8be0c61b47dbbb",
+      "summary_sha256": "4f478b7eb06f993c7b33f07c63c82feab934a0e6c6e930b8856bb45ed7c7929b",
+      "provenance": {
+        "adapter_sha256": "2af5706d5508c1f5c0699a4cadc50363183a2cd206f92977ee36890c1d9cf7ee",
+        "oracle_only": false,
+        "scope": "Local/named XML traversal, installed-root preprocessing and temporary config precedence; no sniff execution",
+        "suite_sha256": "c35c26d6629c8f8119614eadab2cf8442835f49a4bc9082574faef4aa8ee6c77",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797129028053327754-651713",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 244,
+        "oracle_cases": 244,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "e6747d807ff3943d1078aad3f781334be27dcb860efe426e9b3c3eb586a01997",
+      "summary_sha256": "edc518b667a6392cfbf10d8a6249a545d37df1e78903772d93296e1eb01626be",
+      "provenance": {
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": false,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "dd28c2d657a029a5a939b07bb713e385b725235f5123dea96f40b7de039e6f10",
+        "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+      }
+    }
+  ],
+  "semantic_receipts": [
+    {
+      "id": "phpcs/cached-config-type/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "466697b2434e0d618e885c79e3c4c6357e3c36747e35fad93c906f2967fd989d"
+    },
+    {
+      "id": "phpcs/cached-config-legacy/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "ad24c54f58b19da5bca51e4f1ed516311cfa3103c404e8ef06aaa3cb7fb916cf"
+    },
+    {
+      "id": "phpcs/cached-config-combined/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "b09ec3805cec2fec4300bd5dc37ef23374529c2f104865d52bfcc620506386e6"
+    },
+    {
+      "id": "phpcs/cached-config-rules/0",
+      "code": 16,
+      "missing_references": 2,
+      "invalid_types": 2,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "192588ea8507134abc270ecc63471e23bcef2ef487b8e4396997d652c298201d"
+    },
+    {
+      "id": "phpcs/cached-config-properties/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "05dde9c8a7b29eaf5ed93f2563bf949136a231ea0af8ee66de1d744f55157112"
+    },
+    {
+      "id": "phpcs/cached-config-reserved/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "22251e9aaf83a05e073ec6e92a9ffc97fb699a02373d0a25ee14a3f5e87941f9"
+    },
+    {
+      "id": "phpcs/cached-config-reserved-case/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "faf37186a6f9118ce2800b572b6e6cfab6abc0344a33d91f68b1596222a38a4f"
+    },
+    {
+      "id": "phpcs/cached-config-reserved-exclude/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "716a65f41739096773d81a6f3af8d654c578c4875a9880a8cb63e4e5bf942b9c"
+    },
+    {
+      "id": "phpcs/cached-config-internal-type/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "e9319e6c09d584054e3336f47265577659c91a1fe9ad50a385f000d71e6c2180"
+    },
+    {
+      "id": "phpcs/cached-config-mode/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "466697b2434e0d618e885c79e3c4c6357e3c36747e35fad93c906f2967fd989d"
+    },
+    {
+      "id": "phpcs/cached-config-fatal-child/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": true,
+      "stderr_sha256": "977691653c7ce2bd9c037f3d47b429b1c69f7ab2de34e50eab7f01a41cf7d3c7"
+    },
+    {
+      "id": "phpcs/cached-config-file-default/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": true,
+      "stderr_sha256": "597b9f489c15c0bcefc93b420658832b4df8ea110dd9291c8707d6f52ad88ca7"
+    },
+    {
+      "id": "phpcs/cached-config-nested/0",
+      "code": 16,
+      "missing_references": 2,
+      "invalid_types": 1,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "48faa2ada81933a5181ee3e801d314ecb526e52a4911e386a148c7965395c2c6"
+    },
+    {
+      "id": "phpcs/cached-config-whitespace-type/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "5289b938ec4a6ff84b25a8b2597f0b29e5ab506552b502625b23effc7b4053ee"
+    },
+    {
+      "id": "phpcs/cached-config-valid-type-legacy/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "ad24c54f58b19da5bca51e4f1ed516311cfa3103c404e8ef06aaa3cb7fb916cf"
+    },
+    {
+      "id": "phpcs/cached-config-hidden-settings/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "51dc36ecf22374dfc1645eb2434feca86b761f1d14d63c60816efc80b8923c85"
+    },
+    {
+      "id": "phpcs/cached-config-empty-array-value/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "50457895212f148b2fddbef3cc0446ad110c07a4570db900c9569dff3730b9e7"
+    },
+    {
+      "id": "phpcs/cached-config-duplicate-properties/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "216632a7a08912a910f0041c194d472ef01a528b0e003db3734422606a654967"
+    },
+    {
+      "id": "phpcbf/cached-config-type/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "438dc4e7b1a538f2ffb2eef5babba3ee0fc03206079e1acc125deb4ef2e1eb13"
+    },
+    {
+      "id": "phpcbf/cached-config-legacy/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "b46d56714293773dd19ea9e9fecd8ae52bbe482a479e88a12d234ca4dd963bba"
+    },
+    {
+      "id": "phpcbf/cached-config-combined/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "4d0e60034f73da12d50c0a477215452db6eb07a8b8dc6392e7a21773a560bae3"
+    },
+    {
+      "id": "phpcbf/cached-config-rules/0",
+      "code": 16,
+      "missing_references": 2,
+      "invalid_types": 2,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "10eb4c0c440f5e8f13668ae028d4d42497aa2bcbbdd9d81b007ca13ccb898dcb"
+    },
+    {
+      "id": "phpcbf/cached-config-properties/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "867ba401516a809c1a8759cc36e3208ca27cb484e79200637e8943e2ae1a506f"
+    },
+    {
+      "id": "phpcbf/cached-config-reserved/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "b1111c0d04bc0860810cd5c1633b57cd61c4c26e78515f5002d520abe62eef9b"
+    },
+    {
+      "id": "phpcbf/cached-config-reserved-case/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "bc8d8b215850144b8510306d9f42963dc9a096dc3fd0ef9f02f3061012f7d63e"
+    },
+    {
+      "id": "phpcbf/cached-config-reserved-exclude/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 1,
+      "fatal_priority": false,
+      "stderr_sha256": "f8dbea71250ca2b5e0b9df17e2cd14722cef57e8dcff6f62e5797d77ad2d9047"
+    },
+    {
+      "id": "phpcbf/cached-config-internal-type/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "3ada0982be5605d70f838c4b93fc668a1ab435819389fe1adc62e13565e5ebd2"
+    },
+    {
+      "id": "phpcbf/cached-config-mode/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "867ba401516a809c1a8759cc36e3208ca27cb484e79200637e8943e2ae1a506f"
+    },
+    {
+      "id": "phpcbf/cached-config-fatal-child/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": true,
+      "stderr_sha256": "3f46ebfd66ac73ac94355df6e3092a5408ed1f3a570d7b70758f6d7c8cfe0402"
+    },
+    {
+      "id": "phpcbf/cached-config-file-default/0",
+      "code": 16,
+      "missing_references": 0,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": true,
+      "stderr_sha256": "3c717b94dd2af17e30efe191207a85599e9ad0872be80f322d3e3162ed8ca3b6"
+    },
+    {
+      "id": "phpcbf/cached-config-nested/0",
+      "code": 16,
+      "missing_references": 2,
+      "invalid_types": 1,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "557f2aaa783b40d7846a82cd69530970c67f9a56246ae795d2b8b80f1bddcecd"
+    },
+    {
+      "id": "phpcbf/cached-config-whitespace-type/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 1,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "073f9a81a25d9bf8cf095dc07d55ce75f68a04c8e0016f097d1f2046b7876e55"
+    },
+    {
+      "id": "phpcbf/cached-config-valid-type-legacy/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "b46d56714293773dd19ea9e9fecd8ae52bbe482a479e88a12d234ca4dd963bba"
+    },
+    {
+      "id": "phpcbf/cached-config-hidden-settings/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 0,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "25eb507c1cfbf299ac349dd75cf44726e08d028a8af15dde79fa48aba3d3c101"
+    },
+    {
+      "id": "phpcbf/cached-config-empty-array-value/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 1,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "de8e98d72e692abdc3f4bb65f17ca9c9eb8a21a20ef89dccc5377973ba60c6d0"
+    },
+    {
+      "id": "phpcbf/cached-config-duplicate-properties/0",
+      "code": 16,
+      "missing_references": 1,
+      "invalid_types": 0,
+      "legacy_arrays": 2,
+      "reserved_names": 0,
+      "fatal_priority": false,
+      "stderr_sha256": "5c19584d3dd68bbaee00afc7447cb837e04c80f08a91a6ddbbe536db654217d5"
+    }
+  ],
+  "resolved_prior_observations": [
+    {
+      "mode": "phpcs",
+      "prior_evidence": "compatibility/baselines/missing-reference-aggregation.json",
+      "current_case": "phpcs/cached-config-type/0",
+      "status": "resolved: current native bytes equal both current and previously observed oracle bytes",
+      "stderr_sha256": "466697b2434e0d618e885c79e3c4c6357e3c36747e35fad93c906f2967fd989d"
+    },
+    {
+      "mode": "phpcbf",
+      "prior_evidence": "compatibility/baselines/missing-reference-aggregation.json",
+      "current_case": "phpcbf/cached-config-type/0",
+      "status": "resolved: current native bytes equal both current and previously observed oracle bytes",
+      "stderr_sha256": "438dc4e7b1a538f2ffb2eef5babba3ee0fc03206079e1acc125deb4ef2e1eb13"
+    }
+  ],
+  "source_sha256": {
+    "crates/config/src/ruleset/diagnostics.rs": "1501f20c41d8f274f2267a68f1e2bdd7a29c8e04b0e53ff3730f18be029ed760",
+    "crates/config/src/ruleset/includes.rs": "c18f18fdcd88a8c4c7ebd3fe944a92ba7c94329bccbc1513fe45a00c69f0cf62",
+    "crates/config/src/ruleset/mod.rs": "a55782cbf21282b598a2f07497a42616fd724c2820ee712ce6ab895a39b87f55",
+    "crates/config/src/ruleset/rules.rs": "2bd8769021851049cfcafc86ff7a6dd9cc63eb17fe9558b9d86e48c8743d5cc0",
+    "crates/config/tests/cached_diagnostics.rs": "6a956351f14262314f6c6ea5fecac7bff6328b39981ab0fc4f285c86bfa5e173",
+    "crates/cli/tests/config_commands.rs": "35a1802eeed73c0d1b49c2d43b12f41b5e1677b9cc41cccf2c089baf69ca80c9",
+    "crates/xtask/src/config_commands_parity.rs": "03075e73fdb13fb06bd092fae9e42186cf99f2abfdc988d438f16858d2e099f0",
+    "fixtures/config-commands/cases.json": "ccbd7e2ca48f2d9689a97cea279623305672845b253b5f39bf34dcffbea6a818",
+    "fixtures/ruleset-plan/cases.json": "e7c693589f9576dd4ddd04b4bdd4cdf302eb39f9d2b4b2ec2d56cac1aeb4d827",
+    "THIRD_PARTY_NOTICES.md": "52a8aecc20c35c531f4363ceab209c2017d30ef5bfaeb7e5fee96142aa9e1ec7"
+  },
+  "gates": {
+    "unit_integration": 280,
+    "doctests": 20,
+    "failed": 0,
+    "ignored": 0,
+    "format": "pass",
+    "clippy": "pass",
+    "rustdoc_warnings_denied": "pass",
+    "inventory": "321 features verified",
+    "coverage": "pass",
+    "test_evidence": {
+      "prior_full_279_log": ".artifacts/cached-configuration-tests.log",
+      "prior_full_279_log_sha256": "357df3789f3241009c107258e597bce6bfe11216b02528ce397918b2fb7b0679",
+      "final_workspace_exit": 0,
+      "final_workspace_capture": ".artifacts/cached-configuration-tests-final-capture.log",
+      "final_workspace_capture_note": "Initial tool output chunk was truncated. Prior complete 279-test run plus the single added CLI test gives280; the final full workspace run exited0. Changed CLI target was separately captured completely at36/36, with20 unchanged doctests.",
+      "final_cli_target_log": ".artifacts/cached-configuration-cli-tests-final.log",
+      "final_cli_target_log_sha256": "86119135ca34dc5842f9c4ef6e1cf268488c2f29085979f845e3b670bdc6695d"
+    },
+    "full_parity": "blocked: complete configuration and later project suites remain unimplemented"
+  },
+  "final_comparisons": 3133,
+  "final_mismatches": 0
+}

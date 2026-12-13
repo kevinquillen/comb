@@ -16,7 +16,7 @@ Reference selection, sniff-directory enumeration and typed rule property
 declarations, diagnostic overrides, rule exclusions, raw pattern settings and
 conditional XML file defaults port portions of `src/Ruleset.php`,
 including processRuleset, processRule and getRealPropertyValue.
-Deferred missing-reference startup handling follows Ruleset traversal and
+Deferred pre-registration configuration diagnostics follow Ruleset traversal and
 `src/Util/MessageCollector.php` error ordering/prefixing. That collector retains
 Copyright 2025 PHPCSStandards and contributors, under the same BSD-3-Clause license.
 Supported argument settings, input-target selection and coercions port portions
