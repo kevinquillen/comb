@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "scope": "Native raw byte coverage only, not PHPCS token adaptation/metadata parity",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "backend": {
+    "name": "mago-syntax",
+    "version": "1.40.0",
+    "commit": "4b41338d712ce37cbea4a2da3b913ac945a8ac8b",
+    "license": "MIT"
+  },
+  "native_sources": 22,
+  "native_phpcs_comparisons": 0,
+  "artifacts": ".artifacts/native-raw-lexer-1797188306665499896",
+  "xtask_sha256": "e772af48ce801e1a8d47cc3fa6425258ddbd7277d77372faaad7930c4498744a",
+  "suite_sha256": "f8c1d8c7e92783046bd6c1df9a6c671c5306781abb6861821617b010019dd466",
+  "source_sha256": {
+    "Cargo.lock": "41fe8fb5052b4e7e703805dc97cfe6c1b86c70713ea271ef61a0f6433e9f938d",
+    "crates/tokenizer/src/lib.rs": "7d8fab4ce49b6975352420cfbf50ada789995a16f74b32909843189f56d34d2d",
+    "crates/tokenizer/tests/raw.rs": "092862d7419128c52bf38df59b04c28eb0a7457bc3f4748f33f1c6b79133ee5a",
+    "crates/xtask/src/native_tokenizer.rs": "57e02612bc03789eddd38909617592ad3afb97fb540c8591d3970fd15243c3bb",
+    "crates/xtask/tests/harness.rs": "25bed28435d7ef40a876256c4b06169518ae92babbc76b61d706fdeb34fe6c65"
+  },
+  "gates": {
+    "unit_integration": 295,
+    "doctests": 21,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "full_parity": "BLOCKED: native PHPCS tokenizer and later complete suites unavailable"
+  },
+  "commands": [
+    "cargo test --workspace --locked",
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "target/debug/comb-xtask tokenize --raw <each seed file>, empty PATH"
+  ],
+  "limits": [
+    "Raw kinds and boundaries differ from PHPCS",
+    "No PHPCS scope/position/annotation metadata",
+    "No native linting, fixing, ecosystem or performance claim",
+    "M1 and M2 remain incomplete"
+  ],
+  "receipts": [
+    {
+      "id": "empty",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tokens": 0,
+      "reconstructs_source": true,
+      "dump_sha256": "8925a1f56f5458236a0ac56e6b4f96e19af9e342b8311169bacf53721d7dcc8b"
+    },
+    {
+      "id": "inline-html",
+      "source_bytes": 13,
+      "source_sha256": "3e9b68b71cc667168399f0bccfb64b2d16314cdc0ed78fac4819aba0dda121a0",
+      "tokens": 1,
+      "reconstructs_source": true,
+      "dump_sha256": "0ccffcd938c245da0a4f00ddcfff0a3b95499199189f811b7d9818dfafb0028f"
+    },
+    {
+      "id": "open-only",
+      "source_bytes": 5,
+      "source_sha256": "fe5bcb54c56e0b9f456a060364dd28b2248f3a0e21c168d4ce9d009b73e83e3c",
+      "tokens": 1,
+      "reconstructs_source": true,
+      "dump_sha256": "9eb3a4f7b79cf34779c1864790935ec6dd62a33a625a7feb51b2752b7025147d"
+    },
+    {
+      "id": "echo",
+      "source_bytes": 14,
+      "source_sha256": "939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a",
+      "tokens": 7,
+      "reconstructs_source": true,
+      "dump_sha256": "71a94bb7fe2358f0edccaff7f3d648efefe3f66ce43009f90ac6035ee3ffb72e"
+    },
+    {
+      "id": "crlf",
+      "source_bytes": 16,
+      "source_sha256": "73fbf3dfde0e10ede092163fb9361bb19ba3b3439fc8c2f51088a40ab56a1edf",
+      "tokens": 7,
+      "reconstructs_source": true,
+      "dump_sha256": "c1c215ad0d28b08eac72679070d4df9053b7bd366b746a1695ed9387ace8a2d1"
+    },
+    {
+      "id": "tabs",
+      "source_bytes": 32,
+      "source_sha256": "047b3c8b49b70caef2dceade93c45747ce037e2ae97164e681d47a23e045738b",
+      "tokens": 17,
+      "reconstructs_source": true,
+      "dump_sha256": "610beccc5da292f6784b9c0e888dfd3d8af5085f6092a07455ca0781d89d31ac"
+    },
+    {
+      "id": "docblock",
+      "source_bytes": 61,
+      "source_sha256": "bc2a6e8a011d4b742a279dd507de745e08c277231ae16d27b4305d8263d5511e",
+      "tokens": 20,
+      "reconstructs_source": true,
+      "dump_sha256": "e6d2780c26ebee3543d5c8d014ce4f8acd7caafdfd34599e2e3740669df3707e"
+    },
+    {
+      "id": "unicode",
+      "source_bytes": 21,
+      "source_sha256": "d16aa0d4c792722f1b3125d57931fe7db123a6be604d534028bb0eb067afab4b",
+      "tokens": 9,
+      "reconstructs_source": true,
+      "dump_sha256": "1d439cefa76325eb2344f07fa09cab91b9a2f259446aa6268ac3d3a9f2e07109"
+    },
+    {
+      "id": "invalid-utf8",
+      "source_bytes": 21,
+      "source_sha256": "298264edddb13b8980af47a301b5666613cde21a17d8a2109857a76417e67751",
+      "tokens": 11,
+      "reconstructs_source": true,
+      "dump_sha256": "7628391cd84775bd7d7fcf14d92e95bcb0eb091af8f4753649d512807a42772f"
+    },
+    {
+      "id": "mixed-tags",
+      "source_bytes": 28,
+      "source_sha256": "d91b746512d6d0cc5c5fabc74c416e3515e70df184647619d962e8e6d11d0e36",
+      "tokens": 16,
+      "reconstructs_source": true,
+      "dump_sha256": "f19c68a0f06f336f919b2ddd951c7b9a6cbb8b2533cef4fc5d00eaf53efdc06b"
+    },
+    {
+      "id": "interpolation",
+      "source_bytes": 34,
+      "source_sha256": "c16d1ce013d423328c51987782669ea402d915fd3576cdb9ac49683d6037c74a",
+      "tokens": 16,
+      "reconstructs_source": true,
+      "dump_sha256": "de4924e967f2e33f2649452f7240daaa9ca6905bd5803349245b7ddbcc595aa3"
+    },
+    {
+      "id": "heredoc",
+      "source_bytes": 35,
+      "source_sha256": "702c3c39d7db0bde50346de69d4ed5b45f5c211895c70b9ee4c62fc292c1a82e",
+      "tokens": 13,
+      "reconstructs_source": true,
+      "dump_sha256": "3df3f952c9d54a359fcc53fca4e36b46b7add239fe8d8bf79a88fde265cc9149"
+    },
+    {
+      "id": "nowdoc",
+      "source_bytes": 31,
+      "source_sha256": "762eb89de9aba92ca3a2b62a30d219dc4bc4131e1ca5ed187e97c36dbf2fe36a",
+      "tokens": 12,
+      "reconstructs_source": true,
+      "dump_sha256": "c0e73d15e6d1bd5c7295f96a68f00226ebbc8b35a5c99d4f2ff55658e1d2bdaf"
+    },
+    {
+      "id": "attribute-class",
+      "source_bytes": 81,
+      "source_sha256": "a93739921d4e15c3b89536e26a30712cdec17bd7239c1282de0df00ee013c6ee",
+      "tokens": 48,
+      "reconstructs_source": true,
+      "dump_sha256": "3e59d34251dd50fbcb72509308fe7733d06b49f289f23a16763d25b26507f468"
+    },
+    {
+      "id": "enum-match",
+      "source_bytes": 87,
+      "source_sha256": "2c7a0b922ba4c0cd297fc783e79b88ca7aec5f7933e684a3e84515813203068e",
+      "tokens": 52,
+      "reconstructs_source": true,
+      "dump_sha256": "793a86441ba296a567059e5d8d2dcefd5f3802d87397b00e9a1d39a451131f7c"
+    },
+    {
+      "id": "closures",
+      "source_bytes": 83,
+      "source_sha256": "00acdf2aa7797d51ca2ffe6b57634d257fd38445678d90fbd74892c04d3fa60e",
+      "tokens": 53,
+      "reconstructs_source": true,
+      "dump_sha256": "839d052806148e3a9f7a42dbcfaf38de2470f5ff91e17f1683ee4ce38f6e4c15"
+    },
+    {
+      "id": "bom",
+      "source_bytes": 17,
+      "source_sha256": "ac0eaf31a9743718369ea87090dbb17d7b3cb543232c2eb2a4b04855e86bb2a0",
+      "tokens": 8,
+      "reconstructs_source": true,
+      "dump_sha256": "4ddd220660a7d58b0a66d97e7c50cf74774c58357b85016f68e4d2c84b91b674"
+    },
+    {
+      "id": "incomplete",
+      "source_bytes": 24,
+      "source_sha256": "c65feb0398583b8f6132b8782098dfd187f713c79148677425f6093b8469f585",
+      "tokens": 8,
+      "reconstructs_source": true,
+      "dump_sha256": "c55bebca661a8c90f5776a755b6b34a601897bf706f2d6f516e774a0bea7d355"
+    },
+    {
+      "id": "no-final-newline",
+      "source_bytes": 13,
+      "source_sha256": "a7f6d73b60b00be305b7855d0069bd6b39daf1fa2deb30f5319d97c29fea4fa5",
+      "tokens": 6,
+      "reconstructs_source": true,
+      "dump_sha256": "92d3f018a3a3549ebfacc5c1d1ed41619d1669ce45ee422639fddb7f1834746f"
+    },
+    {
+      "id": "annotations",
+      "source_bytes": 76,
+      "source_sha256": "ba3c2268671003c1a00e168546f60412fded95545a576a1aa0e9dacca7093deb",
+      "tokens": 11,
+      "reconstructs_source": true,
+      "dump_sha256": "475389245359158b1703b230cc0b51451ecb436b2e599b8a17496165fbb1fec5"
+    },
+    {
+      "id": "code-is-data",
+      "source_bytes": 68,
+      "source_sha256": "b91c4ffa3e5b04b2d56abb054de87a194351fd52fc144e23fc16b871dc01bcc1",
+      "tokens": 11,
+      "reconstructs_source": true,
+      "dump_sha256": "10b99ec681203706368132305bbbb9b4f60d4111bb04796525161c0fbad97ae9"
+    },
+    {
+      "id": "nesting-limit",
+      "source_bytes": 854,
+      "source_sha256": "333d38463df357ee53e74f9abf343bd6724880202fe588cfa684a6991165dfd5",
+      "tokens": 607,
+      "reconstructs_source": true,
+      "dump_sha256": "8aff452f8fb2f532ce9e99c1d718de4153701339f764faf5d97e984e5e57f5b2"
+    }
+  ]
+}

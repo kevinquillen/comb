@@ -31636,5 +31636,24 @@
       "No Config constructor/File preprocessing/native lexer or engine parity",
       "M1 remains incomplete and full project parity remains blocked"
     ]
+  },
+  "m2_native_raw_lexer": {
+    "status": "partial",
+    "scope": "Lossless raw byte lexer only; no PHPCS token adaptation, metadata or engine parity",
+    "implementation_path": [
+      "crates/tokenizer/src/lib.rs",
+      "crates/xtask/src/native_tokenizer.rs"
+    ],
+    "fixtures": "fixtures/tokenizer/cases.json",
+    "evidence": "compatibility/baselines/native-raw-lexer.json",
+    "decision": "docs/adr/0060-native-raw-lexer.md",
+    "seed_sources": 22,
+    "native_phpcs_comparisons": 0,
+    "paired_gate": "Explicitly BLOCKED until native PHPCS adapter and comparator exist",
+    "limits": [
+      "Raw kinds and boundaries differ from PHPCS",
+      "PHPCS positions, annotations, mapping and nesting behavior remain unimplemented",
+      "No linting, fixing, ecosystem or performance claim; M1 and M2 incomplete"
+    ]
   }
 }

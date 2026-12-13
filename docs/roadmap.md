@@ -39,8 +39,10 @@ Its 44 observations include 42 token streams and two expected nesting errors;
 no native comparisons are counted. See the
 [fixture contract](../fixtures/tokenizer/README.md) and
 [retained baseline](../compatibility/baselines/tokenizer-oracle.json). The next
-implementation objective is the lossless native token stream, followed by the
-first complete rule/diagnostic path.
+native raw lexer now reconstructs all 22 seed sources without PHP. Raw Mago kinds
+and spans still require PHPCS adaptation and metadata; this is not native token
+parity. See [ADR0060](adr/0060-native-raw-lexer.md). The next implementation
+objective is that adaptation, followed by the first complete rule/diagnostic path.
 
 ## Remaining milestones
 
