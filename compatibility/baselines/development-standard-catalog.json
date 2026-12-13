@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Explicit development catalog generation/checking and retained bundled XML/informational discovery only; no native sniff registry, linting, release or complete M1 claim",
+  "retained_xml_bytes": 42607,
+  "retained_catalog": {
+    "schema_version": 1,
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Unchanged bundled ruleset XML metadata only; native sniff registry and execution are not provided",
+    "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+    "standards": [
+      {
+        "name": "Generic",
+        "path": "Generic/ruleset.xml",
+        "sha256": "b0e8ae5978e85ed8ac50cf29ac8cdeabfd08088dbc2961a9b6e7c3404f7cf711"
+      },
+      {
+        "name": "PEAR",
+        "path": "PEAR/ruleset.xml",
+        "sha256": "9fcec8c04a3e357203b85aa8a9b42f93bb96c216c327a582bec3edaef44ea307"
+      },
+      {
+        "name": "PSR1",
+        "path": "PSR1/ruleset.xml",
+        "sha256": "cda82869ccec5e0f1f5397c6ea281574c5d0ba9c4e78b71b86a4e031c317e0f4"
+      },
+      {
+        "name": "PSR12",
+        "path": "PSR12/ruleset.xml",
+        "sha256": "dfafe7dda2697a325ff4320a3b087b0dbf68e45e3a402092dd99f72400b81927"
+      },
+      {
+        "name": "PSR2",
+        "path": "PSR2/ruleset.xml",
+        "sha256": "bd6613f5d09445267f47d9c35bea471430daf286851c10afb08a9bf25993c5da"
+      },
+      {
+        "name": "Squiz",
+        "path": "Squiz/ruleset.xml",
+        "sha256": "75eb5ac8414c2d1c4e462a1426c285d12c2a87f9f1866418f8634191dd2e0544"
+      },
+      {
+        "name": "Zend",
+        "path": "Zend/ruleset.xml",
+        "sha256": "f564fef3c9dedbf67a7977d617f7d961925d6aa49b3192b9c229512dd5f61333"
+      }
+    ]
+  },
+  "initial_generation_tests": "Two new materialization regressions failed before implementation; dev-catalog command was initially absent",
+  "initial_native_mismatches": 0,
+  "new_model_observations": 14,
+  "new_command_observations": 6,
+  "oracle_only_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797124942555583103-533616",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 244,
+        "oracle_only": true,
+        "suite": "xml-model"
+      },
+      "context_sha256": "aea208fdb0bef321db81e9ab0627940e59ed5ef93c8a969c1c109873ca8960f4",
+      "summary_sha256": "a1d9325df301d538b7ef73c52365dd6206b451a534c717cb26a869f22cd04a00",
+      "provenance": {
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": true,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "dd28c2d657a029a5a939b07bb713e385b725235f5123dea96f40b7de039e6f10",
+        "xtask_sha256": "bbfeb78a3bbcb24bc7d3c4dbecc8e04962ae6aa22a013315ef23b54cde913fa9"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797124977868590841-535119",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 944,
+        "oracle_only": true
+      },
+      "context_sha256": "c07c683942c540948631af403da07f11edfd53ad37dd516f68e2a59538d68389",
+      "summary_sha256": "8d56e7161bc510eb13901ea0a43a6798ad84fd4bf7b49b21070c825cb62b5790",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "7139d599ff20f3a1b85a9fdf1f6096af3b83cad082fac5acb38dace9b1323c82",
+          "phpcs": "2a10ffd10057442bcb02817a531fb392d46280cd4ccf8ce9bda6f1c5678d2489"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "075275677a92090866e38ad5738b67f2a957bcf11a83271c92904d81cc11bf34",
+        "xtask_sha256": "b0b4b0c1586101df287f2668ee28703e1b3a8e7b112ac1270b7410f6a4cd8900"
+      }
+    }
+  ],
+  "final_runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-xml-model-1797125514576158065-548780",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 244,
+        "oracle_cases": 244,
+        "oracle_only": false,
+        "suite": "xml-model"
+      },
+      "context_sha256": "0d6ffda34de7fe5d7ea689f18285b97e255d02470733c0a29925141080c4be9c",
+      "summary_sha256": "edc518b667a6392cfbf10d8a6249a545d37df1e78903772d93296e1eb01626be",
+      "provenance": {
+        "oracle_adapter_sha256": "9227ed5db6906cb42d23e3bbd7603fc0c40490117a4b97f891a3b766daa16be4",
+        "oracle_only": false,
+        "scope": "Ordered unresolved XML model, direct text/settings, property form, and shouldProcessElement results only; no include resolution, coercion, execution, or CLI-diagnostic parity.",
+        "suite_sha256": "dd28c2d657a029a5a939b07bb713e385b725235f5123dea96f40b7de039e6f10",
+        "xtask_sha256": "ac7effd03975af5e5bc69516c39838a10f710c4d99cca0cd2884b6f10dcbbff7"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797125514585467772-548781",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 944,
+        "oracle_cases": 944,
+        "oracle_only": false
+      },
+      "context_sha256": "2f68b652ec3d071dea42b30eeeaf7998826ad15e3a7d13e1e088f97e3dedecb4",
+      "summary_sha256": "5c3793448907893ecaa7cd0e47d049de365b00439669992f13875e6cf5e33ed1",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "7139d599ff20f3a1b85a9fdf1f6096af3b83cad082fac5acb38dace9b1323c82",
+          "phpcs": "2a10ffd10057442bcb02817a531fb392d46280cd4ccf8ce9bda6f1c5678d2489"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "075275677a92090866e38ad5738b67f2a957bcf11a83271c92904d81cc11bf34",
+        "xtask_sha256": "ac7effd03975af5e5bc69516c39838a10f710c4d99cca0cd2884b6f10dcbbff7"
+      }
+    }
+  ],
+  "semantic_receipts": [
+    {
+      "id": "phpcs/bundled-catalog-list/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true
+    },
+    {
+      "id": "phpcs/bundled-catalog-selected/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true
+    },
+    {
+      "id": "phpcs/bundled-catalog-external/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz, Zend and Custom\n",
+      "stderr_empty": true
+    },
+    {
+      "id": "phpcbf/bundled-catalog-list/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true
+    },
+    {
+      "id": "phpcbf/bundled-catalog-selected/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true
+    },
+    {
+      "id": "phpcbf/bundled-catalog-external/0",
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz, Zend and Custom\n",
+      "stderr_empty": true
+    }
+  ],
+  "source_sha256": {
+    "crates/xtask/src/dev_catalog.rs": "df03192235d1bbd038412d8ebc73c67792136d21f037ee7f251f08ed597acad5",
+    "crates/xtask/src/main.rs": "abda4afdf41c26905d9c659da29f3990ac4e043970868ad25c21a4ce4c57bc8e",
+    "crates/xtask/src/xml_parity.rs": "0861aba3d5b690197426e8770337e64a642355646d49f5c0ca56204fc571c334",
+    "crates/xtask/src/config_commands_parity.rs": "4231d8bb80a859ac9452c4710beebaee8cdd1a675fc23a37b357a5982a838ec9",
+    "crates/cli/tests/config_commands.rs": "07c1b33afda3506481356dc356793a7a4657f39feda111d4d3c37a53aa8f5606",
+    "fixtures/xml-model/cases.json": "dd28c2d657a029a5a939b07bb713e385b725235f5123dea96f40b7de039e6f10",
+    "fixtures/config-commands/cases.json": "075275677a92090866e38ad5738b67f2a957bcf11a83271c92904d81cc11bf34",
+    ".github/workflows/ci.yml": "a18ebd65394661827177b8ef7cdb6335a4a2cbc47bc04d4b98a2141e53d6a638",
+    "THIRD_PARTY_NOTICES.md": "48938f56db97b3de0ce3c67a8440b541fb8f9773faca03b6c697bc787d797523",
+    "compatibility/oracle/dependency-licenses.json": "bb2115182b1c89b84580e5b301ff1e432cc08d316d2767ae3882630d0e245c8e",
+    "crates/cli/data/standards/catalog.json": "82d5ce4feee35b4d8934f8eede9f138aa8c5e009de6efd37b0aca16d40257c85",
+    "crates/cli/data/standards/PHPCS-LICENSE.txt": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+    "crates/cli/data/standards/Generic/ruleset.xml": "b0e8ae5978e85ed8ac50cf29ac8cdeabfd08088dbc2961a9b6e7c3404f7cf711",
+    "crates/cli/data/standards/PEAR/ruleset.xml": "9fcec8c04a3e357203b85aa8a9b42f93bb96c216c327a582bec3edaef44ea307",
+    "crates/cli/data/standards/PSR1/ruleset.xml": "cda82869ccec5e0f1f5397c6ea281574c5d0ba9c4e78b71b86a4e031c317e0f4",
+    "crates/cli/data/standards/PSR12/ruleset.xml": "dfafe7dda2697a325ff4320a3b087b0dbf68e45e3a402092dd99f72400b81927",
+    "crates/cli/data/standards/PSR2/ruleset.xml": "bd6613f5d09445267f47d9c35bea471430daf286851c10afb08a9bf25993c5da",
+    "crates/cli/data/standards/Squiz/ruleset.xml": "75eb5ac8414c2d1c4e462a1426c285d12c2a87f9f1866418f8634191dd2e0544",
+    "crates/cli/data/standards/Zend/ruleset.xml": "f564fef3c9dedbf67a7977d617f7d961925d6aa49b3192b9c229512dd5f61333"
+  },
+  "gates": {
+    "unit_integration": 263,
+    "doctests": 19,
+    "failed": 0,
+    "ignored": 0,
+    "test_log": ".artifacts/development-catalog-tests-final.log",
+    "test_log_sha256": "dd33afbb00ac573c495802f4f0c7e188bc886b8c4bdedddcd5321181248cf310",
+    "format": "pass",
+    "clippy": "pass",
+    "rustdoc_warnings_denied": "pass",
+    "inventory": "321 features verified",
+    "coverage": "pass",
+    "development_catalog_prepare_and_check": "pass",
+    "native_phpcs_and_phpcbf_listing": "pass",
+    "full_parity": "blocked: complete configuration and later project suites remain unimplemented"
+  },
+  "focused_comparisons": 1188,
+  "focused_mismatches": 0,
+  "other_suites": "Not rerun: native runtime sources and their adapters/fixtures unchanged. The retained broad checkpoint remains historical and is not summed or relabeled."
+}

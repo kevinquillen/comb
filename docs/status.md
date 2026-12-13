@@ -24,7 +24,7 @@ Counts describe declared coverage, not measured completion percentages.
 | M1-02 | partial | XML input semantics and diagnostics |
 | M1-03 | partial | Filesystem and startup failure behavior |
 | M1-04 | partial | Environment, stdin and platform acceptance |
-| M1-05 | open | Development runtime standard catalog and XML layout |
+| M1-05 | partial | Development runtime standard catalog and XML layout |
 | M1-06 | partial | Compatibility decisions and evidence reconciliation |
 | M1-07 | open | Complete configuration acceptance gate |
 
