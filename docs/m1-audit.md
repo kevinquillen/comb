@@ -427,3 +427,17 @@ warnings alone remain valid and no URI is fetched. Exact negative-only oracle
 admission and malformed/resource regressions remain in place. See
 [ADR 0051](adr/0051-relative-namespace-diagnostics.md). Failed declarations/bindings,
 invalid/unreviewed URI diagnostics and the other M1 acceptance areas remain open.
+
+
+## Development standard XML catalog
+
+Seven unchanged pinned rulesets, their license and source hashes are retained as
+compact native development metadata. The explicit dev-catalog command prepares
+the default Cargo installation layout without PHP or the ignored oracle checkout.
+It preserves configuration, rejects conflicting bytes/symlinks and has a read-only
+check mode. Model coverage adds fourteen observations; exact informational
+listings add six command observations, including a configured third-party root.
+Native name/default/project selection and no-PHP CLI output have regressions.
+CI prepares/checks the layout on Linux, macOS and Windows. See
+[ADR 0052](adr/0052-development-standard-catalog.md). M1-05 remains partial:
+listing metadata does not implement sniffs, full standard expansion or analysis.

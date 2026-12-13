@@ -81,3 +81,10 @@ Three additional warning-only layouts verify accepted expanded-name duplicates
 in ordinary projections and mode handling. Existing native acceptance already
 matched; warnings render as invalid-XML detail only with a verified fatal error.
 See [ADR 0049](../../docs/adr/0049-expanded-attribute-warnings.md).
+
+
+Seven retained bundled standards add fourteen structural observations, bringing
+the suite to 244. Exact named imports read the unchanged reviewed XML metadata;
+ambiguous source definitions and unreviewed names reject before oracle execution.
+This verifies XML input structure, not complete standard expansion or sniff
+execution. See [ADR 0052](../../docs/adr/0052-development-standard-catalog.md).

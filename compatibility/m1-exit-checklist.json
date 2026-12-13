@@ -196,7 +196,7 @@
     {
       "id": "M1-05",
       "title": "Development runtime standard catalog and XML layout",
-      "status": "open",
+      "status": "partial",
       "acceptance": [
         "Specify the native development installation layout and source of pinned, licensed bundled XML data independently of the ignored oracle checkout.",
         "Verify named/default standard resolution and -i against that layout, plus explicit project XML and configured third-party roots.",
@@ -205,8 +205,18 @@
       "references": [
         "crates/config/src/ruleset/standards.rs",
         "crates/config/src/startup.rs",
-        "docs/adr/0034-installed-standards-command.md"
-      ]
+        "docs/adr/0034-installed-standards-command.md",
+        "crates/xtask/src/dev_catalog.rs",
+        "crates/cli/data/standards/catalog.json",
+        "crates/cli/data/standards/PHPCS-LICENSE.txt",
+        "docs/adr/0052-development-standard-catalog.md",
+        "compatibility/baselines/development-standard-catalog.json"
+      ],
+      "progress": {
+        "retained_metadata": "Seven unchanged pinned bundled XML files total 42607 bytes, with source hashes and retained BSD-3-Clause license. Explicit dev-catalog prepares/checks the default Cargo layout without the ignored oracle checkout or PHP.",
+        "discovery": "Seven model imports add 14 observations in both modes; three exact informational transactions add six command observations for bundled/selected/external catalog roots. Native tests cover named/default/project selection and exact listings without PHP on PATH.",
+        "remaining": "Broader installation/startup failure and platform-oracle acceptance remain open. XML metadata does not provide native sniff registry implementations or analysis; M1-05 remains partial."
+      }
     },
     {
       "id": "M1-06",

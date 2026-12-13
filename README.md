@@ -264,9 +264,10 @@ resource budgets. It returns root paths, concatenated display names, the plan an
 applied settings. XML standard arguments cannot redirect the already selected queue.
 No autoload code, sniff registration or analysis runs; unsupported directives fail
 explicitly. Missing standards report validation errors. The development/package
-layout still needs actual XML in its configured installed paths or an explicit
-project/path selection; bundled runtime standards are not packaged yet, and there
-is no automatic use of the oracle checkout. See
+layout can explicitly prepare the pinned bundled XML metadata with
+`cargo xtask dev-catalog`. Configured external paths and project XML remain
+supported; native sniff implementations are still unavailable, and there is no
+automatic use of the oracle checkout. See
 [ADR 0029](docs/adr/0029-ordered-selected-rulesets.md).
 
 Modeled settings and targets now apply before informational/config actions in
@@ -280,8 +281,8 @@ remaining unsupported contexts. This does not enable native linting.
 `cargo run --bin phpcs -- -i` lists standard directories found in the current
 package/configured roots, using upstream wording and ordering. PHPCBF supports
 the same action. This is metadata discovery: an empty catalog succeeds, listed
-standards do not imply native sniff execution, and bundled runtime XML packaging
-remains pending. See [ADR 0034](docs/adr/0034-installed-standards-command.md).
+standards do not imply native sniff execution. Development XML metadata can be
+prepared explicitly; release packaging remains pending. See [ADR 0034](docs/adr/0034-installed-standards-command.md).
 
 PHPCS generator selection accepts `Text`, `HTML`, and `Markdown` case-insensitively
 and preserves the first accepted value. PHPCBF rejects the option as upstream does.
@@ -367,3 +368,19 @@ non-pedantic parsing. URI bytes remain data without network/schema lookup, and
 warnings alone do not invalidate XML. Failed bindings and invalid/unreviewed URI
 diagnostics remain incomplete. See
 [ADR 0051](docs/adr/0051-relative-namespace-diagnostics.md).
+
+
+For the default Cargo development layout, prepare the seven retained upstream XML
+rulesets and list their discoverable standard names:
+
+```sh
+cargo xtask dev-catalog
+cargo xtask dev-catalog --check
+cargo run --bin phpcs -- -i
+```
+
+This uses 42,607 bytes of unchanged pinned ruleset XML plus its license/manifest,
+without PHP or `.upstream`. Equal generated files are retained; changed files or
+symlinks reject without overwrite. Configuration is preserved. The command does
+not implement the standards' sniffs or enable linting. See
+[ADR 0052](docs/adr/0052-development-standard-catalog.md).

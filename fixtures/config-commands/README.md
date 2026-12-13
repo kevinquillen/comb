@@ -278,3 +278,12 @@ positions are covered. Initial execution exposed 38 mismatches across the 40 new
 observations. Preflight admits exact malformed literals only. Valid warning-only
 XML and appended/unreviewed sources remain excluded. See
 [ADR 0051](../../docs/adr/0051-relative-namespace-diagnostics.md).
+
+
+Three retained bundled-catalog transactions bring the corpus to 446 transactions
+and 944 observations. Exact informational requests verify the six listed standard
+names, lowercase selected-name normalization and an additional configured catalog
+root. Generic remains available as metadata but excluded from the normal list,
+as upstream does. Full retained XML is admitted only before the exact terminal
+list action; execution/extra inputs/altered contexts reject. Source bytes remain
+unchanged. See [ADR 0052](../../docs/adr/0052-development-standard-catalog.md).

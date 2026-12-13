@@ -31387,5 +31387,36 @@
       "No native acceptance, execution-policy, runtime dependency or oracle/upstream pin changes",
       "Live Linux evidence does not establish platform/ecosystem parity; M1-02 remains partial"
     ]
+  },
+  "m1_development_standard_catalog": {
+    "status": "partial",
+    "scope": "Explicit pinned development XML metadata layout, structural imports and informational discovery; no native sniff registry or analysis",
+    "implementation_path": [
+      "crates/xtask/src/dev_catalog.rs",
+      "crates/xtask/src/xml_parity.rs",
+      "crates/xtask/src/config_commands_parity.rs"
+    ],
+    "document": "docs/adr/0052-development-standard-catalog.md",
+    "evidence": "compatibility/baselines/development-standard-catalog.json",
+    "source_manifest": "crates/cli/data/standards/catalog.json",
+    "license": "crates/cli/data/standards/PHPCS-LICENSE.txt",
+    "retained_rulesets": 7,
+    "xml_bytes": 42607,
+    "new_model_observations": 14,
+    "new_command_observations": 6,
+    "native_tests": [
+      "crates/xtask/src/dev_catalog.rs::tests::catalog_installation_is_explicit_repeatable_and_preserves_user_files",
+      "crates/xtask/src/dev_catalog.rs::tests::changed_catalog_files_are_never_overwritten",
+      "crates/xtask/src/dev_catalog.rs::tests::retained_catalog_resolves_names_defaults_and_explicit_projects",
+      "crates/xtask/src/dev_catalog.rs::tests::symlinked_output_paths_are_rejected_without_touching_targets",
+      "crates/xtask/src/config_commands_parity.rs::tests::bundled_catalog_guard_rejects_execution_and_changed_contexts",
+      "crates/cli/tests/config_commands.rs::native_retained_catalog_lists_standard_names_without_php"
+    ],
+    "limitations": [
+      "Default Cargo debug/release layout only; custom target layouts and release packaging remain separate",
+      "Preparation never overwrites changed files; I/O failures can leave a partial layout that a later call can finish",
+      "No PHP sniff files or placeholder sniffs are retained; listed names do not establish executable standard parity",
+      "Broader installation/startup/platform oracle acceptance remains open; M1-05 remains partial"
+    ]
   }
 }

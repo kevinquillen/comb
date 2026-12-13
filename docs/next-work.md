@@ -28,7 +28,11 @@ and carries its applicable differential verification. A work item can span sever
    unreviewed URI diagnostics remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
-7. Verify the development standard catalog and bundled XML layout.
+7. Verify the development standard catalog and bundled XML layout. Seven unchanged
+   retained rulesets now support explicit preparation for the default Cargo layout.
+   Model observations and informational listings match; native name/default/project
+   selection has portable regressions. Broader startup/layout acceptance and sniff
+   registration/execution remain open.
 8. Verify stdin, terminal, path and environment behavior across platforms.
 9. Run the complete M1 acceptance matrix and reconcile remaining decisions.
 10. Begin M2 with the tokenizer oracle and lossless token comparisons after M1
