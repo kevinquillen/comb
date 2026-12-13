@@ -31616,5 +31616,25 @@
       "Real-project source workloads are not framework-specific standard parity",
       "No implicit PHP fallback, unsupported-work omission or unmeasured speed claims"
     ]
+  },
+  "m2_tokenizer_oracle": {
+    "status": "partial",
+    "scope": "Actual pinned PHP tokenizer oracle baseline; no native implementation/parity",
+    "implementation_path": [
+      "crates/xtask/src/tokenizer_parity.rs",
+      "compatibility/oracle/tokenizer.php"
+    ],
+    "evidence": "compatibility/baselines/tokenizer-oracle.json",
+    "fixtures": "fixtures/tokenizer/cases.json",
+    "oracle_observations": 44,
+    "expected_tokenizer_errors": 2,
+    "native_comparisons": 0,
+    "paired_gate": "Explicitly BLOCKED until native comparator exists",
+    "next": "Evaluate/build lossless native token stream, then first XML/serial-engine/native-rule/diagnostic path",
+    "limits": [
+      "Original source and all fields retained; pin-specific auxiliary IgnoreList projection",
+      "No Config constructor/File preprocessing/native lexer or engine parity",
+      "M1 remains incomplete and full project parity remains blocked"
+    ]
   }
 }

@@ -339,6 +339,7 @@
       "Symfony",
       "Laravel"
     ],
-    "ecosystem_parity_owner": "M9"
+    "ecosystem_parity_owner": "M9",
+    "active_work": "M2 tokenizer oracle and native token stream, leading to the first engine/rule/report path; M1 acceptance remains open"
   }
 }

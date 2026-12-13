@@ -34,6 +34,14 @@ tracks seven required work packages with explicit closure evidence; it does not
 waive unresolved behavior or imply seven PRs. M1 is incomplete; 48 partial
 CLI entries are bookkeeping for implemented subsets, not passing features.
 
+The tokenizer oracle now captures the actual pinned lexical and mapped APIs.
+Its 44 observations include 42 token streams and two expected nesting errors;
+no native comparisons are counted. See the
+[fixture contract](../fixtures/tokenizer/README.md) and
+[retained baseline](../compatibility/baselines/tokenizer-oracle.json). The next
+implementation objective is the lossless native token stream, followed by the
+first complete rule/diagnostic path.
+
 ## Remaining milestones
 
 | Milestone | Work remaining |
