@@ -7,8 +7,8 @@ Status: Accepted, 2026-12-13
 Configuration work has accumulated substantial focused evidence, but most recent
 slices added edge-case coverage inside M1-03 rather than closing a milestone.
 The user correctly questioned whether continued isolated configuration work would
-reveal the risks that real tokenization and rule execution expose. Earlier near-
-completion estimates were too optimistic and are not a planning basis.
+reveal the risks that real tokenization and rule execution expose. Earlier estimates that completion
+was close were too optimistic and are not a planning basis.
 
 The user agreed to move toward real tokenization/engine integration and later
 exercise pinned Drupal, WordPress, Symfony and Laravel source workloads.

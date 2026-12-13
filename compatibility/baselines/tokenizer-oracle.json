@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Actual PHPCS PHP lexical/full tokenizer APIs and selected auxiliary state only; no native comparisons or M2 completion",
+  "oracle_only": true,
+  "oracle_cases": 44,
+  "token_results": 42,
+  "expected_tokenizer_errors": 2,
+  "native_comparisons": 0,
+  "failures": 0,
+  "raw_artifacts": ".artifacts/tokenizer-oracle-1797180024199114269-1184914",
+  "context_sha256": "f972012185ac4706169f241b0657bdfb3e42f17dec6958f346e4f508aa54a560",
+  "summary_sha256": "9fd09dd5ecd1d4792063efdd464eafb4772985b864056824458f022dd7e81e55",
+  "provenance": {
+    "adapter_sha256": "2ce82129a93c6d25f536c064b6365eafddf82ce1af9cc77412474c670dc9d0d2",
+    "input_sha256": "8d3a35b431a4b07ad997c1da37c4f6a073a2c2c514d1419466a0de68eb653698",
+    "oracle_only": true,
+    "scope": "Actual PHPCS PHP lexical and mapped token APIs, all fields and selected tokenizer auxiliary state; oracle-only baseline, no native token or engine parity",
+    "suite_sha256": "f8c1d8c7e92783046bd6c1df9a6c671c5306781abb6861821617b010019dd466",
+    "xtask_sha256": "812af11194658ec17a31e690859068792b960a21add895c80135fc024a8801e7"
+  },
+  "upstream_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "source_sha256": {
+    "crates/xtask/src/tokenizer_parity.rs": "f24f28a5b3935279f2a15d239f22230353261acb9609e852f61659feac1cdda9",
+    "crates/xtask/src/oracle.rs": "7afa5eeb805763efdfdaa56093ab8d0bae417358673d04b13891be15b24f5dee",
+    "crates/xtask/src/main.rs": "5bc248125189e1adaea4bb91e8c0466487cf1ecbf538daf9da6704bf1797b344",
+    "crates/xtask/src/status.rs": "7206e143989a30c0773a6066c86c9e7cd760b700106a9e435ce48ecb2eb68f95",
+    "compatibility/oracle/tokenizer.php": "2ce82129a93c6d25f536c064b6365eafddf82ce1af9cc77412474c670dc9d0d2",
+    "fixtures/tokenizer/cases.json": "f8c1d8c7e92783046bd6c1df9a6c671c5306781abb6861821617b010019dd466",
+    ".github/workflows/ci.yml": "0fd31db48e03c10471bf3d376b4654549e02814379d71696c44aa03a019b6ba8"
+  },
+  "upstream_source_sha256": {
+    "src/Tokenizers/PHP.php": "1a7de7aa88c0288bc809b9186281c1c61179125b8ff64c35a732b7f8e2bb118d",
+    "src/Tokenizers/Tokenizer.php": "84e8a9fba28613f240d3bcba36192bbb6613faa663fbde15f7e7bf635881b383",
+    "src/Tokenizers/Comment.php": "972ed3cfc15f3748c757e9e9189cb075ff3b87af90759bc2fba80da986fcf250",
+    "src/Config.php": "8a49983258d72f076bff62064794383fc154c7ace6c87f8eddcaa6431188147a",
+    "src/Util/Tokens.php": "61b80569d313acf475fb3dcf0903c4650f6a8cec7d9910615a9ed953599faaa0",
+    "src/Util/IgnoreList.php": "3a9148b5802aa872b08661c08893f02ebe936daf251e7dad3000b3933910f538"
+  },
+  "observed_fields": [
+    "attribute_closer",
+    "attribute_opener",
+    "bracket_closer",
+    "bracket_opener",
+    "code",
+    "column",
+    "comment_closer",
+    "comment_opener",
+    "comment_tags",
+    "conditions",
+    "content",
+    "length",
+    "level",
+    "line",
+    "nested_attributes",
+    "nested_parenthesis",
+    "orig_content",
+    "parenthesis_closer",
+    "parenthesis_opener",
+    "parenthesis_owner",
+    "scope_closer",
+    "scope_condition",
+    "scope_opener",
+    "sniffCodes",
+    "type"
+  ],
+  "receipts": [
+    {
+      "id": "empty",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 0,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 0,
+        "types": []
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "inline-html",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 1,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 1,
+        "types": [
+          "T_INLINE_HTML"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "open-only",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 1,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 1,
+        "types": [
+          "T_OPEN_TAG"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "echo",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 7,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 7,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "crlf",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 7,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 7,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "tabs",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 20,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 20,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_ECHO",
+          "T_IF",
+          "T_LNUMBER",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_TRUE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "docblock",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 30,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 30,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_DOC_COMMENT_CLOSE_TAG",
+          "T_DOC_COMMENT_OPEN_TAG",
+          "T_DOC_COMMENT_STAR",
+          "T_DOC_COMMENT_STRING",
+          "T_DOC_COMMENT_TAG",
+          "T_DOC_COMMENT_WHITESPACE",
+          "T_FUNCTION",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "unicode",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "invalid-utf8",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 10,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 10,
+        "types": [
+          "T_COMMENT",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "mixed-tags",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 16,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 16,
+        "types": [
+          "T_CLOSE_TAG",
+          "T_ECHO",
+          "T_INLINE_HTML",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_OPEN_TAG_WITH_ECHO",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "interpolation",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_DOUBLE_QUOTED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "heredoc",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_END_HEREDOC",
+          "T_EQUAL",
+          "T_HEREDOC",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_START_HEREDOC",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "nowdoc",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_END_NOWDOC",
+          "T_EQUAL",
+          "T_NOWDOC",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_START_NOWDOC",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "attribute-class",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 49,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 49,
+        "types": [
+          "T_ATTRIBUTE",
+          "T_ATTRIBUTE_END",
+          "T_CLASS",
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_COLON",
+          "T_FINAL",
+          "T_FUNCTION",
+          "T_LNUMBER",
+          "T_NULLABLE",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_PARAM_NAME",
+          "T_PUBLIC",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_TYPE_UNION",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "enum-match",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 52,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 52,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_COLON",
+          "T_COMMA",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_DOUBLE_COLON",
+          "T_ENUM",
+          "T_ENUM_CASE",
+          "T_EQUAL",
+          "T_LNUMBER",
+          "T_MATCH",
+          "T_MATCH_ARROW",
+          "T_MATCH_DEFAULT",
+          "T_NULL",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "closures",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 53,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 53,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_CLOSURE",
+          "T_COLON",
+          "T_EQUAL",
+          "T_FN",
+          "T_FN_ARROW",
+          "T_LNUMBER",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_PLUS",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_USE",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "bom",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 8,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 8,
+        "types": [
+          "T_ECHO",
+          "T_INLINE_HTML",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "incomplete",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 8,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 8,
+        "types": [
+          "T_FUNCTION",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_STRING",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "no-final-newline",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 6,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 6,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "annotations",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_PHPCS_DISABLE",
+          "T_PHPCS_ENABLE",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "code-is-data",
+      "mode": "phpcs",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_CLOSE_PARENTHESIS",
+          "T_COMMA",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "nesting-limit",
+      "mode": "phpcs",
+      "observation": {
+        "tokenizer_error": "PHP_CodeSniffer\\Exceptions\\TokenizerException"
+      },
+      "status": "tokenizer_error"
+    },
+    {
+      "id": "empty",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 0,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 0,
+        "types": []
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "inline-html",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 1,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 1,
+        "types": [
+          "T_INLINE_HTML"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "open-only",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 1,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 1,
+        "types": [
+          "T_OPEN_TAG"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "echo",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 7,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 7,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "crlf",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 7,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 7,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "tabs",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 20,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 20,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_ECHO",
+          "T_IF",
+          "T_LNUMBER",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_TRUE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "docblock",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 30,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 30,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_DOC_COMMENT_CLOSE_TAG",
+          "T_DOC_COMMENT_OPEN_TAG",
+          "T_DOC_COMMENT_STAR",
+          "T_DOC_COMMENT_STRING",
+          "T_DOC_COMMENT_TAG",
+          "T_DOC_COMMENT_WHITESPACE",
+          "T_FUNCTION",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "unicode",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "invalid-utf8",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 10,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 10,
+        "types": [
+          "T_COMMENT",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "mixed-tags",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 16,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 16,
+        "types": [
+          "T_CLOSE_TAG",
+          "T_ECHO",
+          "T_INLINE_HTML",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_OPEN_TAG_WITH_ECHO",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "interpolation",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_DOUBLE_QUOTED_STRING",
+          "T_EQUAL",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "heredoc",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_END_HEREDOC",
+          "T_EQUAL",
+          "T_HEREDOC",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_START_HEREDOC",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "nowdoc",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_END_NOWDOC",
+          "T_EQUAL",
+          "T_NOWDOC",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_START_NOWDOC",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "attribute-class",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 49,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 49,
+        "types": [
+          "T_ATTRIBUTE",
+          "T_ATTRIBUTE_END",
+          "T_CLASS",
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_COLON",
+          "T_FINAL",
+          "T_FUNCTION",
+          "T_LNUMBER",
+          "T_NULLABLE",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_PARAM_NAME",
+          "T_PUBLIC",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_TYPE_UNION",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "enum-match",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 52,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 52,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_COLON",
+          "T_COMMA",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_DOUBLE_COLON",
+          "T_ENUM",
+          "T_ENUM_CASE",
+          "T_EQUAL",
+          "T_LNUMBER",
+          "T_MATCH",
+          "T_MATCH_ARROW",
+          "T_MATCH_DEFAULT",
+          "T_NULL",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "closures",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 53,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 53,
+        "types": [
+          "T_CLOSE_CURLY_BRACKET",
+          "T_CLOSE_PARENTHESIS",
+          "T_CLOSURE",
+          "T_COLON",
+          "T_EQUAL",
+          "T_FN",
+          "T_FN_ARROW",
+          "T_LNUMBER",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_PLUS",
+          "T_RETURN",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_USE",
+          "T_VARIABLE",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "bom",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 8,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 8,
+        "types": [
+          "T_ECHO",
+          "T_INLINE_HTML",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "incomplete",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 8,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 8,
+        "types": [
+          "T_FUNCTION",
+          "T_OPEN_CURLY_BRACKET",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_STRING",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "no-final-newline",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 6,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 6,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "annotations",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 9,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 9,
+        "types": [
+          "T_ECHO",
+          "T_LNUMBER",
+          "T_OPEN_TAG",
+          "T_PHPCS_DISABLE",
+          "T_PHPCS_ENABLE",
+          "T_SEMICOLON",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "code-is-data",
+      "mode": "phpcbf",
+      "observation": {
+        "lexical_reconstructs_source": true,
+        "lexical_tokens": 11,
+        "mapped_reconstructs_source": true,
+        "mapped_tokens": 11,
+        "types": [
+          "T_CLOSE_PARENTHESIS",
+          "T_COMMA",
+          "T_CONSTANT_ENCAPSED_STRING",
+          "T_OPEN_PARENTHESIS",
+          "T_OPEN_TAG",
+          "T_SEMICOLON",
+          "T_STRING",
+          "T_WHITESPACE"
+        ]
+      },
+      "status": "tokens"
+    },
+    {
+      "id": "nesting-limit",
+      "mode": "phpcbf",
+      "observation": {
+        "tokenizer_error": "PHP_CodeSniffer\\Exceptions\\TokenizerException"
+      },
+      "status": "tokenizer_error"
+    }
+  ],
+  "both_command_modes_identical_in_seed_corpus": true,
+  "all_successful_stages_reconstruct_original_source": true,
+  "initial_calibration": {
+    "raw_artifacts": ".artifacts/tokenizer-oracle-1797179399464726262-1171338",
+    "observations": 21,
+    "reason": "Mapped annotation tokens are T_PHPCS_DISABLE/T_PHPCS_ENABLE, not the initially expected T_COMMENT; reviewed pinned Tokenizer.php and strengthened fixture expectations. No native mismatch or upstream fixture edit."
+  },
+  "gates": {
+    "unit_integration": 291,
+    "doctests": 20,
+    "failed": 0,
+    "ignored": 0,
+    "test_log": ".artifacts/tokenizer-oracle-tests.log",
+    "test_log_sha256": "39b4dc4f6271baa062f3a76cd03f5f612a7f224847be7f8cedc666e1a540be75",
+    "format": "pass",
+    "clippy": "pass",
+    "warnings_denied_rustdoc": "pass",
+    "build": "pass",
+    "inventory_features": 321,
+    "coverage": "pass",
+    "native_tokenizer_parity": "Explicitly BLOCKED; native comparator unavailable",
+    "full_parity": "Explicitly BLOCKED; complete project suites unavailable",
+    "ci": "Oracle-only step added; GitHub checks pending"
+  },
+  "limitations": [
+    "Config container has only the three tokenizer settings observed in pinned code; Config construction, File preprocessing and CLI integration are not exercised.",
+    "Derived offsets are relative to original token-content reconstruction; equality with source is observed and verified for these successful cases, not a general proof.",
+    "All token fields and scalar/key types retained; IgnoreList private data uses a pin-specific reflection projection.",
+    "Linux/pinned PHP only; no platform-native token equivalence, complete PHP syntax coverage, native lexer/engine/rule/report or framework-standard claim.",
+    "Existing nine M1 focused-suite checkpoint remains historical, not rerun or added to these oracle-only counts.",
+    "No dependency/oracle version change or benchmark claim."
+  ],
+  "capture_sha256": {
+    "phpcs": {
+      "stdout.bin": "178d98d681a1c5492db104b75edc2ad15f20360ea33d31ba784350e5af4ed055",
+      "stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "process.json": "134c6dad8abfe381053a10e3b69e47db2d5ae50ea10a8818be3e89344abf4904"
+    },
+    "phpcbf": {
+      "stdout.bin": "178d98d681a1c5492db104b75edc2ad15f20360ea33d31ba784350e5af4ed055",
+      "stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "process.json": "c5a26578714987a964097a26b7890e7d2ecfb25d50da35f98dc3ec06375bc9bf"
+    }
+  }
+}

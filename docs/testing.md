@@ -63,3 +63,19 @@ regressions. Record exact engine/oracle/corpus commits, dependency locks, rulese
 and executable hashes, runtime/toolchain, OS, CPU, RAM, cache state and workers.
 These future corpus and performance workflows are not implemented by the current
 configuration work.
+
+
+## Tokenizer oracle baseline
+
+`cargo xtask parity --suite tokenizer --oracle-only` invokes the unchanged pinned
+PHPCS PHP tokenizer for lexical and fully mapped tokens in both command modes.
+It preserves binary strings, integer/string keys, all field presence and selected
+auxiliary state, with original-content reconstruction checks. Expected API nesting
+exceptions remain explicit observations. Unexpected process failures and malformed
+captures fail; none is silently skipped. See
+[the fixture contract](../fixtures/tokenizer/README.md).
+
+The paired `--suite tokenizer` command remains explicitly blocked until a native
+comparator exists. CI's oracle-only step establishes a reference, not native parity
+or a full M2 gate. Real file preprocessing, broader PHP syntax and native
+engine/diagnostic integration are subsequent work under the approved order.
