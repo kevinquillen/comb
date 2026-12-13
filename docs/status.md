@@ -34,8 +34,8 @@ See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later
 
 ## Recorded evidence
 
-The [retained checkpoint](../compatibility/baselines/cached-configuration-diagnostics.json) records 3133 comparisons, 0 mismatches,
-280 unit/integration tests and 20 doctests. These are historical observations;
+The [retained checkpoint](../compatibility/baselines/ruleset-read-errors.json) records 3165 comparisons, 0 mismatches,
+285 unit/integration tests and 20 doctests. These are historical observations;
 status generation does not rerun tests or establish current-source/platform parity.
 
 ## Review boundary
