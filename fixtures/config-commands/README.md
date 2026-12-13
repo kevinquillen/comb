@@ -305,3 +305,15 @@ messages and later fatal XML/file-input failures. Initial execution exposed 34
 mismatches; the two inactive-control observations already matched. Exact data-only
 preflight rejects added files/XML or changed context. See
 [ADR 0054](../../docs/adr/0054-cached-configuration-diagnostics.md).
+
+
+Twelve missing/non-file selected-standard layouts add 24 observations in both
+modes, bringing this corpus to 1,032 comparisons. They verify XML-like directory
+names, a directory in the ruleset.xml position, wrong/backup suffixes, missing
+parents and a regular-file parent. Validation of every selected standard precedes
+XML loading, including an earlier deliberately invalid installed marker. Exact
+negative-only admission binds each argv to its complete empty-file layout; changed
+files, extra XML, execution flags and installed-root changes are rejected. Existing
+native behavior already matched. These Linux observations do not verify unreadable
+files or macOS/Windows PHP behavior. See the
+[retained evidence](../../compatibility/baselines/nonfile-standard-validation.json).

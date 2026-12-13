@@ -72,6 +72,9 @@ fn safe_bundled_catalog(case: &Case) -> bool {
 /// The selected missing name cannot be installed, and a runtime assignment cannot
 /// consume the final standard token. Earlier contexts are deliberately restricted.
 fn safe_missing_standard(case: &Case) -> bool {
+    if safe_nonfile_standard(case) {
+        return true;
+    }
     if !case.installed_catalog || case.steps.len() != 1 {
         return false;
     }
@@ -103,6 +106,48 @@ fn safe_missing_standard(case: &Case) -> bool {
                     | "inputs/extra/External/ruleset.xml"
             )
         })
+}
+
+/// Admit exact non-file layouts whose selected standard cannot reach XML loading.
+/// Empty auxiliary files create directory/file boundaries without extension code.
+/// The sole installed marker is intentionally invalid XML, testing validation order.
+fn safe_nonfile_standard(case: &Case) -> bool {
+    if !case.installed_catalog
+        || !case.missing_standard
+        || case.bundled_catalog
+        || case.read_only_config
+        || case.initial.is_some()
+        || case.xml_error.is_some()
+        || case.steps.len() != 1
+        || case.steps[0].len() != 1
+        || case.input_files.len() != 1
+    {
+        return false;
+    }
+    let Some(target) = case.steps[0][0].strip_prefix("--standard=") else {
+        return false;
+    };
+    let file = match target {
+        "inputs/empty" => "inputs/empty/placeholder",
+        "inputs/directory.xml" => "inputs/directory.xml/placeholder",
+        "inputs/directory.XML.DIST" => "inputs/directory.XML.DIST/placeholder",
+        "inputs/nonfile-standard" | "inputs/nonfile-standard/ruleset.xml" => {
+            "inputs/nonfile-standard/ruleset.xml/placeholder"
+        }
+        "inputs/wrong.php" | "inputs/wrong.xml.bak" | "inputs/wrong.XML.DIST.bak" => target,
+        "inputs/absent.xml" | "inputs/absent-parent/ruleset.xml" => "inputs/placeholder",
+        "inputs/blocker/child.xml" => "inputs/blocker",
+        "src/Standards/Fixture/ruleset.xml,inputs/directory.xml" => {
+            "inputs/directory.xml/placeholder"
+        }
+        _ => return false,
+    };
+    let markers_match = if target.starts_with("src/Standards/") {
+        case.standard_markers == ["src/Standards/Fixture/ruleset.xml"]
+    } else {
+        case.standard_markers.is_empty()
+    };
+    markers_match && case.input_files.get(file).is_some_and(String::is_empty)
 }
 
 /// Reviewed unknown spellings fail before the trailing version terminal.
@@ -1104,6 +1149,42 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::{Case, safe_bundled_catalog, safe_missing_standard};
+
+    /// Non-file fixtures must fail validation before any XML or PHP is loaded.
+    #[test]
+    fn nonfile_standard_guard_requires_exact_paths_and_inert_files() {
+        let suite: super::Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/config-commands/cases.json"
+        ))
+        .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| case.id.starts_with("nonfile-standard-"))
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 12);
+        for mut case in cases {
+            assert!(safe_missing_standard(&case), "{}", case.id);
+            let original = case.steps.clone();
+            case.steps[0].push("--bootstrap=src/Config.php".into());
+            assert!(!safe_missing_standard(&case));
+            case.steps = original.clone();
+            case.steps[0] = vec!["--standard=src/Standards/Fixture/ruleset.xml".into()];
+            assert!(!safe_missing_standard(&case));
+            case.steps = original;
+            let path = case.input_files.keys().next().unwrap().clone();
+            case.input_files
+                .insert(path.clone(), "<?php exit(0);".into());
+            assert!(!safe_missing_standard(&case));
+            case.input_files.insert(path, String::new());
+            case.input_files
+                .insert("inputs/extra.xml".into(), "<ruleset/>".into());
+            assert!(!safe_missing_standard(&case));
+            case.input_files.remove("inputs/extra.xml");
+            case.initial = Some(vec![("installed_paths".into(), "./inputs".into())]);
+            assert!(!safe_missing_standard(&case));
+        }
+    }
 
     /// Full retained XML is admitted only behind exact non-executing list requests.
     #[test]

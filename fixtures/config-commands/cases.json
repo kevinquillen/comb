@@ -7237,6 +7237,224 @@
       "installed_catalog": true,
       "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
       "input_files": {}
+    },
+    {
+      "id": "nonfile-standard-empty-directory",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/empty"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/empty/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-xml-directory",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/directory.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/directory.xml/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-xml-dist-directory",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/directory.XML.DIST"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/directory.XML.DIST/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-ruleset-directory",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/nonfile-standard"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/nonfile-standard/ruleset.xml/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-direct-ruleset-directory",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/nonfile-standard/ruleset.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/nonfile-standard/ruleset.xml/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-php-file",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/wrong.php"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/wrong.php": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-xml-backup-file",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/wrong.xml.bak"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/wrong.xml.bak": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-xml-dist-backup-file",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/wrong.XML.DIST.bak"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/wrong.XML.DIST.bak": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-missing-file",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/absent.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-missing-parent",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/absent-parent/ruleset.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/placeholder": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-file-parent",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=inputs/blocker/child.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/blocker": ""
+      },
+      "standard_markers": []
+    },
+    {
+      "id": "nonfile-standard-validation-before-xml",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=src/Standards/Fixture/ruleset.xml,inputs/directory.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "missing_standard": true,
+      "input_files": {
+        "inputs/directory.xml/placeholder": ""
+      },
+      "standard_markers": [
+        "src/Standards/Fixture/ruleset.xml"
+      ]
     }
   ]
 }
