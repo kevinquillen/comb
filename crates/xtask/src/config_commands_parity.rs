@@ -446,6 +446,69 @@ const INCLUDED_XML_ERRORS: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
+/// Exact data-only rulesets that fail through missing references or later fatal input.
+const MISSING_REFERENCE_ERRORS: &[(&str, &[(&str, &str)])] = &[
+    ("<ruleset><rule ref=\"Missing.One.Sniff\"/></ruleset>", &[]),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.Two.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"./missing.xml\"/><rule ref=\"missing.xml\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.Before.Sniff\"/><rule ref=\"./inputs/child.xml\"/><rule ref=\"Missing.After.Sniff\"/></ruleset>",
+        &[(
+            "inputs/child.xml",
+            "<ruleset><rule ref=\"Missing.Child.Sniff\"/></ruleset>",
+        )],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><exclude name=\"Missing.Excluded.Sniff\"/></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.Check.Sniff\" phpcs-only=\"true\"/><rule ref=\"Missing.Fix.Sniff\" phpcbf-only=\"true\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.Before.Sniff\"/><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[("inputs/child.xml", "<ruleset><rule></arg></ruleset>")],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"/><file>missing.php</file></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"./inputs/child.xml\"/><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[(
+            "inputs/child.xml",
+            "<ruleset><rule ref=\"Missing.Child.Sniff\"/></ruleset>",
+        )],
+    ),
+    (
+        "<ruleset><rule ref=\"\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.属性.名称\"/><rule ref=\"Missing.Other.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One&#46;Sniff\"/><rule ref=\"Missing.Two.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"/><arg name=\"parallel\" value=\"bad\"/></ruleset>",
+        &[],
+    ),
+];
+
 /// Require the isolated catalog and fixed single XML-selection command.
 fn xml_error_context(case: &Case) -> bool {
     case.installed_catalog
@@ -456,27 +519,31 @@ fn xml_error_context(case: &Case) -> bool {
         && case.steps == [vec!["--standard=broken.xml".to_owned()]]
 }
 
-/// Admit complete reviewed include chains, never arbitrary XML or extra files.
-/// Every literal chain ends in a malformed local file before sniff registration.
-fn safe_xml_include_error(case: &Case) -> bool {
+/// Admit exact local failure chains, never arbitrary XML, PHP or extra files.
+/// Literals guarantee malformed XML, missing local inputs or zero-sniff reference
+/// failures in the isolated empty installation; no extension or analysis can run.
+fn safe_local_ruleset_error(case: &Case) -> bool {
     xml_error_context(case)
         && case.xml_error.as_ref().is_some_and(|root| {
-            INCLUDED_XML_ERRORS.iter().any(|(source, files)| {
-                root == source
-                    && case.input_files.len() == files.len()
-                    && files.iter().all(|(path, contents)| {
-                        case.input_files
-                            .get(*path)
-                            .is_some_and(|value| value == contents)
-                    })
-            })
+            INCLUDED_XML_ERRORS
+                .iter()
+                .chain(MISSING_REFERENCE_ERRORS)
+                .any(|(source, files)| {
+                    root == source
+                        && case.input_files.len() == files.len()
+                        && files.iter().all(|(path, contents)| {
+                            case.input_files
+                                .get(*path)
+                                .is_some_and(|value| value == contents)
+                        })
+                })
         })
 }
 
 /// Admit exact malformed documents or reviewed local chains ending in failure.
 /// Valid standalone XML, extra inputs and other execution contexts stay excluded.
 fn safe_xml_error(case: &Case) -> bool {
-    safe_xml_include_error(case)
+    safe_local_ruleset_error(case)
         || (xml_error_context(case)
             && case.input_files.is_empty()
             && case.xml_error.as_ref().is_some_and(|source| {
@@ -574,7 +641,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             }
         }
         for (name, contents) in &c.input_files {
-            if !safe_xml_include_error(c)
+            if !safe_local_ruleset_error(c)
                 && (!name.starts_with("inputs/")
                     || !Path::new(name)
                         .components()
@@ -1046,6 +1113,39 @@ mod xml_error_tests {
         ATTRIBUTE_ERRORS, Case, EXPANDED_ERRORS, LEXICAL_ERRORS, QUALIFIED_ERRORS,
         RELATIVE_URI_ERRORS, SCOPE_ERRORS, TAG_ERRORS, URI_ERRORS, safe_xml_error,
     };
+
+    /// Valid XML on this path must remain an exact guaranteed startup failure.
+    #[test]
+    fn missing_reference_guard_rejects_extra_files_xml_and_execution_context() {
+        let suite: super::Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/config-commands/cases.json"
+        ))
+        .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| case.id.starts_with("missing-reference-"))
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 14);
+        for mut case in cases {
+            assert!(safe_xml_error(&case));
+            case.steps[0].push("--bootstrap=src/Config.php".into());
+            assert!(!safe_xml_error(&case));
+            case.steps[0].pop();
+            case.bundled_catalog = true;
+            assert!(!safe_xml_error(&case));
+            case.bundled_catalog = false;
+            case.input_files
+                .insert("inputs/run.php".into(), "<?php exit(0);".into());
+            assert!(!safe_xml_error(&case));
+            case.input_files.remove("inputs/run.php");
+            case.xml_error
+                .as_mut()
+                .unwrap()
+                .push_str("<autoload>run.php</autoload>");
+            assert!(!safe_xml_error(&case));
+        }
+    }
 
     /// Include fixtures admit exact data-only chains and reject altered sources/context.
     #[test]

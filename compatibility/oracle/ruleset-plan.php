@@ -245,10 +245,11 @@ function observePlan(string $workspace, string $mode): void
         } else { $files = $ruleset->processRuleset($base . '/root.xml'); }
         if ($messages->containsBlockingErrors()) {
             $errors = (new ReflectionProperty(MessageCollector::class, 'cache'))->getValue($messages);
-            if (($case['expect_error'] ?? false) !== true || count($errors) !== 1 || $errors[0]['type'] !== MessageCollector::ERROR) {
+            if (($case['expect_error'] ?? false) !== true || count($errors) !== ($case['expected_error_count'] ?? 1)
+                || count(array_filter($errors, static fn($error) => $error['type'] === MessageCollector::ERROR)) !== count($errors)) {
                 throw new RuntimeException('Unexpected plan oracle error: ' . json_encode($errors));
             }
-            $results[] = ['id' => $case['id'], 'error' => $errors[0]['message']];
+            $results[] = ['id' => $case['id'], 'error' => implode("\n", array_column($errors, 'message'))];
             continue;
         }
         if ($case['expect_error'] ?? false) {

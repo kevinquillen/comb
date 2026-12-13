@@ -2761,6 +2761,73 @@
       },
       "sniffs": [],
       "installed_paths": []
+    },
+    {
+      "id": "missing-ordered",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.Two.Sniff\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "missing-duplicate",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "missing-nested",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.Before.Sniff\"/><rule ref=\"./child.xml\"/><rule ref=\"Missing.After.Sniff\"/></ruleset>",
+        "child.xml": "<ruleset><rule ref=\"Missing.Child.Sniff\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 3
+    },
+    {
+      "id": "missing-exclusion",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"><exclude name=\"Missing.Excluded.Sniff\"/></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "missing-with-selected-path",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"/></ruleset>"
+      },
+      "sniffs": [
+        "Sniffs/Category/OneSniff.php"
+      ],
+      "installed_paths": [],
+      "expect_error": true
+    },
+    {
+      "id": "missing-selected-roots",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.First.Sniff\"/></ruleset>",
+        "second.xml": "<ruleset><rule ref=\"Missing.Second.Sniff\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "selected_standards": [
+        "@CASE@/root.xml",
+        "@CASE@/second.xml"
+      ],
+      "expect_error": true,
+      "expected_error_count": 2
     }
   ]
 }

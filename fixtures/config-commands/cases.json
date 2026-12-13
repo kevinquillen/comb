@@ -6747,6 +6747,222 @@
       "standard_markers": [
         "inputs/extra/Custom/ruleset.xml"
       ]
+    },
+    {
+      "id": "missing-reference-single",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-multiple",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.Two.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-duplicate",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-relative",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"./missing.xml\"/><rule ref=\"missing.xml\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-nested",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.Before.Sniff\"/><rule ref=\"./inputs/child.xml\"/><rule ref=\"Missing.After.Sniff\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule ref=\"Missing.Child.Sniff\"/></ruleset>"
+      }
+    },
+    {
+      "id": "missing-reference-exclude",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"><exclude name=\"Missing.Excluded.Sniff\"/></rule></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-mode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.Check.Sniff\" phpcs-only=\"true\"/><rule ref=\"Missing.Fix.Sniff\" phpcbf-only=\"true\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-malformed-child",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.Before.Sniff\"/><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule></arg></ruleset>"
+      }
+    },
+    {
+      "id": "missing-reference-file-default",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/><file>missing.php</file></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-repeated-include",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"./inputs/child.xml\"/><rule ref=\"./inputs/child.xml\"/></ruleset>",
+      "input_files": {
+        "inputs/child.xml": "<ruleset><rule ref=\"Missing.Child.Sniff\"/></ruleset>"
+      }
+    },
+    {
+      "id": "missing-reference-empty",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-unicode",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.属性.名称\"/><rule ref=\"Missing.Other.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-entity",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One&#46;Sniff\"/><rule ref=\"Missing.Two.Sniff\"/></ruleset>",
+      "input_files": {}
+    },
+    {
+      "id": "missing-reference-parallel",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset><rule ref=\"Missing.One.Sniff\"/><arg name=\"parallel\" value=\"bad\"/></ruleset>",
+      "input_files": {}
     }
   ]
 }
