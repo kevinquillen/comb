@@ -975,6 +975,31 @@ fn included_xml_errors_do_not_retain_parent_namespace_warnings() {
     assert!(!root.join("CodeSniffer.conf").exists());
 }
 
+/// Relative namespace warnings keep exact fatal CLI output without PHP on PATH.
+#[test]
+fn native_relative_namespace_warning_precedes_fatal_xml_error() {
+    let (_d, root, bin) = package();
+    let source = br#"<ruleset xmlns="relative"><rule></arg></ruleset>"#;
+    let path = root.join("relative.xml");
+    fs::write(&path, source).unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=relative.xml")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    let mut expected = b"ERROR: Ruleset ".to_vec();
+    expected.extend_from_slice(path.canonicalize().unwrap().as_os_str().as_encoded_bytes());
+    expected.extend_from_slice(format!(" is not valid{eol}- On line 1, column 26: xmlns: URI relative is not absolute\n- On line 1, column 39: Opening and ending tag mismatch: rule line 1 and arg{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    assert_eq!(output.stderr, expected);
+    assert_eq!(fs::read(path).unwrap(), source);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
 /// Namespace metadata reaches startup without executing or resolving schema bytes.
 #[test]
 fn native_namespace_rulesets_load_without_schema_or_php_execution() {
@@ -982,6 +1007,8 @@ fn native_namespace_rulesets_load_without_schema_or_php_execution() {
     let sentinel = b"<?php file_put_contents('namespace-ran', 'unexpected');\n";
     fs::write(root.join("sentinel.php"), sentinel).unwrap();
     for source in [
+        br#"<ruleset xmlns="relative"/>"#.as_slice(),
+        br#"<ruleset xmlns:m="../rules"><m:autoload>sentinel.php</m:autoload></ruleset>"#,
         br#"<m:ruleset xmlns:m="urn:metadata"><m:autoload>sentinel.php</m:autoload><m:arg name="bootstrap" value="sentinel.php"/><m:ini name="unknown" value="invalid"/><m:custom arbitrary="x"><autoload>sentinel.php</autoload><rule ref="Missing"/></m:custom><arg name="parallel" value="2"><m:custom/></arg></m:ruleset>"#.as_slice(),
         br#"<ruleset xmlns:m="urn:metadata" xmlns:s="http://www.w3.org/2001/XMLSchema-instance" s:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" m:value="invalid"/><rule m:ref="Missing.Sniff.Rule"/></ruleset>"#.as_slice(),
         br#"<ruleset xmlns:xsi="urn:metadata" xsi:noNamespaceSchemaLocation="sentinel.php"><arg name="parallel" value="2" xsi:value="invalid"/><rule xsi:ref="Missing.Sniff.Rule"/></ruleset>"#,
