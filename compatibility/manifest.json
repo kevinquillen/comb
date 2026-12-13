@@ -31416,7 +31416,7 @@
       "Default Cargo debug/release layout only; custom target layouts and release packaging remain separate",
       "Preparation never overwrites changed files; I/O failures can leave a partial layout that a later call can finish",
       "No PHP sniff files or placeholder sniffs are retained; listed names do not establish executable standard parity",
-      "Broader installation/startup/platform oracle acceptance remains open; M1-05 remains partial"
+      "The catalog/layout/discovery scope closes under ADR 0055; broader installation/startup/platform oracle acceptance remains open under M1-03/M1-04"
     ]
   },
   "m1_missing_reference_aggregation": {
@@ -31479,6 +31479,22 @@
       "crates/config/tests/cached_diagnostics.rs::public_rule_application_keeps_first_error_before_later_unsupported_settings",
       "crates/config/src/ruleset/diagnostics.rs::tests::unreviewed_lookup_and_rule_failures_remain_fatal",
       "crates/config/src/ruleset/includes.rs::tests::rule_diagnostic_cache_stops_before_storing_over_budget_messages"
+    ]
+  },
+  "m1_development_catalog_acceptance": {
+    "status": "partial",
+    "scope": "Completed M1-05 development metadata/layout/discovery criteria only; parent standard execution and broader M1 acceptance remain incomplete",
+    "document": "docs/adr/0055-development-catalog-acceptance.md",
+    "evidence": "compatibility/baselines/development-catalog-acceptance.json",
+    "checklist_item": "M1-05",
+    "checklist_resolution": "complete",
+    "new_constructor_layouts": 4,
+    "new_observations": 8,
+    "native_runtime_changed": false,
+    "limitations": [
+      "Default Cargo debug/release layout; custom target layouts and distribution remain separate",
+      "Native matrix tests do not establish platform-native PHP oracle equivalence",
+      "No native sniff registry/execution, core standard parity, benchmark or complete M1 claim"
     ]
   }
 }

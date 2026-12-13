@@ -59,7 +59,9 @@ Compact results/provenance are retained in
 
 ## Remaining work
 
-M1-05 becomes partial, not complete. Broader installed-layout/startup failures and
-the full configuration acceptance gate remain open. Full standard expansion,
+This implementation checkpoint left M1-05 partial. The later compound/profile
+review in [ADR 0055](0055-development-catalog-acceptance.md) closes its stated
+catalog/layout/discovery contract. Broader startup/platform failures and the full
+configuration acceptance gate remain open under their owning items. Full standard expansion,
 sniff registration and execution depend on later engine/registry work. No release
 or Composer pipeline is introduced, and M1 remains incomplete.

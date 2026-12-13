@@ -401,3 +401,10 @@ rule-table applications keep their first-error/rollback behavior; startup can
 collect the errors before finalizing a failed request. Multiline messages preserve
 platform line endings and one error prefix. See
 [ADR 0054](docs/adr/0054-cached-configuration-diagnostics.md).
+
+
+The development catalog/layout/discovery acceptance item (M1-05) is complete for
+the default Cargo layout. Actual third-party/default/project XML selection and
+debug/release listings have scoped verification. This does not enable native
+sniffs or complete M1; filesystem/platform acceptance and registry/engine work
+remain open. See [ADR 0055](docs/adr/0055-development-catalog-acceptance.md).
