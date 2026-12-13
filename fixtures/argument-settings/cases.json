@@ -7751,6 +7751,120 @@
       "selection_state": true,
       "constructor": true,
       "stdin_hex": "3c3f706870"
+    },
+    {
+      "batches": [],
+      "files": [],
+      "directories": [
+        "project"
+      ],
+      "xml": {
+        "root.xml": "<ruleset name=\"Unused\"/>",
+        "inputs/styles/ProjectStyle/ruleset.xml": "<ruleset name=\"External Style\"><arg name=\"parallel\" value=\"2\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true,
+      "load_selected": true,
+      "cwd": "project",
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/inputs/styles"
+        ],
+        [
+          "default_standard",
+          "ProjectStyle"
+        ]
+      ],
+      "id": "catalog-external-default",
+      "cli": []
+    },
+    {
+      "batches": [],
+      "files": [],
+      "directories": [
+        "project"
+      ],
+      "xml": {
+        "root.xml": "<ruleset name=\"Unused\"/>",
+        "inputs/styles/ProjectStyle/ruleset.xml": "<ruleset name=\"External Style\"><arg name=\"parallel\" value=\"2\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true,
+      "load_selected": true,
+      "cwd": "project",
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/inputs/styles"
+        ],
+        [
+          "default_standard",
+          "ProjectStyle"
+        ]
+      ],
+      "id": "catalog-external-selected",
+      "cli": [
+        "--standard=projectstyle"
+      ]
+    },
+    {
+      "batches": [],
+      "files": [],
+      "directories": [
+        "project"
+      ],
+      "xml": {
+        "root.xml": "<ruleset name=\"Unused\"/>",
+        "inputs/styles/ProjectStyle/ruleset.xml": "<ruleset name=\"External Style\"><arg name=\"parallel\" value=\"2\"/></ruleset>",
+        "project/phpcs.xml": "<ruleset name=\"Project XML\"><arg name=\"parallel\" value=\"3\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true,
+      "load_selected": true,
+      "cwd": "project",
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/inputs/styles"
+        ],
+        [
+          "default_standard",
+          "ProjectStyle"
+        ]
+      ],
+      "id": "catalog-project-precedence",
+      "cli": []
+    },
+    {
+      "batches": [],
+      "files": [],
+      "directories": [
+        "project"
+      ],
+      "xml": {
+        "root.xml": "<ruleset name=\"Unused\"/>",
+        "inputs/styles/ProjectStyle/ruleset.xml": "<ruleset name=\"External Style\"><arg name=\"parallel\" value=\"2\"/></ruleset>",
+        "project/phpcs.xml": "<ruleset name=\"Project XML\"><arg name=\"parallel\" value=\"3\"/></ruleset>"
+      },
+      "selection_state": true,
+      "constructor": true,
+      "load_selected": true,
+      "cwd": "project",
+      "initial_config": [
+        [
+          "installed_paths",
+          "@CASE@/inputs/styles"
+        ],
+        [
+          "default_standard",
+          "ProjectStyle"
+        ]
+      ],
+      "id": "catalog-explicit-over-project",
+      "cli": [
+        "--standard=projectstyle"
+      ]
     }
   ]
 }
