@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Exact Linux full-process symlink standard validation/XML loading/terminal ordering, both command modes; no runtime or policy change",
+  "runtime_changed": false,
+  "initial_native_mismatches": 0,
+  "initial_harness_blocker": "Existing runner rejected unknown symlinks field before oracle invocation; exact inert layouts now admitted",
+  "new_layouts": 11,
+  "new_observations": 22,
+  "upstream_anchors": [
+    "src/Runner.php::init all-standard validation before Ruleset",
+    "src/Util/Standards.php::isInstalledStandard physical target extension",
+    "src/Ruleset.php selected/included canonical paths",
+    "src/Config.php terminal action ordering"
+  ],
+  "upstream_lock_sha256": "3fc9c1fa270cb05fff184962324163a8774a14ddf091500c28852f6cf599dad0",
+  "source_sha256": {
+    "crates/xtask/src/config_commands_parity.rs": "d476c7256c84bf52c0f9136e6e9d63ad8ef7b14b919af5bf1a59e7da46846bc1",
+    "fixtures/config-commands/cases.json": "d88620bd9b7f605bc5e99a28cb421a24ad7d88ba6be2aca8439fd1478cf49109"
+  },
+  "runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797172793611069173-1082579",
+      "summary_sha256": "1b5ea6ee3a065086b509ff4d4749e0744793aa0fb76d5ccf8b9fc8775a89ebb2",
+      "context_sha256": "1d1e3f61b1ce55617b0d3384b37183e3075327a967457615347f150ccf8b9e3b",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 0,
+        "oracle_cases": 1054,
+        "oracle_only": true
+      },
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "afcebbd311b334f2ca6911ccf79fe7dc717286e3a656c94974e19f0e671f7b6d",
+          "phpcs": "817909b8fa6ba07265f2888810fde76f9c22bcea13b82ef41469a3af6cd8740c"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "d88620bd9b7f605bc5e99a28cb421a24ad7d88ba6be2aca8439fd1478cf49109",
+        "xtask_sha256": "9ea43cd13f58a70df77f1f5e7e7b0c41a8dba87fdc78109708551628837ae0b8"
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797172794862429457-1082799",
+      "summary_sha256": "2df6fa8fe29111229c94505393ef008957c2aad1da5c9938013fb1c7fee5de93",
+      "context_sha256": "9714802b83e65781c9fff835facafd891c2fcf74ecc83571d422b6ede892ccf4",
+      "result": {
+        "failures": 0,
+        "native_comparisons": 1054,
+        "oracle_cases": 1054,
+        "oracle_only": false
+      },
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "afcebbd311b334f2ca6911ccf79fe7dc717286e3a656c94974e19f0e671f7b6d",
+          "phpcs": "817909b8fa6ba07265f2888810fde76f9c22bcea13b82ef41469a3af6cd8740c"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "d88620bd9b7f605bc5e99a28cb421a24ad7d88ba6be2aca8439fd1478cf49109",
+        "xtask_sha256": "9ea43cd13f58a70df77f1f5e7e7b0c41a8dba87fdc78109708551628837ae0b8"
+      }
+    }
+  ],
+  "independent_receipts": [
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-dangling/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/dangling.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-wrong-target-extension/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-xml-target-extension/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcs --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-directory-without-ruleset/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-directory-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/ruleset.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcs --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-file-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcs --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-chain-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcs --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-directory-nonfile-ruleset/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-include-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcs --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-validation-before-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/dangling.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "symlink-standard-terminal-before-xml/0",
+      "code": 0,
+      "stdout": "PHP_CodeSniffer version 4.0.4 (stable) by Squiz and PHPCSStandards\n",
+      "stderr": "",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-dangling/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/dangling.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-wrong-target-extension/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-xml-target-extension/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcbf --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-directory-without-ruleset/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-directory-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/ruleset.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcbf --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-file-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcbf --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-chain-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcbf --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-directory-nonfile-ruleset/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/alias\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-include-invalid-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: Ruleset @CASE@/inputs/real/target.xml is not valid\n- On line 1, column 1: Start tag expected, '<' not found\n\nRun \"phpcbf --help\" for usage information\n\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-validation-before-xml/0",
+      "code": 16,
+      "stdout": "",
+      "stderr": "ERROR: the \"inputs/dangling.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "symlink-standard-terminal-before-xml/0",
+      "code": 0,
+      "stdout": "PHP_CodeSniffer version 4.0.4 (stable) by Squiz and PHPCSStandards\n",
+      "stderr": "",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    }
+  ],
+  "fixture_integrity": "Regular inputs precede link creation; bytes, copied upstream sources, config state and raw symlink targets checked after every suite run",
+  "gates": {
+    "unit_integration": 286,
+    "doctests": 20,
+    "failed": 0,
+    "ignored": 0,
+    "workspace_log": ".artifacts/symlink-standard-tests.log",
+    "workspace_log_sha256": "497632f139d0a3a273f1ba6716669a0b8b23a93c804d3b8b7efaded0864e169a",
+    "format": "pass",
+    "clippy": "pass",
+    "rustdoc_warnings_denied": "pass",
+    "build": "pass",
+    "inventory_features": 321,
+    "coverage": "pass",
+    "full_parity": "Explicitly BLOCKED; complete config and later project suites unavailable"
+  },
+  "historical_broad_checkpoint": "compatibility/baselines/ruleset-read-errors.json",
+  "limitations": [
+    "Only config-commands rerun differentially here; other eight focused suites remain historical evidence, not summed with this overlapping run.",
+    "Actual CLI symlink comparisons are Linux; guard tests compile across native matrix, not platform-native PHP acceptance.",
+    "Only exact inert symlink layouts are admitted, not arbitrary PHP extension execution or general symlink acceptance.",
+    "Inaccessible parents, metadata/root/write failure compositions and M1-03/M1 completion remain open.",
+    "No new feature promoted passing, oracle pin change or benchmark claim."
+  ]
+}
