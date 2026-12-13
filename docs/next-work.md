@@ -22,7 +22,10 @@ and carries its applicable differential verification. A work item can span sever
    verified fatal errors within one document. Eight local include layouts verify
    successful-document warning isolation without a native state change. Completed
    declarations before later failures and incomplete bound namespace tags now
-   have reviewed CLI coverage, alongside separator rejection.
+   have reviewed CLI coverage, alongside separator rejection. Twenty relative
+   URI layouts verify default warnings, quiet prefixed bindings and ordered
+   lexical/tag/EOF compositions. Failed declarations/bindings and invalid or
+   unreviewed URI diagnostics remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation.
 7. Verify the development standard catalog and bundled XML layout.
@@ -32,7 +35,7 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Remaining namespace warnings and failed-declaration diagnostics are the next active task; this queue
+status](status.md). Failed namespace bindings/declarations and invalid URI diagnostics are the next active task; this queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),

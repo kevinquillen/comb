@@ -269,3 +269,12 @@ admits only exact roots plus complete auxiliary XML maps ending in a guaranteed
 parse failure; changed/additional files or execution context remain excluded.
 Both root and auxiliary bytes are checked unchanged. See
 [ADR 0050](../../docs/adr/0050-xml-warning-isolation.md).
+
+Twenty relative namespace URI layouts bring the corpus to 443 transactions and
+938 observations. Default namespace warnings precede later fatal errors; relative
+prefixed bindings stay quiet. Paths, fragments, queries, escapes, alias identity,
+nested/reset/inherited scope, entity/separator/EOF ordering and Unicode/BOM/CRLF
+positions are covered. Initial execution exposed 38 mismatches across the 40 new
+observations. Preflight admits exact malformed literals only. Valid warning-only
+XML and appended/unreviewed sources remain excluded. See
+[ADR 0051](../../docs/adr/0051-relative-namespace-diagnostics.md).

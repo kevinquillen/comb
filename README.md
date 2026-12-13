@@ -360,3 +360,10 @@ classes remain incomplete. See
 [ADR 0049](docs/adr/0049-expanded-attribute-warnings.md),
 [ADR 0050](docs/adr/0050-xml-warning-isolation.md) and the retained libxml2
 translation notice in [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Reviewed relative default namespace declarations retain their warnings before
+later fatal XML errors. Relative prefixed bindings stay quiet, matching PHPCS's
+non-pedantic parsing. URI bytes remain data without network/schema lookup, and
+warnings alone do not invalidate XML. Failed bindings and invalid/unreviewed URI
+diagnostics remain incomplete. See
+[ADR 0051](docs/adr/0051-relative-namespace-diagnostics.md).
