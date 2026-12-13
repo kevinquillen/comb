@@ -322,6 +322,85 @@ fn unreadable_config_fails_gracefully_before_actions_without_php() {
     }
 }
 
+/// Unreadable selected and included XML identifies the failing path without PHP.
+/// Actual denied reads are required, and each source remains unchanged.
+#[cfg(unix)]
+#[test]
+fn unreadable_ruleset_errors_identify_selected_and_included_paths() {
+    use std::os::unix::fs::PermissionsExt;
+    for (name, original) in [
+        ("phpcs", env!("CARGO_BIN_EXE_phpcs")),
+        ("phpcbf", env!("CARGO_BIN_EXE_phpcbf")),
+    ] {
+        let (_d, root, _) = package();
+        let bin = root.join("bin").join(format!("{name}-unreadable-xml"));
+        fs::hard_link(original, &bin).unwrap();
+        let path = root.join("unreadable.xml");
+        let source = b"<ruleset name='Sensitive configuration'/>";
+        fs::write(&path, source).unwrap();
+        let canonical = path.canonicalize().unwrap();
+        let wrapper = b"<ruleset><rule ref='./unreadable.xml'/></ruleset>";
+        fs::write(root.join("wrapper.xml"), wrapper).unwrap();
+        for selected in ["unreadable.xml", "wrapper.xml"] {
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).unwrap();
+            let denied = fs::File::open(&path).err().map(|e| e.kind());
+            let plan = comb_config::ruleset::includes::plan(
+                &root.join(selected),
+                comb_config::ruleset::Mode::Check,
+                &root,
+                &root,
+                None,
+            );
+            let result = Command::new(&bin)
+                .arg(format!("--standard={selected}"))
+                .current_dir(&root)
+                .env("PATH", &root)
+                .stdin(Stdio::null())
+                .output();
+            let permissions = fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+            let error = plan.unwrap_err();
+            assert!(matches!(
+                &error,
+                comb_config::ruleset::includes::Error::Read { path, source }
+                    if path == &canonical && source.kind() == std::io::ErrorKind::PermissionDenied
+            ));
+            assert!(
+                std::error::Error::source(&error)
+                    .and_then(|source| source.downcast_ref::<std::io::Error>())
+                    .is_some_and(|source| source.kind() == std::io::ErrorKind::PermissionDenied)
+            );
+            assert_eq!(
+                denied,
+                Some(std::io::ErrorKind::PermissionDenied),
+                "permission acceptance requires actual denied reads; run as an unprivileged user"
+            );
+            assert_eq!(permissions, 0);
+            let output = result.unwrap();
+            assert_eq!(output.status.code(), Some(16));
+            assert!(output.stdout.is_empty());
+            let mut prefix = b"ERROR: Cannot read ruleset ".to_vec();
+            prefix.extend_from_slice(canonical.as_os_str().as_encoded_bytes());
+            prefix.extend_from_slice(b": ");
+            assert!(output.stderr.starts_with(&prefix), "{:?}", output.stderr);
+            assert!(
+                output
+                    .stderr
+                    .windows(b"Permission denied".len())
+                    .any(|s| s == b"Permission denied")
+            );
+            assert!(
+                !output
+                    .stderr
+                    .windows(b"Sensitive configuration".len())
+                    .any(|s| s == b"Sensitive configuration")
+            );
+            assert_eq!(fs::read(&path).unwrap(), source);
+            assert_eq!(fs::read(root.join("wrapper.xml")).unwrap(), wrapper);
+        }
+    }
+}
+
 /// Permission failures preserve exact diagnostics and bytes; runtime protection
 /// avoids the write altogether. Root-like filesystems may still permit writes.
 #[cfg(unix)]
