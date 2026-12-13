@@ -106,7 +106,8 @@ runtime, source/executable hashes, failures, skips and approved differences.
 M1-01 now has a [primary dispatch witness map](../compatibility/m1-cli-coverage.json).
 Next, extend it through protected-value and validation branches and constructor
 default/discovery/input phases before selecting further isolated fixes;
-keep M1-02 through M1-05 open while their evidence is incomplete. The next major
+keep M1-02 through M1-04 open while their evidence is incomplete. M1-05's
+development catalog contract is complete as recorded above. The next major
 technical risk after configuration closeout is M2 tokenization, followed by the
 serial engine and a dependency-complete rule subset needed for useful linting.
 Real-project and performance work follows the correctness/provenance requirements
