@@ -1092,3 +1092,45 @@ fn missing_reference_errors_are_aggregated_before_the_no_sniffs_error() {
     assert_eq!(fs::read(root.join("missing.xml")).unwrap(), source);
     assert!(!root.join("CodeSniffer.conf").exists());
 }
+
+/// Rule-setting errors remain ordered alongside a missing reference and final count.
+#[test]
+fn cached_message_type_errors_do_not_hide_prior_missing_references() {
+    let (_d, root, bin) = package();
+    let source = br#"<ruleset><rule ref="Missing.One.Sniff"><type>invalid</type></rule></ruleset>"#;
+    fs::write(root.join("mixed.xml"), source).unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=mixed.xml")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    assert_eq!(output.stderr, format!("ERROR: Referenced sniff \"Missing.One.Sniff\" does not exist.{eol}ERROR: Message type \"invalid\" for \"Missing.One.Sniff\" is invalid; must be \"error\" or \"warning\".{eol}ERROR: No sniffs were registered.{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    assert_eq!(fs::read(root.join("mixed.xml")).unwrap(), source);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
+
+/// A multiline cached property error uses native platform separators without PHP.
+#[test]
+fn cached_legacy_array_cli_error_has_one_prefix_and_platform_line_endings() {
+    let (_d, root, bin) = package();
+    let source = br#"<ruleset><rule ref="Internal.NoCodeFound"><properties><property name="a" type="array" value="one,two"/></properties></rule></ruleset>"#;
+    fs::write(root.join("legacy.xml"), source).unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=legacy.xml")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    assert_eq!(output.stderr, format!("ERROR: Passing an array of values to a property using a comma-separated string{eol}is no longer supported since PHP_CodeSniffer 4.0.0.{eol}The unsupported syntax was used for property \"a\"{eol}for sniff \"Internal.NoCodeFound\".{eol}Pass array values via <element [key=\"...\" ]value=\"...\"> nodes instead.{eol}ERROR: No sniffs were registered.{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    assert_eq!(fs::read(root.join("legacy.xml")).unwrap(), source);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}

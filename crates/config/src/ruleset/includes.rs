@@ -1,5 +1,5 @@
 //! Local ruleset include traversal; standard/sniff execution is not implemented.
-use super::{Document, Mode};
+use super::{ConfigurationDiagnostic as Diagnostic, Document, Mode};
 use crate::persistent::{Data, Runtime};
 use std::path::{Path, PathBuf};
 
@@ -147,8 +147,8 @@ pub fn plan_with_runtime(
         cwd.join(path)
     };
     let sniffs = state.visit(&path, 0)?;
-    let (plan, missing) = state.finish(sniffs, path)?;
-    check_missing(missing, !plan.sniffs.is_empty(), false).map_err(planning_error)?;
+    let (plan, diagnostics) = state.finish(sniffs, path)?;
+    check_diagnostics(diagnostics, !plan.sniffs.is_empty(), false).map_err(planning_error)?;
     Ok(plan)
 }
 
@@ -198,7 +198,7 @@ pub fn plan_selected(
 /// This internal state cannot escape through the public successful-plan APIs.
 pub(crate) struct PreparedSelected {
     pub selected: SelectedPlan,
-    missing: Vec<PathBuf>,
+    diagnostics: Vec<Diagnostic>,
 }
 impl PreparedSelected {
     /// Reject cached failures at the public planning API boundary.
@@ -213,8 +213,8 @@ impl PreparedSelected {
 
     /// Keep planning-only errors distinguishable from finalized startup messages.
     fn finalize(self, startup_finalized: bool) -> Result<SelectedPlan, Error> {
-        check_missing(
-            self.missing,
+        check_diagnostics(
+            self.diagnostics,
             !self.selected.plan.sniffs.is_empty(),
             startup_finalized,
         )?;
@@ -224,37 +224,69 @@ impl PreparedSelected {
 
 /// Preserve the existing singular planning error while retaining plural failures.
 fn planning_error(error: Error) -> Error {
-    if let Error::MissingReferences {
-        references,
-        selected_sniffs,
-        startup_finalized,
-    } = error
-    {
-        if let [path] = references.as_slice() {
-            Error::Reference(super::references::Error::Missing(path.clone()))
-        } else {
-            Error::MissingReferences {
-                references,
-                selected_sniffs,
-                startup_finalized,
+    match error {
+        Error::MissingReferences {
+            references,
+            selected_sniffs,
+            startup_finalized,
+        } => {
+            if let [path] = references.as_slice() {
+                Error::Reference(super::references::Error::Missing(path.clone()))
+            } else {
+                Error::MissingReferences {
+                    references,
+                    selected_sniffs,
+                    startup_finalized,
+                }
             }
         }
-    } else {
-        error
+        Error::CachedDiagnostics {
+            diagnostics,
+            selected_sniffs,
+            startup_finalized,
+        } => {
+            if let [diagnostic] = diagnostics.as_slice() {
+                diagnostic.clone().planning_error()
+            } else {
+                Error::CachedDiagnostics {
+                    diagnostics,
+                    selected_sniffs,
+                    startup_finalized,
+                }
+            }
+        }
+        other => other,
     }
 }
 
-/// Reject collected failures without returning a partial plan or mutating inputs.
-fn check_missing(
-    references: Vec<PathBuf>,
+/// Preserve missing-only error shapes and retain all other cache classes in order.
+fn check_diagnostics(
+    diagnostics: Vec<Diagnostic>,
     selected_sniffs: bool,
     startup_finalized: bool,
 ) -> Result<(), Error> {
-    if references.is_empty() {
-        Ok(())
-    } else {
+    if diagnostics.is_empty() {
+        return Ok(());
+    }
+    if diagnostics
+        .iter()
+        .all(|diagnostic| matches!(diagnostic, Diagnostic::MissingReference(_)))
+    {
+        let references = diagnostics
+            .into_iter()
+            .filter_map(|diagnostic| match diagnostic {
+                Diagnostic::MissingReference(path) => Some(path),
+                _ => None,
+            })
+            .collect();
         Err(Error::MissingReferences {
             references,
+            selected_sniffs,
+            startup_finalized,
+        })
+    } else {
+        Err(Error::CachedDiagnostics {
+            diagnostics,
             selected_sniffs,
             startup_finalized,
         })
@@ -342,10 +374,10 @@ pub(crate) fn prepare_selected(
             name.extend_from_slice(&value.decoded);
         }
     }
-    let (plan, missing) = state.finish(sniffs, cwd.to_path_buf())?;
+    let (plan, diagnostics) = state.finish(sniffs, cwd.to_path_buf())?;
     Ok(PreparedSelected {
         selected: SelectedPlan { paths, name, plan },
-        missing,
+        diagnostics,
     })
 }
 
@@ -455,7 +487,7 @@ struct Registry {
 }
 /// Planner-only rule visits and history; selection is never executable registration.
 struct Planning {
-    missing: Vec<PathBuf>,
+    diagnostics: Vec<Diagnostic>,
     rules: Vec<PlannedRule>,
     history: Vec<PathBuf>,
     selections: usize,
@@ -481,7 +513,7 @@ impl State {
         let mut state = Self::configured(mode, installation, cwd, installed_paths)?;
         state.runtime = runtime.clone();
         state.planning = Some(Planning {
-            missing: Vec::new(),
+            diagnostics: Vec::new(),
             rules: Vec::new(),
             history: Vec::new(),
             selections: 0,
@@ -494,7 +526,11 @@ impl State {
 
     /// Return internal traversal data and cached lookup failures for finalization.
     /// Public callers reject cached errors before exposing a successful plan.
-    fn finish(self, sniffs: Vec<PathBuf>, source: PathBuf) -> Result<(Plan, Vec<PathBuf>), Error> {
+    fn finish(
+        self,
+        sniffs: Vec<PathBuf>,
+        source: PathBuf,
+    ) -> Result<(Plan, Vec<Diagnostic>), Error> {
         let planning = self.planning.ok_or(Error::Unsupported(source))?;
         Ok((
             Plan {
@@ -506,7 +542,7 @@ impl State {
                 arguments: planning.arguments,
                 rule_settings: planning.rule_settings,
             },
-            planning.missing,
+            planning.diagnostics,
         ))
     }
 
@@ -563,16 +599,11 @@ impl State {
         );
         let lookup = match lookup {
             Ok(lookup) => lookup,
-            Err(super::references::Error::Missing(path)) => {
-                self.reserve(1)?;
-                self.planning
-                    .as_mut()
-                    .ok_or_else(|| Error::Unsupported(source.to_path_buf()))?
-                    .missing
-                    .push(path);
+            Err(error) => {
+                let diagnostic = Diagnostic::from_reference(error).map_err(Error::Reference)?;
+                self.record_diagnostic(diagnostic, source)?;
                 return Ok(Vec::new());
             }
-            Err(error) => return Err(Error::Reference(error)),
         };
         if let Some(directory) = lookup.remember {
             planning.history.push(directory);
@@ -587,6 +618,17 @@ impl State {
         };
         self.reserve(files.len())?;
         Ok(files)
+    }
+
+    /// Bound and retain a pre-registration message before exposing any successful plan.
+    fn record_diagnostic(&mut self, diagnostic: Diagnostic, source: &Path) -> Result<(), Error> {
+        self.reserve(1)?;
+        self.planning
+            .as_mut()
+            .ok_or_else(|| Error::Unsupported(source.to_path_buf()))?
+            .diagnostics
+            .push(diagnostic);
+        Ok(())
     }
 
     /// Bound cumulative own/rule/exclusion selection occurrences, including repeated visits.
@@ -920,10 +962,20 @@ impl State {
                 .planning
                 .as_mut()
                 .ok_or_else(|| Error::Unsupported(path.clone()))?;
-            planning
+            let diagnostics = planning
                 .rule_settings
-                .apply(&directive, &new_sniffs, self.mode)
+                .apply_with_diagnostics(&directive, &new_sniffs, self.mode)
                 .map_err(Error::Rules)?;
+            for diagnostic in diagnostics {
+                self.record_diagnostic(
+                    Diagnostic::from_rule(diagnostic).map_err(Error::Rules)?,
+                    &path,
+                )?;
+            }
+            let planning = self
+                .planning
+                .as_mut()
+                .ok_or_else(|| Error::Unsupported(path.clone()))?;
             let rule = planning.rules.get_mut(slot).ok_or(Error::Limit)?;
             rule.expanded = expanded;
             rule.new_sniffs = new_sniffs;
@@ -997,6 +1049,12 @@ pub enum Error {
         selected_sniffs: bool,
         startup_finalized: bool,
     },
+    /// Reviewed pre-registration error classes in source processing order.
+    CachedDiagnostics {
+        diagnostics: Vec<Diagnostic>,
+        selected_sniffs: bool,
+        startup_finalized: bool,
+    },
     Rules(super::rules::Error),
     Cycle(PathBuf),
     Unsupported(PathBuf),
@@ -1025,6 +1083,15 @@ impl std::fmt::Display for Error {
                 }
                 Ok(())
             }
+            Self::CachedDiagnostics { diagnostics, .. } => {
+                for (index, diagnostic) in diagnostics.iter().enumerate() {
+                    if index > 0 {
+                        writeln!(f)?;
+                    }
+                    write!(f, "{diagnostic}")?;
+                }
+                Ok(())
+            }
             Self::Rules(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
@@ -1039,12 +1106,30 @@ impl std::fmt::Display for Error {
 impl Error {
     /// Render finalized cached startup errors when no sniff paths need registration.
     ///
-    /// References retain raw path bytes, order and duplicates. Planning-only
+    /// Messages retain raw path/value bytes, order and duplicates. Planning-only
     /// errors return None until startup has applied deferred XML settings.
     /// Selected sniff paths also leave registration outcomes unverified and return
     /// None; this never registers or runs a rule.
     /// Message separators use the caller's platform line ending.
     pub fn phpcs_message(&self, eol: &[u8]) -> Option<Vec<u8>> {
+        if let Self::CachedDiagnostics {
+            diagnostics,
+            selected_sniffs: false,
+            startup_finalized: true,
+        } = self
+        {
+            if diagnostics.is_empty() {
+                return None;
+            }
+            let mut output = Vec::new();
+            for diagnostic in diagnostics {
+                output.extend_from_slice(b"ERROR: ");
+                output.extend_from_slice(&diagnostic.message(eol));
+                output.extend_from_slice(eol);
+            }
+            output.extend_from_slice(b"ERROR: No sniffs were registered.");
+            return Some(output);
+        }
         let Self::MissingReferences {
             references,
             selected_sniffs: false,
@@ -1109,6 +1194,42 @@ mod tests {
             state.expand("Missing.Two.Sniff", temp.path(), &source, 2),
             Err(Error::Limit)
         ));
-        assert_eq!(state.planning.as_ref().unwrap().missing.len(), 1);
+        assert_eq!(state.planning.as_ref().unwrap().diagnostics.len(), 1);
+    }
+
+    /// Rule-setting diagnostics share the same bounded cache work as lookup failures.
+    #[test]
+    fn rule_diagnostic_cache_stops_before_storing_over_budget_messages() {
+        let temp = tempfile::tempdir().unwrap();
+        let source = temp.path().join("rules.xml");
+        let mut state = State::planner(
+            Mode::Check,
+            temp.path(),
+            temp.path(),
+            &Runtime::default(),
+            &source,
+        )
+        .unwrap();
+        state.planning.as_mut().unwrap().selections = 99_999;
+        state
+            .record_diagnostic(
+                Diagnostic::InvalidMessageType {
+                    message_type: b"bad".to_vec(),
+                    code: b"Internal.Code".to_vec(),
+                },
+                &source,
+            )
+            .unwrap();
+        assert!(matches!(
+            state.record_diagnostic(
+                Diagnostic::LegacyArray {
+                    property: b"p".to_vec(),
+                    code: b"Internal.Code".to_vec()
+                },
+                &source
+            ),
+            Err(Error::Limit)
+        ));
+        assert_eq!(state.planning.as_ref().unwrap().diagnostics.len(), 1);
     }
 }
