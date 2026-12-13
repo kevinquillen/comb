@@ -287,3 +287,12 @@ root. Generic remains available as metadata but excluded from the normal list,
 as upstream does. Full retained XML is admitted only before the exact terminal
 list action; execution/extra inputs/altered contexts reject. Source bytes remain
 unchanged. See [ADR 0052](../../docs/adr/0052-development-standard-catalog.md).
+
+
+Fourteen deferred missing-reference layouts bring the corpus to 460 transactions
+and 972 observations. They retain order/duplicates across nested/repeated includes,
+exclusions and mode filters, source spelling/entities/Unicode, and later fatal
+XML/file-input priority. Initial 28 observations all mismatched. Exact data-only
+root/auxiliary maps guarantee startup failure before extension execution or
+analysis; additional files/XML/contexts reject. Other cached-error classes remain
+open. See [ADR 0053](../../docs/adr/0053-missing-reference-aggregation.md).

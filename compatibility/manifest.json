@@ -14786,7 +14786,7 @@
       "class": "PHP_CodeSniffer\\Util\\MessageCollector",
       "declaration": "class",
       "id": "source:PHP_CodeSniffer\\Util\\MessageCollector",
-      "implementation_path": null,
+      "implementation_path": "crates/config/src/ruleset/includes.rs",
       "imports": [
         "InvalidArgumentException",
         "PHP_CodeSniffer\\Exceptions\\RuntimeException",
@@ -14838,9 +14838,9 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Partial cached missing-reference startup ordering/prefixing only. General severity ordering, notices/warnings/deprecations, mixed rule-setting caches and registration-dependent outcomes remain unimplemented; see ADR 0053.",
+      "status": "partial",
+      "test_ids": ["config-commands/phpcs/missing-reference-multiple/0", "config-commands/phpcbf/missing-reference-duplicate/0", "ruleset-plan/phpcs/missing-selected-roots"],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/MessageCollector.php"
     },
@@ -31417,6 +31417,34 @@
       "Preparation never overwrites changed files; I/O failures can leave a partial layout that a later call can finish",
       "No PHP sniff files or placeholder sniffs are retained; listed names do not establish executable standard parity",
       "Broader installation/startup/platform oracle acceptance remains open; M1-05 remains partial"
+    ]
+  },
+  "m1_missing_reference_aggregation": {
+    "status": "partial",
+    "scope": "Deferred ordered missing-reference configuration failures with reviewed fatal XML/input priority; exact full CLI rendering only for zero selected sniff paths",
+    "implementation_path": [
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/startup.rs",
+      "crates/cli/src/configuration.rs"
+    ],
+    "document": "docs/adr/0053-missing-reference-aggregation.md",
+    "evidence": "compatibility/baselines/missing-reference-aggregation.json",
+    "new_command_layouts": 14,
+    "new_planning_layouts": 6,
+    "initial_command_mismatches": 28,
+    "native_tests": [
+      "crates/cli/tests/config_commands.rs::missing_reference_errors_are_aggregated_before_the_no_sniffs_error",
+      "crates/config/tests/missing_references.rs::nested_missing_references_preserve_order_and_leave_initial_runtime_unchanged",
+      "crates/config/tests/missing_references.rs::later_malformed_xml_supersedes_cached_missing_references",
+      "crates/config/tests/missing_references.rs::selected_sniff_paths_do_not_gain_an_unverified_no_sniffs_diagnostic",
+      "crates/config/tests/missing_references.rs::missing_reference_diagnostics_preserve_raw_path_bytes",
+      "crates/config/src/ruleset/includes.rs::tests::missing_reference_cache_stops_at_the_shared_work_budget"
+    ],
+    "limitations": [
+      "Mixed missing-reference and invalid-message-type caches remain known mismatches in both modes; not waived or counted as passing focused observations",
+      "Other cached rule/configuration error classes and registration-dependent outcomes remain incomplete",
+      "No generic no-rules/analysis fallback, PHP execution, dependency/pin or source mutation changes",
+      "M1-03 and the complete configuration/platform acceptance gate remain open"
     ]
   }
 }

@@ -441,3 +441,17 @@ Native name/default/project selection and no-PHP CLI output have regressions.
 CI prepares/checks the layout on Linux, macOS and Windows. See
 [ADR 0052](adr/0052-development-standard-catalog.md). M1-05 remains partial:
 listing metadata does not implement sniffs, full standard expansion or analysis.
+
+
+## Deferred missing-reference startup failures
+
+Fourteen full-process layouts verify ordered/duplicate/mode-filtered missing
+references, nested/repeated includes, exclusions, source spelling and fatal XML/
+file-input priority. Initial 28 observations all mismatched. Startup applies XML
+settings before finalizing the cached lookup failures. Public successful planning
+APIs expose no blocking state. Six additional planning layouts verify plural
+messages, selected-root order and a selected path whose registration remains
+unverified. Every oracle case retains an exact declared error count. See
+[ADR 0053](adr/0053-missing-reference-aggregation.md). Mixed cached invalid message
+types remain observed mismatches in both modes; other cached-error classes and
+filesystem/platform/registration acceptance remain open. M1-03 stays partial.
