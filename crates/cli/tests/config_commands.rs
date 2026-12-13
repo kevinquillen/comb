@@ -223,6 +223,105 @@ fn oversized_existing_config_is_rejected_before_writing() {
     assert_eq!(fs::read(root.join("CodeSniffer.conf")).unwrap(), source);
 }
 
+/// Malformed or executable config fails before terminal actions or writes.
+/// The error identifies the file without echoing its potentially sensitive bytes.
+#[test]
+fn invalid_config_errors_identify_the_path_without_exposing_contents() {
+    for (name, original) in [
+        ("phpcs", env!("CARGO_BIN_EXE_phpcs")),
+        ("phpcbf", env!("CARGO_BIN_EXE_phpcbf")),
+    ] {
+        let (_d, root, _) = package();
+        let bin = root
+            .join("bin")
+            .join(format!("{name}-invalid{}", std::env::consts::EXE_SUFFIX));
+        fs::hard_link(original, &bin).unwrap();
+        let path = root.join("CodeSniffer.conf");
+        for source in [
+            b"<?php $phpCodeSnifferConfig = [".as_slice(),
+            b"<?php file_put_contents('executed', 'sensitive-value');".as_slice(),
+        ] {
+            fs::write(&path, source).unwrap();
+            for args in [vec!["--version"], vec!["--config-set", "key", "changed"]] {
+                let output = Command::new(&bin)
+                    .args(args)
+                    .current_dir(&root)
+                    .env("PATH", &root)
+                    .stdin(Stdio::null())
+                    .output()
+                    .unwrap();
+                assert_eq!(output.status.code(), Some(16));
+                assert!(output.stdout.is_empty());
+                let mut prefix = b"ERROR: Native literal persistent configuration in ".to_vec();
+                prefix.extend_from_slice(path.as_os_str().as_encoded_bytes());
+                prefix.extend_from_slice(
+                    b": unsupported or malformed literal configuration at byte ",
+                );
+                assert!(output.stderr.starts_with(&prefix), "{:?}", output.stderr);
+                assert!(
+                    !output
+                        .stderr
+                        .windows(b"sensitive-value".len())
+                        .any(|s| s == b"sensitive-value")
+                );
+                assert_eq!(fs::read(&path).unwrap(), source);
+                assert!(!root.join("executed").exists());
+            }
+        }
+    }
+}
+
+/// Actual unreadable files fail before commands and preserve their bytes.
+/// This permission acceptance requires an unprivileged Unix process.
+#[cfg(unix)]
+#[test]
+fn unreadable_config_fails_gracefully_before_actions_without_php() {
+    use std::os::unix::fs::PermissionsExt;
+    for (name, original) in [
+        ("phpcs", env!("CARGO_BIN_EXE_phpcs")),
+        ("phpcbf", env!("CARGO_BIN_EXE_phpcbf")),
+    ] {
+        let (_d, root, _) = package();
+        let bin = root.join("bin").join(format!("{name}-unreadable"));
+        fs::hard_link(original, &bin).unwrap();
+        let path = root.join("CodeSniffer.conf");
+        let source = b"<?php $phpCodeSnifferConfig = ['key' => 'original'];";
+        fs::write(&path, source).unwrap();
+        for args in [
+            vec!["--help"],
+            vec!["--version"],
+            vec!["--config-show"],
+            vec!["--config-set", "key", "changed"],
+            vec!["--config-delete", "key"],
+        ] {
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).unwrap();
+            let denied = fs::File::open(&path).err().map(|e| e.kind());
+            let result = Command::new(&bin)
+                .args(args)
+                .current_dir(&root)
+                .env("PATH", &root)
+                .stdin(Stdio::null())
+                .output();
+            let permissions = fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+            assert_eq!(
+                denied,
+                Some(std::io::ErrorKind::PermissionDenied),
+                "permission acceptance requires actual denied reads; run as an unprivileged user"
+            );
+            assert_eq!(permissions, 0);
+            let output = result.unwrap();
+            assert_eq!(output.status.code(), Some(16));
+            assert!(output.stdout.is_empty());
+            let mut expected = b"ERROR: Config file ".to_vec();
+            expected.extend_from_slice(path.as_os_str().as_encoded_bytes());
+            expected.extend_from_slice(b" is not readable\n\n");
+            assert_eq!(output.stderr, expected);
+            assert_eq!(fs::read(&path).unwrap(), source);
+        }
+    }
+}
+
 /// Permission failures preserve exact diagnostics and bytes; runtime protection
 /// avoids the write altogether. Root-like filesystems may still permit writes.
 #[cfg(unix)]
