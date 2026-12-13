@@ -29,8 +29,9 @@ and carries its applicable differential verification. A work item can span sever
 5. Complete declaration, encoding and malformed-XML diagnostics.
 6. Match filesystem startup failures and configuration error aggregation. Ordered
    missing-reference caches now retain duplicates and nested/exclusion/root order,
-   with fatal XML and reached file-input priority. Mixed cached rule-setting errors
-   and registration-dependent outcomes remain open.
+   with fatal XML and reached file-input priority. Cached rule-setting errors
+   now compose across the four reviewed pre-registration classes. Registration-dependent
+   outcomes and broader filesystem failures remain open.
 7. Verify the development standard catalog and bundled XML layout. Seven unchanged
    retained rulesets now support explicit preparation for the default Cargo layout.
    Model observations and informational listings match; native name/default/project
@@ -42,7 +43,8 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Mixed cached configuration errors are the next active task; namespace and other M1 gaps remain open. This queue
+status](status.md). Filesystem startup failures and catalog acceptance review are
+the next active tasks; namespace and other M1 gaps remain open. This queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),

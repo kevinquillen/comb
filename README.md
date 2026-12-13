@@ -389,6 +389,15 @@ not implement the standards' sniffs or enable linting. See
 Reviewed missing-reference startup failures report every missing reference in
 order, retain duplicates and append the no-sniffs error when no sniff paths were
 selected. Fatal XML and reached deferred file-input errors take precedence. This
-does not enable analysis or establish complete cached-error behavior: mixed rule
-errors and registration-dependent outcomes remain incomplete. See
+does not enable analysis. The reviewed invalid-type, reserved-name and legacy
+array-property caches now compose with missing references; registration-dependent
+outcomes and broader startup acceptance remain incomplete. See
 [ADR 0053](docs/adr/0053-missing-reference-aggregation.md).
+
+
+The four reviewed pre-registration error classes retain their complete order and
+duplicates, including multiple property errors and expanded target codes. Public
+rule-table applications keep their first-error/rollback behavior; startup can
+collect the errors before finalizing a failed request. Multiline messages preserve
+platform line endings and one error prefix. See
+[ADR 0054](docs/adr/0054-cached-configuration-diagnostics.md).

@@ -452,6 +452,22 @@ settings before finalizing the cached lookup failures. Public successful plannin
 APIs expose no blocking state. Six additional planning layouts verify plural
 messages, selected-root order and a selected path whose registration remains
 unverified. Every oracle case retains an exact declared error count. See
-[ADR 0053](adr/0053-missing-reference-aggregation.md). Mixed cached invalid message
-types remain observed mismatches in both modes; other cached-error classes and
-filesystem/platform/registration acceptance remain open. M1-03 stays partial.
+[ADR 0053](adr/0053-missing-reference-aggregation.md). That checkpoint recorded
+mixed invalid-type mismatches in both modes; the later four-class slice below
+resolves those observations. Broader filesystem/platform/registration acceptance
+remains open. M1-03 stays partial.
+
+
+## Four-class pre-registration configuration caches
+
+Missing/reserved references, invalid message types and legacy array declarations
+now retain their complete reviewed processing order, duplicates and multiline
+formatting. Eighteen command and eight planning layouts add 52 observations;
+initial execution exposed 50 mismatches, with inactive controls already matching.
+The two previously recorded mixed-cache observations now match in both modes.
+Public table mutation still returns the first error and rolls back, while private
+startup preparation collects cached errors and preserves fatal XML/input priority.
+Exact message counts, raw bytes, resource bounds and no-PHP process behavior have
+regressions. See [ADR 0054](adr/0054-cached-configuration-diagnostics.md). General
+collector behavior, registration outcomes and broader startup/platform acceptance
+remain open. M1-03 stays partial.

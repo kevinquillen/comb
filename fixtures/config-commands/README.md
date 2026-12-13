@@ -296,3 +296,12 @@ XML/file-input priority. Initial 28 observations all mismatched. Exact data-only
 root/auxiliary maps guarantee startup failure before extension execution or
 analysis; additional files/XML/contexts reject. Other cached-error classes remain
 open. See [ADR 0053](../../docs/adr/0053-missing-reference-aggregation.md).
+
+
+Eighteen four-class cached-error layouts bring the corpus to 478 transactions and
+1008 observations. Missing/reserved references, invalid message types and legacy
+array properties compose in order, including duplicates, mode flags, multiline
+messages and later fatal XML/file-input failures. Initial execution exposed 34
+mismatches; the two inactive-control observations already matched. Exact data-only
+preflight rejects added files/XML or changed context. See
+[ADR 0054](../../docs/adr/0054-cached-configuration-diagnostics.md).

@@ -250,3 +250,10 @@ failures. Singular cases retain the original one-message requirement. Includes,
 exclusions, duplicates, multiple selected roots and an inert selected sniff path
 are covered without registering or executing PHP. See
 [ADR 0053](../../docs/adr/0053-missing-reference-aggregation.md).
+
+
+Eight four-class cache layouts add sixteen observations, bringing the suite to 478.
+They compare every error with exact declared counts, including repeated properties,
+nested processing, internal overrides and category expansion to multiple targets.
+All sixteen initially mismatched. No PHP sniff is registered or executed. See
+[ADR 0054](../../docs/adr/0054-cached-configuration-diagnostics.md).

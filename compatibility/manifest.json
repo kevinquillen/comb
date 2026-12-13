@@ -14838,9 +14838,9 @@
         }
       ],
       "parent": null,
-      "reason": "Partial cached missing-reference startup ordering/prefixing only. General severity ordering, notices/warnings/deprecations, mixed rule-setting caches and registration-dependent outcomes remain unimplemented; see ADR 0053.",
+      "reason": "Partial four-class pre-registration configuration error ordering/prefixing. General collector API/severity ordering, registration-time messages, notices/warnings/deprecations and registration-dependent outcomes remain unimplemented; see ADR 0054.",
       "status": "partial",
-      "test_ids": ["config-commands/phpcs/missing-reference-multiple/0", "config-commands/phpcbf/missing-reference-duplicate/0", "ruleset-plan/phpcs/missing-selected-roots"],
+      "test_ids": ["config-commands/phpcs/missing-reference-multiple/0", "config-commands/phpcbf/missing-reference-duplicate/0", "ruleset-plan/phpcs/missing-selected-roots", "config-commands/phpcs/cached-config-combined/0", "config-commands/phpcbf/cached-config-reserved/0", "ruleset-plan/phpcs/cached-config-expanded"],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/MessageCollector.php"
     },
@@ -31441,10 +31441,44 @@
       "crates/config/src/ruleset/includes.rs::tests::missing_reference_cache_stops_at_the_shared_work_budget"
     ],
     "limitations": [
-      "Mixed missing-reference and invalid-message-type caches remain known mismatches in both modes; not waived or counted as passing focused observations",
+      "Historical mixed invalid-type/missing-reference observations are resolved under ADR 0054; the older baseline remains historical, not rewritten",
       "Other cached rule/configuration error classes and registration-dependent outcomes remain incomplete",
       "No generic no-rules/analysis fallback, PHP execution, dependency/pin or source mutation changes",
       "M1-03 and the complete configuration/platform acceptance gate remain open"
+    ]
+  },
+  "m1_cached_configuration_diagnostics": {
+    "status": "partial",
+    "scope": "Four reviewed pre-registration cached error classes, preserving order/duplicates/raw bytes and fatal startup priority; no registration or analysis",
+    "implementation_path": [
+      "crates/config/src/ruleset/diagnostics.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/rules.rs"
+    ],
+    "document": "docs/adr/0054-cached-configuration-diagnostics.md",
+    "evidence": "compatibility/baselines/cached-configuration-diagnostics.json",
+    "new_command_layouts": 18,
+    "new_planning_layouts": 8,
+    "initial_command_mismatches": 34,
+    "initial_planning_mismatches": 16,
+    "resolved_prior_mismatch_modes": [
+      "phpcs",
+      "phpcbf"
+    ],
+    "api_change": "includes::Error adds CachedDiagnostics; exhaustive downstream matches must be updated. Existing missing-only and singular planning error shapes are retained.",
+    "limitations": [
+      "Only four pre-registration blocking classes; general collector severity/notices/warnings/deprecations and registration-time messages remain incomplete",
+      "Exact full CLI rendering requires startup-finalized errors and zero selected sniff paths",
+      "Unsupported/binding/I/O/resource errors remain fatal; verbosity/filesystem/platform acceptance remains open",
+      "No native PHP/sniff execution, dependency/oracle/upstream pin or generic analysis-fallback changes; M1-03 stays partial"
+    ],
+    "native_tests": [
+      "crates/cli/tests/config_commands.rs::cached_message_type_errors_do_not_hide_prior_missing_references",
+      "crates/cli/tests/config_commands.rs::cached_legacy_array_cli_error_has_one_prefix_and_platform_line_endings",
+      "crates/config/tests/cached_diagnostics.rs::mixed_cache_retains_typed_order_and_startup_finalization",
+      "crates/config/tests/cached_diagnostics.rs::public_rule_application_keeps_first_error_before_later_unsupported_settings",
+      "crates/config/src/ruleset/diagnostics.rs::tests::unreviewed_lookup_and_rule_failures_remain_fatal",
+      "crates/config/src/ruleset/includes.rs::tests::rule_diagnostic_cache_stops_before_storing_over_budget_messages"
     ]
   }
 }

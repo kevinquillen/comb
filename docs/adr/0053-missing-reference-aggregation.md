@@ -64,9 +64,9 @@ reject before oracle execution. Compact evidence is retained in
 ## Remaining work
 
 Other cached configuration error classes and their combinations remain incomplete.
-An independent probe confirms a known mismatch for a missing reference combined
-with an invalid message type: native returns the rule-setting error rather than
-the oracle's combined list. Both command modes are recorded as mismatches, not
-waived or counted as passing focused observations. Mixed selected-sniff
+That checkpoint recorded a missing-reference/invalid-type mismatch in both modes,
+without waiving it or counting it as passing. The later four-class implementation
+and paired regressions in [ADR 0054](0054-cached-configuration-diagnostics.md)
+resolve those two observations; the older baseline remains historical. Mixed selected-sniff
 registration outcomes and broader startup/filesystem/platform acceptance remain
 open. M1-03 and M1 remain partial/incomplete.
