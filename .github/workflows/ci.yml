@@ -63,6 +63,10 @@ jobs:
         run: cargo build --workspace --locked --verbose
       - name: Test
         run: cargo test --workspace --locked --verbose
+      - name: Prepare development standard metadata
+        run: cargo xtask dev-catalog
+      - name: Verify development standard metadata
+        run: cargo xtask dev-catalog --check
 
   cli-parity:
     name: CLI and configuration parity

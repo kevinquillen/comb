@@ -1,5 +1,6 @@
 mod config_commands_parity;
 mod config_parity;
+mod dev_catalog;
 mod includes_parity;
 mod oracle;
 mod parity;
@@ -75,6 +76,8 @@ fn run(arguments: &[String]) -> Result<()> {
         ["upstream", "capture"] => oracle::capture_cli(&root),
         ["upstream", "cli-data"] => oracle::cli_data(&root, false),
         ["upstream", "cli-data", "--check"] => oracle::cli_data(&root, true),
+        ["dev-catalog"] => dev_catalog::run(&root, false),
+        ["dev-catalog", "--check"] => dev_catalog::run(&root, true),
         ["inventory"] => oracle::inventory(&root, false),
         ["inventory", "--check"] => oracle::inventory(&root, true),
         ["coverage"] => oracle::coverage(&root, false),
@@ -135,7 +138,7 @@ fn run(arguments: &[String]) -> Result<()> {
         )),
         [] | ["--help"] | ["-h"] => {
             println!(
-                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  dev-catalog [--check]\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
             );
             Ok(())
         }
