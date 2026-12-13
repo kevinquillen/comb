@@ -6414,6 +6414,286 @@
       "input_files": {
         "inputs/café.xml": "not XML"
       }
+    },
+    {
+      "id": "xml-relative-default",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-parent-path",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"../rules\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-absolute-path",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"/rules/schema\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-fragment",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"#local\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-query",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative?x=1&amp;y=2\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-escaped",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"rel%20ative\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-network-path",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"//example.invalid/path\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-prefixed-quiet",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"relative\"><m:rule></m:arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-prefixed-alias",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns:m=\"relative\" xmlns:n=\"relative\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-attribute-error",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\" name=no>"
+    },
+    {
+      "id": "xml-relative-earlier-error",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=no xmlns=\"relative\">"
+    },
+    {
+      "id": "xml-relative-nested",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"><rule xmlns=\"child\"></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-reset",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"><rule xmlns=\"\"></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-eof",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"><rule>"
+    },
+    {
+      "id": "xml-relative-unfinished",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\""
+    },
+    {
+      "id": "xml-relative-unicode-lines",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "﻿<ruleset name=\"café\"\r\n xmlns=\"../rules\">\r\n<rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-entity-after",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\" name=\"&missing;\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-entity-before",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset name=\"&missing;\" xmlns=\"relative\"><rule></arg></ruleset>"
+    },
+    {
+      "id": "xml-relative-separator",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"name=\"x\"/>"
+    },
+    {
+      "id": "xml-relative-inherited",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=broken.xml"
+        ]
+      ],
+      "expected_codes": [
+        16
+      ],
+      "installed_catalog": true,
+      "xml_error": "<ruleset xmlns=\"relative\"><rule><properties></arg></rule></ruleset>"
     }
   ]
 }

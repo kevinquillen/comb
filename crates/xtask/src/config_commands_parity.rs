@@ -333,6 +333,30 @@ const EXPANDED_ERRORS: &[&str] = &[
     "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\" xmlns:p=\"urn:m\"><m:custom m:a=\"1\" n:a=\"2\" n:a=\"3\" b=\"1\" b=\"2\" c=no/></ruleset>",
 ];
 
+/// Reviewed relative namespace bindings, each followed by a fatal XML failure.
+const RELATIVE_URI_ERRORS: &[&str] = &[
+    "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"../rules\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"/rules/schema\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"#local\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"relative?x=1&amp;y=2\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"rel%20ative\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"//example.invalid/path\"><rule></arg></ruleset>",
+    "<ruleset xmlns:m=\"relative\"><m:rule></m:arg></ruleset>",
+    "<ruleset xmlns:m=\"relative\" xmlns:n=\"relative\"><rule m:a=\"1\" n:a=\"2\"></arg></ruleset>",
+    "<ruleset xmlns=\"relative\" name=no>",
+    "<ruleset name=no xmlns=\"relative\">",
+    "<ruleset xmlns=\"relative\"><rule xmlns=\"child\"></arg></ruleset>",
+    "<ruleset xmlns=\"relative\"><rule xmlns=\"\"></arg></ruleset>",
+    "<ruleset xmlns=\"relative\"><rule>",
+    "<ruleset xmlns=\"relative\"",
+    "﻿<ruleset name=\"café\"\r\n xmlns=\"../rules\">\r\n<rule></arg></ruleset>",
+    "<ruleset xmlns=\"relative\" name=\"&missing;\"><rule></arg></ruleset>",
+    "<ruleset name=\"&missing;\" xmlns=\"relative\"><rule></arg></ruleset>",
+    "<ruleset xmlns=\"relative\"name=\"x\"/>",
+    "<ruleset xmlns=\"relative\"><rule><properties></arg></rule></ruleset>",
+];
+
 /// Exact local XML chains whose final file fails before extension registration.
 const INCLUDED_XML_ERRORS: &[(&str, &[(&str, &str)])] = &[
     (
@@ -439,7 +463,8 @@ fn safe_xml_error(case: &Case) -> bool {
                     || URI_ERRORS.contains(&source.as_str())
                     || ATTRIBUTE_ERRORS.contains(&source.as_str())
                     || SCOPE_ERRORS.contains(&source.as_str())
-                    || EXPANDED_ERRORS.contains(&source.as_str()))
+                    || EXPANDED_ERRORS.contains(&source.as_str())
+                    || RELATIVE_URI_ERRORS.contains(&source.as_str()))
                     && source.len() <= 4096
             }))
 }
@@ -948,8 +973,8 @@ mod tests {
 #[cfg(test)]
 mod xml_error_tests {
     use super::{
-        ATTRIBUTE_ERRORS, Case, EXPANDED_ERRORS, LEXICAL_ERRORS, QUALIFIED_ERRORS, SCOPE_ERRORS,
-        TAG_ERRORS, URI_ERRORS, safe_xml_error,
+        ATTRIBUTE_ERRORS, Case, EXPANDED_ERRORS, LEXICAL_ERRORS, QUALIFIED_ERRORS,
+        RELATIVE_URI_ERRORS, SCOPE_ERRORS, TAG_ERRORS, URI_ERRORS, safe_xml_error,
     };
 
     /// Include fixtures admit exact data-only chains and reject altered sources/context.
@@ -1024,6 +1049,7 @@ mod xml_error_tests {
             .chain(ATTRIBUTE_ERRORS)
             .chain(SCOPE_ERRORS)
             .chain(EXPANDED_ERRORS)
+            .chain(RELATIVE_URI_ERRORS)
         {
             case.xml_error = Some((*source).into());
             assert!(safe_xml_error(&case));
@@ -1032,6 +1058,7 @@ mod xml_error_tests {
         }
         for source in [
             "<ruleset/>",
+            "<ruleset xmlns=\"relative\"/>",
             "<!DOCTYPE ruleset SYSTEM 'file:///must-not-read'><ruleset/>",
             "<ruleset><autoload>must-not-execute.php</autoload></ruleset>",
         ] {
