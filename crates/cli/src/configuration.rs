@@ -438,6 +438,7 @@ fn standard_names(data: &Data, path: &Path) -> Result<Vec<std::ffi::OsString>, V
 }
 
 /// Load only regular literal config files, with bounded reads before any write.
+/// Failures identify the raw path and parser reason without displaying config data.
 fn load(path: &Path) -> Result<(Data, bool), Vec<u8>> {
     match fs::metadata(path) {
         Ok(meta) if meta.is_file() => {
@@ -446,11 +447,10 @@ fn load(path: &Path) -> Result<(Data, bool), Vec<u8>> {
                 .and_then(|file| file.take((LIMIT + 1) as u64).read_to_end(&mut bytes))
                 .map_err(|_| message(path, "is not readable"))?;
             let data = Data::parse(&bytes).map_err(|e| {
-                format!(
-                    "ERROR: Native literal persistent configuration: {e}{}",
-                    eol()
-                )
-                .into_bytes()
+                let mut message = b"ERROR: Native literal persistent configuration in ".to_vec();
+                message.extend_from_slice(path.as_os_str().as_encoded_bytes());
+                message.extend_from_slice(format!(": {e}{}", eol()).as_bytes());
+                message
             })?;
             Ok((data, true))
         }
