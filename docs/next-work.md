@@ -1,6 +1,6 @@
 # Next work
 
-Queue reviewed on 2026-12-12 after PR #51. Each item advances the M1 exit checklist
+Queue reviewed on 2026-12-13 UTC after PR #64. Each item advances the M1 exit checklist
 and carries its applicable differential verification. A work item can span several PRs.
 
 1. Verify persisted constructor defaults. PR #52 verified isolated empty, zero
@@ -27,7 +27,10 @@ and carries its applicable differential verification. A work item can span sever
    lexical/tag/EOF compositions. Failed declarations/bindings and invalid or
    unreviewed URI diagnostics remain open.
 5. Complete declaration, encoding and malformed-XML diagnostics.
-6. Match filesystem startup failures and configuration error aggregation.
+6. Match filesystem startup failures and configuration error aggregation. Ordered
+   missing-reference caches now retain duplicates and nested/exclusion/root order,
+   with fatal XML and reached file-input priority. Mixed cached rule-setting errors
+   and registration-dependent outcomes remain open.
 7. Verify the development standard catalog and bundled XML layout. Seven unchanged
    retained rulesets now support explicit preparation for the default Cargo layout.
    Model observations and informational listings match; native name/default/project
@@ -39,7 +42,7 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Failed namespace bindings/declarations and invalid URI diagnostics are the next active task; this queue
+status](status.md). Mixed cached configuration errors are the next active task; namespace and other M1 gaps remain open. This queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),

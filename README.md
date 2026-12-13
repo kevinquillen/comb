@@ -384,3 +384,11 @@ without PHP or `.upstream`. Equal generated files are retained; changed files or
 symlinks reject without overwrite. Configuration is preserved. The command does
 not implement the standards' sniffs or enable linting. See
 [ADR 0052](docs/adr/0052-development-standard-catalog.md).
+
+
+Reviewed missing-reference startup failures report every missing reference in
+order, retain duplicates and append the no-sniffs error when no sniff paths were
+selected. Fatal XML and reached deferred file-input errors take precedence. This
+does not enable analysis or establish complete cached-error behavior: mixed rule
+errors and registration-dependent outcomes remain incomplete. See
+[ADR 0053](docs/adr/0053-missing-reference-aggregation.md).

@@ -34,8 +34,8 @@ See [the exit checklist](m1-exit-checklist.md) for acceptance criteria and later
 
 ## Recorded evidence
 
-The [retained checkpoint](../compatibility/baselines/relative-namespace-diagnostics.json) records 3021 comparisons, 0 mismatches,
-256 unit/integration tests and 19 doctests. These are historical observations;
+The [retained checkpoint](../compatibility/baselines/missing-reference-aggregation.json) records 3081 comparisons, 0 mismatches,
+270 unit/integration tests and 19 doctests. These are historical observations;
 status generation does not rerun tests or establish current-source/platform parity.
 
 ## Review boundary

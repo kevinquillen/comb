@@ -12,7 +12,7 @@ Counts include abstract declarations and interfaces where present.
 | generator | 4 | 0 | 0 | 0 |
 | report | 20 | 0 | 0 | 0 |
 | sniff | 204 | 0 | 0 | 0 |
-| source | 26 | 4 | 0 | 0 |
+| source | 25 | 5 | 0 | 0 |
 | standard | 7 | 0 | 0 | 0 |
 | tokenizer | 3 | 0 | 0 | 0 |
 

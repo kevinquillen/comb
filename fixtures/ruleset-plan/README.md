@@ -242,3 +242,11 @@ SimpleXML child view as upstream; hidden XML remains well-formed, DTD-free input
 No arbitrary PHP files are supplied. The native no-PHP process test independently
 keeps a referenced sentinel unchanged and unexecuted. This does not establish
 namespace diagnostic or executable extension parity.
+
+
+Six missing-reference layouts add twelve observations, bringing the suite to 462.
+They compare every cached message in order, with exact expected counts for plural
+failures. Singular cases retain the original one-message requirement. Includes,
+exclusions, duplicates, multiple selected roots and an inert selected sniff path
+are covered without registering or executing PHP. See
+[ADR 0053](../../docs/adr/0053-missing-reference-aggregation.md).
