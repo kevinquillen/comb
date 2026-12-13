@@ -299,3 +299,11 @@ file lists, invalid targets, explicit stdin, implicit stdin and whitespace-only
 input. Missing list files still fail after stdin is selected; missing entries
 inside a readable list are skipped when stdin was selected earlier. Live terminal
 and delayed-input/platform behavior remain open.
+
+
+Four catalog acceptance layouts add eight observations, bringing this suite to
+1072. Actual selected XML verifies configured external defaults, named selection,
+project precedence and explicit-over-project selection through effective parallel
+settings and raw standard selections in both modes. Existing implementation
+already matched; no native mismatch was invented. See
+[ADR 0055](../../docs/adr/0055-development-catalog-acceptance.md).

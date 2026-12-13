@@ -268,6 +268,85 @@ mod tests {
         );
     }
 
+    /// Retained catalog roots compose with actual third-party/default/project XML.
+    #[test]
+    fn prepared_catalog_loads_external_defaults_and_project_precedence() {
+        use comb_config::{
+            discovery::Source,
+            persistent::Data,
+            ruleset::{Mode, standards},
+            startup,
+        };
+        let temp = tempfile::tempdir().unwrap();
+        materialize(temp.path(), false).unwrap();
+        let installation = temp.path().canonicalize().unwrap();
+        let cwd = installation.join("project space");
+        fs::create_dir(&cwd).unwrap();
+        let builtin = startup::initialize(&[], &cwd, &installation, &Data::default()).unwrap();
+        assert_eq!(builtin.source, Source::Default);
+        let roots = standards::installed_paths(&installation, None).unwrap();
+        let default =
+            std::ffi::OsStr::new(std::str::from_utf8(&builtin.settings.standards[0]).unwrap());
+        assert_eq!(
+            standards::locate(default, &roots).unwrap().unwrap(),
+            installation.join("src/Standards/PSR12/ruleset.xml")
+        );
+
+        let external = installation.join("inputs/styles/ProjectStyle/ruleset.xml");
+        fs::create_dir_all(external.parent().unwrap()).unwrap();
+        let external_xml =
+            b"<ruleset name='External Style'><arg name='parallel' value='2'/></ruleset>";
+        fs::write(&external, external_xml).unwrap();
+        let mut data = Data::default();
+        data.set(b"installed_paths", Some(b"./inputs/styles"))
+            .unwrap();
+        data.set(b"default_standard", Some(b"ProjectStyle"))
+            .unwrap();
+        let restored = startup::initialize(&[], &cwd, &installation, &data).unwrap();
+        assert_eq!(restored.source, Source::Default);
+        let loaded = startup::load(&restored, Mode::Check, &installation, &cwd).unwrap();
+        assert_eq!(
+            loaded.selected.paths.as_slice(),
+            std::slice::from_ref(&external)
+        );
+        assert_eq!(loaded.selected.name, b"External Style");
+        assert_eq!(loaded.settings.parallel, 2);
+
+        let project = cwd.join("phpcs.xml");
+        let project_xml = b"<ruleset name='Project XML'><arg name='parallel' value='3'/></ruleset>";
+        fs::write(&project, project_xml).unwrap();
+        let discovered = startup::initialize(&[], &cwd, &installation, &data).unwrap();
+        assert_eq!(discovered.source, Source::Project);
+        let loaded = startup::load(&discovered, Mode::Check, &installation, &cwd).unwrap();
+        assert_eq!(
+            loaded.selected.paths.as_slice(),
+            std::slice::from_ref(&project)
+        );
+        assert_eq!(loaded.selected.name, b"Project XML");
+        assert_eq!(loaded.settings.parallel, 3);
+
+        let explicit = startup::initialize(
+            &[b"--standard=projectstyle".to_vec()],
+            &cwd,
+            &installation,
+            &data,
+        )
+        .unwrap();
+        assert_eq!(explicit.source, Source::CommandLine);
+        let loaded = startup::load(&explicit, Mode::Fix, &installation, &cwd).unwrap();
+        assert_eq!(
+            loaded.selected.paths.as_slice(),
+            std::slice::from_ref(&external)
+        );
+        assert_eq!(loaded.settings.parallel, 2);
+        assert_eq!(fs::read(external).unwrap(), external_xml);
+        assert_eq!(fs::read(project).unwrap(), project_xml);
+        assert_eq!(
+            data.get(b"installed_paths"),
+            Some(b"./inputs/styles".as_slice())
+        );
+    }
+
     /// A regular file in a directory position must fail without generating siblings.
     #[test]
     fn directory_conflicts_preserve_existing_bytes() {
