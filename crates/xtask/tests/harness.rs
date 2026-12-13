@@ -5,6 +5,46 @@ use std::time::Duration;
 use comb_xtask::compare::{Mismatch, Observation, compare};
 use comb_xtask::process::capture;
 
+/// Raw inspection must work without external programs and treat PHP as data.
+#[test]
+fn native_raw_dump_preserves_bytes_without_executing_source() {
+    let directory = tempfile::tempdir().unwrap();
+    let file = directory.path().join("source.php");
+    let source = b"<?php file_put_contents('executed', 'unsafe');\r\n// \xff\n";
+    std::fs::write(&file, source).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+        .args(["tokenize", "--raw"])
+        .arg(&file)
+        .env("PATH", "")
+        .current_dir(directory.path())
+        .stdin(std::process::Stdio::null())
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{:?}", output.stderr);
+    assert!(output.stderr.is_empty());
+    let dump: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(dump["phase"], "native-raw-lexer");
+    assert_eq!(dump["phpcs_metadata_complete"], false);
+    let mut bytes = Vec::new();
+    let mut cursor = 0;
+    for token in dump["tokens"].as_array().unwrap() {
+        assert_eq!(token["start"].as_u64().unwrap() as usize, cursor);
+        for pair in token["content_hex"]
+            .as_str()
+            .unwrap()
+            .as_bytes()
+            .chunks_exact(2)
+        {
+            bytes.push(u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap());
+        }
+        cursor = token["end"].as_u64().unwrap() as usize;
+        assert_eq!(cursor, bytes.len());
+    }
+    assert_eq!(bytes, source);
+    assert_eq!(std::fs::read(&file).unwrap(), source);
+    assert!(!directory.path().join("executed").exists());
+}
+
 /// Keep a diagnostic ID and CRLF bytes available to normalization regressions.
 fn observation() -> Observation {
     Observation {

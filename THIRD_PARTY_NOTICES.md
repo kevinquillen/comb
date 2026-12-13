@@ -1,5 +1,11 @@
 # Third-party notices
 
+The native raw PHP lexer uses Mago syntax 1.40.0 and its locked dependencies.
+Mago is copyright 2024-present Saif Eddin Gmati. We select its MIT option and
+retain the full [license](compatibility/licenses/MAGO-1.40-MIT.txt).
+See [ADR0060](docs/adr/0060-native-raw-lexer.md) for source review, exact versions,
+dependency scope and the distinction between raw lexing and PHPCS adaptation.
+
 PHPCS and PHPCBF are developed by PHPCSStandards and contributors, with earlier
 copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`. Its complete BSD-3-Clause license
