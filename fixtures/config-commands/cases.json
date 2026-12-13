@@ -6694,6 +6694,59 @@
       ],
       "installed_catalog": true,
       "xml_error": "<ruleset xmlns=\"relative\"><rule><properties></arg></rule></ruleset>"
+    },
+    {
+      "id": "bundled-catalog-list",
+      "initial": null,
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "bundled_catalog": true,
+      "standard_markers": []
+    },
+    {
+      "id": "bundled-catalog-selected",
+      "initial": null,
+      "steps": [
+        [
+          "--standard=psr12",
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "bundled_catalog": true,
+      "standard_markers": []
+    },
+    {
+      "id": "bundled-catalog-external",
+      "initial": [
+        [
+          "installed_paths",
+          "./inputs/extra"
+        ]
+      ],
+      "steps": [
+        [
+          "-i"
+        ]
+      ],
+      "expected_codes": [
+        0
+      ],
+      "installed_catalog": true,
+      "bundled_catalog": true,
+      "standard_markers": [
+        "inputs/extra/Custom/ruleset.xml"
+      ]
     }
   ]
 }

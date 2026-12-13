@@ -692,6 +692,48 @@
       "path": "config/café/phpcs.xml",
       "xml": "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule ref=\"A\" m:a=\"1\" n:a=\"2\" phpcs-only=\"true\"/></ruleset>",
       "expected_valid": true
+    },
+    {
+      "id": "bundled-generic",
+      "path": "src/Standards/Generic/ruleset.xml",
+      "bundled_standard": "Generic",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-pear",
+      "path": "src/Standards/PEAR/ruleset.xml",
+      "bundled_standard": "PEAR",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-psr1",
+      "path": "src/Standards/PSR1/ruleset.xml",
+      "bundled_standard": "PSR1",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-psr12",
+      "path": "src/Standards/PSR12/ruleset.xml",
+      "bundled_standard": "PSR12",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-psr2",
+      "path": "src/Standards/PSR2/ruleset.xml",
+      "bundled_standard": "PSR2",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-squiz",
+      "path": "src/Standards/Squiz/ruleset.xml",
+      "bundled_standard": "Squiz",
+      "expected_valid": true
+    },
+    {
+      "id": "bundled-zend",
+      "path": "src/Standards/Zend/ruleset.xml",
+      "bundled_standard": "Zend",
+      "expected_valid": true
     }
   ]
 }

@@ -19,7 +19,7 @@ struct Suite {
     cases: Vec<Case>,
 }
 
-/// Either an original compact XML input or an unchanged pinned upstream fixture.
+/// Original XML, an unchanged pinned test fixture, or retained bundled standard XML.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Case {
@@ -27,6 +27,7 @@ struct Case {
     path: String,
     xml: Option<String>,
     upstream_fixture: Option<String>,
+    bundled_standard: Option<String>,
     expected_valid: bool,
 }
 
@@ -53,7 +54,14 @@ fn validate(suite: &Suite, commit: &str) -> Result<()> {
                 .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-')
             || !ids.insert(&case.id)
             || !relative(&case.path)
-            || case.xml.is_some() == case.upstream_fixture.is_some()
+            || usize::from(case.xml.is_some())
+                + usize::from(case.upstream_fixture.is_some())
+                + usize::from(case.bundled_standard.is_some())
+                != 1
+            || case
+                .bundled_standard
+                .as_ref()
+                .is_some_and(|name| crate::dev_catalog::xml(name).is_none())
             || case.upstream_fixture.as_ref().is_some_and(|path| {
                 !relative(path)
                     || !Path::new(path).starts_with("tests/Core/Ruleset")
@@ -125,16 +133,29 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             .as_str()
             .ok_or_else(|| Error::Invalid("missing oracle pin".into()))?,
     )?;
+    if suite
+        .cases
+        .iter()
+        .any(|case| case.bundled_standard.is_some())
+    {
+        crate::dev_catalog::validate(root)?;
+    }
     oracle::verify(root)?;
     let directory = oracle::artifacts(root, "parity-xml-model")?;
     let mut inputs = Vec::new();
     let mut hashes = BTreeMap::new();
     for case in &suite.cases {
-        let xml = match (&case.xml, &case.upstream_fixture) {
-            (Some(xml), None) => xml.clone(),
-            (None, Some(path)) => {
+        let xml = match (&case.xml, &case.upstream_fixture, &case.bundled_standard) {
+            (Some(xml), None, None) => xml.clone(),
+            (None, Some(path), None) => {
                 fs::read_to_string(root.join(".upstream/PHP_CodeSniffer").join(path))?
             }
+            (None, None, Some(name)) => String::from_utf8(
+                crate::dev_catalog::xml(name)
+                    .ok_or_else(|| Error::Invalid("unknown bundled standard".into()))?
+                    .to_vec(),
+            )
+            .map_err(|error| Error::Invalid(error.to_string()))?,
             _ => return Err(Error::Invalid("ambiguous XML input".into())),
         };
         hashes.insert(&case.id, format!("{:x}", Sha256::digest(xml.as_bytes())));
@@ -243,6 +264,28 @@ mod tests {
         let pin = suite.upstream_commit.clone();
         assert!(validate(&suite, &pin).is_ok());
         assert!(validate(&suite, "different pin").is_err());
+        let bundled = suite
+            .cases
+            .iter_mut()
+            .find(|case| case.bundled_standard.is_some())
+            .unwrap();
+        bundled.bundled_standard = Some("../outside".into());
+        assert!(validate(&suite, &pin).is_err());
+        let bundled = suite
+            .cases
+            .iter_mut()
+            .find(|case| case.bundled_standard.is_some())
+            .unwrap();
+        bundled.bundled_standard = Some("PSR12".into());
+        bundled.xml = Some("<ruleset/>".into());
+        assert!(validate(&suite, &pin).is_err());
+        let bundled = suite
+            .cases
+            .iter_mut()
+            .find(|case| case.bundled_standard.is_some())
+            .unwrap();
+        bundled.xml = None;
+        assert!(validate(&suite, &pin).is_ok());
         suite.cases[0].xml = None;
         suite.cases[0].upstream_fixture = Some("tests/Core/Ruleset/../../outside.xml".into());
         assert!(validate(&suite, &pin).is_err());

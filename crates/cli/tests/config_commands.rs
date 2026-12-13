@@ -1034,3 +1034,39 @@ fn native_namespace_rulesets_load_without_schema_or_php_execution() {
         assert!(!root.join("CodeSniffer.conf").exists());
     }
 }
+
+/// Retained bundled metadata lists real standard names with no PHP on PATH.
+#[test]
+fn native_retained_catalog_lists_standard_names_without_php() {
+    let (_d, root, bin) = package();
+    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("data/standards");
+    for name in ["Generic", "PEAR", "PSR1", "PSR12", "PSR2", "Squiz", "Zend"] {
+        let directory = root.join("src/Standards").join(name);
+        fs::create_dir_all(&directory).unwrap();
+        fs::copy(
+            data.join(name).join("ruleset.xml"),
+            directory.join("ruleset.xml"),
+        )
+        .unwrap();
+    }
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    for args in [vec!["-i"], vec!["--standard=psr12", "-i"]] {
+        let output = Command::new(&bin)
+            .args(args)
+            .current_dir(&root)
+            .env("PATH", &root)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(0));
+        assert!(output.stderr.is_empty());
+        assert_eq!(
+            output.stdout,
+            format!(
+                "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend{eol}"
+            )
+            .as_bytes()
+        );
+    }
+    assert!(!root.join("CodeSniffer.conf").exists());
+}
