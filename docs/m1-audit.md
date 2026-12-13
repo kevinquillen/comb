@@ -509,3 +509,15 @@ unchanged. [ADR0056](adr/0056-unreadable-config-php-failure.md) records the user
 native error/16 deviation. Both modes have real denied-read regressions; malformed
 or executable literal config errors also identify the file and parser reason
 without echoing contents. M1-03 remains partial.
+
+
+## Ruleset read failures
+
+Under the approved graceful configuration failure policy, unreadable selected or
+included XML reports its canonical raw path and operating-system reason, exits16
+and leaves source bytes unchanged. A typed Read error preserves the original I/O
+cause. This intentionally differs from the pinned PHP warning/empty-document
+transcript; the difference is retained rather than counted as parity. Both modes
+have real denied-read native regressions. Adding the public error variant requires
+exhaustive downstream matches to update. See [ADR0057](adr/0057-ruleset-read-errors.md).
+Broader filesystem/platform acceptance and M1 remain incomplete.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "e137a7eb3ee5a45894cfe6573c4cb1133ceac3881d3f8789e8008adb4db1e858",
+  "reviewed_main": "d3c4dca42e3d5b5b9bd30a5726de3d8879e50d0056f4f5ffc6e3d7a26112e6a4",
   "purpose": "Bounded acceptance work packages with reviewed progress and evidence; no requirements waived or implied milestone completion",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,24 +65,17 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/cached-configuration-diagnostics.json",
-    "sha256": "01dd453754ebe0ef83778da536f06cbf254d68e7411358c7743f705fee82bb3c",
-    "comparison_count": 3133,
+    "path": "compatibility/baselines/ruleset-read-errors.json",
+    "sha256": "35447fa9b15561e92db8875f2c8a955b9917f2ccf9a66525471d93fbc77059ed",
+    "comparison_count": 3165,
     "mismatches": 0,
-    "unit_integration": 280,
+    "unit_integration": 285,
     "doctests": 20,
-    "evidence_use": "Historical observations from the selected baseline; status generation does not rerun them or assert current-source/platform parity.",
+    "evidence_use": "Historical focused observations from this baseline; excludes approved output differences and does not establish full M1 or platform-native PHP parity.",
     "verified_source_files": [
-      "crates/config/src/ruleset/diagnostics.rs",
       "crates/config/src/ruleset/includes.rs",
-      "crates/config/src/ruleset/mod.rs",
-      "crates/config/src/ruleset/rules.rs",
-      "crates/config/tests/cached_diagnostics.rs",
-      "crates/cli/tests/config_commands.rs",
-      "crates/xtask/src/config_commands_parity.rs",
-      "fixtures/config-commands/cases.json",
-      "fixtures/ruleset-plan/cases.json",
-      "THIRD_PARTY_NOTICES.md"
+      "crates/cli/src/configuration.rs",
+      "crates/cli/tests/config_commands.rs"
     ]
   },
   "items": [
@@ -184,7 +177,9 @@
         "compatibility/baselines/nonfile-standard-validation.json",
         "docs/adr/0056-unreadable-config-php-failure.md",
         "compatibility/baselines/unreadable-config-probe.json",
-        "compatibility/baselines/graceful-config-failures.json"
+        "compatibility/baselines/graceful-config-failures.json",
+        "docs/adr/0057-ruleset-read-errors.md",
+        "compatibility/baselines/ruleset-read-errors.json"
       ],
       "progress": {
         "missing_reference_aggregation": "Fourteen exact full-process layouts add 28 observations for ordered/duplicate/mode-filtered/nested/repeated/excluded/raw-reference failures and later fatal XML/file input priority. Initial28 observations all mismatched. Startup finalizes cached missing paths after deferred XML settings; public successful plans do not expose blocking state.",
@@ -192,7 +187,8 @@
         "remaining": "General collector behavior, registration-time errors/warnings/notices/deprecations, unmodeled bindings, verbosity transcripts and broader filesystem/startup/platform acceptance remain open. No full aggregation acceptance claim.",
         "cached_configuration_diagnostics": "Four reviewed pre-registration classes retain all messages in processing order across includes/exclusions and expanded targets. Eighteen command/eight planning layouts add52 observations, initially50 mismatches; inactive controls already matched. Earlier invalid-type/missing-reference mismatches now match in both modes. Public table mutation preserves first-error rollback; internal preparation collects errors before finalized startup reporting.",
         "nonfile_validation": "Twelve exact missing/non-file standard layouts add24 full-process observations in both modes, already matching. XML-like directory names, non-file ruleset.xml, wrong/backup suffixes, absent/file parents and validation-before-loading are verified. Unreadable/permission cases remain open.",
-        "unreadable_config_decision": "Approved ADR0056 on2026-12-13: retain clear native unreadable-config error/16 rather than pinned PHP TypeError/255. Native denied-read regressions cover help/version/show/set/delete in both modes; malformed/executable persistent config errors identify path and parser reason without exposing contents. Broader permission/platform acceptance remains open."
+        "unreadable_config_decision": "Approved ADR0056 on2026-12-13: retain clear native unreadable-config error/16 rather than pinned PHP TypeError/255. Native denied-read regressions cover help/version/show/set/delete in both modes; malformed/executable persistent config errors identify path and parser reason without exposing contents. Broader permission/platform acceptance remains open.",
+        "xml_read_failures": "Selected/included XML read failures retain canonical path and I/O cause; native error16 identifies path without source contents or PHP warnings. Both modes have denied-read native regressions. Selected XML oracle warnings/empty-document output remain an explicit difference under the user-approved graceful failure policy, not counted as matching PHP diagnostics."
       }
     },
     {
@@ -297,6 +293,13 @@
       "id": "unreadable-persistent-config",
       "decision": "Graceful explicit native unreadable-config error and exit16 instead of pinned PHP fclose(false) TypeError and exit255",
       "reference": "docs/adr/0056-unreadable-config-php-failure.md",
+      "approved_on": "2026-12-13",
+      "does_not_complete_m1": true
+    },
+    {
+      "id": "unreadable-ruleset-xml",
+      "decision": "Explicit native path/cause error16 and empty stdout instead of PHP warning plus invalid-empty-document diagnostic; apply approved graceful configuration failure policy",
+      "reference": "docs/adr/0057-ruleset-read-errors.md",
       "approved_on": "2026-12-13",
       "does_not_complete_m1": true
     }

@@ -27230,6 +27230,18 @@
   },
   "compatibility_deviations": [
     {
+      "id": "unreadable-ruleset-xml",
+      "status": "partial",
+      "approval": "Applied user instruction on2026-12-13 to fail gracefully with helpful configuration errors; ADR0057",
+      "scope": "Opening/reading selected or included XML fails; no general XML semantic waiver",
+      "upstream_behavior": "Selected unreadable XML emits PHP file_get_contents stdout warning and invalid-empty-document stderr, exit16 under pinned PHP8.5.12",
+      "behavior": "Native explicit raw-path/OS-reason stderr, empty stdout, exit16; no source mutation or PHP execution",
+      "evidence": [
+        "docs/adr/0057-ruleset-read-errors.md",
+        "compatibility/baselines/ruleset-read-errors.json"
+      ]
+    },
+    {
       "id": "unreadable-persistent-config",
       "status": "partial",
       "approval": "User approved 2026-12-13; ADR0056",
@@ -31533,6 +31545,19 @@
     "limitations": [
       "Only --version in both modes probed",
       "M1-03 and M1 remain incomplete; no platform or general permission acceptance"
+    ]
+  },
+  "m1_ruleset_read_errors": {
+    "status": "partial",
+    "scope": "Typed XML read errors with canonical path and original I/O source; raw CLI path rendering under approved graceful failure policy",
+    "document": "docs/adr/0057-ruleset-read-errors.md",
+    "evidence": "compatibility/baselines/ruleset-read-errors.json",
+    "api_change": "includes::Error adds Read { path, source }; exhaustive matches and prior Io read-error matches must update",
+    "native_test": "crates/cli/tests/config_commands.rs::unreadable_ruleset_errors_identify_selected_and_included_paths",
+    "limitations": [
+      "Linux oracle probe covers selected XML only; included behavior has native regressions",
+      "Explicit output deviation, not PHPCS diagnostic parity",
+      "Metadata/lookup/canonicalization and broader filesystem/platform acceptance remain open"
     ]
   }
 }
