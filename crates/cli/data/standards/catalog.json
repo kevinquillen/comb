@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Unchanged bundled ruleset XML metadata only; native sniff registry and execution are not provided",
+  "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+  "standards": [
+    {
+      "name": "Generic",
+      "path": "Generic/ruleset.xml",
+      "sha256": "b0e8ae5978e85ed8ac50cf29ac8cdeabfd08088dbc2961a9b6e7c3404f7cf711"
+    },
+    {
+      "name": "PEAR",
+      "path": "PEAR/ruleset.xml",
+      "sha256": "9fcec8c04a3e357203b85aa8a9b42f93bb96c216c327a582bec3edaef44ea307"
+    },
+    {
+      "name": "PSR1",
+      "path": "PSR1/ruleset.xml",
+      "sha256": "cda82869ccec5e0f1f5397c6ea281574c5d0ba9c4e78b71b86a4e031c317e0f4"
+    },
+    {
+      "name": "PSR12",
+      "path": "PSR12/ruleset.xml",
+      "sha256": "dfafe7dda2697a325ff4320a3b087b0dbf68e45e3a402092dd99f72400b81927"
+    },
+    {
+      "name": "PSR2",
+      "path": "PSR2/ruleset.xml",
+      "sha256": "bd6613f5d09445267f47d9c35bea471430daf286851c10afb08a9bf25993c5da"
+    },
+    {
+      "name": "Squiz",
+      "path": "Squiz/ruleset.xml",
+      "sha256": "75eb5ac8414c2d1c4e462a1426c285d12c2a87f9f1866418f8634191dd2e0544"
+    },
+    {
+      "name": "Zend",
+      "path": "Zend/ruleset.xml",
+      "sha256": "f564fef3c9dedbf67a7977d617f7d961925d6aa49b3192b9c229512dd5f61333"
+    }
+  ]
+}

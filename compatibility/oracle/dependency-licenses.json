@@ -899,5 +899,17 @@
       "implementation": "crates/config/src/ruleset/xml/diagnostics/namespaces.rs",
       "scope": "Altered Rust duplicate-classification and relative-namespace warning selection translation; no native libxml runtime dependency. Oracle LIBXML_DOTTED_VERSION observed 2.13.9; upstream/oracle pins unchanged."
     }
+  ],
+  "retained_data": [
+    {
+      "name": "PHPCS bundled standard XML metadata",
+      "version": "4.0.4",
+      "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+      "license": "BSD-3-Clause",
+      "source": "src/Standards/*/ruleset.xml",
+      "manifest": "crates/cli/data/standards/catalog.json",
+      "license_file": "crates/cli/data/standards/PHPCS-LICENSE.txt",
+      "scope": "Seven unchanged ruleset XML files only; no PHP sniffs, native rule implementations or release packaging"
+    }
   ]
 }
