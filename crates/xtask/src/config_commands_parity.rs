@@ -509,6 +509,82 @@ const MISSING_REFERENCE_ERRORS: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
+/// Exact four-class pre-registration cache failures, with no executable sniff paths.
+const CACHED_CONFIGURATION_ERRORS: &[(&str, &[(&str, &str)])] = &[
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties><type>INVALID</type></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type>first</type></rule><rule ref=\"Missing.Two.Sniff\"><type>second</type></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    ("<ruleset><rule ref=\"Internal\"/></ruleset>", &[]),
+    (
+        "<ruleset><rule ref=\"iNtErNaL\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><exclude name=\"Internal\"/></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Internal.NoCodeFound\"><type>invalid</type></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type phpcs-only=\"true\">invalid</type><properties phpcbf-only=\"true\"><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[("inputs/child.xml", "<ruleset><rule></arg></ruleset>")],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule><file>missing.php</file></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.Parent.Sniff\"><type>parent</type></rule><rule ref=\"./inputs/child.xml\"/></ruleset>",
+        &[(
+            "inputs/child.xml",
+            "<ruleset><rule ref=\"Missing.Child.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        )],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type> WaRnInG </type></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type>warning</type><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><type phpcs-only=\"false\">invalid</type><properties phpcbf-only=\"false\"><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"\" type=\"array\" value=\"\"/></properties></rule></ruleset>",
+        &[],
+    ),
+    (
+        "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        &[],
+    ),
+];
+
 /// Require the isolated catalog and fixed single XML-selection command.
 fn xml_error_context(case: &Case) -> bool {
     case.installed_catalog
@@ -528,6 +604,7 @@ fn safe_local_ruleset_error(case: &Case) -> bool {
             INCLUDED_XML_ERRORS
                 .iter()
                 .chain(MISSING_REFERENCE_ERRORS)
+                .chain(CACHED_CONFIGURATION_ERRORS)
                 .any(|(source, files)| {
                     root == source
                         && case.input_files.len() == files.len()
@@ -1113,6 +1190,39 @@ mod xml_error_tests {
         ATTRIBUTE_ERRORS, Case, EXPANDED_ERRORS, LEXICAL_ERRORS, QUALIFIED_ERRORS,
         RELATIVE_URI_ERRORS, SCOPE_ERRORS, TAG_ERRORS, URI_ERRORS, safe_xml_error,
     };
+
+    /// Cached-error fixtures remain exact guaranteed failures without executable paths.
+    #[test]
+    fn cached_configuration_guard_rejects_changed_roots_inputs_and_contexts() {
+        let suite: super::Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/config-commands/cases.json"
+        ))
+        .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| case.id.starts_with("cached-config-"))
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 18);
+        for mut case in cases {
+            assert!(safe_xml_error(&case));
+            case.steps[0].push("--version".into());
+            assert!(!safe_xml_error(&case));
+            case.steps[0].pop();
+            case.bundled_catalog = true;
+            assert!(!safe_xml_error(&case));
+            case.bundled_catalog = false;
+            case.input_files
+                .insert("inputs/run.php".into(), "<?php exit(0);".into());
+            assert!(!safe_xml_error(&case));
+            case.input_files.remove("inputs/run.php");
+            case.xml_error
+                .as_mut()
+                .unwrap()
+                .push_str("<autoload>run.php</autoload>");
+            assert!(!safe_xml_error(&case));
+        }
+    }
 
     /// Valid XML on this path must remain an exact guaranteed startup failure.
     #[test]

@@ -2828,6 +2828,93 @@
       ],
       "expect_error": true,
       "expected_error_count": 2
+    },
+    {
+      "id": "cached-config-type",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"><type>invalid</type></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "cached-config-legacy",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "cached-config-combined",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties><type>INVALID</type></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 4
+    },
+    {
+      "id": "cached-config-reserved-case",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"iNtErNaL\"/><rule ref=\"Missing.One.Sniff\"/></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "cached-config-properties",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.One.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/><property name=\"b\" type=\"array\" value=\"three,four\"/></properties></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 3
+    },
+    {
+      "id": "cached-config-nested",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Missing.Parent.Sniff\"><type>parent</type></rule><rule ref=\"./child.xml\"/></ruleset>",
+        "child.xml": "<ruleset><rule ref=\"Missing.Child.Sniff\"><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 4
+    },
+    {
+      "id": "cached-config-internal-mixed",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Internal.NoCodeFound\"><type>invalid</type><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>"
+      },
+      "sniffs": [],
+      "installed_paths": [],
+      "expect_error": true,
+      "expected_error_count": 2
+    },
+    {
+      "id": "cached-config-expanded",
+      "files": {
+        "root.xml": "<ruleset><rule ref=\"Fixture.Category\"><type>invalid</type><properties><property name=\"a\" type=\"array\" value=\"one,two\"/></properties></rule></ruleset>",
+        "vendor/Fixture/ruleset.xml": "<ruleset/>"
+      },
+      "sniffs": [
+        "vendor/Fixture/Sniffs/Category/OneSniff.php",
+        "vendor/Fixture/Sniffs/Category/TwoSniff.php"
+      ],
+      "installed_paths": [
+        "vendor"
+      ],
+      "expect_error": true,
+      "expected_error_count": 6
     }
   ]
 }
