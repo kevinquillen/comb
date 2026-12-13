@@ -110,6 +110,37 @@ impl Table {
         new_sniffs: &[PathBuf],
         mode: Mode,
     ) -> Result<(), Error> {
+        let (next, _) = self.prepare_application(rule, new_sniffs, mode, false)?;
+        *self = next;
+        Ok(())
+    }
+
+    /// Apply prepared declarations while retaining the errors processRule caches.
+    /// Fatal unsupported/resource errors remain transactional. Cached invalid type
+    /// and legacy-array operations are skipped individually, as upstream does; the
+    /// caller must reject the prepared plan before exposing successful metadata.
+    ///
+    /// # Errors
+    /// Returns unsupported/resource/binding failures without changing the table.
+    pub(super) fn apply_with_diagnostics(
+        &mut self,
+        rule: &Directive,
+        new_sniffs: &[PathBuf],
+        mode: Mode,
+    ) -> Result<Vec<Error>, Error> {
+        let (next, diagnostics) = self.prepare_application(rule, new_sniffs, mode, true)?;
+        *self = next;
+        Ok(diagnostics)
+    }
+
+    /// Keep the public first-error/rollback contract separate from cached startup flow.
+    fn prepare_application(
+        &self,
+        rule: &Directive,
+        new_sniffs: &[PathBuf],
+        mode: Mode,
+        cache_errors: bool,
+    ) -> Result<(Self, Vec<Error>), Error> {
         if rule.kind != Kind::Rule
             || rule.semantic_children().any(|c| {
                 !matches!(
@@ -128,14 +159,14 @@ impl Table {
             ));
         }
         if !rule.applies_to(mode) {
-            return Ok(());
+            return Ok((self.clone(), Vec::new()));
         }
         let group = rule
             .semantic_children()
             .find(|c| c.kind == Kind::Properties)
             .filter(|c| c.applies_to(mode));
         let Some(reference) = rule.setting(SettingName::Reference) else {
-            return Ok(());
+            return Ok((self.clone(), Vec::new()));
         };
         let reference = reference.decoded.as_slice();
         let parts = reference.split(|b| *b == b'.').collect::<Vec<_>>();
@@ -151,6 +182,7 @@ impl Table {
             }
         }
         let mut next = self.clone();
+        let mut diagnostics = Vec::new();
         for code in targets {
             for kind in [Kind::Severity, Kind::MessageType, Kind::Message] {
                 if let Some(directive) = rule
@@ -158,7 +190,13 @@ impl Table {
                     .find(|c| c.kind == kind)
                     .filter(|c| c.applies_to(mode))
                 {
-                    next.assign_override(&code, directive)?;
+                    match next.assign_override(&code, directive) {
+                        Err(error @ Error::InvalidMessageType { .. }) if cache_errors => {
+                            diagnostics.push(error)
+                        }
+                        Err(error) => return Err(error),
+                        Ok(()) => (),
+                    }
                 }
             }
             if let Some(group) = group {
@@ -170,7 +208,13 @@ impl Table {
                         continue;
                     }
                     next.reserve()?;
-                    next.assign(&code, reference, property, mode)?;
+                    match next.assign(&code, reference, property, mode) {
+                        Err(error @ Error::LegacyArray { .. }) if cache_errors => {
+                            diagnostics.push(error)
+                        }
+                        Err(error) => return Err(error),
+                        Ok(()) => (),
+                    }
                 }
             }
             for kind in [Kind::ExcludePattern, Kind::IncludePattern] {
@@ -187,8 +231,7 @@ impl Table {
                 }
             }
         }
-        *self = next;
-        Ok(())
+        Ok((next, diagnostics))
     }
 
     /// Apply a document's global excludes after its rules and deferred arguments.
