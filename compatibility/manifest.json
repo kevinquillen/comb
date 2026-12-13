@@ -31496,5 +31496,17 @@
       "Native matrix tests do not establish platform-native PHP oracle equivalence",
       "No native sniff registry/execution, core standard parity, benchmark or complete M1 claim"
     ]
+  },
+  "m1_nonfile_standard_validation": {
+    "status": "partial",
+    "scope": "Twelve exact missing/non-file selected-standard layouts before XML loading; no runtime change",
+    "evidence": "compatibility/baselines/nonfile-standard-validation.json",
+    "new_observations": 24,
+    "initial_native_mismatches": 0,
+    "guard_test": "crates/xtask/src/config_commands_parity.rs::tests::nonfile_standard_guard_requires_exact_paths_and_inert_files",
+    "limitations": [
+      "Unreadable/config/permission/symlink/installed-root failures remain open",
+      "Linux oracle only; no platform equivalence, feature promotion or M1 completion"
+    ]
   }
 }

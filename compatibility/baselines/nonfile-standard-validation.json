@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Missing and non-file selected-standard Runner validation; exact Linux streams/status/config bytes in both modes",
+  "native_runtime_changed": false,
+  "initial_native_mismatches": 0,
+  "new_layouts": 12,
+  "new_observations": 24,
+  "admission_regression": "New guard test failed before exact admission support; actual native behavior already matched. No runtime failure invented.",
+  "upstream_anchors": [
+    "src/Runner.php::init standard validation",
+    "src/Util/Standards.php::isInstalledStandard",
+    "src/Ruleset.php::__construct and processRuleset ordering"
+  ],
+  "source_sha256": {
+    "crates/xtask/src/config_commands_parity.rs": "8e016dd9e99ed41ec0ad2b4b77d6679491350be82930cd2f170c78c38a0f81f9",
+    "fixtures/config-commands/cases.json": "149ea43294d7d26deabcdb7eb4aefd38237f6325225943649ff63f43dd1b0959",
+    "compatibility/oracle/config-commands.php": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b"
+  },
+  "runs": [
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797130954876283251-693564",
+      "context_sha256": "8cd93cea05b217aea1b20033f9ca0ae44b6b9c02bc1b93a58caffa903dd97a01",
+      "summary_sha256": "a545a8efcc2f7f50497a4a48ca79edd0696d98c6666706e9065d42c8060ec96e",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "56c3eb07856f4efee6460c35f5d5e5bafc1923105dc0747004cfdb3c605eb8d1",
+          "phpcs": "f94624fa35944da5cb50e017c2f8577ddfeb55f2ccd77bc744584f01bfa4d262"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": true,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "149ea43294d7d26deabcdb7eb4aefd38237f6325225943649ff63f43dd1b0959",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        },
+        "xtask_sha256": "208d765c0b5484534a924e57feb0260f136f7166591350d45df661430a772443"
+      },
+      "result": {
+        "oracle_only": true,
+        "oracle_cases": 1032,
+        "native_comparisons": 0,
+        "failures": 0
+      }
+    },
+    {
+      "raw_artifacts": ".artifacts/parity-config-commands-1797130956034079988-693772",
+      "context_sha256": "414fdd83a80d25251b1db8037052031e289948962f271c8f7bb8c8310f9dee48",
+      "summary_sha256": "e746b031d620616311c7b160f56750bf4780eba8200d57c04c558224f739e83d",
+      "provenance": {
+        "adapter_sha256": "ba236836d35ff59d042e57006816a50e81d52d8d851aa9bd7567fc36b8c40d4b",
+        "binary_sha256": {
+          "phpcbf": "56c3eb07856f4efee6460c35f5d5e5bafc1923105dc0747004cfdb3c605eb8d1",
+          "phpcs": "f94624fa35944da5cb50e017c2f8577ddfeb55f2ccd77bc744584f01bfa4d262"
+        },
+        "filesystem_identity": "Oracle runs with host effective uid/gid; read-only files must reject a non-truncating write-open before comparison",
+        "oracle_only": false,
+        "scope": "Actual config command stdout/stderr/status and persistent bytes in disposable installs; package root mapped to @CASE@ only; no analysis or arbitrary PHP config",
+        "standards_source_sha256": "0b46aa667d07e7ebd4b170a7bc474b35f762164a8e6a1af553eff95840e64595",
+        "suite_sha256": "149ea43294d7d26deabcdb7eb4aefd38237f6325225943649ff63f43dd1b0959",
+        "upstream_lock": {
+          "bashunit": {
+            "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+            "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+            "version": "0.53.0"
+          },
+          "composer": {
+            "lock_path": "compatibility/oracle/composer.lock",
+            "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+            "manifest_path": "compatibility/oracle/composer.json",
+            "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "composer_initial_resolution": true,
+            "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+            "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+            "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+            "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+          },
+          "runtime": {
+            "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+            "composer_version": "2.11.2",
+            "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+            "extensions": [
+              "Core",
+              "PDO",
+              "Phar",
+              "Reflection",
+              "SPL",
+              "SimpleXML",
+              "Zend OPcache",
+              "bz2",
+              "ctype",
+              "curl",
+              "date",
+              "dom",
+              "fileinfo",
+              "filter",
+              "hash",
+              "iconv",
+              "json",
+              "lexbor",
+              "libxml",
+              "mbstring",
+              "mysqlnd",
+              "openssl",
+              "pcntl",
+              "pcre",
+              "pdo_sqlite",
+              "posix",
+              "random",
+              "readline",
+              "session",
+              "sodium",
+              "sqlite3",
+              "standard",
+              "tokenizer",
+              "uri",
+              "xml",
+              "xmlreader",
+              "xmlwriter",
+              "zip",
+              "zlib"
+            ],
+            "image": "comb-oracle:php8.5.12",
+            "php_version": "8.5.12"
+          },
+          "schema_version": 1,
+          "upstream": {
+            "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+            "license": "BSD-3-Clause",
+            "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+            "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+            "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "tag": "4.0.4"
+          }
+        },
+        "xtask_sha256": "208d765c0b5484534a924e57feb0260f136f7166591350d45df661430a772443"
+      },
+      "result": {
+        "oracle_only": false,
+        "oracle_cases": 1032,
+        "native_comparisons": 1032,
+        "failures": 0
+      }
+    }
+  ],
+  "independent_receipts": [
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-empty-directory",
+      "rejected_standard": "inputs/empty",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/empty\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-xml-directory",
+      "rejected_standard": "inputs/directory.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-xml-dist-directory",
+      "rejected_standard": "inputs/directory.XML.DIST",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.XML.DIST\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-ruleset-directory",
+      "rejected_standard": "inputs/nonfile-standard",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/nonfile-standard\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-direct-ruleset-directory",
+      "rejected_standard": "inputs/nonfile-standard/ruleset.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/nonfile-standard/ruleset.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-php-file",
+      "rejected_standard": "inputs/wrong.php",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.php\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-xml-backup-file",
+      "rejected_standard": "inputs/wrong.xml.bak",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.xml.bak\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-xml-dist-backup-file",
+      "rejected_standard": "inputs/wrong.XML.DIST.bak",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.XML.DIST.bak\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-missing-file",
+      "rejected_standard": "inputs/absent.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/absent.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-missing-parent",
+      "rejected_standard": "inputs/absent-parent/ruleset.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/absent-parent/ruleset.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-file-parent",
+      "rejected_standard": "inputs/blocker/child.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/blocker/child.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "nonfile-standard-validation-before-xml",
+      "rejected_standard": "inputs/directory.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.xml\" coding standard is not installed.\n\nThe only coding standard installed is Fixture\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-empty-directory",
+      "rejected_standard": "inputs/empty",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/empty\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-xml-directory",
+      "rejected_standard": "inputs/directory.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-xml-dist-directory",
+      "rejected_standard": "inputs/directory.XML.DIST",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.XML.DIST\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-ruleset-directory",
+      "rejected_standard": "inputs/nonfile-standard",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/nonfile-standard\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-direct-ruleset-directory",
+      "rejected_standard": "inputs/nonfile-standard/ruleset.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/nonfile-standard/ruleset.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-php-file",
+      "rejected_standard": "inputs/wrong.php",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.php\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-xml-backup-file",
+      "rejected_standard": "inputs/wrong.xml.bak",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.xml.bak\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-xml-dist-backup-file",
+      "rejected_standard": "inputs/wrong.XML.DIST.bak",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/wrong.XML.DIST.bak\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-missing-file",
+      "rejected_standard": "inputs/absent.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/absent.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-missing-parent",
+      "rejected_standard": "inputs/absent-parent/ruleset.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/absent-parent/ruleset.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-file-parent",
+      "rejected_standard": "inputs/blocker/child.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/blocker/child.xml\" coding standard is not installed.\n\nNo coding standards are installed.\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "nonfile-standard-validation-before-xml",
+      "rejected_standard": "inputs/directory.xml",
+      "code": 16,
+      "stdout_empty": true,
+      "stderr": "ERROR: the \"inputs/directory.xml\" coding standard is not installed.\n\nThe only coding standard installed is Fixture\n",
+      "config_absent": true,
+      "native_equals_independent_oracle": true
+    }
+  ],
+  "gates": {
+    "format": "pass",
+    "clippy": "pass",
+    "warnings_denied_rustdoc": "pass",
+    "workspace_tests": {
+      "unit_integration": 282,
+      "doctests": 20,
+      "failed": 0,
+      "ignored": 0,
+      "raw_log": ".artifacts/nonfile-standard-tests.log",
+      "sha256": "427f5d44440d7e1d26ae2cc30a5ecc521ebaba8f3556d0073b67587c37af2b3a"
+    },
+    "inventory_features": 321,
+    "coverage": "pass",
+    "full_parity": "Explicitly BLOCKED; complete configuration and later suites unavailable"
+  },
+  "historical_broad_checkpoint": "compatibility/baselines/cached-configuration-diagnostics.json",
+  "limitations": [
+    "One focused suite rerun; other suite evidence remains historical. Counts are not additive across overlapping suites/checkpoints.",
+    "Directories are materialized using empty placeholder files; no unreadable-file or permission claim.",
+    "Unreadable XML/config, inaccessible parents, symlinks and broader installed-root/write failures remain M1-03 work.",
+    "Linux oracle observations do not establish macOS/Windows PHP equivalence; platform acceptance remains M1-04.",
+    "No native analysis, feature promotion, benchmark or M1 completion claim."
+  ]
+}

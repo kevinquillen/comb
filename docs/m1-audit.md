@@ -484,3 +484,16 @@ remain linked. M1-05 closes for default development catalog/layout/discovery.
 Filesystem/platform failures, registry/analysis and distribution retain their
 original owners; no parent standard feature is promoted. See
 [ADR 0055](adr/0055-development-catalog-acceptance.md). M1 remains incomplete.
+
+
+## Missing and non-file standard validation
+
+Twelve layouts verify Runner rejection before XML loading in both modes, adding
+24 observations that already matched native behavior. Directories with XML-like
+names, non-file ruleset.xml entries, wrong/backup extensions, missing parents and
+regular-file parents retain exact stderr, empty stdout, status 16 and absent config.
+An earlier invalid installed marker remains unread because every selected standard
+is validated first. Exact fixture admission and input-byte checks preserve oracle
+safety. See [the evidence](../compatibility/baselines/nonfile-standard-validation.json).
+Unreadable config/XML, permission failures, symlinks and platform-native oracle
+acceptance remain open. M1-03 is partial and M1 remains incomplete.
