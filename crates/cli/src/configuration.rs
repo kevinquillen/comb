@@ -96,6 +96,11 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             {
                 return Ok(error(command, &message, b"", b""));
             }
+            if let comb_config::startup::LoadError::Plan(plan) = &e
+                && let Some(message) = plan.phpcs_message(eol().as_bytes())
+            {
+                return Ok(error(command, &message, b"", b""));
+            }
             if let comb_config::startup::LoadError::Settings(e) = &e {
                 return Ok(settings_error(command, e));
             }

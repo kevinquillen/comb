@@ -1070,3 +1070,25 @@ fn native_retained_catalog_lists_standard_names_without_php() {
     }
     assert!(!root.join("CodeSniffer.conf").exists());
 }
+
+/// Missing references remain ordered blocking startup errors without PHP execution.
+#[test]
+fn missing_reference_errors_are_aggregated_before_the_no_sniffs_error() {
+    let (_d, root, bin) = package();
+    let source =
+        br#"<ruleset><rule ref="Missing.One.Sniff"/><rule ref="Missing.Two.Sniff"/></ruleset>"#;
+    fs::write(root.join("missing.xml"), source).unwrap();
+    let output = Command::new(&bin)
+        .arg("--standard=missing.xml")
+        .current_dir(&root)
+        .env("PATH", &root)
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    assert_eq!(output.status.code(), Some(16));
+    assert!(output.stdout.is_empty());
+    assert_eq!(output.stderr, format!("ERROR: Referenced sniff \"Missing.One.Sniff\" does not exist.{eol}ERROR: Referenced sniff \"Missing.Two.Sniff\" does not exist.{eol}ERROR: No sniffs were registered.{eol}{eol}Run \"phpcs --help\" for usage information{eol}{eol}").as_bytes());
+    assert_eq!(fs::read(root.join("missing.xml")).unwrap(), source);
+    assert!(!root.join("CodeSniffer.conf").exists());
+}

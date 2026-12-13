@@ -105,6 +105,8 @@ impl std::error::Error for LoadError {
 /// not proof that its selected sniffs can run natively.
 /// Registration restrictions snapshot constructor lists before XML; final cache
 /// state can clear them. XML-only lists remain settings without changing that snapshot.
+/// Missing-reference diagnostics are finalized after deferred XML settings, so
+/// reached input/settings failures supersede those cached messages as upstream does.
 ///
 /// ```
 /// use comb_config::{persistent::Data, ruleset::Mode, startup};
@@ -126,7 +128,7 @@ pub fn load(
     installation: &Path,
     cwd: &Path,
 ) -> Result<Loaded, LoadError> {
-    let selected = crate::ruleset::includes::plan_selected(
+    let prepared = crate::ruleset::includes::prepare_selected(
         &initial.settings.standards,
         mode,
         installation,
@@ -134,8 +136,9 @@ pub fn load(
         &initial.runtime,
     )
     .map_err(LoadError::Plan)?;
-    let settings = settings::apply_plan_from(&selected.plan, &initial.settings)
+    let settings = settings::apply_plan_from(&prepared.selected.plan, &initial.settings)
         .map_err(LoadError::Settings)?;
+    let selected = prepared.finish_startup().map_err(LoadError::Plan)?;
     let registration = RegistrationSelection {
         restrictions: if settings.cache {
             vec![]
