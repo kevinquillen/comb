@@ -5,6 +5,9 @@ copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`. Its complete BSD-3-Clause license
 is preserved in [PHPCS-LICENSE.txt](compatibility/oracle/PHPCS-LICENSE.txt).
 Generated inventory metadata and captured oracle output derive from this source.
+The seven bundled `src/Standards/*/ruleset.xml` files are retained unchanged under
+`crates/cli/data/standards`, with their BSD-3-Clause license and a pin/hash manifest.
+They provide development XML metadata, not native sniff implementations.
 The initial native argument handling and help renderer port portions of
 `src/Config.php` and `src/Util/Help.php`. The XML directive/mode model follows
 `src/Ruleset.php`, including its mode predicate and array declaration test.
