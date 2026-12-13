@@ -159,6 +159,13 @@ pub enum EnumerationError {
     RelativeRoot(RelativeRoot),
     /// Directory enumeration failed.
     Io(std::io::Error),
+    /// Reading an installed root or one of its entries failed without a catalog.
+    DirectoryRead {
+        /// Lexical absolute root, retained without canonicalization or UTF-8 loss.
+        root: PathBuf,
+        /// Underlying directory I/O failure, exposed through Error::source.
+        source: std::io::Error,
+    },
     /// A lexical direct-root name cannot be represented on this platform.
     Encoding,
     /// The explicit root/entry/byte resource bounds were exceeded.
@@ -170,6 +177,11 @@ impl std::fmt::Display for EnumerationError {
         match self {
             Self::RelativeRoot(error) => error.fmt(f),
             Self::Io(error) => error.fmt(f),
+            Self::DirectoryRead { root, source } => write!(
+                f,
+                "cannot enumerate installed-standard directory {}: {source}",
+                root.display()
+            ),
             Self::Encoding => {
                 f.write_str("installed root name cannot be represented on this platform")
             }
@@ -182,6 +194,7 @@ impl std::error::Error for EnumerationError {
         match self {
             Self::RelativeRoot(error) => Some(error),
             Self::Io(error) => Some(error),
+            Self::DirectoryRead { source, .. } => Some(source),
             _ => None,
         }
     }
@@ -247,8 +260,16 @@ pub fn installed_names(
             vec![direct_name(root)?]
         } else if root.is_dir() {
             let mut candidates = Vec::new();
-            for entry in std::fs::read_dir(root).map_err(EnumerationError::Io)? {
-                let entry = entry.map_err(EnumerationError::Io)?;
+            for entry in
+                std::fs::read_dir(root).map_err(|source| EnumerationError::DirectoryRead {
+                    root: root.clone(),
+                    source,
+                })?
+            {
+                let entry = entry.map_err(|source| EnumerationError::DirectoryRead {
+                    root: root.clone(),
+                    source,
+                })?;
                 entries = entries.saturating_add(1);
                 let name = entry.file_name();
                 bytes = bytes.saturating_add(name.as_encoded_bytes().len());
