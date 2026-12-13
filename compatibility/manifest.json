@@ -27230,6 +27230,19 @@
   },
   "compatibility_deviations": [
     {
+      "id": "unreadable-persistent-config",
+      "status": "partial",
+      "approval": "User approved 2026-12-13; ADR0056",
+      "scope": "Unreadable regular persistent config under pinned PHP8.5.12; no general filesystem waiver",
+      "upstream_behavior": "Common::isReadable calls fclose(false), uncaught TypeError, exit255",
+      "behavior": "Explicit native unreadable-config stderr, empty stdout, exit16; no config mutation or PHP execution",
+      "evidence": [
+        "docs/adr/0056-unreadable-config-php-failure.md",
+        "compatibility/baselines/unreadable-config-probe.json",
+        "compatibility/baselines/graceful-config-failures.json"
+      ]
+    },
+    {
       "id": "xml-input-subset",
       "status": "partial",
       "scope": "Ordered XML input metadata and native startup integration; native analysis remains unavailable.",
@@ -31515,7 +31528,8 @@
     "document": "docs/adr/0056-unreadable-config-php-failure.md",
     "evidence": "compatibility/baselines/unreadable-config-probe.json",
     "known_mismatches": 2,
-    "decision": "Pending user approval; native explicit error16 differs from pinned PHP TypeError255",
+    "decision": "Approved 2026-12-13 under ADR0056: keep native explicit unreadable-config error16 instead of pinned PHP TypeError255; known output/status difference retained",
+    "regression_evidence": "compatibility/baselines/graceful-config-failures.json",
     "limitations": [
       "Only --version in both modes probed",
       "M1-03 and M1 remain incomplete; no platform or general permission acceptance"

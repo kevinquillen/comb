@@ -505,5 +505,7 @@ A real unreadable-file probe found a known mismatch in both command modes. Pinne
 PHP 8.5.12 throws an uncaught TypeError from upstream Common::isReadable's
 fclose(false), exiting255 before the intended config error. Native Comb emits
 its explicit unreadable-config error and exits16. Both leave the literal config
-unchanged. [ADR0056](adr/0056-unreadable-config-php-failure.md) records the proposed
-tradeoff and evidence; no deviation is approved and M1-03 remains partial.
+unchanged. [ADR0056](adr/0056-unreadable-config-php-failure.md) records the user-approved
+native error/16 deviation. Both modes have real denied-read regressions; malformed
+or executable literal config errors also identify the file and parser reason
+without echoing contents. M1-03 remains partial.

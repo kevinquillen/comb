@@ -183,7 +183,8 @@
         "crates/config/tests/cached_diagnostics.rs",
         "compatibility/baselines/nonfile-standard-validation.json",
         "docs/adr/0056-unreadable-config-php-failure.md",
-        "compatibility/baselines/unreadable-config-probe.json"
+        "compatibility/baselines/unreadable-config-probe.json",
+        "compatibility/baselines/graceful-config-failures.json"
       ],
       "progress": {
         "missing_reference_aggregation": "Fourteen exact full-process layouts add 28 observations for ordered/duplicate/mode-filtered/nested/repeated/excluded/raw-reference failures and later fatal XML/file input priority. Initial28 observations all mismatched. Startup finalizes cached missing paths after deferred XML settings; public successful plans do not expose blocking state.",
@@ -191,7 +192,7 @@
         "remaining": "General collector behavior, registration-time errors/warnings/notices/deprecations, unmodeled bindings, verbosity transcripts and broader filesystem/startup/platform acceptance remain open. No full aggregation acceptance claim.",
         "cached_configuration_diagnostics": "Four reviewed pre-registration classes retain all messages in processing order across includes/exclusions and expanded targets. Eighteen command/eight planning layouts add52 observations, initially50 mismatches; inactive controls already matched. Earlier invalid-type/missing-reference mismatches now match in both modes. Public table mutation preserves first-error rollback; internal preparation collects errors before finalized startup reporting.",
         "nonfile_validation": "Twelve exact missing/non-file standard layouts add24 full-process observations in both modes, already matching. XML-like directory names, non-file ruleset.xml, wrong/backup suffixes, absent/file parents and validation-before-loading are verified. Unreadable/permission cases remain open.",
-        "unreadable_config_decision": "Known mismatch in both modes: owner-unreadable literal config makes pinned PHP fclose(false) throw TypeError and exit255, while native emits explicit unreadable-config error and exits16. ADR0056 is proposed, not approved; permission acceptance remains open."
+        "unreadable_config_decision": "Approved ADR0056 on2026-12-13: retain clear native unreadable-config error/16 rather than pinned PHP TypeError/255. Native denied-read regressions cover help/version/show/set/delete in both modes; malformed/executable persistent config errors identify path and parser reason without exposing contents. Broader permission/platform acceptance remains open."
       }
     },
     {
@@ -290,6 +291,13 @@
       "id": "php-ini",
       "decision": "Explicitly reject native -d and XML ini; known incompatibility, no PHP fallback",
       "reference": "docs/adr/0039-php-ini-native-boundary.md",
+      "does_not_complete_m1": true
+    },
+    {
+      "id": "unreadable-persistent-config",
+      "decision": "Graceful explicit native unreadable-config error and exit16 instead of pinned PHP fclose(false) TypeError and exit255",
+      "reference": "docs/adr/0056-unreadable-config-php-failure.md",
+      "approved_on": "2026-12-13",
       "does_not_complete_m1": true
     }
   ],

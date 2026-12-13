@@ -408,3 +408,10 @@ the default Cargo layout. Actual third-party/default/project XML selection and
 debug/release listings have scoped verification. This does not enable native
 sniffs or complete M1; filesystem/platform acceptance and registry/engine work
 remain open. See [ADR 0055](docs/adr/0055-development-catalog-acceptance.md).
+
+
+Unreadable persistent configuration stops Comb with a clear error and exit 16.
+Malformed or executable literal config reports the file path and parser reason;
+Comb preserves the original file and never executes its contents. The unreadable
+case intentionally differs from the pinned PHP runtime's crash, as approved in
+[ADR 0056](docs/adr/0056-unreadable-config-php-failure.md).
