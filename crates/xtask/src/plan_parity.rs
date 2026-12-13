@@ -36,6 +36,7 @@ struct Case {
     sniffs: Vec<String>,
     #[serde(default)]
     expect_error: bool,
+    expected_error_count: Option<usize>,
 }
 
 /// Reject unsafe output names and filesystem paths before starting Docker.
@@ -46,6 +47,9 @@ fn validate(suite: &Suite) -> Result<()> {
             || !case.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&case.id)
             || !case.files.contains_key("root.xml")
+            || case
+                .expected_error_count
+                .is_some_and(|count| !case.expect_error || !(2..=100).contains(&count))
             || case
                 .selected_standards
                 .as_ref()
