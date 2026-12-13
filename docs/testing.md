@@ -79,3 +79,10 @@ The paired `--suite tokenizer` command remains explicitly blocked until a native
 comparator exists. CI's oracle-only step establishes a reference, not native parity
 or a full M2 gate. Real file preprocessing, broader PHP syntax and native
 engine/diagnostic integration are subsequent work under the approved order.
+
+`cargo xtask tokenize --raw path/to/file.php` inspects the native raw byte lexer
+without PHP or Docker. Relative paths use the workspace root; this development
+dump limits input to 8 MiB and displays source bytes as hex. Its Mago kind names
+are not PHPCS codes. Native tests reconstruct all 22 seed sources and exercise
+invalid bytes, truncations, typed errors and source-as-data with empty PATH.
+Those are raw-layer checks, not token metadata comparisons or a full M2 gate.
