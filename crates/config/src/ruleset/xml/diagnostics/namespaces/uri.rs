@@ -1,4 +1,4 @@
-//! Absolute URI syntax admitted only for warning-free diagnostic recovery.
+//! Reviewed URI syntax for diagnostic recovery, without lookup or normalization.
 
 /// Validate one ASCII component without decoding or normalizing percent escapes.
 /// Additional delimiters depend on the component; authority separators stay out.
@@ -109,4 +109,19 @@ pub(super) fn valid(value: &str) -> bool {
         rest.bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || b"-._~:".contains(&byte))
     }
+}
+
+/// Admit conservative RFC 3986 relative references, retaining escaped bytes.
+/// A path's first segment cannot contain a colon. Empty authorities, non-ASCII
+/// names, invalid escapes and other unreviewed forms remain unmapped.
+pub(super) fn relative(value: &str) -> bool {
+    if value.is_empty() {
+        return false;
+    }
+    if let Some(network) = value.strip_prefix("//") {
+        let end = network.find(['/', '?', '#']).unwrap_or(network.len());
+        return authority(&network[..end]) && suffix(&network[end..]);
+    }
+    let first_segment = value.split(['/', '?', '#']).next().unwrap_or("");
+    !first_segment.contains(':') && suffix(value)
 }

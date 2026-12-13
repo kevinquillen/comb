@@ -447,11 +447,37 @@ fn namespace_recovery_bounds_completed_attribute_records() {
     assert!(error.phpcs_message(b"\n").is_none());
 }
 
+/// Relative default namespace warnings precede later fatal syntax diagnostics.
+#[test]
+fn relative_default_namespace_warnings_keep_source_order_and_positions() {
+    for (source, detail) in [
+        (
+            "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
+            "- On line 1, column 26: xmlns: URI relative is not absolute\n- On line 1, column 39: Opening and ending tag mismatch: rule line 1 and arg",
+        ),
+        (
+            "<ruleset xmlns=\"relative\" name=no>",
+            "- On line 1, column 26: xmlns: URI relative is not absolute\n- On line 1, column 32: AttValue: \" or ' expected\n- On line 1, column 32: attributes construct error\n- On line 1, column 32: Couldn't find end of Start Tag ruleset line 1",
+        ),
+        (
+            "<ruleset xmlns:m=\"relative\"><m:rule></m:arg></ruleset>",
+            "- On line 1, column 45: Opening and ending tag mismatch: rule line 1 and arg",
+        ),
+    ] {
+        let error = ruleset::parse(Path::new("rules.xml"), source.as_bytes()).unwrap_err();
+        assert_eq!(
+            error.phpcs_message(b"\n").unwrap(),
+            format!("ERROR: Ruleset rules.xml is not valid\n{detail}").as_bytes(),
+            "{source}"
+        );
+    }
+}
+
 /// Warning-bearing or unverified namespace contexts cannot yield partial exact messages.
 #[test]
 fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
     for source in [
-        "<ruleset xmlns=\"relative\"><rule></arg></ruleset>",
+        "<ruleset xmlns=\"bad%ZZ\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><rule m:a=\"1\" n:a=\"2\" q:a=\"3\"></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\" xmlns:m=\"urn:n\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=no a=\"x\"/></ruleset>",
@@ -459,7 +485,7 @@ fn namespace_diagnostic_recovery_refuses_unverified_warning_sequences() {
         "<ruleset xmlns:m=\"urn:m\" xmlns:n=\"urn:m\"><m:custom m:a=\"x\" n:a=\"y\" q:a=\"z\" b=no/></ruleset>",
         "<ruleset xmlns:m=\"urn:m\"><m:custom xmlns:q=\"unterminated",
         "<ruleset xmlns:m=\"urn:m\"><q:custom",
-        "<ruleset xmlns=\"relative\"",
+        "<ruleset xmlns=\"//\"",
         "<ruleset xmlns:m=\"urn:m\"><m:custom><q:unknown></m:custom></ruleset>",
         "<ruleset xmlns:m=\"https://[broken\"><rule></arg></ruleset>",
         "<ruleset xmlns:m=\"https://example.invalid/a%ZZ\"><rule></arg></ruleset>",

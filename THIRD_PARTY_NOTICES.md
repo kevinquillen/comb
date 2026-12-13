@@ -183,11 +183,13 @@ source without invoking a schema or namespace handler. No libxml runtime
 dependency is linked; existing PHPCS notices apply to the translated traversal.
 
 
-Expanded-name XML attribute duplicate classification in
+Expanded-name XML attribute duplicate classification and relative namespace URI
+warning selection in
 `crates/config/src/ruleset/xml/diagnostics/namespaces.rs` is an altered Rust
 translation of libxml2 2.13.9 `parser.c` attribute checks in `xmlParseStartTag2`.
 The oracle image reports `LIBXML_DOTTED_VERSION` 2.13.9. This includes the
-conditional second QName scan after multiple namespace alias errors. The code
+conditional second QName scan after multiple namespace alias errors and the
+default-versus-pedantic prefixed relative-URI warning distinction. The code
 uses safe Rust collections and does not link or invoke libxml at runtime.
 
 Copyright (C) 1998-2012 Daniel Veillard. All Rights Reserved.

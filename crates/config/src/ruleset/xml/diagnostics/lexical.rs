@@ -345,6 +345,7 @@ pub(super) fn attributes<'a>(
             value: Cow::Borrowed(source.get(value_start..at)?),
         });
         at += 1;
+        super::namespaces::declaration_warning(recovery.attributes.last()?, at, cursor, output)?;
         if source
             .get(at)
             .is_some_and(|b| !whitespace(*b) && !b"/>".contains(b))

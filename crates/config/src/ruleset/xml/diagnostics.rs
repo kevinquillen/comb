@@ -365,8 +365,14 @@ mod tests {
     /// A valid document with namespace warnings must never acquire an invalid-XML list.
     #[test]
     fn warning_only_documents_have_no_fatal_diagnostic_projection() {
-        let source =
-            br#"<ruleset xmlns:m="urn:m" xmlns:n="urn:m"><rule m:a="1" n:a="2"/></ruleset>"#;
-        assert!(super::collect(source).is_empty());
+        for source in [
+            br#"<ruleset xmlns:m="urn:m" xmlns:n="urn:m"><rule m:a="1" n:a="2"/></ruleset>"#
+                .as_slice(),
+            br#"<ruleset xmlns="relative"/>"#,
+            br##"<ruleset xmlns="../rules"><rule xmlns="#child"/></ruleset>"##,
+            br#"<ruleset xmlns:m="relative"><m:custom/></ruleset>"#,
+        ] {
+            assert!(super::collect(source).is_empty());
+        }
     }
 }

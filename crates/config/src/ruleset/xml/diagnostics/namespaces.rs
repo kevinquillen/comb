@@ -1,5 +1,5 @@
 //! Conservative namespace preflight for diagnostic recovery, never XML acceptance.
-//! Duplicate classification is an altered Rust translation of libxml2 2.13.9
+//! Duplicate classification and relative-URI warnings follow libxml2 2.13.9
 //! parser.c, Copyright (C) 1998-2012 Daniel Veillard. Its MIT notice is retained
 //! in compatibility/oracle/LIBXML2-LICENSE.txt; no libxml runtime is linked.
 use super::OpenTag;
@@ -9,6 +9,29 @@ use std::collections::{BTreeMap, BTreeSet};
 const XML_URI: &str = "http://www.w3.org/XML/1998/namespace";
 const XMLNS_URI: &str = "http://www.w3.org/2000/xmlns/";
 mod uri;
+
+/// Emit a reviewed default-namespace warning at the completed quoted value.
+/// Pinned PHPCS does not enable libxml's pedantic prefixed-URI warnings. Lexical
+/// recovery calls this before later attributes so warning/error order is retained.
+pub(super) fn declaration_warning(
+    attribute: &quick_xml::events::attributes::Attribute<'_>,
+    end: usize,
+    cursor: &mut super::Position<'_>,
+    output: &mut Vec<super::XmlDiagnostic>,
+) -> Option<()> {
+    if attribute.key.as_ref() == b"xmlns" {
+        let value = attribute.normalized_value(XmlVersion::Explicit1_0).ok()?;
+        if uri::relative(&value) {
+            super::lexical::warning(
+                cursor,
+                output,
+                end,
+                format!("xmlns: URI {value} is not absolute"),
+            )?;
+        }
+    }
+    Some(())
+}
 
 /// Resolve a prefix from the current declarations or bounded ancestor frames.
 fn binding<'a>(
@@ -81,7 +104,7 @@ pub(super) fn declarations(
                 .into_owned();
             if prefix == "xmlns"
                 || (value.is_empty() && !prefix.is_empty())
-                || (!value.is_empty() && !uri::valid(&value))
+                || (!value.is_empty() && !uri::valid(&value) && !uri::relative(&value))
                 || (prefix == "xml" && value != XML_URI)
                 || (prefix != "xml" && value == XML_URI)
                 || value == XMLNS_URI
