@@ -147,7 +147,9 @@ pub fn plan_with_runtime(
         cwd.join(path)
     };
     let sniffs = state.visit(&path, 0)?;
-    state.finish(sniffs, path)
+    let (plan, missing) = state.finish(sniffs, path)?;
+    check_missing(missing, !plan.sniffs.is_empty(), false).map_err(planning_error)?;
+    Ok(plan)
 }
 
 /// Selected root paths and display name alongside their shared ordered plan.
@@ -187,6 +189,87 @@ pub fn plan_selected(
     cwd: &Path,
     runtime: &Runtime,
 ) -> Result<SelectedPlan, Error> {
+    prepare_selected(standards, mode, installation, cwd, runtime)?
+        .complete()
+        .map_err(planning_error)
+}
+
+/// Selected metadata awaiting deferred XML settings and cached-error finalization.
+/// This internal state cannot escape through the public successful-plan APIs.
+pub(crate) struct PreparedSelected {
+    pub selected: SelectedPlan,
+    missing: Vec<PathBuf>,
+}
+impl PreparedSelected {
+    /// Reject cached failures at the public planning API boundary.
+    fn complete(self) -> Result<SelectedPlan, Error> {
+        self.finalize(false)
+    }
+
+    /// Mark XML settings applied before producing a startup-finalized error.
+    pub(crate) fn finish_startup(self) -> Result<SelectedPlan, Error> {
+        self.finalize(true)
+    }
+
+    /// Keep planning-only errors distinguishable from finalized startup messages.
+    fn finalize(self, startup_finalized: bool) -> Result<SelectedPlan, Error> {
+        check_missing(
+            self.missing,
+            !self.selected.plan.sniffs.is_empty(),
+            startup_finalized,
+        )?;
+        Ok(self.selected)
+    }
+}
+
+/// Preserve the existing singular planning error while retaining plural failures.
+fn planning_error(error: Error) -> Error {
+    if let Error::MissingReferences {
+        references,
+        selected_sniffs,
+        startup_finalized,
+    } = error
+    {
+        if let [path] = references.as_slice() {
+            Error::Reference(super::references::Error::Missing(path.clone()))
+        } else {
+            Error::MissingReferences {
+                references,
+                selected_sniffs,
+                startup_finalized,
+            }
+        }
+    } else {
+        error
+    }
+}
+
+/// Reject collected failures without returning a partial plan or mutating inputs.
+fn check_missing(
+    references: Vec<PathBuf>,
+    selected_sniffs: bool,
+    startup_finalized: bool,
+) -> Result<(), Error> {
+    if references.is_empty() {
+        Ok(())
+    } else {
+        Err(Error::MissingReferences {
+            references,
+            selected_sniffs,
+            startup_finalized,
+        })
+    }
+}
+
+/// Prepare root traversal while deferring cached lookup failures until settings apply.
+/// Fatal traversal/XML/unsupported errors still return immediately with no state.
+pub(crate) fn prepare_selected(
+    standards: &[Vec<u8>],
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    runtime: &Runtime,
+) -> Result<PreparedSelected, Error> {
     if standards.is_empty() {
         return Err(Error::NoStandards);
     }
@@ -259,10 +342,10 @@ pub fn plan_selected(
             name.extend_from_slice(&value.decoded);
         }
     }
-    Ok(SelectedPlan {
-        paths,
-        name,
-        plan: state.finish(sniffs, cwd.to_path_buf())?,
+    let (plan, missing) = state.finish(sniffs, cwd.to_path_buf())?;
+    Ok(PreparedSelected {
+        selected: SelectedPlan { paths, name, plan },
+        missing,
     })
 }
 
@@ -372,6 +455,7 @@ struct Registry {
 }
 /// Planner-only rule visits and history; selection is never executable registration.
 struct Planning {
+    missing: Vec<PathBuf>,
     rules: Vec<PlannedRule>,
     history: Vec<PathBuf>,
     selections: usize,
@@ -397,6 +481,7 @@ impl State {
         let mut state = Self::configured(mode, installation, cwd, installed_paths)?;
         state.runtime = runtime.clone();
         state.planning = Some(Planning {
+            missing: Vec::new(),
             rules: Vec::new(),
             history: Vec::new(),
             selections: 0,
@@ -407,18 +492,22 @@ impl State {
         Ok(state)
     }
 
-    /// Return one completed plan; no partially traversed state escapes errors.
-    fn finish(self, sniffs: Vec<PathBuf>, source: PathBuf) -> Result<Plan, Error> {
+    /// Return internal traversal data and cached lookup failures for finalization.
+    /// Public callers reject cached errors before exposing a successful plan.
+    fn finish(self, sniffs: Vec<PathBuf>, source: PathBuf) -> Result<(Plan, Vec<PathBuf>), Error> {
         let planning = self.planning.ok_or(Error::Unsupported(source))?;
-        Ok(Plan {
-            runtime: self.runtime,
-            resolution: self.result,
-            sniffs,
-            rules: planning.rules,
-            history: planning.history,
-            arguments: planning.arguments,
-            rule_settings: planning.rule_settings,
-        })
+        Ok((
+            Plan {
+                runtime: self.runtime,
+                resolution: self.result,
+                sniffs,
+                rules: planning.rules,
+                history: planning.history,
+                arguments: planning.arguments,
+                rule_settings: planning.rule_settings,
+            },
+            planning.missing,
+        ))
     }
 
     /// Construct isolated installation context shared by strict resolution and planning.
@@ -471,8 +560,20 @@ impl State {
                 roots: &roots,
                 history: &planning.history,
             },
-        )
-        .map_err(Error::Reference)?;
+        );
+        let lookup = match lookup {
+            Ok(lookup) => lookup,
+            Err(super::references::Error::Missing(path)) => {
+                self.reserve(1)?;
+                self.planning
+                    .as_mut()
+                    .ok_or_else(|| Error::Unsupported(source.to_path_buf()))?
+                    .missing
+                    .push(path);
+                return Ok(Vec::new());
+            }
+            Err(error) => return Err(Error::Reference(error)),
+        };
         if let Some(directory) = lookup.remember {
             planning.history.push(directory);
         }
@@ -890,6 +991,12 @@ pub enum Error {
     Xml(super::Error),
     Lookup(super::standards::RelativeRoot),
     Reference(super::references::Error),
+    /// Ordered cached missing references; selected paths still require registration.
+    MissingReferences {
+        references: Vec<PathBuf>,
+        selected_sniffs: bool,
+        startup_finalized: bool,
+    },
     Rules(super::rules::Error),
     Cycle(PathBuf),
     Unsupported(PathBuf),
@@ -909,6 +1016,15 @@ impl std::fmt::Display for Error {
             Self::Xml(error) => write!(f, "{error}"),
             Self::Lookup(error) => write!(f, "{error}"),
             Self::Reference(error) => write!(f, "{error}"),
+            Self::MissingReferences { references, .. } => {
+                for (index, path) in references.iter().enumerate() {
+                    if index > 0 {
+                        writeln!(f)?;
+                    }
+                    write!(f, "{}", super::references::Error::Missing(path.clone()))?;
+                }
+                Ok(())
+            }
             Self::Rules(error) => write!(f, "{error}"),
             Self::Cycle(path) => write!(f, "ruleset include cycle at {}", path.display()),
             Self::Unsupported(path) => write!(
@@ -918,6 +1034,37 @@ impl std::fmt::Display for Error {
             ),
             Self::Limit => f.write_str("ruleset depth, visit, selection, or byte limit exceeded"),
         }
+    }
+}
+impl Error {
+    /// Render finalized cached startup errors when no sniff paths need registration.
+    ///
+    /// References retain raw path bytes, order and duplicates. Planning-only
+    /// errors return None until startup has applied deferred XML settings.
+    /// Selected sniff paths also leave registration outcomes unverified and return
+    /// None; this never registers or runs a rule.
+    /// Message separators use the caller's platform line ending.
+    pub fn phpcs_message(&self, eol: &[u8]) -> Option<Vec<u8>> {
+        let Self::MissingReferences {
+            references,
+            selected_sniffs: false,
+            startup_finalized: true,
+        } = self
+        else {
+            return None;
+        };
+        if references.is_empty() {
+            return None;
+        }
+        let mut output = Vec::new();
+        for reference in references {
+            output.extend_from_slice(b"ERROR: Referenced sniff \"");
+            output.extend_from_slice(reference.as_os_str().as_encoded_bytes());
+            output.extend_from_slice(b"\" does not exist.");
+            output.extend_from_slice(eol);
+        }
+        output.extend_from_slice(b"ERROR: No sniffs were registered.");
+        Some(output)
     }
 }
 impl std::error::Error for Error {
@@ -931,5 +1078,37 @@ impl std::error::Error for Error {
             Self::Rules(error) => Some(error),
             _ => None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Missing attempts share the cumulative selection budget before storage.
+    #[test]
+    fn missing_reference_cache_stops_at_the_shared_work_budget() {
+        let temp = tempfile::tempdir().unwrap();
+        let source = temp.path().join("rules.xml");
+        let mut state = State::planner(
+            Mode::Check,
+            temp.path(),
+            temp.path(),
+            &Runtime::default(),
+            &source,
+        )
+        .unwrap();
+        state.planning.as_mut().unwrap().selections = 99_999;
+        assert!(
+            state
+                .expand("Missing.One.Sniff", temp.path(), &source, 2)
+                .unwrap()
+                .is_empty()
+        );
+        assert!(matches!(
+            state.expand("Missing.Two.Sniff", temp.path(), &source, 2),
+            Err(Error::Limit)
+        ));
+        assert_eq!(state.planning.as_ref().unwrap().missing.len(), 1);
     }
 }
