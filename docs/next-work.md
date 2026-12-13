@@ -1,6 +1,6 @@
 # Next work
 
-Queue reviewed on 2026-12-13 UTC after PR #64. Each item advances the M1 exit checklist
+Queue reviewed on 2026-12-13 UTC after PR #69, with PR #70 pending. Each item advances the M1 exit checklist
 and carries its applicable differential verification. A work item can span several PRs.
 
 1. Verify persisted constructor defaults. PR #52 verified isolated empty, zero
@@ -30,8 +30,13 @@ and carries its applicable differential verification. A work item can span sever
 6. Match filesystem startup failures and configuration error aggregation. Ordered
    missing-reference caches now retain duplicates and nested/exclusion/root order,
    with fatal XML and reached file-input priority. Cached rule-setting errors
-   now compose across the four reviewed pre-registration classes. Registration-dependent
-   outcomes and broader filesystem failures remain open.
+   now compose across the four reviewed pre-registration classes. Missing/non-file
+   standard validation has twelve additional matching layouts. The user-approved
+   graceful failure policy retains explicit unreadable persistent-config errors;
+   malformed literal config now identifies its path. PR #70 adds typed path/cause
+   errors for selected/included XML reads, with explicit PHP-output differences.
+   Symlink startup compositions, metadata/inaccessible-parent and broader root/write
+   failures remain open, alongside registration-dependent outcomes.
 7. Development catalog/layout acceptance is complete for the default Cargo
    layout. Seven retained rulesets, actual third-party/default/project resolution,
    debug/release listings and unchanged bytes have native/oracle evidence. Broader
@@ -42,8 +47,8 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Filesystem startup failures are
-the next active task; namespace and other M1 gaps remain open. This queue
+status](status.md). Filesystem startup failures, beginning with symlink selection
+and validation compositions, are the next active task; namespace and other M1 gaps remain open. This queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),
