@@ -1,6 +1,6 @@
 # Next work
 
-Queue reviewed on 2026-12-13 UTC after PR #70. Each item advances the M1 exit checklist
+Queue reviewed on 2026-12-13 UTC after PR #71. Each item advances the M1 exit checklist
 and carries its applicable differential verification. A work item can span several PRs.
 
 1. Verify persisted constructor defaults. PR #52 verified isolated empty, zero
@@ -36,8 +36,9 @@ and carries its applicable differential verification. A work item can span sever
    malformed literal config now identifies its path. PR #70 adds typed path/cause
    errors identify selected/included XML reads, with explicit PHP-output differences.
    Eleven symlink startup layouts now match, preserving canonical paths and order.
-   Metadata/inaccessible-parent and broader root/write
-   failures remain open, alongside registration-dependent outcomes.
+   Inaccessible config parents and default/configured/XML catalog roots have real
+   denied-access regressions under the approved graceful-failure policy. Broader
+   metadata/root/write compositions and platform acceptance remain open.
 7. Development catalog/layout acceptance is complete for the default Cargo
    layout. Seven retained rulesets, actual third-party/default/project resolution,
    debug/release listings and unchanged bytes have native/oracle evidence. Broader
@@ -48,8 +49,9 @@ and carries its applicable differential verification. A work item can span sever
     acceptance closes.
 
 The selected broad checkpoint and counts are recorded in [generated project
-status](status.md). Filesystem startup failures, beginning with inaccessible-parent and installed-root
-compositions, are the next active task; namespace and other M1 gaps remain open. This queue
+status](status.md). After the current permission slice, pause implementation for a whole-M1 scope
+review: list concrete remaining exit work and blockers, separating coverage
+additions from closed requirements. Namespace and other M1 gaps remain open. This queue
 does not replace the full M1 acceptance checklist.
 
 See [the default-case index](../compatibility/constructor-defaults.json),
