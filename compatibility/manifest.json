@@ -31559,5 +31559,19 @@
       "Explicit output deviation, not PHPCS diagnostic parity",
       "Metadata/lookup/canonicalization and broader filesystem/platform acceptance remain open"
     ]
+  },
+  "m1_symlink_standard_startup": {
+    "status": "partial",
+    "scope": "Exact inert symlink CLI startup layouts in both modes; no runtime change",
+    "evidence": "compatibility/baselines/symlink-standard-startup.json",
+    "new_layouts": 11,
+    "new_observations": 22,
+    "initial_native_mismatches": 0,
+    "guard_test": "crates/xtask/src/config_commands_parity.rs::tests::symlink_standard_guard_rejects_changed_targets_files_and_execution",
+    "limitations": [
+      "Linux full-process comparator only, not macOS/Windows PHP equivalence",
+      "Unknown link targets/files/contexts reject before fixture writes",
+      "Inaccessible parents, metadata/root/write failures and M1 acceptance remain open"
+    ]
   }
 }

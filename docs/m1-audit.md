@@ -521,3 +521,16 @@ transcript; the difference is retained rather than counted as parity. Both modes
 have real denied-read native regressions. Adding the public error variant requires
 exhaustive downstream matches to update. See [ADR0057](adr/0057-ruleset-read-errors.md).
 Broader filesystem/platform acceptance and M1 remain incomplete.
+
+
+## Symlink standard startup
+
+Eleven full-process layouts in both modes verify physical target extensions,
+canonical XML error paths and selection/validation/terminal order across dangling,
+file/directory/chained and included aliases. The 22 new observations already
+matched native behavior. Exact inert fixture admission rejects changed paths,
+files and executable contexts; original bytes and raw link targets are checked.
+See [the evidence](../compatibility/baselines/symlink-standard-startup.json).
+Linux CLI observations do not establish native macOS/Windows PHP equivalence.
+Broader inaccessible-parent, metadata, root and write failures remain open;
+M1-03 and M1 remain incomplete.
