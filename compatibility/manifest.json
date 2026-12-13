@@ -27230,6 +27230,18 @@
   },
   "compatibility_deviations": [
     {
+      "id": "inaccessible-startup-config-and-catalog",
+      "status": "partial",
+      "approval": "Apply user-approved graceful helpful configuration failure policy of2026-12-13; ADR0058",
+      "scope": "Inaccessible persistent-config symlink parent and directory-enumeration failures",
+      "upstream_behavior": "Inaccessible config parent is ignored (version0); inaccessible isolated catalog throws UnexpectedValueException255 under pinned PHP8.5.12",
+      "behavior": "Native explicit config/catalog path-and-reason error16, empty stdout, unchanged bytes/links, no partial catalog",
+      "evidence": [
+        "docs/adr/0058-startup-permission-errors.md",
+        "compatibility/baselines/startup-permission-errors.json"
+      ]
+    },
+    {
       "id": "unreadable-ruleset-xml",
       "status": "partial",
       "approval": "Applied user instruction on2026-12-13 to fail gracefully with helpful configuration errors; ADR0057",
@@ -31572,6 +31584,22 @@
       "Linux full-process comparator only, not macOS/Windows PHP equivalence",
       "Unknown link targets/files/contexts reject before fixture writes",
       "Inaccessible parents, metadata/root/write failures and M1 acceptance remain open"
+    ]
+  },
+  "m1_startup_permission_errors": {
+    "status": "partial",
+    "scope": "Helpful denied-access startup errors for config parents and installed catalogs; no full filesystem acceptance",
+    "document": "docs/adr/0058-startup-permission-errors.md",
+    "evidence": "compatibility/baselines/startup-permission-errors.json",
+    "api_change": "EnumerationError adds DirectoryRead { root, source }; directory/entry reads previously Io now DirectoryRead; downstream exhaustive matches must update",
+    "native_tests": [
+      "crates/cli/tests/config_commands.rs::inaccessible_config_parent_fails_without_ignoring_or_replacing_the_link",
+      "crates/cli/tests/config_commands.rs::inaccessible_catalog_errors_identify_the_root_without_partial_listings"
+    ],
+    "limitations": [
+      "Real denied reads required; Windows ACL and platform-native PHP equivalence remain open",
+      "PHP/native differences retained separately, not counted as passing parity",
+      "Metadata/write/root compositions and M1 acceptance remain open"
     ]
   }
 }

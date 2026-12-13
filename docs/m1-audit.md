@@ -534,3 +534,15 @@ See [the evidence](../compatibility/baselines/symlink-standard-startup.json).
 Linux CLI observations do not establish native macOS/Windows PHP equivalence.
 Broader inaccessible-parent, metadata, root and write failures remain open;
 M1-03 and M1 remain incomplete.
+
+
+## Inaccessible startup parents and catalogs
+
+The approved graceful-failure policy retains explicit native error16 for a config
+symlink with an inaccessible parent, where pinned PHP ignores config. Unreadable
+catalog roots now identify their lexical path and I/O cause rather than emitting
+a pathless native error or imitating PHP's uncaught DirectoryIterator exception.
+Both commands have real denied-access regressions with bytes, links and permissions
+preserved. The new public DirectoryRead variant requires downstream match updates.
+See [ADR0058](adr/0058-startup-permission-errors.md). Differences remain separate
+from passing PHP comparisons; broader M1-03/platform acceptance remains open.

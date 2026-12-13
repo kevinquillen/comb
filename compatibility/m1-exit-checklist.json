@@ -4,7 +4,7 @@
   "milestone": "M1",
   "status": "incomplete",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "reviewed_main": "d3c4dca42e3d5b5b9bd30a5726de3d8879e50d0056f4f5ffc6e3d7a26112e6a4",
+  "reviewed_main": "c28762908533194ca201e28b3f9eac677db8371b8571b4181b081d679348ff46",
   "purpose": "Bounded acceptance work packages with reviewed progress and evidence; no requirements waived or implied milestone completion",
   "completion_rule": "Every item needs linked evidence or an explicitly approved boundary decision. New failures attach to an item; material new scope is reviewed explicitly. Items do not imply PR count or universal input coverage.",
   "cli_inventory": {
@@ -65,15 +65,15 @@
     }
   },
   "retained_checkpoint": {
-    "path": "compatibility/baselines/ruleset-read-errors.json",
-    "sha256": "35447fa9b15561e92db8875f2c8a955b9917f2ccf9a66525471d93fbc77059ed",
-    "comparison_count": 3165,
+    "path": "compatibility/baselines/startup-permission-errors.json",
+    "sha256": "f2b9952b94e4835cd66cb29ab918606aa8bce09d637ccbd59805e9b19bb7848d",
+    "comparison_count": 3187,
     "mismatches": 0,
-    "unit_integration": 285,
+    "unit_integration": 288,
     "doctests": 20,
-    "evidence_use": "Historical focused observations from this baseline; excludes approved output differences and does not establish full M1 or platform-native PHP parity.",
+    "evidence_use": "Historical focused observations; approved probe differences remain separate, no full M1/platform claim.",
     "verified_source_files": [
-      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/ruleset/standards.rs",
       "crates/cli/src/configuration.rs",
       "crates/cli/tests/config_commands.rs"
     ]
@@ -180,7 +180,9 @@
         "compatibility/baselines/graceful-config-failures.json",
         "docs/adr/0057-ruleset-read-errors.md",
         "compatibility/baselines/ruleset-read-errors.json",
-        "compatibility/baselines/symlink-standard-startup.json"
+        "compatibility/baselines/symlink-standard-startup.json",
+        "docs/adr/0058-startup-permission-errors.md",
+        "compatibility/baselines/startup-permission-errors.json"
       ],
       "progress": {
         "missing_reference_aggregation": "Fourteen exact full-process layouts add 28 observations for ordered/duplicate/mode-filtered/nested/repeated/excluded/raw-reference failures and later fatal XML/file input priority. Initial28 observations all mismatched. Startup finalizes cached missing paths after deferred XML settings; public successful plans do not expose blocking state.",
@@ -190,7 +192,8 @@
         "nonfile_validation": "Twelve exact missing/non-file standard layouts add24 full-process observations in both modes, already matching. XML-like directory names, non-file ruleset.xml, wrong/backup suffixes, absent/file parents and validation-before-loading are verified. Unreadable/permission cases remain open.",
         "unreadable_config_decision": "Approved ADR0056 on2026-12-13: retain clear native unreadable-config error/16 rather than pinned PHP TypeError/255. Native denied-read regressions cover help/version/show/set/delete in both modes; malformed/executable persistent config errors identify path and parser reason without exposing contents. Broader permission/platform acceptance remains open.",
         "xml_read_failures": "Selected/included XML read failures retain canonical path and I/O cause; native error16 identifies path without source contents or PHP warnings. Both modes have denied-read native regressions. Selected XML oracle warnings/empty-document output remain an explicit difference under the user-approved graceful failure policy, not counted as matching PHP diagnostics.",
-        "symlink_startup": "Eleven exact Linux full-process layouts add22 observations already matching native behavior: dangling/file/directory/chained aliases, canonical-target extension and XML error paths, non-file ruleset, includes, validation-before-loading and terminal-before-loading. Raw link targets/input bytes remain unchanged. Broader parent/root/write and platform acceptance remains open."
+        "symlink_startup": "Eleven exact Linux full-process layouts add22 observations already matching native behavior: dangling/file/directory/chained aliases, canonical-target extension and XML error paths, non-file ruleset, includes, validation-before-loading and terminal-before-loading. Raw link targets/input bytes remain unchanged. Broader parent/root/write and platform acceptance remains open.",
+        "parent_and_catalog_permissions": "Real denied metadata/directory reads have native regressions in both modes. Inaccessible config parents retain explicit error16; default/configured catalog failures now identify raw root and preserve I/O cause. PHP ignore/crash behavior remains a separate approved graceful-failure difference. Broader compositions and platform acceptance remain open."
       }
     },
     {
@@ -302,6 +305,13 @@
       "id": "unreadable-ruleset-xml",
       "decision": "Explicit native path/cause error16 and empty stdout instead of PHP warning plus invalid-empty-document diagnostic; apply approved graceful configuration failure policy",
       "reference": "docs/adr/0057-ruleset-read-errors.md",
+      "approved_on": "2026-12-13",
+      "does_not_complete_m1": true
+    },
+    {
+      "id": "inaccessible-startup-config-and-catalog",
+      "decision": "Apply approved helpful-failure policy: explicit native error16 for inaccessible config parents/catalog reads instead of PHP ignoring config or crashing",
+      "reference": "docs/adr/0058-startup-permission-errors.md",
       "approved_on": "2026-12-13",
       "does_not_complete_m1": true
     }
