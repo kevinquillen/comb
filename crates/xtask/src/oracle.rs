@@ -645,7 +645,31 @@ pub(crate) fn config_discovery(
     )
 }
 
-/// Observe XML input structure and mode gating without constructing a Ruleset.
+/// Observe actual PHPCS tokenizer APIs with read-only inputs and no source execution.
+pub(crate) fn tokenizer(
+    root: &Path,
+    input: &Path,
+    mode: &str,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    if !matches!(mode, "phpcs" | "phpcbf") {
+        return Err(Error::Invalid("invalid tokenizer oracle mode".into()));
+    }
+    let lock = load(root)?;
+    let relative = input
+        .strip_prefix(root)
+        .map_err(|error| Error::Invalid(error.to_string()))?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/tokenizer.php")
+            .arg(format!("/work/{}", relative.display()))
+            .arg(mode),
+        artifacts,
+        Duration::from_secs(30),
+    )
+}
+
+/// Observe ordered XML metadata without constructing or registering sniffs.
 pub(crate) fn xml_model(
     root: &Path,
     input: &Path,

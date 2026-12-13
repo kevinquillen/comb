@@ -104,6 +104,8 @@ jobs:
         run: cargo xtask parity --suite persistent-data
       - name: Compare native persistent configuration commands
         run: cargo xtask parity --suite config-commands
+      - name: Capture pinned tokenizer baseline (oracle only)
+        run: cargo xtask parity --suite tokenizer --oracle-only
       - name: Archive raw oracle evidence
         if: always()
         run: |
