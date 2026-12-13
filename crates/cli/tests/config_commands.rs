@@ -401,6 +401,146 @@ fn unreadable_ruleset_errors_identify_selected_and_included_paths() {
     }
 }
 
+/// Inaccessible config targets are explicit failures, not absent/default config.
+#[cfg(unix)]
+#[test]
+fn inaccessible_config_parent_fails_without_ignoring_or_replacing_the_link() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    for (name, original) in [
+        ("phpcs", env!("CARGO_BIN_EXE_phpcs")),
+        ("phpcbf", env!("CARGO_BIN_EXE_phpcbf")),
+    ] {
+        let (_d, root, _) = package();
+        let bin = root.join("bin").join(format!("{name}-parent"));
+        fs::hard_link(original, &bin).unwrap();
+        let directory = root.join("locked");
+        fs::create_dir(&directory).unwrap();
+        let source = b"<?php $phpCodeSnifferConfig = ['key' => 'original'];";
+        fs::write(directory.join("data.conf"), source).unwrap();
+        let path = root.join("CodeSniffer.conf");
+        symlink("locked/data.conf", &path).unwrap();
+        for args in [vec!["--version"], vec!["--config-set", "key", "changed"]] {
+            fs::set_permissions(&directory, fs::Permissions::from_mode(0o000)).unwrap();
+            let denied = fs::metadata(&path).err().map(|e| e.kind());
+            let result = Command::new(&bin)
+                .args(args)
+                .current_dir(&root)
+                .env("PATH", &root)
+                .stdin(Stdio::null())
+                .output();
+            let permissions = fs::metadata(&directory).unwrap().permissions().mode() & 0o777;
+            fs::set_permissions(&directory, fs::Permissions::from_mode(0o755)).unwrap();
+            assert_eq!(
+                denied,
+                Some(std::io::ErrorKind::PermissionDenied),
+                "permission acceptance requires actual denied metadata; run unprivileged"
+            );
+            assert_eq!(permissions, 0);
+            let output = result.unwrap();
+            assert_eq!(output.status.code(), Some(16));
+            assert!(output.stdout.is_empty());
+            let mut expected = b"ERROR: Config file ".to_vec();
+            expected.extend_from_slice(path.as_os_str().as_encoded_bytes());
+            expected.extend_from_slice(b" is not readable\n\n");
+            assert_eq!(output.stderr, expected);
+            assert_eq!(fs::read_link(&path).unwrap(), Path::new("locked/data.conf"));
+            assert_eq!(fs::read(directory.join("data.conf")).unwrap(), source);
+        }
+    }
+}
+
+/// Failed default/configured catalog reads identify the root and preserve I/O causes.
+#[cfg(unix)]
+#[test]
+fn inaccessible_catalog_errors_identify_the_root_without_partial_listings() {
+    use std::os::unix::fs::PermissionsExt;
+    for (name, original) in [
+        ("phpcs", env!("CARGO_BIN_EXE_phpcs")),
+        ("phpcbf", env!("CARGO_BIN_EXE_phpcbf")),
+    ] {
+        for relative in ["src/Standards", "extra", "xml-extra"] {
+            let (_d, root, _) = package();
+            let root = root.canonicalize().unwrap();
+            let bin = root.join("bin").join(format!("{name}-catalog"));
+            fs::hard_link(original, &bin).unwrap();
+            let directory = root.join(if relative == "xml-extra" {
+                "extra"
+            } else {
+                relative
+            });
+            fs::create_dir_all(&directory).unwrap();
+            let config = if relative == "extra" {
+                let mut data = comb_config::persistent::Data::default();
+                data.set(b"installed_paths", Some(b"./extra")).unwrap();
+                let bytes = data.encode().unwrap();
+                fs::write(root.join("CodeSniffer.conf"), &bytes).unwrap();
+                Some(bytes)
+            } else {
+                None
+            };
+            let xml = if relative == "xml-extra" {
+                let bytes = b"<ruleset><config name='installed_paths' value='./extra'/><arg name='standard' value='Missing'/></ruleset>";
+                fs::write(root.join("ruleset.xml"), bytes).unwrap();
+                Some(bytes.as_slice())
+            } else {
+                None
+            };
+            let flags: &[&str] = if xml.is_some() {
+                &["--standard=ruleset.xml"]
+            } else {
+                &["-i", "--version"]
+            };
+            for flag in flags {
+                fs::set_permissions(&directory, fs::Permissions::from_mode(0o000)).unwrap();
+                let denied = fs::read_dir(&directory).err().map(|e| e.kind());
+                let names = comb_config::ruleset::standards::installed_names(
+                    std::slice::from_ref(&directory),
+                    false,
+                );
+                let result = Command::new(&bin)
+                    .arg(flag)
+                    .current_dir(&root)
+                    .env("PATH", &root)
+                    .stdin(Stdio::null())
+                    .output();
+                let permissions = fs::metadata(&directory).unwrap().permissions().mode() & 0o777;
+                fs::set_permissions(&directory, fs::Permissions::from_mode(0o755)).unwrap();
+                assert_eq!(
+                    denied,
+                    Some(std::io::ErrorKind::PermissionDenied),
+                    "permission acceptance requires actual denied directory reads; run unprivileged"
+                );
+                assert_eq!(permissions, 0);
+                let error = names.unwrap_err();
+                assert!(std::error::Error::source(&error)
+                    .and_then(|source| source.downcast_ref::<std::io::Error>())
+                    .is_some_and(|source| source.kind() == std::io::ErrorKind::PermissionDenied));
+                let output = result.unwrap();
+                assert_eq!(output.status.code(), Some(16));
+                assert!(output.stdout.is_empty());
+                let mut prefix = b"ERROR: Cannot enumerate installed-standard directory ".to_vec();
+                prefix.extend_from_slice(directory.as_os_str().as_encoded_bytes());
+                prefix.extend_from_slice(b": ");
+                assert!(output.stderr.starts_with(&prefix), "{:?}", output.stderr);
+                assert!(
+                    output
+                        .stderr
+                        .windows(b"Permission denied".len())
+                        .any(|s| s == b"Permission denied")
+                );
+                assert_eq!(fs::read_dir(&directory).unwrap().count(), 0);
+                assert_eq!(root.join("CodeSniffer.conf").is_file(), config.is_some());
+                if let Some(bytes) = &config {
+                    assert_eq!(fs::read(root.join("CodeSniffer.conf")).unwrap(), *bytes);
+                }
+                if let Some(bytes) = xml {
+                    assert_eq!(fs::read(root.join("ruleset.xml")).unwrap(), bytes);
+                }
+            }
+        }
+    }
+}
+
 /// Permission failures preserve exact diagnostics and bytes; runtime protection
 /// avoids the write altogether. Root-like filesystems may still permit writes.
 #[cfg(unix)]

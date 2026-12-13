@@ -251,6 +251,15 @@ fn render_terminal(command: Command, token: &[u8], settings: &Settings) -> Resul
 /// Preserve typed diagnostic bytes and add the selected command's short usage.
 fn settings_error(command: Command, failure: &comb_config::ruleset::settings::Error) -> Output {
     use comb_config::ruleset::settings::Error;
+    if let Error::StandardCatalog(catalog) = failure
+        && let Some(stderr) = catalog_read_message(catalog)
+    {
+        return Output {
+            stdout: Vec::new(),
+            stderr,
+            exit_code: 16,
+        };
+    }
     let raw = match failure {
         Error::InvalidGenerator(value)=>Some([b"\"".as_slice(),value,b"\" is not a valid generator. The following generators are supported: Text, HTML and Markdown."].concat()),
         Error::Unknown(value) => Some([b"option \"".as_slice(), value, b"\" not known"].concat()),
@@ -442,8 +451,24 @@ fn standard_names(data: &Data, path: &Path) -> Result<Vec<std::ffi::OsString>, V
             }
         })
         .collect::<Vec<_>>();
-    comb_config::ruleset::standards::installed_names(&roots, false)
-        .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())
+    comb_config::ruleset::standards::installed_names(&roots, false).map_err(|error| {
+        catalog_read_message(&error)
+            .unwrap_or_else(|| format!("ERROR: {error}{}", eol()).into_bytes())
+    })
+}
+
+/// Identify a failed catalog root with raw path bytes and no partial listing.
+fn catalog_read_message(
+    error: &comb_config::ruleset::standards::EnumerationError,
+) -> Option<Vec<u8>> {
+    let comb_config::ruleset::standards::EnumerationError::DirectoryRead { root, source } = error
+    else {
+        return None;
+    };
+    let mut message = b"ERROR: Cannot enumerate installed-standard directory ".to_vec();
+    message.extend_from_slice(root.as_os_str().as_encoded_bytes());
+    message.extend_from_slice(format!(": {source}{}", eol()).as_bytes());
+    Some(message)
 }
 
 /// Load only regular literal config files, with bounded reads before any write.
