@@ -327,5 +327,18 @@
     "M9": "Ecosystem standard dependency closures and real-project parity",
     "M10": "Optional TOML after core parity"
   },
-  "cli_coverage_map": "compatibility/m1-cli-coverage.json"
+  "cli_coverage_map": "compatibility/m1-cli-coverage.json",
+  "execution_order": {
+    "approved_on": "2026-12-13",
+    "decision": "Keep M1 incomplete while starting M2 tokenizer and first M3-M5 end-to-end path; retain all acceptance requirements and regressions",
+    "reference": "docs/adr/0059-integration-first-execution.md",
+    "next": "Actual tokenizer oracle, lossless native tokens, one dependency-complete rule through minimal serial engine and diagnostic output",
+    "real_project_workloads": [
+      "Drupal",
+      "WordPress",
+      "Symfony",
+      "Laravel"
+    ],
+    "ecosystem_parity_owner": "M9"
+  }
 }

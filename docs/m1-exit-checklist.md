@@ -10,6 +10,14 @@ the item IDs, acceptance requirements, source references, all 49 CLI inventory I
 and retained evidence provenance. The [compatibility audit](m1-audit.md) retains
 the detailed CLI table and historical implementation checkpoints.
 
+## Execution order
+
+M1 remains open while tokenizer and the first serial engine/rule/report path begin.
+The user approved this sequencing change on 2026-12-13 to expose integration risks
+with real PHP. Existing criteria and regressions remain required for M1 completion;
+no item is waived or promoted by starting M2-M5. See
+[ADR0059](adr/0059-integration-first-execution.md) and [next work](next-work.md).
+
 ## Recorded evidence
 
 The selected checkpoint and its digest are recorded in the machine-readable
