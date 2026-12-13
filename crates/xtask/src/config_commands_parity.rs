@@ -33,6 +33,8 @@ struct Case {
     #[serde(default)]
     input_files: BTreeMap<String, String>,
     #[serde(default)]
+    symlinks: BTreeMap<String, String>,
+    #[serde(default)]
     installed_catalog: bool,
     #[serde(default)]
     bundled_catalog: bool,
@@ -45,6 +47,93 @@ struct Case {
 }
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Exact inert symlink layouts must terminate before analysis or PHP extensions.
+/// Targets stay inside each disposable installation; all regular files precede links.
+fn safe_symlink_standard(case: &Case) -> bool {
+    if !case.installed_catalog
+        || case.bundled_catalog
+        || case.read_only_config
+        || case.initial.is_some()
+        || case.xml_error.is_some()
+        || case.missing_standard
+        || !case.standard_markers.is_empty()
+        || case.steps.len() != 1
+    {
+        return false;
+    }
+    let args = case.steps[0].iter().map(String::as_str).collect::<Vec<_>>();
+    let files = case
+        .input_files
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect::<Vec<_>>();
+    let links = case
+        .symlinks
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect::<Vec<_>>();
+    matches!(
+        (args.as_slice(), files.as_slice(), links.as_slice()),
+        (
+            ["--standard=inputs/dangling.xml"],
+            [("inputs/placeholder", "")],
+            [("inputs/dangling.xml", "missing.xml")]
+        ) | (
+            ["--standard=inputs/alias.xml"],
+            [("inputs/real/target.php", "")],
+            [("inputs/alias.xml", "real/target.php")]
+        ) | (
+            ["--standard=inputs/alias.php"],
+            [("inputs/real/target.xml", "not XML")],
+            [("inputs/alias.php", "real/target.xml")]
+        ) | (
+            ["--standard=inputs/alias"],
+            [("inputs/real/placeholder", "")],
+            [("inputs/alias", "real")]
+        ) | (
+            ["--standard=inputs/alias"],
+            [("inputs/real/ruleset.xml", "not XML")],
+            [("inputs/alias", "real")]
+        ) | (
+            ["--standard=inputs/alias.xml"],
+            [("inputs/real/target.xml", "not XML")],
+            [("inputs/alias.xml", "real/target.xml")]
+        ) | (
+            ["--standard=inputs/alias.xml"],
+            [("inputs/real/target.xml", "not XML")],
+            [
+                ("inputs/alias.xml", "second.xml"),
+                ("inputs/second.xml", "real/target.xml")
+            ]
+        ) | (
+            ["--standard=inputs/alias"],
+            [("inputs/real/ruleset.xml/placeholder", "")],
+            [("inputs/alias", "real")]
+        ) | (
+            ["--standard=inputs/root.xml"],
+            [
+                ("inputs/real/target.xml", "not XML"),
+                (
+                    "inputs/root.xml",
+                    "<ruleset><rule ref='./alias.xml'/></ruleset>"
+                )
+            ],
+            [("inputs/alias.xml", "real/target.xml")]
+        ) | (
+            ["--standard=inputs/alias,inputs/dangling.xml"],
+            [("inputs/real/ruleset.xml", "not XML")],
+            [
+                ("inputs/alias", "real"),
+                ("inputs/dangling.xml", "missing.xml")
+            ]
+        ) | (
+            ["--standard=inputs/alias.xml", "--version"],
+            [("inputs/real/target.xml", "not XML")],
+            [("inputs/alias.xml", "real/target.xml")]
+        )
+    )
 }
 
 /// Admit bundled XML only for exact informational requests ending before XML loading.
@@ -703,6 +792,9 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     }
     let mut ids = BTreeSet::new();
     for c in &suite.cases {
+        if !c.symlinks.is_empty() && !safe_symlink_standard(c) {
+            return Err(Error::Invalid("unsafe symlink command fixture".into()));
+        }
         if c.id.is_empty()
             || !c.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
             || !ids.insert(&c.id)
@@ -764,6 +856,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         }
         for (name, contents) in &c.input_files {
             if !safe_local_ruleset_error(c)
+                && !safe_symlink_standard(c)
                 && (!name.starts_with("inputs/")
                     || !Path::new(name)
                         .components()
@@ -909,7 +1002,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 }
                 at += 1;
             }
-            if !terminal && !c.missing_standard && c.xml_error.is_none() {
+            if !terminal
+                && !c.missing_standard
+                && c.xml_error.is_none()
+                && !safe_symlink_standard(c)
+            {
                 return Err(Error::Invalid(
                     "fixture must terminate before analysis".into(),
                 ));
@@ -987,6 +1084,21 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                             "read-only config is writable in this environment".into(),
                         ));
                     }
+                }
+                if !c.symlinks.is_empty() {
+                    #[cfg(unix)]
+                    for (name, target) in &c.symlinks {
+                        let link = base.join(name);
+                        fs::create_dir_all(
+                            link.parent()
+                                .ok_or_else(|| Error::Invalid("missing symlink parent".into()))?,
+                        )?;
+                        std::os::unix::fs::symlink(target, link)?;
+                    }
+                    #[cfg(not(unix))]
+                    return Err(Error::Blocked(
+                        "symlink command acceptance requires Unix fixtures".into(),
+                    ));
                 }
             }
         }
@@ -1106,6 +1218,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                         return Err(Error::Blocked("command input fixture changed".into()));
                     }
                 }
+                for (name, target) in &c.symlinks {
+                    if fs::read_link(base.join(name))? != Path::new(target) {
+                        return Err(Error::Blocked("command symlink target changed".into()));
+                    }
+                }
                 if let Some(source) = &c.xml_error
                     && fs::read(base.join("broken.xml"))? != source.as_bytes()
                 {
@@ -1149,6 +1266,44 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::{Case, safe_bundled_catalog, safe_missing_standard};
+
+    /// Links and all auxiliary bytes are bound to guaranteed inert CLI requests.
+    #[test]
+    fn symlink_standard_guard_rejects_changed_targets_files_and_execution() {
+        let suite: super::Suite = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/config-commands/cases.json"
+        ))
+        .unwrap();
+        let cases = suite
+            .cases
+            .into_iter()
+            .filter(|case| !case.symlinks.is_empty())
+            .collect::<Vec<_>>();
+        assert_eq!(cases.len(), 11);
+        for mut case in cases {
+            assert!(super::safe_symlink_standard(&case), "{}", case.id);
+            let steps = case.steps.clone();
+            case.steps[0].push("--bootstrap=src/Config.php".into());
+            assert!(!super::safe_symlink_standard(&case));
+            case.steps = steps;
+            let links = case.symlinks.clone();
+            let name = case.symlinks.keys().next().unwrap().clone();
+            for target in ["/outside", "../../outside", "src/Config.php"] {
+                case.symlinks.insert(name.clone(), target.into());
+                assert!(!super::safe_symlink_standard(&case));
+            }
+            case.symlinks = links;
+            case.input_files
+                .insert("inputs/run.php".into(), "<?php exit(0);".into());
+            assert!(!super::safe_symlink_standard(&case));
+            case.input_files.remove("inputs/run.php");
+            case.initial = Some(vec![("installed_paths".into(), "./inputs".into())]);
+            assert!(!super::safe_symlink_standard(&case));
+            case.initial = None;
+            case.bundled_catalog = true;
+            assert!(!super::safe_symlink_standard(&case));
+        }
+    }
 
     /// Non-file fixtures must fail validation before any XML or PHP is loaded.
     #[test]
@@ -1230,6 +1385,7 @@ mod tests {
             expected_codes: vec![16],
             expected_cbf_codes: None,
             input_files: Default::default(),
+            symlinks: Default::default(),
             installed_catalog: true,
             bundled_catalog: false,
             missing_standard: true,
@@ -1396,6 +1552,7 @@ mod xml_error_tests {
             expected_codes: vec![16],
             expected_cbf_codes: None,
             input_files: Default::default(),
+            symlinks: Default::default(),
             installed_catalog: true,
             bundled_catalog: false,
             missing_standard: false,
