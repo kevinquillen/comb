@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Verification of unchanged M1-05 development catalog criteria; no native analysis or whole M1 completion",
+  "runtime_changes": false,
+  "source_sha256": {
+    "crates/xtask/src/dev_catalog.rs": "3a13c31bc3d1b41838b06de97ffac0112af83a7e2af4e0c15a1884e610ff56d9",
+    "fixtures/argument-settings/cases.json": "2fc5955f9eb0967a38d61433710f71f0956b5678714e9926f88b5da44172166d",
+    "crates/cli/data/standards/catalog.json": "82d5ce4feee35b4d8934f8eede9f138aa8c5e009de6efd37b0aca16d40257c85",
+    "crates/cli/data/standards/PHPCS-LICENSE.txt": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80"
+  },
+  "retained_catalog": {
+    "schema_version": 1,
+    "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+    "scope": "Unchanged bundled ruleset XML metadata only; native sniff registry and execution are not provided",
+    "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+    "standards": [
+      {
+        "name": "Generic",
+        "path": "Generic/ruleset.xml",
+        "sha256": "b0e8ae5978e85ed8ac50cf29ac8cdeabfd08088dbc2961a9b6e7c3404f7cf711"
+      },
+      {
+        "name": "PEAR",
+        "path": "PEAR/ruleset.xml",
+        "sha256": "9fcec8c04a3e357203b85aa8a9b42f93bb96c216c327a582bec3edaef44ea307"
+      },
+      {
+        "name": "PSR1",
+        "path": "PSR1/ruleset.xml",
+        "sha256": "cda82869ccec5e0f1f5397c6ea281574c5d0ba9c4e78b71b86a4e031c317e0f4"
+      },
+      {
+        "name": "PSR12",
+        "path": "PSR12/ruleset.xml",
+        "sha256": "dfafe7dda2697a325ff4320a3b087b0dbf68e45e3a402092dd99f72400b81927"
+      },
+      {
+        "name": "PSR2",
+        "path": "PSR2/ruleset.xml",
+        "sha256": "bd6613f5d09445267f47d9c35bea471430daf286851c10afb08a9bf25993c5da"
+      },
+      {
+        "name": "Squiz",
+        "path": "Squiz/ruleset.xml",
+        "sha256": "75eb5ac8414c2d1c4e462a1426c285d12c2a87f9f1866418f8634191dd2e0544"
+      },
+      {
+        "name": "Zend",
+        "path": "Zend/ruleset.xml",
+        "sha256": "f564fef3c9dedbf67a7977d617f7d961925d6aa49b3192b9c229512dd5f61333"
+      }
+    ]
+  },
+  "initial_native_mismatches": 0,
+  "new_observations": 8,
+  "paired_run": {
+    "raw_artifacts": ".artifacts/parity-argument-settings-1797130348431428255-685132",
+    "summary_sha256": "9163992879e264b908f54f3e8636b275f703137b54a3dae9e75c8d222bba14bd",
+    "context_sha256": "b31de65fa777e2340c92d82448633ee16d486f8a97999fd8a02dc339408687b3",
+    "provenance": {
+      "adapter_sha256": "157f6f8677d6046a81c86eba03e94f8288941fa035fd4b831af2ba93af649a33",
+      "oracle_only": false,
+      "scope": "Supported Config/input-target settings and CLI/XML batches; closed stdin by default; selected constructor stdin is an EOF-terminated regular file; no interactive/slow-writer or full CLI/engine claim",
+      "selected_adapter_sha256": "c79a4f5ad948989418b129c1135f4190f7b15c5ba6ee87404c030bc6f407f76b",
+      "suite_sha256": "2fc5955f9eb0967a38d61433710f71f0956b5678714e9926f88b5da44172166d",
+      "upstream_lock": {
+        "bashunit": {
+          "sha256": "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690",
+          "url": "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit",
+          "version": "0.53.0"
+        },
+        "composer": {
+          "lock_path": "compatibility/oracle/composer.lock",
+          "lock_sha256": "2b2d2440734114957eb39bf7ae32cdb8514960e2ae793f61490ba20bb494b2bc",
+          "manifest_path": "compatibility/oracle/composer.json",
+          "manifest_sha256": "3b55be35e66b84cd787baf580c0598855e1a490247523271d20d4f5502a724d0"
+        },
+        "environment": {
+          "architecture": "x86_64",
+          "composer_initial_resolution": true,
+          "initial_image_id": "sha256:cc78ede991f2d76085a820cbd29e795b8f1675d61b869f2e4068c9f88783791c",
+          "os": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+          "rust_pinned": "1.96.0 (ac68faa20 2026-05-25)",
+          "rust_system": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Fedora 1.100.0-1.fc45)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.6\n"
+        },
+        "runtime": {
+          "base_image": "composer@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684",
+          "composer_version": "2.11.2",
+          "dockerfile_sha256": "ccdd91b5acec4920ba4325c35f71f54bf78763416a5da08c15bda6715f67d8f0",
+          "extensions": [
+            "Core",
+            "PDO",
+            "Phar",
+            "Reflection",
+            "SPL",
+            "SimpleXML",
+            "Zend OPcache",
+            "bz2",
+            "ctype",
+            "curl",
+            "date",
+            "dom",
+            "fileinfo",
+            "filter",
+            "hash",
+            "iconv",
+            "json",
+            "lexbor",
+            "libxml",
+            "mbstring",
+            "mysqlnd",
+            "openssl",
+            "pcntl",
+            "pcre",
+            "pdo_sqlite",
+            "posix",
+            "random",
+            "readline",
+            "session",
+            "sodium",
+            "sqlite3",
+            "standard",
+            "tokenizer",
+            "uri",
+            "xml",
+            "xmlreader",
+            "xmlwriter",
+            "zip",
+            "zlib"
+          ],
+          "image": "comb-oracle:php8.5.12",
+          "php_version": "8.5.12"
+        },
+        "schema_version": 1,
+        "upstream": {
+          "commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+          "license": "BSD-3-Clause",
+          "license_path": "compatibility/oracle/PHPCS-LICENSE.txt",
+          "license_sha256": "ad489e425c9a48b9fe97b8c11dd5f422606aa72e7726a438cd01ebee22d8ba80",
+          "repository": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+          "tag": "4.0.4"
+        }
+      },
+      "xtask_sha256": "96ba64d854f2f587e851a008b81ce29631bc053f12621f904e7760f6a2c2e629"
+    },
+    "result": {
+      "failures": 0,
+      "native_comparisons": 1072,
+      "oracle_cases": 1072,
+      "oracle_only": false
+    }
+  },
+  "semantic_receipts": [
+    {
+      "mode": "phpcs",
+      "id": "catalog-external-default",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "catalog-external-selected",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "catalog-project-precedence",
+      "parallel": 3,
+      "standards": [
+        "@CASE@/project/phpcs.xml"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcs",
+      "id": "catalog-explicit-over-project",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "catalog-external-default",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "catalog-external-selected",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "catalog-project-precedence",
+      "parallel": 3,
+      "standards": [
+        "@CASE@/project/phpcs.xml"
+      ],
+      "native_equals_independent_oracle": true
+    },
+    {
+      "mode": "phpcbf",
+      "id": "catalog-explicit-over-project",
+      "parallel": 2,
+      "standards": [
+        "ProjectStyle"
+      ],
+      "native_equals_independent_oracle": true
+    }
+  ],
+  "profile_listing_receipts": [
+    {
+      "profile": "debug",
+      "mode": "phpcs",
+      "binary_sha256": "1b3dadc2c03cab19c3d3fcaeba5c8dfd628d98cf36caa59a0308ff6ab6d1e762",
+      "isolated": true,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "php_absent_from_path": true,
+      "catalog_unchanged": true,
+      "config_not_created": true,
+      "upstream_absent_from_installation": true
+    },
+    {
+      "profile": "debug",
+      "mode": "phpcs",
+      "binary_sha256": "1b3dadc2c03cab19c3d3fcaeba5c8dfd628d98cf36caa59a0308ff6ab6d1e762",
+      "isolated": false,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "config_unchanged": true
+    },
+    {
+      "profile": "debug",
+      "mode": "phpcbf",
+      "binary_sha256": "e3fad81ec2fd221b9146806ba6c24c60ae7fbd87f9a0b40a98af53666a1d6cd2",
+      "isolated": true,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "php_absent_from_path": true,
+      "catalog_unchanged": true,
+      "config_not_created": true,
+      "upstream_absent_from_installation": true
+    },
+    {
+      "profile": "debug",
+      "mode": "phpcbf",
+      "binary_sha256": "e3fad81ec2fd221b9146806ba6c24c60ae7fbd87f9a0b40a98af53666a1d6cd2",
+      "isolated": false,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "config_unchanged": true
+    },
+    {
+      "profile": "release",
+      "mode": "phpcs",
+      "binary_sha256": "4e5fa08434ec3ce5e35503f835e04fb021a89092b6cb6645efd0446f1106ebae",
+      "isolated": true,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "php_absent_from_path": true,
+      "catalog_unchanged": true,
+      "config_not_created": true,
+      "upstream_absent_from_installation": true
+    },
+    {
+      "profile": "release",
+      "mode": "phpcs",
+      "binary_sha256": "4e5fa08434ec3ce5e35503f835e04fb021a89092b6cb6645efd0446f1106ebae",
+      "isolated": false,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "config_unchanged": true
+    },
+    {
+      "profile": "release",
+      "mode": "phpcbf",
+      "binary_sha256": "bb2915eb6f092f9d0c0a6c7e9c74509b5430104c93cb44a72e0ef970e9cb2dda",
+      "isolated": true,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "php_absent_from_path": true,
+      "catalog_unchanged": true,
+      "config_not_created": true,
+      "upstream_absent_from_installation": true
+    },
+    {
+      "profile": "release",
+      "mode": "phpcbf",
+      "binary_sha256": "bb2915eb6f092f9d0c0a6c7e9c74509b5430104c93cb44a72e0ef970e9cb2dda",
+      "isolated": false,
+      "code": 0,
+      "stdout": "The installed coding standards are PEAR, PSR1, PSR2, PSR12, Squiz and Zend\n",
+      "stderr_empty": true,
+      "config_unchanged": true
+    }
+  ],
+  "gates": {
+    "format": "pass",
+    "clippy": "pass",
+    "rustdoc_warnings_denied": "pass",
+    "workspace_tests": {
+      "unit_integration": 281,
+      "doctests": 20,
+      "failed": 0,
+      "ignored": 0,
+      "raw_log": ".artifacts/catalog-acceptance-tests-final.log",
+      "sha256": "274d0407aff37844cfb855e20c802ca3886c90b2e3b3b731744f802a8015cda6"
+    },
+    "debug_build": "pass",
+    "release_build": "pass"
+  },
+  "criteria_evidence": [
+    {
+      "criterion": 1,
+      "evidence": [
+        "docs/adr/0052-development-standard-catalog.md",
+        "crates/cli/data/standards/catalog.json",
+        "crates/xtask/src/dev_catalog.rs"
+      ]
+    },
+    {
+      "criterion": 2,
+      "evidence": [
+        "compound native startup test",
+        "eight paired constructor/selected-XML observations",
+        "eight debug/release listing checks",
+        "compatibility/baselines/development-standard-catalog.json"
+      ]
+    },
+    {
+      "criterion": 3,
+      "evidence": [
+        "docs/adr/0055-development-catalog-acceptance.md",
+        "PLAN.md M8"
+      ]
+    }
+  ],
+  "prior_native_ci": {
+    "pr": 66,
+    "run": "https://github.com/kevinquillen/comb/actions/runs/49057303624",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "scope": "Unchanged production implementation; not platform-native oracle equivalence"
+  },
+  "historical_broad_checkpoint": "compatibility/baselines/cached-configuration-diagnostics.json",
+  "limitations": [
+    "Only argument-settings was rerun differentially this slice; other focused suite evidence is historical.",
+    "Default Cargo development layout only; release distribution and custom targets remain M8.",
+    "Broad filesystem/startup failures remain M1-03; platform-native oracle acceptance remains M1-04.",
+    "Registry/execution remain M3/M4; standards feature statuses are not promoted.",
+    "parity --suite all remains explicitly BLOCKED; M1 remains incomplete.",
+    "No timing or benchmark claim."
+  ]
+}

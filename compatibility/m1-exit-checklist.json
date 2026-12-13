@@ -208,7 +208,7 @@
     {
       "id": "M1-05",
       "title": "Development runtime standard catalog and XML layout",
-      "status": "partial",
+      "status": "complete",
       "acceptance": [
         "Specify the native development installation layout and source of pinned, licensed bundled XML data independently of the ignored oracle checkout.",
         "Verify named/default standard resolution and -i against that layout, plus explicit project XML and configured third-party roots.",
@@ -222,12 +222,28 @@
         "crates/cli/data/standards/catalog.json",
         "crates/cli/data/standards/PHPCS-LICENSE.txt",
         "docs/adr/0052-development-standard-catalog.md",
-        "compatibility/baselines/development-standard-catalog.json"
+        "compatibility/baselines/development-standard-catalog.json",
+        "docs/adr/0055-development-catalog-acceptance.md",
+        "compatibility/baselines/development-catalog-acceptance.json",
+        "fixtures/argument-settings/cases.json"
       ],
       "progress": {
         "retained_metadata": "Seven unchanged pinned bundled XML files total 42607 bytes, with source hashes and retained BSD-3-Clause license. Explicit dev-catalog prepares/checks the default Cargo layout without the ignored oracle checkout or PHP.",
         "discovery": "Seven model imports add 14 observations in both modes; three exact informational transactions add six command observations for bundled/selected/external catalog roots. Native tests cover named/default/project selection and exact listings without PHP on PATH.",
-        "remaining": "Broader installation/startup failure and platform-oracle acceptance remain open. XML metadata does not provide native sniff registry implementations or analysis; M1-05 remains partial."
+        "remaining": "The stated default Cargo development catalog/layout/discovery contract is verified. Broad startup/filesystem failures remain M1-03, platform-native oracle acceptance M1-04, registry/execution M3/M4 and release distribution M8; none is waived or newly claimed.",
+        "compound_acceptance": "Actual third-party XML/default/project/explicit selection has a portable native regression and four new paired constructor/selected-XML layouts in both modes. Debug/release listings match in actual and isolated no-PHP installations; catalog/config bytes remain unchanged."
+      },
+      "completion": {
+        "resolution": "Verified the unchanged M1-05 criteria: pinned/licensed XML source and default development layout independent of the oracle checkout; named/default/project/configured-root discovery and listings; explicit separation of release distribution. No native sniff execution or platform-oracle equivalence is claimed. Remaining requirements retain their original checklist/milestone owners.",
+        "evidence": [
+          "docs/adr/0055-development-catalog-acceptance.md",
+          "compatibility/baselines/development-catalog-acceptance.json",
+          "compatibility/baselines/development-standard-catalog.json",
+          "crates/cli/data/standards/catalog.json",
+          "crates/cli/data/standards/PHPCS-LICENSE.txt",
+          "crates/xtask/src/dev_catalog.rs",
+          "crates/cli/tests/config_commands.rs"
+        ]
       }
     },
     {

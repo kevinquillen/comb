@@ -471,3 +471,16 @@ Exact message counts, raw bytes, resource bounds and no-PHP process behavior hav
 regressions. See [ADR 0054](adr/0054-cached-configuration-diagnostics.md). General
 collector behavior, registration outcomes and broader startup/platform acceptance
 remain open. M1-03 stays partial.
+
+
+## Development catalog acceptance closeout
+
+The unchanged M1-05 criteria now have an explicit evidence map. Four constructor/
+selected-XML layouts match in both modes; the native compound regression loads
+real configured XML, verifies default/project/explicit precedence and preserves
+source/data bytes. Actual and isolated debug/release listings match with catalog/
+config bytes unchanged. Retained metadata/license and prior native matrix receipts
+remain linked. M1-05 closes for default development catalog/layout/discovery.
+Filesystem/platform failures, registry/analysis and distribution retain their
+original owners; no parent standard feature is promoted. See
+[ADR 0055](adr/0055-development-catalog-acceptance.md). M1 remains incomplete.
