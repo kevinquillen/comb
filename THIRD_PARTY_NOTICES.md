@@ -9,13 +9,16 @@ dependency scope and the distinction between raw lexing and PHPCS adaptation.
 The limited native PHPCS token adapter in `crates/tokenizer/src/phpcs.rs`
 translates portions of the pinned PHP tokenizer and base Tokenizer position/tab
 handling. These portions retain the PHPCS BSD-3-Clause notices below. Its
-supported flat subset does not implement general token/scope/annotation mapping.
+flat subset remains separate from bounded function/call mapping in
+`crates/tokenizer/src/phpcs/mapped.rs`, which translates portions of Tokenizer's
+createTokenMap, createParenthesisNestingMap, createScopeMap and createLevelMap.
+General token/scope/annotation mapping remains incomplete.
 
 The first serial native engine translates the pinned
 `Generic/Sniffs/Files/LineEndingsSniff.php`, mixed-line-ending handling in File,
 JSON reporting and default ExitCode calculation. The two unchanged upstream rule
 fixtures are retained as hex with source hashes in `fixtures/engine/line-endings.json`;
-their native mapping dependencies remain explicit blockers. These portions and
+their scoped native reports now pass; complete rule/PHPUnit acceptance remains open. These portions and
 fixtures use the same retained PHPCS BSD-3-Clause notice. No PHP class executes
 in native analysis; the trusted oracle helper executes pinned upstream classes.
 
