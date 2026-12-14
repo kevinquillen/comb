@@ -178,7 +178,7 @@ pub(super) fn run(root: &Path, check: bool) -> Result<()> {
     validate(root)?;
     materialize(&root.join("target"), check)?;
     println!(
-        "Seven bundled XML standards {} at target/src/Standards; native sniff execution remains unavailable.",
+        "Seven bundled XML standards {} at target/src/Standards; whole bundled standard execution remains unavailable.",
         if check { "verified" } else { "prepared" }
     );
     Ok(())
