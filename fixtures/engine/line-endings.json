@@ -98,7 +98,7 @@
       "source_hex": "0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a66756e6374696f6e20666f6f28290d0a7b0d0a092471756572792d3e67726f75702827612e69642c200d0a09090975632e6e616d652c200d0a09090961672e7469746c652c200d0a09090975612e6e616d65270d0a0909293b0d0a7d0d0a",
       "eol_property": null,
       "stdin": false,
-      "native_outcome": "unsupported",
+      "native_outcome": "compare",
       "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
       "upstream_sha256": "60c6256bde99be7902beccd6d313d779e838b7ea47b90549d54f18987305eacf"
     },

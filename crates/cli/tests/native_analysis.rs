@@ -120,7 +120,7 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
     )
     .unwrap();
     fs::write(root.join("good.php"), "<?php\necho 1;\n").unwrap();
-    fs::write(root.join("bad.php"), "<?php function example() {}\n").unwrap();
+    fs::write(root.join("bad.php"), "<?php class Example {}\n").unwrap();
     fs::write(
         root.join("annotation.php"),
         "<?php // phpcs:ignorefile\necho 1;\n",

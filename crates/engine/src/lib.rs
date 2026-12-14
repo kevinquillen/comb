@@ -315,10 +315,12 @@ pub fn json_report(files: &[(&str, &Analysis)]) -> Result<Vec<u8>, Error> {
 
 /// Execute the bound native rule serially on bytes without reading or executing PHP.
 ///
-/// The current flat-token subset uses UTF-8, tab width zero and enabled short
+/// The current mapped-token subset uses UTF-8, tab width zero and enabled short
 /// tags, matching the observed oracle defaults. It includes mixed-EOL warnings
 /// and one callback per registered rule, skipping further tags as upstream asks.
-/// It does not implement Runner/LocalFile preprocessing, filename headers, general
+/// Named functions with empty parameter lists and simple calls retain their
+/// validated token relationships. It does not implement general Runner/LocalFile
+/// preprocessing, filename headers, general
 /// token maps, alternate runtime settings, annotations or fixing.
 /// # Errors
 /// Unsupported file contexts and tokenization return errors without partial results.
@@ -327,7 +329,8 @@ pub fn check(configuration: &Configuration, source: &[u8]) -> Result<Analysis, E
         return Err(Error::Unsupported("DummyFile filename headers"));
     }
     let eol = line_ending(source);
-    let tokens = comb_tokenizer::phpcs::tokenize(source, eol, 0).map_err(Error::Tokenizer)?;
+    let tokens =
+        comb_tokenizer::phpcs::mapped::tokenize(source, eol, 0).map_err(Error::Tokenizer)?;
     let mut result = Analysis {
         messages: Vec::new(),
         eol_metric: None,
@@ -354,7 +357,8 @@ pub fn check(configuration: &Configuration, source: &[u8]) -> Result<Analysis, E
             at += 1;
         }
     }
-    for token in &tokens {
+    for mapped_token in &tokens {
+        let token = &mapped_token.scalar;
         if !matches!(token.name, "T_OPEN_TAG" | "T_OPEN_TAG_WITH_ECHO") {
             continue;
         }
@@ -366,7 +370,7 @@ pub fn check(configuration: &Configuration, source: &[u8]) -> Result<Analysis, E
             let single_line = found == "\\n"
                 && tokens
                     .last()
-                    .is_some_and(|t| t.line == 1 && t.content.as_ref() != b"\n");
+                    .is_some_and(|t| t.scalar.line == 1 && t.scalar.content.as_ref() != b"\n");
             if !single_line {
                 result.messages.push(diagnostic(
                     format!(

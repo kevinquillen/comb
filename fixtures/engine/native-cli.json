@@ -9,6 +9,7 @@
     {"id":"nested-property","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"nested":true,"exit_code":1},
     {"id":"xml-file-defaults","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"xml_files":true,"exit_code":1},
     {"id":"empty","eol":"\\r\\n","sources":[""],"exit_code":0},
-    {"id":"multiple-files","eol":"\\r\\n","sources":["<?php\necho 1;\n","<?php\r\necho 1;\r\n","<?php\necho 1;\r\n"],"exit_code":3}
+    {"id":"multiple-files","eol":"\\r\\n","sources":["<?php\necho 1;\n","<?php\r\necho 1;\r\n","<?php\necho 1;\r\n"],"exit_code":3},
+    {"id":"function-scope","eol":"\\r\\n","sources":["<?php function foo() { foo(); }\n"],"exit_code":1}
   ]
 }

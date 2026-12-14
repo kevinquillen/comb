@@ -83,29 +83,28 @@ fn incomplete_execution_contexts_fail_closed() {
     assert!(check(&config, b"phpcs_input_file: ignored.php\n<?php echo 1;").is_err());
 }
 
-/// Remaining unchanged upstream fixtures retain explicit mapping errors, not skips.
+/// Other grammar and incomplete delimiters still fail rather than returning partial findings.
 #[test]
-fn remaining_upstream_mapping_blocker_is_explicit() {
-    let suite: Value =
-        serde_json::from_slice(include_bytes!("../../../fixtures/engine/line-endings.json"))
-            .unwrap();
-    let xml = br#"<ruleset><rule ref="Generic.Files.LineEndings"/></ruleset>"#;
+fn unsupported_mapping_contexts_remain_explicit() {
     let config = Configuration::from_document(
-        comb_config::ruleset::parse(Path::new("rules.xml"), xml).unwrap(),
+        comb_config::ruleset::parse(
+            Path::new("rules.xml"),
+            br#"<ruleset><rule ref="Generic.Files.LineEndings"/></ruleset>"#,
+        )
+        .unwrap(),
     )
     .unwrap();
-    let mut rejected = 0;
-    for case in suite["cases"].as_array().unwrap() {
-        if case["native_outcome"] != "unsupported" {
-            continue;
-        }
+    for source in [
+        b"<?php function f($x) {}".as_slice(),
+        b"<?php function () {}",
+        b"<?php class Example {}",
+        b"<?php foo(",
+    ] {
         assert!(matches!(
-            check(&config, &decode(&case["source_hex"])),
+            check(&config, source),
             Err(comb_engine::Error::Tokenizer(
                 comb_tokenizer::phpcs::Error::Unsupported { .. }
             ))
         ));
-        rejected += 1;
     }
-    assert_eq!(rejected, 1);
 }
