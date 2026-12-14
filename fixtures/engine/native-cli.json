@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "cases": [
+    {"id":"invalid-eol","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"exit_code":1},
+    {"id":"clean","eol":"\\n","sources":["<?php\necho 1;\n"],"exit_code":0},
+    {"id":"mixed","eol":"\\r\\n","sources":["<?php\necho 1;\r\n"],"exit_code":3},
+    {"id":"duplicate","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"duplicate":true,"exit_code":1},
+    {"id":"nested-property","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"nested":true,"exit_code":1},
+    {"id":"xml-file-defaults","eol":"\\r\\n","sources":["<?php\necho 1;\n"],"xml_files":true,"exit_code":1},
+    {"id":"empty","eol":"\\r\\n","sources":[""],"exit_code":0},
+    {"id":"multiple-files","eol":"\\r\\n","sources":["<?php\necho 1;\n","<?php\r\necho 1;\r\n","<?php\necho 1;\r\n"],"exit_code":3}
+  ]
+}
