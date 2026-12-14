@@ -22,9 +22,9 @@ pub struct Startup {
 /// The selected plan retains root order, XML provenance, metadata and final runtime
 /// data. Settings include ordered XML args/file defaults over constructor state.
 #[derive(Debug)]
-pub struct Loaded {
+pub struct Loaded<T = std::path::PathBuf> {
     pub registration: RegistrationSelection,
-    pub selected: crate::ruleset::includes::SelectedPlan,
+    pub selected: crate::ruleset::includes::SelectedPlan<T>,
     pub settings: Settings,
 }
 
@@ -136,6 +136,45 @@ pub fn load(
         &initial.runtime,
     )
     .map_err(LoadError::Plan)?;
+    finish_load(initial, prepared)
+}
+
+/// Load shared XML startup with explicit typed native selections.
+///
+/// Uses the same ordered traversal, deferred settings and registration snapshot as
+/// [`load`]. Only canonical `Generic.Files.LineEndings` references are available
+/// natively. Physical PHP selections remain distinctly typed metadata, never code
+/// authorized for execution. Whole bundled standards and native categories fail
+/// closed until their complete implementation and ordering are supported.
+///
+/// # Errors
+/// Returns the errors of [`load`], plus unsupported native catalog selections.
+/// No selected source is executed or modified and failures return no partial load.
+pub fn load_native(
+    initial: &Startup,
+    mode: crate::ruleset::Mode,
+    installation: &Path,
+    cwd: &Path,
+) -> Result<Loaded<crate::ruleset::catalog::SniffTarget>, LoadError> {
+    let catalog = crate::ruleset::catalog::NativeCatalog::new(installation)
+        .map_err(|e| LoadError::Plan(crate::ruleset::includes::Error::Reference(e)))?;
+    let prepared = crate::ruleset::includes::prepare_selected_catalog(
+        &initial.settings.standards,
+        mode,
+        installation,
+        cwd,
+        &initial.runtime,
+        Some(catalog),
+    )
+    .map_err(LoadError::Plan)?;
+    finish_load(initial, prepared)
+}
+
+/// Apply deferred settings before finalizing cached diagnostics for either resolver.
+fn finish_load<T>(
+    initial: &Startup,
+    prepared: crate::ruleset::includes::PreparedSelected<T>,
+) -> Result<Loaded<T>, LoadError> {
     let settings = settings::apply_plan_from(&prepared.selected.plan, &initial.settings)
         .map_err(LoadError::Settings)?;
     let selected = prepared.finish_startup().map_err(LoadError::Plan)?;

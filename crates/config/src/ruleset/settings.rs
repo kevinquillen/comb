@@ -1023,8 +1023,8 @@ fn cache_path(value: &[u8], cwd: &Path) -> Result<PathBuf, Error> {
 /// # Errors
 ///
 /// Propagates validation errors without executing selected rules or PHP.
-pub fn apply_plan(
-    plan: &super::includes::Plan,
+pub fn apply_plan<T>(
+    plan: &super::includes::Plan<T>,
     cli: &[Vec<u8>],
     cwd: &Path,
 ) -> Result<Settings, Error> {
@@ -1046,8 +1046,8 @@ pub fn apply_plan(
 /// # Errors
 ///
 /// Returns the same transactional batch failures as [`Settings::apply`].
-pub fn apply_plan_from(
-    plan: &super::includes::Plan,
+pub fn apply_plan_from<T>(
+    plan: &super::includes::Plan<T>,
     initial: &Settings,
 ) -> Result<Settings, Error> {
     let mut settings = initial.clone();
