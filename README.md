@@ -24,7 +24,8 @@ settings. Local XML includes, property precedence and XML file defaults use the
 shared planner. Duplicate physical files are checked once. It exits 1 for the
 example's deliberately mismatched line ending. PHP and Docker are not required.
 Only `Generic.Files.LineEndings` and the tested flat PHP token subset are
-implemented. Whole bundled standards, general syntax, fixing, annotations,
+implemented, including bounded named functions with empty parameter lists and
+simple calls with their token maps. Whole bundled standards, general syntax, fixing, annotations,
 directories, stdin, other reports, overrides, filters and alternate processing
 settings fail explicitly. Do not infer full PHPCS compatibility from this preview.
 
@@ -121,6 +122,7 @@ cargo xtask parity --suite argument-settings
 cargo xtask parity --suite persistent-data
 cargo xtask parity --suite config-commands
 cargo xtask parity --suite native-cli
+cargo xtask parity --suite tokenizer-functions
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

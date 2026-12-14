@@ -53,3 +53,21 @@ Missing original content stays null in this compact test representation; the liv
 comparator still distinguishes field absence and exact upstream field order.
 Native tests also require explicit rejection for all 12 original seed sources
 outside the current flat contract. They are not counted as passing token parity.
+
+## Bounded function and call maps
+
+`cargo xtask parity --suite tokenizer-functions` compares every lexical and
+mapped field for nine sources in both command modes: 18 comparisons. Compact
+reference rows retain 207 tokens, with exact field order and original content
+hex. They include the unchanged first upstream LineEndings fixture at tab widths
+zero and four, nested function scopes, nested calls, argument lists and comments.
+The source fixture path/hash is checked against the pinned checkout.
+
+The new `comb_tokenizer::phpcs::mapped::tokenize` API returns scalar tokens plus
+ordered relationships, level and enclosing conditions. It shares byte splitting
+with the flat adapter, whose admission rules remain unchanged. Named functions
+currently require empty parameter lists; other scope kinds, parameters, return
+types, anonymous functions, annotations, incomplete delimiters and PHP/HTML inside
+scopes remain unsupported. Depth and cumulative map-entry bounds return explicit
+errors without partial tokens. Auxiliary state is retained by the oracle but is
+not compared natively. This does not complete M2 or the full tokenizer gate.

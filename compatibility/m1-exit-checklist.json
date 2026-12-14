@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "One native rule now runs through normal phpcs quiet JSON startup with shared XML includes/properties and eight exact Runner comparisons; remaining function/call/scope maps next; M1/M2 acceptance open"
+    "active_work": "Normal phpcs quiet JSON startup and bounded function/call maps work; both original LineEndings fixtures pass the default report gate. Pinned real-project source probes next; M1/M2 and full rule/fixing acceptance remain open"
   }
 }

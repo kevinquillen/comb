@@ -3689,7 +3689,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial native rule/metric/JSON/default-exit path on flat and PHP/HTML sources, including unchanged upstream fixture 2. Upstream fixture 1 remains blocked by function/call/scope mapping; full rule/config/fixing parity remains unavailable; see ADR0063.",
+      "reason": "Partial native rule/metric/JSON/default-exit path through bounded mapped tokens. Both unchanged upstream source fixtures pass, giving 17 default File/Reporter comparisons; full PHPUnit/config/fixing parity remains open. See ADR0066.",
       "status": "partial",
       "test_ids": [
         "line-endings-engine/lf",
@@ -3709,7 +3709,8 @@
         "line-endings-engine/short-tag",
         "line-endings-engine/upstream-2",
         "line-endings-batch/hundred-errors",
-        "line-endings-batch/mixed-results"
+        "line-endings-batch/mixed-results",
+        "line-endings-engine/upstream-1"
       ],
       "upstream_fixtures": [
         "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
@@ -15634,7 +15635,7 @@
         }
       ],
       "parent": "PHP_CodeSniffer\\Tokenizers\\Tokenizer",
-      "reason": "Limited PHPCS flat/tag-transition fields and scalar positions on 26 inputs in both modes, including closing tags and comment newline boundaries. General maps, auxiliary state, wider tabs and other encodings remain unsupported; see ADR0063.",
+      "reason": "Limited flat/tag-transition fields plus bounded named-function/call maps: 52 flat and 18 function/call comparisons, including both unchanged LineEndings source fixtures. Other grammar, auxiliary state, annotations and encodings remain unsupported; M2 remains incomplete. See ADR0066.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15688,7 +15689,25 @@
         "tokenizer-flat/phpcbf/close-tag-cr",
         "tokenizer-flat/phpcbf/close-tag-adjacent-open",
         "tokenizer-flat/phpcbf/line-comment-lfcr",
-        "tokenizer-flat/phpcbf/line-comment-cr"
+        "tokenizer-flat/phpcbf/line-comment-cr",
+        "tokenizer-functions/phpcs/bare-call",
+        "tokenizer-functions/phpcs/named-function",
+        "tokenizer-functions/phpcs/nested-call",
+        "tokenizer-functions/phpcs/upstream-1",
+        "tokenizer-functions/phpcs/nested-functions",
+        "tokenizer-functions/phpcs/argument-list",
+        "tokenizer-functions/phpcs/paren-comments",
+        "tokenizer-functions/phpcs/echo-parentheses",
+        "tokenizer-functions/phpcs/upstream-1-expanded-tabs",
+        "tokenizer-functions/phpcbf/bare-call",
+        "tokenizer-functions/phpcbf/named-function",
+        "tokenizer-functions/phpcbf/nested-call",
+        "tokenizer-functions/phpcbf/upstream-1",
+        "tokenizer-functions/phpcbf/nested-functions",
+        "tokenizer-functions/phpcbf/argument-list",
+        "tokenizer-functions/phpcbf/paren-comments",
+        "tokenizer-functions/phpcbf/echo-parentheses",
+        "tokenizer-functions/phpcbf/upstream-1-expanded-tabs"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/PHP.php"
@@ -15783,7 +15802,7 @@
         }
       ],
       "parent": null,
-      "reason": "Limited PHPCS flat/tag-transition fields and scalar positions on 26 inputs in both modes, including closing tags and comment newline boundaries. General maps, auxiliary state, wider tabs and other encodings remain unsupported; see ADR0063.",
+      "reason": "Limited flat/tag-transition fields plus bounded named-function/call maps: 52 flat and 18 function/call comparisons, including both unchanged LineEndings source fixtures. Other grammar, auxiliary state, annotations and encodings remain unsupported; M2 remains incomplete. See ADR0066.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15837,7 +15856,25 @@
         "tokenizer-flat/phpcbf/close-tag-cr",
         "tokenizer-flat/phpcbf/close-tag-adjacent-open",
         "tokenizer-flat/phpcbf/line-comment-lfcr",
-        "tokenizer-flat/phpcbf/line-comment-cr"
+        "tokenizer-flat/phpcbf/line-comment-cr",
+        "tokenizer-functions/phpcs/bare-call",
+        "tokenizer-functions/phpcs/named-function",
+        "tokenizer-functions/phpcs/nested-call",
+        "tokenizer-functions/phpcs/upstream-1",
+        "tokenizer-functions/phpcs/nested-functions",
+        "tokenizer-functions/phpcs/argument-list",
+        "tokenizer-functions/phpcs/paren-comments",
+        "tokenizer-functions/phpcs/echo-parentheses",
+        "tokenizer-functions/phpcs/upstream-1-expanded-tabs",
+        "tokenizer-functions/phpcbf/bare-call",
+        "tokenizer-functions/phpcbf/named-function",
+        "tokenizer-functions/phpcbf/nested-call",
+        "tokenizer-functions/phpcbf/upstream-1",
+        "tokenizer-functions/phpcbf/nested-functions",
+        "tokenizer-functions/phpcbf/argument-list",
+        "tokenizer-functions/phpcbf/paren-comments",
+        "tokenizer-functions/phpcbf/echo-parentheses",
+        "tokenizer-functions/phpcbf/upstream-1-expanded-tabs"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/Tokenizer.php"
@@ -31812,7 +31849,7 @@
     "expected_tokenizer_errors": 2,
     "native_comparisons": 0,
     "paired_gate": "Explicitly BLOCKED until native comparator exists",
-    "next": "Evaluate/build lossless native token stream, then first XML/serial-engine/native-rule/diagnostic path",
+    "next": "Focused flat and bounded function/call adapters now run; complete syntax, auxiliary state and tokenizer acceptance remain open",
     "limits": [
       "Original source and all fields retained; pin-specific auxiliary IgnoreList projection",
       "No Config constructor/File preprocessing/native lexer or engine parity",
@@ -31831,10 +31868,10 @@
     "decision": "docs/adr/0060-native-raw-lexer.md",
     "seed_sources": 22,
     "native_phpcs_comparisons": 0,
-    "paired_gate": "Full paired tokenizer remains BLOCKED; focused flat adapter is tracked separately",
+    "paired_gate": "Full paired tokenizer remains BLOCKED; focused flat and function/call adapters are tracked separately",
     "limits": [
       "Raw kinds and boundaries differ from PHPCS",
-      "PHPCS positions, annotations, mapping and nesting behavior remain unimplemented",
+      "Raw lexing itself supplies no PHPCS positions or relationships; separate adapters implement their documented subsets",
       "No linting, fixing, ecosystem or performance claim; M1 and M2 incomplete"
     ]
   },
@@ -31869,11 +31906,11 @@
     ],
     "fixtures": "fixtures/engine/line-endings.json",
     "reference": "fixtures/engine/line-endings-reference.json",
-    "evidence": "compatibility/baselines/php-tag-transitions.json",
-    "decision": "docs/adr/0063-php-tag-transition-mapping.md",
-    "native_comparisons": 16,
-    "explicit_native_mapping_rejections": 1,
-    "upstream_rule_fixture_gate": "BLOCKED: fixture 1 requires function/call/scope mapping; unchanged fixture 2 passes native comparison",
+    "evidence": "compatibility/baselines/php-function-maps.json",
+    "decision": "docs/adr/0066-bounded-function-token-maps.md",
+    "native_comparisons": 17,
+    "explicit_native_mapping_rejections": 0,
+    "upstream_rule_fixture_gate": "Both unchanged source fixtures pass the default File/Reporter comparisons; full upstream PHPUnit and fixing remain BLOCKED",
     "local_command": "cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
       "Default UTF-8/tab-width/short-tag/check settings only",
@@ -31918,9 +31955,9 @@
     ],
     "fixtures": "fixtures/engine/native-cli.json",
     "reference": "fixtures/engine/native-cli-reference.json",
-    "evidence": "compatibility/baselines/native-catalog-startup.json",
-    "decision": "docs/adr/0065-native-catalog-startup.md",
-    "native_comparisons": 8,
+    "evidence": "compatibility/baselines/php-function-maps.json",
+    "decision": "docs/adr/0066-bounded-function-token-maps.md",
+    "native_comparisons": 9,
     "mismatches": 0,
     "local_command": "cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
@@ -31931,6 +31968,28 @@
       "Filesystem lookup remains authoritative; physical shadow/history selections fail explicitly",
       "Native execution invokes no PHP/Docker or extension code and writes no source; later errors emit no partial JSON",
       "M1/M2 and complete rule/report/fixer/ecosystem acceptance remain open; no benchmark claim"
+    ]
+  },
+  "m2_function_token_maps": {
+    "status": "partial",
+    "scope": "Every lexical/mapped field for nine bounded named-function/call sources, including upstream fixture 1 at tab widths zero and four",
+    "implementation_path": [
+      "crates/tokenizer/src/phpcs/mapped.rs",
+      "crates/tokenizer/src/phpcs.rs",
+      "crates/xtask/src/tokenizer_parity.rs"
+    ],
+    "fixtures": "fixtures/tokenizer/function-cases.json",
+    "reference": "fixtures/tokenizer/function-reference.json",
+    "evidence": "compatibility/baselines/php-function-maps.json",
+    "decision": "docs/adr/0066-bounded-function-token-maps.md",
+    "native_comparisons": 18,
+    "oracle_tokens_in_compact_reference": 207,
+    "limits": [
+      "Named functions with empty parameter lists and simple nested calls/method calls only",
+      "Flat API admission unchanged; general grammar/other scopes/parameters/types/annotations/incomplete delimiters/PHP-HTML inside scopes remain unsupported",
+      "No auxiliary tokenizer state comparison or full tokenizer acceptance",
+      "64 active parenthesis/curly entries; 100000 nested-parenthesis/condition snapshot entries",
+      "No PHP/Docker invocation in native execution, no source mutation or performance claim; M1/M2 remain incomplete"
     ]
   }
 }
