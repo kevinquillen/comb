@@ -5,6 +5,41 @@ use std::time::Duration;
 use comb_xtask::compare::{Mismatch, Observation, compare};
 use comb_xtask::process::capture;
 
+/// The first native rule/report path must run without PHP, Docker or source mutation.
+#[test]
+fn native_development_lint_works_with_empty_path_and_findings_exit() {
+    let directory = tempfile::tempdir().unwrap();
+    let xml = directory.path().join("rules.xml");
+    let file = directory.path().join("input.php");
+    std::fs::write(
+        &xml,
+        br#"<ruleset><rule ref="Generic.Files.LineEndings"/></ruleset>"#,
+    )
+    .unwrap();
+    let source = b"<?php echo 'would execute';\r\n";
+    std::fs::write(&file, source).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+        .args(["lint", "--standard"])
+        .arg(&xml)
+        .arg(&file)
+        .env("PATH", "")
+        .current_dir(directory.path())
+        .stdin(std::process::Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stderr.is_empty(), "{:?}", output.stderr);
+    let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["totals"]["errors"], 1);
+    let messages = &report["files"][file.to_str().unwrap()]["messages"];
+    assert_eq!(
+        messages[0]["source"],
+        "Generic.Files.LineEndings.InvalidEOLChar"
+    );
+    assert_eq!(messages[0]["fixable"], true);
+    assert_eq!(std::fs::read(&file).unwrap(), source);
+}
+
 /// Raw inspection must work without external programs and treat PHP as data.
 #[test]
 fn native_raw_dump_preserves_bytes_without_executing_source() {
