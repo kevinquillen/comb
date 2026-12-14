@@ -33,8 +33,11 @@ original-byte spans, and verifies every token against the source. Gaps, overlaps
 changed bytes, incomplete coverage, oversized input, lexical errors and output
 vector allocation failures return errors without a partial stream. A defensive
 token-count bound catches repeated returned tokens. It cannot interrupt an
-infinite loop inside a backend call. Short tags are disabled to match the current
-oracle environment. Syntax errors identify byte offsets and display offending
+infinite loop inside a backend call. Short tags were initially disabled based on
+an incorrect assumption about the oracle environment. The file/rule integration
+oracle exposed `short_open_tag=1`; a failing regression now requires enabled short
+tags. The original 22-source checks contained no short-tag input and did not cover
+that setting. Syntax errors identify byte offsets and display offending
 bytes as hex, retaining the underlying typed cause separately.
 
 The wrapper contains no unsafe Rust. The dependency has guarded unchecked input

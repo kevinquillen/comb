@@ -109,7 +109,7 @@ impl std::error::Error for Error {
 
 /// Lex native PHP bytes without executing source or reading files, PHP or runtime INI.
 ///
-/// Short open tags are disabled, matching the pinned oracle's current setting;
+/// Short open tags are enabled, matching the observed pinned oracle setting;
 /// standard `<?php` and `<?=` tags remain recognized. Returned kinds and boundaries
 /// are raw lexer output, not PHPCS's adapted tokens or scope/position metadata.
 /// Every returned byte range is checked against the same borrowed source, and
@@ -139,7 +139,7 @@ pub fn lex(source: &[u8]) -> Result<TokenStream<'_>, Error> {
     let mut lexer = Lexer::new(
         Input::new(FileId::zero(), source),
         LexerSettings {
-            enable_short_tags: false,
+            enable_short_tags: true,
         },
     );
     let mut tokens = Vec::new();
