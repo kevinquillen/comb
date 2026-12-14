@@ -23,6 +23,8 @@ struct Case {
     tab_width: u8,
     expected_status: String,
     expected_types: Vec<String>,
+    upstream_source: Option<String>,
+    upstream_sha256: Option<String>,
 }
 
 /// Decode binary fields without interpreting PHP, paths or UTF-8 source data.
@@ -199,7 +201,7 @@ fn stage(value: &Value, source: &[u8], mapped: bool) -> Result<(usize, BTreeSet<
 /// environments, pin drift, failed processes or malformed/unexpected observations.
 /// Only ignored artifacts are written; native commands never invoke PHP.
 pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
-    run_inner(root, oracle_only, false)
+    run_inner(root, oracle_only, false, false)
 }
 
 /// Compare every lexical and mapped token field in the explicit flat-source suite.
@@ -208,12 +210,20 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
 /// # Errors
 /// Returns oracle, native adapter, integrity or exact token-field mismatch errors.
 pub fn run_flat(root: &Path, oracle_only: bool) -> Result<()> {
-    run_inner(root, oracle_only, true)
+    run_inner(root, oracle_only, true, false)
+}
+
+/// Compare complete lexical/mapped fields for bounded named functions and calls.
+/// # Errors
+/// Returns the pin, capture and exact field comparison errors of the flat suite.
+/// Auxiliary tokenizer state and other mapping contexts remain outside this gate.
+pub fn run_functions(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, false, true)
 }
 
 /// Capture shared pinned APIs, optionally comparing the bounded flat native adapter.
-fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
-    if !oracle_only && !flat {
+fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Result<()> {
+    if !oracle_only && !flat && !functions {
         return Err(Error::Blocked("native tokenizer comparison is not implemented; use --oracle-only for the pinned baseline".into()));
     }
     if std::env::consts::OS != "linux" {
@@ -221,7 +231,9 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if flat {
+    let suite_bytes = fs::read(root.join(if functions {
+        "fixtures/tokenizer/function-cases.json"
+    } else if flat {
         "fixtures/tokenizer/flat-cases.json"
     } else {
         "fixtures/tokenizer/cases.json"
@@ -235,9 +247,33 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
             .ok_or_else(|| Error::Invalid("missing pin".into()))?,
     )?;
     oracle::verify(root)?;
+    for case in &suite.cases {
+        match (&case.upstream_source, &case.upstream_sha256) {
+            (None, None) => (),
+            (Some(path), Some(digest))
+                if path == "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc" =>
+            {
+                let original = fs::read(root.join(".upstream/PHP_CodeSniffer").join(path))?;
+                if original != bytes(&case.source_hex)?
+                    || *digest != format!("{:x}", Sha256::digest(&original))
+                {
+                    return Err(Error::Invalid(
+                        "imported tokenizer fixture bytes or digest drift".into(),
+                    ));
+                }
+            }
+            _ => {
+                return Err(Error::Invalid(
+                    "unreviewed imported tokenizer fixture".into(),
+                ));
+            }
+        }
+    }
     let directory = oracle::artifacts(
         root,
-        if flat {
+        if functions {
+            "tokenizer-functions"
+        } else if flat {
             "tokenizer-flat"
         } else {
             "tokenizer-oracle"
@@ -273,7 +309,7 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
             )));
         }
         let output: Value = serde_json::from_slice(&fs::read(capture_path.join("stdout.bin"))?)?;
-        if flat && output["short_open_tag"] != "1" {
+        if (flat || functions) && output["short_open_tag"] != "1" {
             return Err(Error::Blocked(
                 "flat native tokenizer expects the observed oracle short_open_tag=1".into(),
             ));
@@ -322,7 +358,7 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
                 bytes(outcome["message_hex"].as_str().unwrap_or("invalid"))?;
                 json!({"tokenizer_error":outcome["class"]})
             };
-            if flat && !oracle_only {
+            if (flat || functions) && !oracle_only {
                 let native =
                     native_stages(&source, &bytes(&case.eol_hex)?, case.tab_width as usize)
                         .map_err(|error| {
@@ -353,7 +389,8 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
     )?;
     if !oracle_only {
         println!(
-            "Flat tokenizer: {} comparisons, {} mismatches; artifacts: {}",
+            "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
+            if functions { "Function/call" } else { "Flat" },
             receipts.len(),
             mismatches.len(),
             directory.display()
@@ -372,17 +409,18 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
     Ok(())
 }
 
-/// Render every token field in the supported flat model, preserving PHP key order.
+/// Render every supported token field and mapping relationship in PHP key order.
 fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
-    use comb_tokenizer::phpcs::{self, Code};
+    use comb_tokenizer::phpcs::{Code, mapped, mapped::Relationship};
     let tokens =
-        phpcs::tokenize(source, eol, width).map_err(|error| Error::Blocked(error.to_string()))?;
+        mapped::tokenize(source, eol, width).map_err(|error| Error::Blocked(error.to_string()))?;
     let binary = |value: &[u8]| json!({"kind":"bytes", "hex":value.iter().map(|b| format!("{b:02x}")).collect::<String>()});
     let integer = |value: usize| json!({"kind":"int", "value":value});
     let stage = |mapped: bool| {
         let reconstructed = tokens
             .iter()
-            .flat_map(|token| {
+            .flat_map(|mapped_token| {
+                let token = &mapped_token.scalar;
                 if mapped {
                     token.orig_content.unwrap_or(&token.content)
                 } else {
@@ -391,7 +429,8 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
             })
             .copied()
             .collect::<Vec<_>>();
-        let records = tokens.iter().enumerate().map(|(index, token)| {
+        let records = tokens.iter().enumerate().map(|(index, mapped_token)| {
+            let token = &mapped_token.scalar;
             let code = match token.code { Code::Native(n) => integer(n as usize), Code::Custom(s) => binary(s.as_bytes()) };
             let mut fields = Vec::new();
             let mut field = |name: &str, value: Value| fields.push(json!({"name":name,"value":value}));
@@ -404,8 +443,22 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
                 field("column", integer(token.column));
                 if let Some(original) = token.orig_content { field("orig_content", binary(original)); }
                 field("length", integer(token.length));
-                field("level", integer(0));
-                field("conditions", json!({"kind":"array","entries":[]}));
+                for relation in &mapped_token.relationships {
+                    let value = match relation {
+                        Relationship::ParenthesisCloser(value) => value.map_or_else(||json!({"kind":"null"}), integer),
+                        Relationship::NestedParenthesis(value) => json!({"kind":"array","entries":value.iter().map(|(open,close)|vec![integer(*open),integer(*close)]).collect::<Vec<_>>()}),
+                        Relationship::ParenthesisOpener(value) | Relationship::ParenthesisOwner(value)
+                        | Relationship::BracketOpener(value) | Relationship::BracketCloser(value)
+                        | Relationship::ScopeCondition(value) | Relationship::ScopeOpener(value)
+                        | Relationship::ScopeCloser(value) => integer(*value),
+                    };
+                    field(relation.name(), value);
+                }
+                field("level", integer(mapped_token.level));
+                field("conditions", json!({"kind":"array","entries":mapped_token.conditions.iter().map(|(index,code)| {
+                    let code=match code { Code::Native(n)=>integer(*n as usize), Code::Custom(s)=>binary(s.as_bytes()) };
+                    vec![integer(*index), code]
+                }).collect::<Vec<_>>()}));
             }
             json!({"index":index,"raw_start":token.span.start,"raw_end":token.span.end,"fields":fields})
         }).collect::<Vec<_>>();
@@ -417,6 +470,33 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Compact function-map records remain tied to the reviewed fixture bytes and pin.
+    #[test]
+    fn function_reference_matches_reviewed_input_identity() {
+        let bytes = include_bytes!("../../../fixtures/tokenizer/function-cases.json");
+        let suite: Suite = serde_json::from_slice(bytes).unwrap();
+        let reference: Value = serde_json::from_slice(include_bytes!(
+            "../../../fixtures/tokenizer/function-reference.json"
+        ))
+        .unwrap();
+        assert_eq!(
+            reference["fixture_sha256"],
+            format!("{:x}", Sha256::digest(bytes))
+        );
+        assert_eq!(reference["upstream_commit"], suite.upstream_commit);
+        assert_eq!(
+            reference["cases"].as_array().unwrap().len(),
+            suite.cases.len()
+        );
+        for (case, record) in suite
+            .cases
+            .iter()
+            .zip(reference["cases"].as_array().unwrap())
+        {
+            assert_eq!(record["id"], case.id);
+        }
+    }
 
     /// Unsafe identities, bytes and bounds must fail before any oracle process.
     #[test]
