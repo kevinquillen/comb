@@ -2,7 +2,7 @@
 
 These original, compact PHP byte fixtures begin M2 under the approved integration-
 first order. Run `cargo xtask parity --suite tokenizer --oracle-only`. The paired
-command remains explicitly blocked until a native comparator exists; oracle
+command remains explicitly blocked until a complete native comparator exists; oracle
 observations are not native parity or a working linter.
 
 The adapter calls the unchanged PHPCS PHP tokenizer twice per input: null Config
@@ -36,3 +36,20 @@ an expected outcome only for a declared case, never a silently skipped crash.
 Raw captures stay ignored. A compact baseline retains digests, counts and observed
 types. It does not establish the full PHP syntax/version/platform contract, native
 tokenization, File/CLI preprocessing, engine behavior or framework-standard parity.
+
+## Native flat token adaptation
+
+`cargo xtask parity --suite tokenizer-flat` compares all lexical and mapped token
+fields for the explicit 17 inputs in `flat-cases.json`, in both command modes.
+The 34 comparisons include integer/string code identity, PHP field order, original
+byte spans, display content, tab orig_content, UTF-8/invalid-byte lengths and scalar
+positions. It captures auxiliary state but does not compare it. Scope, bracket,
+parenthesis, annotation and other general mapping contexts are outside this suite.
+The full paired tokenizer command remains BLOCKED.
+
+`flat-reference.json` retains 106 actual oracle tokens in compact rows for native
+tests without PHP. Its header names each column and records capture provenance.
+Missing original content stays null in this compact test representation; the live
+comparator still distinguishes field absence and exact upstream field order.
+Native tests also require explicit rejection for all 13 original seed sources
+outside the current flat contract. They are not counted as passing token parity.

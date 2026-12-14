@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "M2 native raw lexer implemented on 22 seed sources; PHPCS adaptation and first engine/rule/report path next; M1 acceptance remains open"
+    "active_work": "M2 flat token adaptation verified on 17 inputs; first native rule/serial engine/diagnostic integration next; general mapping and M1 acceptance remain open"
   }
 }
