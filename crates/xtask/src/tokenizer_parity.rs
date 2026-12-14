@@ -199,7 +199,21 @@ fn stage(value: &Value, source: &[u8], mapped: bool) -> Result<(usize, BTreeSet<
 /// environments, pin drift, failed processes or malformed/unexpected observations.
 /// Only ignored artifacts are written; native commands never invoke PHP.
 pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
-    if !oracle_only {
+    run_inner(root, oracle_only, false)
+}
+
+/// Compare every lexical and mapped token field in the explicit flat-source suite.
+///
+/// Auxiliary state and general mapping contexts are outside this focused gate.
+/// # Errors
+/// Returns oracle, native adapter, integrity or exact token-field mismatch errors.
+pub fn run_flat(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, true)
+}
+
+/// Capture shared pinned APIs, optionally comparing the bounded flat native adapter.
+fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
+    if !oracle_only && !flat {
         return Err(Error::Blocked("native tokenizer comparison is not implemented; use --oracle-only for the pinned baseline".into()));
     }
     if std::env::consts::OS != "linux" {
@@ -207,7 +221,11 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join("fixtures/tokenizer/cases.json"))?;
+    let suite_bytes = fs::read(root.join(if flat {
+        "fixtures/tokenizer/flat-cases.json"
+    } else {
+        "fixtures/tokenizer/cases.json"
+    }))?;
     let suite: Suite = serde_json::from_slice(&suite_bytes)?;
     let lock: Value = serde_json::from_slice(&fs::read(root.join("upstream.lock.json"))?)?;
     validate(
@@ -217,7 +235,14 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
             .ok_or_else(|| Error::Invalid("missing pin".into()))?,
     )?;
     oracle::verify(root)?;
-    let directory = oracle::artifacts(root, "tokenizer-oracle")?;
+    let directory = oracle::artifacts(
+        root,
+        if flat {
+            "tokenizer-flat"
+        } else {
+            "tokenizer-oracle"
+        },
+    )?;
     let input = directory.join("inputs.json");
     fs::write(&input, serde_json::to_vec_pretty(&suite.cases.iter().map(|case| json!({
         "id":case.id,"source_hex":case.source_hex,"eol_hex":case.eol_hex,"tab_width":case.tab_width
@@ -226,7 +251,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
     fs::write(
         directory.join("context.json"),
         serde_json::to_vec_pretty(&json!({
-            "scope":suite.scope,"upstream_lock":lock,"oracle_only":true,
+            "scope":suite.scope,"upstream_lock":lock,"oracle_only":oracle_only,
             "suite_sha256":format!("{:x}",Sha256::digest(&suite_bytes)),
             "input_sha256":format!("{:x}",Sha256::digest(fs::read(&input)?)),
             "adapter_sha256":format!("{:x}",Sha256::digest(fs::read(root.join("compatibility/oracle/tokenizer.php"))?)),
@@ -234,6 +259,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
         }))?,
     )?;
     let mut receipts = Vec::new();
+    let mut mismatches = Vec::new();
     for mode in ["phpcs", "phpcbf"] {
         let capture_path = directory.join(mode);
         let capture = oracle::tokenizer(root, &input, mode, &capture_path)?;
@@ -291,21 +317,96 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
                 bytes(outcome["message_hex"].as_str().unwrap_or("invalid"))?;
                 json!({"tokenizer_error":outcome["class"]})
             };
+            if flat && !oracle_only {
+                let native =
+                    native_stages(&source, &bytes(&case.eol_hex)?, case.tab_width as usize)
+                        .map_err(|error| {
+                            Error::Blocked(format!(
+                                "{}/{mode}: {error}; artifacts: {}",
+                                case.id,
+                                directory.display()
+                            ))
+                        })?;
+                fs::write(
+                    capture_path.join(format!("{}-native.json", case.id)),
+                    serde_json::to_vec_pretty(&native)?,
+                )?;
+                if native["lexical"] != outcome["lexical"] || native["mapped"] != outcome["mapped"]
+                {
+                    mismatches.push(format!("{mode}/{}", case.id));
+                }
+            }
             receipts.push(json!({"mode":mode,"id":case.id,"status":case.expected_status,"observation":counts}));
         }
     }
     fs::write(
         directory.join("summary.json"),
         serde_json::to_vec_pretty(&json!({
-            "oracle_only":true,"oracle_cases":receipts.len(),"native_comparisons":0,"failures":0,"results":receipts
+            "oracle_only":oracle_only,"oracle_cases":receipts.len(),"native_comparisons":if oracle_only {0} else {receipts.len()},
+            "scope":suite.scope,"auxiliary_state_compared":false,"failures":mismatches.len(),"mismatches":mismatches,"results":receipts
         }))?,
     )?;
+    if !oracle_only {
+        println!(
+            "Flat tokenizer: {} comparisons, {} mismatches; artifacts: {}",
+            receipts.len(),
+            mismatches.len(),
+            directory.display()
+        );
+        return if mismatches.is_empty() {
+            Ok(())
+        } else {
+            Err(Error::Blocked("flat token field comparisons failed".into()))
+        };
+    }
     println!(
         "Tokenizer oracle: {} observations, no native comparisons; artifacts: {}",
         receipts.len(),
         directory.display()
     );
     Ok(())
+}
+
+/// Render every token field in the supported flat model, preserving PHP key order.
+fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
+    use comb_tokenizer::phpcs::{self, Code};
+    let tokens =
+        phpcs::tokenize(source, eol, width).map_err(|error| Error::Blocked(error.to_string()))?;
+    let binary = |value: &[u8]| json!({"kind":"bytes", "hex":value.iter().map(|b| format!("{b:02x}")).collect::<String>()});
+    let integer = |value: usize| json!({"kind":"int", "value":value});
+    let stage = |mapped: bool| {
+        let reconstructed = tokens
+            .iter()
+            .flat_map(|token| {
+                if mapped {
+                    token.orig_content.unwrap_or(&token.content)
+                } else {
+                    &source[token.span.clone()]
+                }
+            })
+            .copied()
+            .collect::<Vec<_>>();
+        let records = tokens.iter().enumerate().map(|(index, token)| {
+            let code = match token.code { Code::Native(n) => integer(n as usize), Code::Custom(s) => binary(s.as_bytes()) };
+            let mut fields = Vec::new();
+            let mut field = |name: &str, value: Value| fields.push(json!({"name":name,"value":value}));
+            if token.code_first { field("code", code.clone()); }
+            field("type", binary(token.name.as_bytes()));
+            if !token.code_first { field("code", code); }
+            field("content", binary(if mapped { &token.content } else { &source[token.span.clone()] }));
+            if mapped {
+                field("line", integer(token.line));
+                field("column", integer(token.column));
+                if let Some(original) = token.orig_content { field("orig_content", binary(original)); }
+                field("length", integer(token.length));
+                field("level", integer(0));
+                field("conditions", json!({"kind":"array","entries":[]}));
+            }
+            json!({"index":index,"raw_start":token.span.start,"raw_end":token.span.end,"fields":fields})
+        }).collect::<Vec<_>>();
+        json!({"tokens":records,"reconstruction_hex":binary(&reconstructed)["hex"],"reconstructs_source":reconstructed == source})
+    };
+    Ok(json!({"lexical":stage(false),"mapped":stage(true)}))
 }
 
 #[cfg(test)]
