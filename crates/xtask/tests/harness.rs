@@ -5,6 +5,87 @@ use std::time::Duration;
 use comb_xtask::compare::{Mismatch, Observation, compare};
 use comb_xtask::process::capture;
 
+/// A hundred explicit files must be checked in one native process with aggregate totals.
+#[test]
+fn native_batch_reports_one_hundred_errors_without_external_programs() {
+    let directory = tempfile::tempdir().unwrap();
+    let xml = directory.path().join("rules.xml");
+    std::fs::write(
+        &xml,
+        include_bytes!("../../../fixtures/engine/line-endings-ruleset.xml"),
+    )
+    .unwrap();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_comb-xtask"));
+    command.args(["lint", "--standard"]).arg(&xml);
+    let mut files = Vec::new();
+    let source = b"<?php echo 'not executed';\n";
+    for index in 1..=100 {
+        let path = directory.path().join(format!("example-{index:03}.php"));
+        std::fs::write(&path, source).unwrap();
+        command.arg(&path);
+        files.push(path);
+    }
+    let output = command
+        .env("PATH", "")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stderr.is_empty());
+    let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(
+        report["totals"],
+        serde_json::json!({"errors":100,"warnings":0,"fixable":100})
+    );
+    assert_eq!(report["files"].as_object().unwrap().len(), 100);
+    for path in files {
+        assert_eq!(
+            report["files"][path.to_str().unwrap()]["messages"]
+                .as_array()
+                .unwrap()
+                .len(),
+            1
+        );
+        assert_eq!(std::fs::read(path).unwrap(), source);
+    }
+}
+
+/// Later read/parse failures, duplicates and empty lists must never emit partial JSON.
+#[test]
+fn native_batch_failures_emit_no_partial_report() {
+    let directory = tempfile::tempdir().unwrap();
+    let xml = directory.path().join("rules.xml");
+    std::fs::write(
+        &xml,
+        include_bytes!("../../../fixtures/engine/line-endings-ruleset.xml"),
+    )
+    .unwrap();
+    let good = directory.path().join("good.php");
+    let bad = directory.path().join("bad.php");
+    let missing = directory.path().join("missing.php");
+    std::fs::write(&good, b"<?php echo 1;\n").unwrap();
+    std::fs::write(&bad, b"<?php function unsupported() {}\n").unwrap();
+    for inputs in [
+        vec![],
+        vec![&good, &bad],
+        vec![&good, &missing],
+        vec![&good, &good],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_comb-xtask"))
+            .args(["lint", "--standard"])
+            .arg(&xml)
+            .args(inputs)
+            .env("PATH", "")
+            .stdin(std::process::Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(1));
+        assert!(output.stdout.is_empty());
+        assert!(!output.stderr.is_empty());
+    }
+    assert_eq!(std::fs::read(good).unwrap(), b"<?php echo 1;\n");
+}
+
 /// The first native rule/report path must run without PHP, Docker or source mutation.
 #[test]
 fn native_development_lint_works_with_empty_path_and_findings_exit() {

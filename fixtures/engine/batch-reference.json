@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Actual multi-file Reporter JSON byte digests, totals and default exit codes; platform terminal newline normalized only",
+  "capture": ".artifacts/line-endings-batch-1797224060006622048-1609834",
+  "capture_sha256": "5fa0970e9e4a7782068f08d53a1ea145b9de51720e30ca559a8726278025b3af",
+  "fixture_sha256": "092336f75200a5b737dd88ece94f9a338e876c7ab72c024361559c14bf64759c",
+  "results": [
+    {
+      "id": "hundred-errors",
+      "report_sha256": "b70821bd0546c169e045a93729c1869410888ee8fa985d16a64d7a297bfe242a",
+      "totals": {
+        "errors": 100,
+        "warnings": 0,
+        "fixable": 100
+      },
+      "files": 100,
+      "exit_code": 1
+    },
+    {
+      "id": "mixed-results",
+      "report_sha256": "21924bc1da709cf64123a5f97e18767d6131441f5e58fd65fb0480fb5bd5f753",
+      "totals": {
+        "errors": 1,
+        "warnings": 1,
+        "fixable": 1
+      },
+      "files": 4,
+      "exit_code": 3
+    }
+  ]
+}
