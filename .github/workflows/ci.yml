@@ -108,6 +108,8 @@ jobs:
         run: cargo xtask parity --suite tokenizer --oracle-only
       - name: Compare supported flat PHP token fields
         run: cargo xtask parity --suite tokenizer-flat
+      - name: Compare first native rule and file/report pipeline
+        run: cargo xtask parity --suite line-endings-engine
       - name: Archive raw oracle evidence
         if: always()
         run: |

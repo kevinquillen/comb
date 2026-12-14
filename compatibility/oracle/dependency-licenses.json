@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Locked third-party Rust workspace dependencies for CLI/configuration, native raw PHP lexing and development tooling. Raw lexer coverage is not PHPCS token metadata or native linting parity. Composer dependencies remain oracle-only.",
+  "scope": "Locked third-party Rust dependencies for CLI/configuration, native byte lexing, first rule/development JSON pipeline and tooling. Registry versions/checksums unchanged by comb-engine. Full native CLI/tokenizer/rule parity remains incomplete; Composer is oracle-only.",
   "rust": [
     {
       "name": "aho-corasick",
