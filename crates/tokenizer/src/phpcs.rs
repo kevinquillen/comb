@@ -1,4 +1,5 @@
 //! Explicitly limited PHPCS adaptation for flat source without mapping contexts.
+pub mod mapped;
 use std::{borrow::Cow, ops::Range};
 
 /// A pinned PHP integer token code or PHPCS's string-valued custom code.
@@ -91,6 +92,16 @@ pub fn tokenize<'source>(
     eol: &[u8],
     tab_width: usize,
 ) -> Result<Vec<Token<'source>>, Error> {
+    tokenize_inner(source, eol, tab_width, false)
+}
+
+/// Share byte splitting and position handling while keeping mapping admission explicit.
+fn tokenize_inner<'source>(
+    source: &'source [u8],
+    eol: &[u8],
+    tab_width: usize,
+    mapping: bool,
+) -> Result<Vec<Token<'source>>, Error> {
     use crate::RawKind;
     if !matches!(eol, b"\n" | b"\r\n" | b"\r") || tab_width > 16 {
         return Err(Error::Settings);
@@ -152,6 +163,26 @@ pub fn tokenize<'source>(
                 }
                 ("T_COMMENT", Code::Native(392))
             }
+            RawKind::Function if mapping => ("T_FUNCTION", Code::Native(310)),
+            RawKind::Identifier if mapping => ("T_STRING", Code::Native(262)),
+            RawKind::MinusGreaterThan if mapping => ("T_OBJECT_OPERATOR", Code::Native(389)),
+            RawKind::LeftParenthesis if mapping => (
+                "T_OPEN_PARENTHESIS",
+                Code::Custom("PHPCS_T_OPEN_PARENTHESIS"),
+            ),
+            RawKind::RightParenthesis if mapping => (
+                "T_CLOSE_PARENTHESIS",
+                Code::Custom("PHPCS_T_CLOSE_PARENTHESIS"),
+            ),
+            RawKind::LeftBrace if mapping => (
+                "T_OPEN_CURLY_BRACKET",
+                Code::Custom("PHPCS_T_OPEN_CURLY_BRACKET"),
+            ),
+            RawKind::RightBrace if mapping => (
+                "T_CLOSE_CURLY_BRACKET",
+                Code::Custom("PHPCS_T_CLOSE_CURLY_BRACKET"),
+            ),
+            RawKind::Comma if mapping => ("T_COMMA", Code::Custom("PHPCS_T_COMMA")),
             RawKind::Equal => ("T_EQUAL", Code::Custom("PHPCS_T_EQUAL")),
             RawKind::Semicolon => ("T_SEMICOLON", Code::Custom("PHPCS_T_SEMICOLON")),
             _ => return Err(Error::Unsupported { byte: start }),
