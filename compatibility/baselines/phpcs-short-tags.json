@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "gates": {
+    "unit_integration": 303,
+    "doctests": 23,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_parity": "BLOCKED",
+    "full_tokenizer": "BLOCKED"
+  },
+  "no_performance_claim": true,
+  "m1_complete": false,
+  "m2_complete": false,
+  "scope": "Observed short_open_tag=1 correction and exact flat token fields; no general metadata parity",
+  "oracle_setting": "1",
+  "native_setting": true,
+  "initial_failure": "Raw short tag was InlineText instead of ShortOpenTag; regression failed before changing the backend setting",
+  "artifacts": ".artifacts/tokenizer-flat-1797216382316245944-1530895",
+  "native_comparisons": 36,
+  "mismatches": 0,
+  "reference_tokens": 113,
+  "context_sha256": "c128e25f12eafbcc130cf1ded1eebb28f3f117f3c683b024e26ed851802805be",
+  "summary_sha256": "e165ee97c201e40373d0948f1e6c04a2d0540f391059dd375a4ef8ac0373917d",
+  "source_sha256": {
+    "crates/tokenizer/src/lib.rs": "bb1d1ff23e0da85477409d2e758257783ec50c942a3c2b5cb9a8142c20750003",
+    "crates/tokenizer/src/phpcs.rs": "046f1910ead0a7fb9d1f379e5ce95c7d38aaddbd4b82e6b02eb2167da6a28015",
+    "crates/tokenizer/tests/raw.rs": "41d0ef0648c099f95fa3a8ee30e4f87e218d3a5c3bf3424ce98d4548faa99b5b",
+    "fixtures/tokenizer/flat-cases.json": "13d056b618a162451e5364f8f39e41b6b2093038f58f46eb8f90425b1ce837b4",
+    "fixtures/tokenizer/flat-reference.json": "bd061e227f7337cfea1ef44297387ef6fc248e355b786de92c4919d005b07423",
+    "crates/xtask/src/tokenizer_parity.rs": "1cf9d5e813e53a347d7ca4e308c5c3b01f4d8e83746f668f2a83927b5b3a545e"
+  },
+  "limits": [
+    "18 flat inputs only; no general maps or auxiliary state comparison",
+    "Prior 22-source raw baseline lacked short tags and did not cover this setting"
+  ]
+}

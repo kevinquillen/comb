@@ -44,10 +44,18 @@ alone do not establish PHPCS token parity. See
 [ADR0060](adr/0060-native-raw-lexer.md).
 
 Initial PHPCS adaptation now compares the complete lexical/mapped token fields
-for 17 flat inputs in both modes. General maps and auxiliary state parity remain
+for 18 flat inputs in both modes. General maps and auxiliary state parity remain
 open, with unsupported contexts rejected explicitly. See
 [ADR0061](adr/0061-flat-phpcs-token-adaptation.md). The next integration target is
 the first native rule through a serial engine and matching diagnostic output.
+
+That initial development path now binds Generic.Files.LineEndings directly from
+the shared XML model and compares JSON bytes, metrics and default exit codes on
+15 supported inputs. Both unchanged upstream rule fixtures still require missing
+token maps and remain separately reported blockers. The stable CLI and complete
+milestone gates remain open. See [the local example](../fixtures/engine/README.md)
+and [ADR0062](adr/0062-first-native-rule-pipeline.md). Native catalog resolution,
+stable startup dispatch and broader token mapping are the next integration work.
 
 ## Remaining milestones
 

@@ -88,9 +88,22 @@ invalid bytes, truncations, typed errors and source-as-data with empty PATH.
 Those are raw-layer checks, not token metadata comparisons or a full M2 gate.
 
 `cargo xtask parity --suite tokenizer-flat` compares every lexical and mapped
-token field for 17 explicitly supported flat inputs in both modes, including tab
+token field for 18 explicitly supported flat inputs in both modes, including tab
 expansion, UTF-8 fallback, original byte ranges and integer/string code identity.
 Auxiliary tokenizer state and general mapping contexts are outside that focused
 gate. A compact actual oracle reference runs as native tests without PHP; all 13
 unsupported original seeds have explicit rejection regressions. The full paired
 tokenizer remains BLOCKED. See [ADR0061](adr/0061-flat-phpcs-token-adaptation.md).
+
+The short-tag regression extends the flat gate to 18 inputs/36 comparisons and
+113 retained reference tokens. The earlier 17-input baseline remains historical.
+Both live tokenizer and engine gates now verify the observed short_open_tag=1.
+
+`cargo xtask parity --suite line-endings-engine` runs the actual pinned File,
+LineEndings rule, Reporter and default exit calculation. It compares exact JSON
+bytes, metrics and exit codes for 15 supported sources. The two unchanged upstream
+rule fixtures are captured and verified but explicitly rejected by native mapping;
+their rejections are not passing native comparisons. The local developer lint
+process test uses empty PATH and verifies findings exit status and unchanged source.
+See [fixture details](../fixtures/engine/README.md). Runner/CLI, full rule coverage
+and complete tokenizer parity remain unavailable.

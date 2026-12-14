@@ -3,14 +3,21 @@
 Comb is a behavioral Rust port of PHPCS and PHPCBF. The initial M1
 CLI/configuration slice is in progress after the Phase Zero bootstrap.
 The repository contains native informational entry points, development tooling,
-an upstream inventory, and oracle baselines. Native analysis and fixing are not
-implemented.
+an upstream inventory, and oracle baselines. A limited native rule pipeline is
+available through development tooling; stable CLI analysis and fixing remain
+unavailable.
 
 Existing XML rulesets and upstream CLI behavior are the compatibility contract.
 Optional TOML configuration follows core parity. No compatibility or speedup is
 claimed beyond the explicitly tested scopes.
 
 ## Native CLI preview
+
+The first native rule can be exercised locally with
+`cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php`.
+It emits JSON and exits 1 for the deliberately mismatched line ending. This
+single-rule development path uses the shared XML model without PHP or Docker;
+see [its supported scope and blockers](fixtures/engine/README.md).
 
 ```sh
 cargo build --workspace --locked
@@ -169,7 +176,7 @@ implementation milestones.
 
 The planned diagnostic, real-project and performance gates, including their
 GitHub Actions split, are described in [the testing plan](docs/testing.md).
-These future gates do not imply native linting is available today.
+These future gates do not imply stable CLI linting or complete standard support.
 
 Upstream tests run in disposable container copies with networking disabled and
 the real repository mounted read-only. Git-dependent tests only modify those

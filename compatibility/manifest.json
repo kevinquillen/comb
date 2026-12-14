@@ -2232,7 +2232,7 @@
       "class": "PHP_CodeSniffer\\Reports\\Json",
       "declaration": "class",
       "id": "report:PHP_CodeSniffer\\Reports\\Json",
-      "implementation_path": null,
+      "implementation_path": "crates/engine/src/lib.rs",
       "imports": [
         "PHP_CodeSniffer\\Files\\File"
       ],
@@ -2252,9 +2252,25 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Partial single-file JSON bytes including default field/slash/Unicode escaping, counts and platform newline. Stable CLI/Runner, broader report lifecycle and corpus parity remain unimplemented; see ADR0062.",
+      "status": "partial",
+      "test_ids": [
+        "line-endings-engine/lf",
+        "line-endings-engine/crlf",
+        "line-endings-engine/cr",
+        "line-endings-engine/expected-crlf",
+        "line-endings-engine/single-line",
+        "line-endings-engine/single-line-ending",
+        "line-endings-engine/html",
+        "line-endings-engine/empty",
+        "line-endings-engine/empty-stdin",
+        "line-endings-engine/mixed",
+        "line-endings-engine/html-prefix",
+        "line-endings-engine/custom-eol",
+        "line-endings-engine/unicode-eol",
+        "line-endings-engine/tabs",
+        "line-endings-engine/short-tag"
+      ],
       "upstream_fixtures": [],
       "upstream_source": "src/Reports/Json.php"
     },
@@ -3649,7 +3665,7 @@
       "class": "PHP_CodeSniffer\\Standards\\Generic\\Sniffs\\Files\\LineEndingsSniff",
       "declaration": "class",
       "id": "sniff:Generic.Files.LineEndings",
-      "implementation_path": null,
+      "implementation_path": "crates/engine/src/lib.rs",
       "imports": [
         "PHP_CodeSniffer\\Files\\File",
         "PHP_CodeSniffer\\Sniffs\\Sniff"
@@ -3670,9 +3686,25 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Partial first native rule on explicit flat sources, metrics and JSON diagnostics/default exit bits. Both unchanged upstream unit fixtures remain blocked by native close-tag/call/scope mapping. No full rule, fixing or ecosystem parity; see ADR0062.",
+      "status": "partial",
+      "test_ids": [
+        "line-endings-engine/lf",
+        "line-endings-engine/crlf",
+        "line-endings-engine/cr",
+        "line-endings-engine/expected-crlf",
+        "line-endings-engine/single-line",
+        "line-endings-engine/single-line-ending",
+        "line-endings-engine/html",
+        "line-endings-engine/empty",
+        "line-endings-engine/empty-stdin",
+        "line-endings-engine/mixed",
+        "line-endings-engine/html-prefix",
+        "line-endings-engine/custom-eol",
+        "line-endings-engine/unicode-eol",
+        "line-endings-engine/tabs",
+        "line-endings-engine/short-tag"
+      ],
       "upstream_fixtures": [
         "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
         "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc.fixed",
@@ -12296,7 +12328,7 @@
       "class": "PHP_CodeSniffer\\Files\\File",
       "declaration": "class",
       "id": "source:PHP_CodeSniffer\\Files\\File",
-      "implementation_path": null,
+      "implementation_path": "crates/engine/src/lib.rs",
       "imports": [
         "PHP_CodeSniffer\\Config",
         "PHP_CodeSniffer\\Exceptions\\RuntimeException",
@@ -12594,9 +12626,25 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Partial native development File path over flat tokens, first LineEndings dispatch and mixed-EOL warning. General listeners, annotations, source preprocessing, timing/cache and Runner/LocalFile integration remain unimplemented; see ADR0062.",
+      "status": "partial",
+      "test_ids": [
+        "line-endings-engine/lf",
+        "line-endings-engine/crlf",
+        "line-endings-engine/cr",
+        "line-endings-engine/expected-crlf",
+        "line-endings-engine/single-line",
+        "line-endings-engine/single-line-ending",
+        "line-endings-engine/html",
+        "line-endings-engine/empty",
+        "line-endings-engine/empty-stdin",
+        "line-endings-engine/mixed",
+        "line-endings-engine/html-prefix",
+        "line-endings-engine/custom-eol",
+        "line-endings-engine/unicode-eol",
+        "line-endings-engine/tabs",
+        "line-endings-engine/short-tag"
+      ],
       "upstream_fixtures": [],
       "upstream_source": "src/Files/File.php"
     },
@@ -14510,7 +14558,7 @@
       "class": "PHP_CodeSniffer\\Util\\ExitCode",
       "declaration": "class",
       "id": "source:PHP_CodeSniffer\\Util\\ExitCode",
-      "implementation_path": null,
+      "implementation_path": "crates/engine/src/lib.rs",
       "imports": [
         "PHP_CodeSniffer\\Config",
         "PHP_CodeSniffer\\Reporter"
@@ -14525,9 +14573,25 @@
         }
       ],
       "parent": null,
-      "reason": "Native implementation and differential cases are not implemented.",
-      "status": "unstarted",
-      "test_ids": [],
+      "reason": "Partial default check-mode fixable/non-fixable exit bits verified through real Reporter. Config ignore flags, fixed counts and PHPCBF policy remain unimplemented; see ADR0062.",
+      "status": "partial",
+      "test_ids": [
+        "line-endings-engine/lf",
+        "line-endings-engine/crlf",
+        "line-endings-engine/cr",
+        "line-endings-engine/expected-crlf",
+        "line-endings-engine/single-line",
+        "line-endings-engine/single-line-ending",
+        "line-endings-engine/html",
+        "line-endings-engine/empty",
+        "line-endings-engine/empty-stdin",
+        "line-endings-engine/mixed",
+        "line-endings-engine/html-prefix",
+        "line-endings-engine/custom-eol",
+        "line-endings-engine/unicode-eol",
+        "line-endings-engine/tabs",
+        "line-endings-engine/short-tag"
+      ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/ExitCode.php"
     },
@@ -15558,7 +15622,7 @@
         }
       ],
       "parent": "PHP_CodeSniffer\\Tokenizers\\Tokenizer",
-      "reason": "Limited flat-source PHPCS identities, splitting and scalar positions; all token fields compared for 17 inputs in both modes. General token/scope/parenthesis/attribute/annotation maps, auxiliary state parity, wider tabs and other encodings remain unsupported. See ADR0061.",
+      "reason": "Limited flat PHPCS token identities, splitting and scalar positions on 18 inputs in both modes, including observed enabled short tags. General mapping, auxiliary state parity, wider tabs and other encodings remain unsupported; see ADR0062.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15578,6 +15642,7 @@
         "tokenizer-flat/phpcs/inline-tabs",
         "tokenizer-flat/phpcs/open-whitespace",
         "tokenizer-flat/phpcs/echo-tag",
+        "tokenizer-flat/phpcs/short-tag",
         "tokenizer-flat/phpcbf/empty",
         "tokenizer-flat/phpcbf/inline-html",
         "tokenizer-flat/phpcbf/open-only",
@@ -15594,7 +15659,8 @@
         "tokenizer-flat/phpcbf/multiline-comment",
         "tokenizer-flat/phpcbf/inline-tabs",
         "tokenizer-flat/phpcbf/open-whitespace",
-        "tokenizer-flat/phpcbf/echo-tag"
+        "tokenizer-flat/phpcbf/echo-tag",
+        "tokenizer-flat/phpcbf/short-tag"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/PHP.php"
@@ -15689,7 +15755,7 @@
         }
       ],
       "parent": null,
-      "reason": "Limited flat-source PHPCS identities, splitting and scalar positions; all token fields compared for 17 inputs in both modes. General token/scope/parenthesis/attribute/annotation maps, auxiliary state parity, wider tabs and other encodings remain unsupported. See ADR0061.",
+      "reason": "Limited flat PHPCS token identities, splitting and scalar positions on 18 inputs in both modes, including observed enabled short tags. General mapping, auxiliary state parity, wider tabs and other encodings remain unsupported; see ADR0062.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15709,6 +15775,7 @@
         "tokenizer-flat/phpcs/inline-tabs",
         "tokenizer-flat/phpcs/open-whitespace",
         "tokenizer-flat/phpcs/echo-tag",
+        "tokenizer-flat/phpcs/short-tag",
         "tokenizer-flat/phpcbf/empty",
         "tokenizer-flat/phpcbf/inline-html",
         "tokenizer-flat/phpcbf/open-only",
@@ -15725,7 +15792,8 @@
         "tokenizer-flat/phpcbf/multiline-comment",
         "tokenizer-flat/phpcbf/inline-tabs",
         "tokenizer-flat/phpcbf/open-whitespace",
-        "tokenizer-flat/phpcbf/echo-tag"
+        "tokenizer-flat/phpcbf/echo-tag",
+        "tokenizer-flat/phpcbf/short-tag"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/Tokenizer.php"
@@ -31719,7 +31787,7 @@
     "decision": "docs/adr/0060-native-raw-lexer.md",
     "seed_sources": 22,
     "native_phpcs_comparisons": 0,
-    "paired_gate": "Explicitly BLOCKED until native PHPCS adapter and comparator exist",
+    "paired_gate": "Full paired tokenizer remains BLOCKED; focused flat adapter is tracked separately",
     "limits": [
       "Raw kinds and boundaries differ from PHPCS",
       "PHPCS positions, annotations, mapping and nesting behavior remain unimplemented",
@@ -31728,22 +31796,45 @@
   },
   "m2_flat_token_adapter": {
     "status": "partial",
-    "scope": "Every lexical/mapped token field for 17 explicit flat sources; auxiliary state and general mapping contexts excluded",
+    "scope": "Every lexical/mapped token field for 18 explicit flat sources; auxiliary state and general mapping excluded",
     "implementation_path": [
       "crates/tokenizer/src/phpcs.rs",
       "crates/xtask/src/tokenizer_parity.rs"
     ],
     "fixtures": "fixtures/tokenizer/flat-cases.json",
     "reference": "fixtures/tokenizer/flat-reference.json",
-    "evidence": "compatibility/baselines/phpcs-flat-tokens.json",
-    "native_comparisons": 34,
+    "evidence": "compatibility/baselines/phpcs-short-tags.json",
+    "native_comparisons": 36,
     "unsupported_original_sources": 13,
     "decision": "docs/adr/0061-flat-phpcs-token-adaptation.md",
     "limits": [
       "No general scope/bracket/parenthesis/attribute/annotation maps",
       "No auxiliary tokenizer state comparison",
       "Full tokenizer and full project parity remain BLOCKED",
-      "No native linting, fixing, ecosystem or performance claim; M1 and M2 incomplete"
+      "No complete tokenizer, stable CLI, fixing, ecosystem or performance claim; M1 and M2 incomplete"
+    ]
+  },
+  "first_native_rule_pipeline": {
+    "status": "partial",
+    "scope": "First native shared-XML/direct-rule/serial File/JSON development path; stable CLI and Runner remain unimplemented",
+    "implementation_path": [
+      "crates/engine/src/lib.rs",
+      "crates/xtask/src/engine_parity.rs",
+      "compatibility/oracle/line-endings.php"
+    ],
+    "fixtures": "fixtures/engine/line-endings.json",
+    "reference": "fixtures/engine/line-endings-reference.json",
+    "evidence": "compatibility/baselines/native-line-endings-engine.json",
+    "decision": "docs/adr/0062-first-native-rule-pipeline.md",
+    "native_comparisons": 15,
+    "explicit_native_mapping_rejections": 2,
+    "upstream_rule_fixture_gate": "BLOCKED: unchanged fixtures require unimplemented mapping",
+    "local_command": "cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
+    "limits": [
+      "Default UTF-8/tab-width/short-tag/check settings only",
+      "XML includes, other directives, rules, overrides and patterns unsupported",
+      "Full tokenizer, Runner/CLI, complete rule and fixing remain unavailable",
+      "M1/M2 and all later acceptance gates remain incomplete; no performance claim"
     ]
   }
 }

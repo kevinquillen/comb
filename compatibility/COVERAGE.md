@@ -10,9 +10,9 @@ Counts include abstract declarations and interfaces where present.
 | cli-option | 1 | 48 | 0 | 0 |
 | filter | 4 | 0 | 0 | 0 |
 | generator | 4 | 0 | 0 | 0 |
-| report | 20 | 0 | 0 | 0 |
-| sniff | 204 | 0 | 0 | 0 |
-| source | 25 | 5 | 0 | 0 |
+| report | 19 | 1 | 0 | 0 |
+| sniff | 203 | 1 | 0 | 0 |
+| source | 23 | 7 | 0 | 0 |
 | standard | 7 | 0 | 0 | 0 |
 | tokenizer | 1 | 2 | 0 | 0 |
 
