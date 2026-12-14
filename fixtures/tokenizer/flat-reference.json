@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "scope": "Actual pinned flat token fields only; no general maps or auxiliary state parity",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "capture": ".artifacts/tokenizer-flat-1797189014351196470-1294538",
+  "capture_sha256": "198688414f469e5f673eaac4ef94cd551aa036e386722b001d1bd3d838878496",
+  "columns": [
+    "type",
+    "code",
+    "content_hex",
+    "raw_start",
+    "raw_end",
+    "line",
+    "column",
+    "length",
+    "ordered_field_names",
+    "orig_content_hex_or_null"
+  ],
+  "cases": [
+    {"id": "empty", "source_hex": "", "eol_hex": "0a", "tab_width": 0, "tokens": [
+
+    ]},
+    {"id": "inline-html", "source_hex": "3c703e48656c6c6f3c2f703e0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_INLINE_HTML", 267, "3c703e48656c6c6f3c2f703e0a", 0, 13, 1, 1, 12, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "open-only", "source_hex": "3c3f706870", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "echo", "source_hex": "3c3f706870206563686f20313b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 5, 6, 1, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 6, 10, 1, 7, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 10, 11, 1, 11, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 11, 12, 1, 12, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 12, 13, 1, 13, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 13, 14, 1, 14, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "crlf", "source_hex": "3c3f7068700d0a6563686f20313b0d0a", "eol_hex": "0d0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d0a", 5, 7, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 7, 11, 2, 1, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 11, 12, 2, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 12, 13, 2, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 13, 14, 2, 7, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d0a", 14, 16, 2, 8, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "unicode", "source_hex": "3c3f7068700a24cf80203d2027636166c3a9273b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 5, 6, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_VARIABLE", 266, "24cf80", 6, 9, 2, 1, 2, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 9, 10, 2, 3, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_EQUAL", "PHPCS_T_EQUAL", "3d", 10, 11, 2, 4, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 11, 12, 2, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "27636166c3a927", 12, 19, 2, 6, 6, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 19, 20, 2, 12, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 20, 21, 2, 13, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "invalid-utf8", "source_hex": "3c3f7068700a2f2f20ff0a2478203d2027fe273b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 5, 6, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_COMMENT", 392, "2f2f20ff0a", 6, 11, 2, 1, 4, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_VARIABLE", 266, "2478", 11, 13, 3, 1, 2, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 13, 14, 3, 3, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_EQUAL", "PHPCS_T_EQUAL", "3d", 14, 15, 3, 4, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 15, 16, 3, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "27fe27", 16, 19, 3, 6, 3, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 19, 20, 3, 9, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 20, 21, 3, 10, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "bom", "source_hex": "efbbbf3c3f7068700a6563686f20313b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_INLINE_HTML", 267, "efbbbf", 0, 3, 1, 1, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_OPEN_TAG", 394, "3c3f706870", 3, 8, 1, 2, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 8, 9, 1, 7, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 9, 13, 2, 1, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 13, 14, 2, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 14, 15, 2, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 15, 16, 2, 7, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 16, 17, 2, 8, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "no-final-newline", "source_hex": "3c3f7068700a6563686f20313b", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 5, 6, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 6, 10, 2, 1, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 10, 11, 2, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 11, 12, 2, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 12, 13, 2, 7, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "cr", "source_hex": "3c3f7068700d6563686f20313b0d", "eol_hex": "0d", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d", 5, 6, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 6, 10, 2, 1, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 10, 11, 2, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 11, 12, 2, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 12, 13, 2, 7, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d", 13, 14, 2, 8, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "visual-tabs", "source_hex": "3c3f7068700a092478203d202709273b0a", "eol_hex": "0a", "tab_width": 4, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 5, 6, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20202020", 6, 7, 2, 1, 4, ["code", "type", "content", "line", "column", "orig_content", "length", "level", "conditions"], "09"],
+      ["T_VARIABLE", 266, "2478", 7, 9, 2, 5, 2, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 9, 10, 2, 7, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_EQUAL", "PHPCS_T_EQUAL", "3d", 10, 11, 2, 8, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 11, 12, 2, 9, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "27202027", 12, 15, 2, 10, 4, ["code", "type", "content", "line", "column", "orig_content", "length", "level", "conditions"], "270927"],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 15, 16, 2, 14, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 16, 17, 2, 15, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "invalid-tab-segments", "source_hex": "3c3f706870206563686f2027ff09c3a9273b0a", "eol_hex": "0a", "tab_width": 4, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 5, 6, 1, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 6, 10, 1, 7, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 10, 11, 1, 11, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "27ff202020c3a927", 11, 17, 1, 12, 7, ["code", "type", "content", "line", "column", "orig_content", "length", "level", "conditions"], "27ff09c3a927"],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 17, 18, 1, 19, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 18, 19, 1, 20, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "multiline-string", "source_hex": "3c3f706870206563686f2027610a62273b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 5, 6, 1, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 6, 10, 1, 7, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 10, 11, 1, 11, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "27610a", 11, 14, 1, 12, 2, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_CONSTANT_ENCAPSED_STRING", 269, "6227", 14, 16, 2, 1, 2, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 16, 17, 2, 3, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 17, 18, 2, 4, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "multiline-comment", "source_hex": "3c3f7068700d0a2f2a20610d0a62202a2f0d0a6563686f20313b0d0a", "eol_hex": "0d0a", "tab_width": 4, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d0a", 5, 7, 1, 6, 0, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_COMMENT", 392, "2f2a20610d0a", 7, 13, 2, 1, 4, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_COMMENT", 392, "62202a2f", 13, 17, 3, 1, 4, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d0a", 17, 19, 3, 5, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 19, 23, 4, 1, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 23, 24, 4, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 24, 25, 4, 6, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 25, 26, 4, 7, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0d0a", 26, 28, 4, 8, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "inline-tabs", "source_hex": "6109c3a90a656e64", "eol_hex": "0a", "tab_width": 4, "tokens": [
+      ["T_INLINE_HTML", 267, "61202020c3a90a", 0, 5, 1, 1, 5, ["type", "code", "content", "line", "column", "orig_content", "length", "level", "conditions"], "6109c3a90a"],
+      ["T_INLINE_HTML", 267, "656e64", 5, 8, 2, 1, 3, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "open-whitespace", "source_hex": "3c3f70687020200a096563686f20313b0a", "eol_hex": "0a", "tab_width": 4, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f706870", 0, 5, 1, 1, 5, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20200a", 5, 8, 1, 6, 2, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20202020", 8, 9, 2, 1, 4, ["type", "code", "content", "line", "column", "orig_content", "length", "level", "conditions"], "09"],
+      ["T_ECHO", 291, "6563686f", 9, 13, 2, 5, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 13, 14, 2, 9, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 14, 15, 2, 10, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 15, 16, 2, 11, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 16, 17, 2, 12, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "echo-tag", "source_hex": "3c3f3d20313b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG_WITH_ECHO", 395, "3c3f3d", 0, 3, 1, 1, 3, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 3, 4, 1, 4, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 4, 5, 1, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 5, 6, 1, 6, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 6, 7, 1, 7, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]}
+  ]
+}

@@ -6,6 +6,11 @@ retain the full [license](compatibility/licenses/MAGO-1.40-MIT.txt).
 See [ADR0060](docs/adr/0060-native-raw-lexer.md) for source review, exact versions,
 dependency scope and the distinction between raw lexing and PHPCS adaptation.
 
+The limited native PHPCS token adapter in `crates/tokenizer/src/phpcs.rs`
+translates portions of the pinned PHP tokenizer and base Tokenizer position/tab
+handling. These portions retain the PHPCS BSD-3-Clause notices below. Its
+supported flat subset does not implement general token/scope/annotation mapping.
+
 PHPCS and PHPCBF are developed by PHPCSStandards and contributors, with earlier
 copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`. Its complete BSD-3-Clause license

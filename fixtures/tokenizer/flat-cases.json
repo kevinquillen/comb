@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Flat PHP token identities, ordered lexical/mapped fields and scalar positions; no general mapping contexts or auxiliary state parity",
+  "cases": [
+    {
+      "id": "empty",
+      "source_hex": "",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "inline-html",
+      "source_hex": "3c703e48656c6c6f3c2f703e0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_INLINE_HTML"
+      ]
+    },
+    {
+      "id": "open-only",
+      "source_hex": "3c3f706870",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_OPEN_TAG"
+      ]
+    },
+    {
+      "id": "echo",
+      "source_hex": "3c3f706870206563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_OPEN_TAG",
+        "T_ECHO"
+      ]
+    },
+    {
+      "id": "crlf",
+      "source_hex": "3c3f7068700d0a6563686f20313b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_ECHO"
+      ]
+    },
+    {
+      "id": "unicode",
+      "source_hex": "3c3f7068700a24cf80203d2027636166c3a9273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_VARIABLE"
+      ]
+    },
+    {
+      "id": "invalid-utf8",
+      "source_hex": "3c3f7068700a2f2f20ff0a2478203d2027fe273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_COMMENT"
+      ]
+    },
+    {
+      "id": "bom",
+      "source_hex": "efbbbf3c3f7068700a6563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_OPEN_TAG"
+      ]
+    },
+    {
+      "id": "no-final-newline",
+      "source_hex": "3c3f7068700a6563686f20313b",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_ECHO"
+      ]
+    },
+    {
+      "id": "cr",
+      "source_hex": "3c3f7068700d6563686f20313b0d",
+      "eol_hex": "0d",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "visual-tabs",
+      "source_hex": "3c3f7068700a092478203d202709273b0a",
+      "eol_hex": "0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "invalid-tab-segments",
+      "source_hex": "3c3f706870206563686f2027ff09c3a9273b0a",
+      "eol_hex": "0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiline-string",
+      "source_hex": "3c3f706870206563686f2027610a62273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiline-comment",
+      "source_hex": "3c3f7068700d0a2f2a20610d0a62202a2f0d0a6563686f20313b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "inline-tabs",
+      "source_hex": "6109c3a90a656e64",
+      "eol_hex": "0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "open-whitespace",
+      "source_hex": "3c3f70687020200a096563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "echo-tag",
+      "source_hex": "3c3f3d20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+//! Explicitly limited PHPCS adaptation for flat source without mapping contexts.
+use std::{borrow::Cow, ops::Range};
+
+/// A pinned PHP integer token code or PHPCS's string-valued custom code.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Code {
+    /// Built-in PHP 8.5.12 token code.
+    Native(u16),
+    /// PHPCS 4.0.4 token code, including the PHPCS_T_ prefix.
+    Custom(&'static str),
+}
+
+/// A source token with PHPCS identity and scalar positions, before general maps.
+#[derive(Debug)]
+pub struct Token<'source> {
+    /// PHPCS symbolic token name.
+    pub name: &'static str,
+    /// Exact integer or string code from the pinned environment.
+    pub code: Code,
+    /// Half-open original source byte range.
+    pub span: Range<usize>,
+    /// Display content, possibly with tabs replaced by spaces.
+    pub content: Cow<'source, [u8]>,
+    /// Original bytes when tab replacement occurred, including unchanged tabs.
+    pub orig_content: Option<&'source [u8]>,
+    /// One-based source line.
+    pub line: usize,
+    /// One-based visual column using UTF-8 lengths, with byte fallback on invalid text.
+    pub column: usize,
+    /// PHPCS display length, excluding the configured line ending.
+    pub length: usize,
+    /// Whether PHP's code key precedes its type key in lexical output.
+    pub code_first: bool,
+}
+
+/// An unsupported adaptation context or a raw lexer failure.
+#[derive(Debug)]
+pub enum Error {
+    /// Raw source could not be tokenized losslessly.
+    Raw(crate::Error),
+    /// The current adapter does not support this token or context at this byte.
+    Unsupported { byte: usize },
+    /// EOL must be LF, CRLF or CR and tab width must be at most 16.
+    Settings,
+}
+impl std::fmt::Display for Error {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Raw(error) => write!(f, "{error}"),
+            Self::Unsupported { byte } => write!(
+                f,
+                "PHPCS token adaptation is not implemented at byte {byte}"
+            ),
+            Self::Settings => f.write_str("unsupported flat tokenizer EOL or tab width"),
+        }
+    }
+}
+impl std::error::Error for Error {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Raw(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+/// Adapt flat PHP source; unsupported contexts fail without returning partial tokens.
+///
+/// Supports inline text, long/echo open tags, whitespace, ordinary comments,
+/// variables, non-interpolated strings, numbers, echo, assignment and semicolons.
+/// Blocks, brackets, calls, declarations, annotations, docblocks, interpolation,
+/// binary strings and close tags remain explicitly unsupported. This is not a
+/// general PHP tokenizer or PHPCS mapping implementation. Encoding is UTF-8 with
+/// the pinned token-local byte fallback. EOL is explicit; tab width zero retains
+/// tabs and widths 1 through 16 expand to visual stops.
+///
+/// ```
+/// use comb_tokenizer::phpcs::{self, Code};
+/// let tokens = phpcs::tokenize(b"<?php echo 1;\n", b"\n", 0)?;
+/// assert_eq!(tokens[0].code, Code::Native(394));
+/// assert_eq!(tokens[2].name, "T_ECHO");
+/// assert_eq!(tokens[2].column, 7);
+/// # Ok::<(), phpcs::Error>(())
+/// ```
+///
+/// # Errors
+/// Returns errors for raw lexing, unsupported contexts or unsupported settings.
+/// No scope/parenthesis/attribute maps or auxiliary tokenizer state are returned.
+pub fn tokenize<'source>(
+    source: &'source [u8],
+    eol: &[u8],
+    tab_width: usize,
+) -> Result<Vec<Token<'source>>, Error> {
+    use crate::RawKind;
+    if !matches!(eol, b"\n" | b"\r\n" | b"\r") || tab_width > 16 {
+        return Err(Error::Settings);
+    }
+    let raw = crate::lex(source).map_err(Error::Raw)?;
+    let mut tokens = Vec::new();
+    let mut cursor = 0;
+    for (index, token) in raw.tokens().iter().enumerate() {
+        if token.span.end <= cursor {
+            continue;
+        }
+        let mut start = token.span.start.max(cursor);
+        let mut end = token.span.end;
+        let content = &source[start..end];
+        if content.is_empty() {
+            return Err(Error::Unsupported { byte: start });
+        }
+        let (name, code) = match token.kind {
+            RawKind::OpenTag => ("T_OPEN_TAG", Code::Native(394)),
+            RawKind::EchoTag => ("T_OPEN_TAG_WITH_ECHO", Code::Native(395)),
+            RawKind::Whitespace => ("T_WHITESPACE", Code::Native(397)),
+            RawKind::InlineText => ("T_INLINE_HTML", Code::Native(267)),
+            RawKind::Echo => ("T_ECHO", Code::Native(291)),
+            RawKind::Variable => ("T_VARIABLE", Code::Native(266)),
+            RawKind::LiteralInteger => ("T_LNUMBER", Code::Native(260)),
+            RawKind::LiteralFloat => ("T_DNUMBER", Code::Native(261)),
+            RawKind::LiteralString if matches!(content.first(), Some(b'\'' | b'"')) => {
+                ("T_CONSTANT_ENCAPSED_STRING", Code::Native(269))
+            }
+            RawKind::SingleLineComment | RawKind::HashComment | RawKind::MultiLineComment
+                if !content.starts_with(b"/**")
+                    && !content
+                        .windows(6)
+                        .any(|b| b.eq_ignore_ascii_case(b"phpcs:")) =>
+            {
+                if matches!(
+                    token.kind,
+                    RawKind::SingleLineComment | RawKind::HashComment
+                ) {
+                    end += if source[end..].starts_with(b"\r\n") {
+                        2
+                    } else if matches!(source.get(end), Some(b'\r' | b'\n')) {
+                        1
+                    } else {
+                        0
+                    };
+                }
+                ("T_COMMENT", Code::Native(392))
+            }
+            RawKind::Equal => ("T_EQUAL", Code::Custom("PHPCS_T_EQUAL")),
+            RawKind::Semicolon => ("T_SEMICOLON", Code::Custom("PHPCS_T_SEMICOLON")),
+            _ => return Err(Error::Unsupported { byte: start }),
+        };
+        if token.kind == RawKind::Whitespace
+            && index > 0
+            && raw.tokens()[index - 1].kind == RawKind::OpenTag
+            && (content[0] != b' ' || content.len() == 1)
+        {
+            let first = if content.starts_with(b"\r\n") { 2 } else { 1 };
+            append(&mut tokens, source, start..start + first, name, code, true);
+            start += first;
+        }
+        let has_eol = source[start..end].windows(eol.len()).any(|b| b == eol);
+        let code_first = !matches!(code, Code::Custom(_)) && !has_eol;
+        while start < end {
+            let next = source[start..end]
+                .windows(eol.len())
+                .position(|b| b == eol)
+                .map_or(end, |offset| start + offset + eol.len());
+            append(&mut tokens, source, start..next, name, code, code_first);
+            start = next;
+        }
+        cursor = end;
+    }
+    let mut line = 1;
+    let mut column = 1;
+    for token in &mut tokens {
+        token.line = line;
+        token.column = column;
+        let original = token.content.as_ref();
+        let (content, length) = expand_tabs(original, column, tab_width);
+        if let Some(content) = content {
+            token.orig_content = Some(&source[token.span.clone()]);
+            token.content = Cow::Owned(content);
+        }
+        token.length = length;
+        column += length;
+        if token.content.windows(eol.len()).any(|b| b == eol) {
+            token.length -= eol.len();
+            line += 1;
+            column = 1;
+        }
+    }
+    Ok(tokens)
+}
+
+/// Append original bytes before position and display-content transformation.
+fn append<'source>(
+    tokens: &mut Vec<Token<'source>>,
+    source: &'source [u8],
+    span: Range<usize>,
+    name: &'static str,
+    code: Code,
+    code_first: bool,
+) {
+    tokens.push(Token {
+        name,
+        code,
+        content: Cow::Borrowed(&source[span.clone()]),
+        span,
+        orig_content: None,
+        line: 0,
+        column: 0,
+        length: 0,
+        code_first,
+    });
+}
+
+/// Match iconv's token-local UTF-8 length, falling back to bytes on invalid text.
+fn length(content: &[u8]) -> usize {
+    std::str::from_utf8(content).map_or(content.len(), |s| s.chars().count())
+}
+
+/// Expand tab stops using a separate UTF-8 fallback for each intervening segment.
+fn expand_tabs(content: &[u8], column: usize, width: usize) -> (Option<Vec<u8>>, usize) {
+    if width == 0 || !content.contains(&b'\t') {
+        return (None, length(content));
+    }
+    let mut result = Vec::new();
+    let mut total = 0;
+    for (index, segment) in content.split(|b| *b == b'\t').enumerate() {
+        if index > 0 {
+            let padding = width - ((column - 1 + total) % width);
+            result.resize(result.len() + padding, b' ');
+            total += padding;
+        }
+        result.extend_from_slice(segment);
+        total += length(segment);
+    }
+    (Some(result), total)
+}
