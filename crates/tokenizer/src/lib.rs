@@ -4,6 +4,7 @@
 //! Raw kinds belong to the pinned Mago lexer. PHPCS code/name adaptation, token
 //! relationships, visual columns, suppression and rule execution are separate
 //! layers; a successful raw stream does not establish PHPCS token parity.
+pub mod phpcs;
 use mago_database::file::FileId;
 use mago_syntax::{error::SyntaxError, lexer::Lexer, settings::LexerSettings};
 use mago_syntax_core::input::Input;
