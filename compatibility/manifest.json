@@ -2269,7 +2269,8 @@
         "line-endings-engine/custom-eol",
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
-        "line-endings-engine/short-tag"
+        "line-endings-engine/short-tag",
+        "line-endings-engine/upstream-2"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Reports/Json.php"
@@ -3686,7 +3687,7 @@
         }
       ],
       "parent": null,
-      "reason": "Partial first native rule on explicit flat sources, metrics and JSON diagnostics/default exit bits. Both unchanged upstream unit fixtures remain blocked by native close-tag/call/scope mapping. No full rule, fixing or ecosystem parity; see ADR0062.",
+      "reason": "Partial native rule/metric/JSON/default-exit path on flat and PHP/HTML sources, including unchanged upstream fixture 2. Upstream fixture 1 remains blocked by function/call/scope mapping; full rule/config/fixing parity remains unavailable; see ADR0063.",
       "status": "partial",
       "test_ids": [
         "line-endings-engine/lf",
@@ -3703,7 +3704,8 @@
         "line-endings-engine/custom-eol",
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
-        "line-endings-engine/short-tag"
+        "line-endings-engine/short-tag",
+        "line-endings-engine/upstream-2"
       ],
       "upstream_fixtures": [
         "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
@@ -12643,7 +12645,8 @@
         "line-endings-engine/custom-eol",
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
-        "line-endings-engine/short-tag"
+        "line-endings-engine/short-tag",
+        "line-endings-engine/upstream-2"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Files/File.php"
@@ -14590,7 +14593,8 @@
         "line-endings-engine/custom-eol",
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
-        "line-endings-engine/short-tag"
+        "line-endings-engine/short-tag",
+        "line-endings-engine/upstream-2"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/ExitCode.php"
@@ -15622,7 +15626,7 @@
         }
       ],
       "parent": "PHP_CodeSniffer\\Tokenizers\\Tokenizer",
-      "reason": "Limited flat PHPCS token identities, splitting and scalar positions on 18 inputs in both modes, including observed enabled short tags. General mapping, auxiliary state parity, wider tabs and other encodings remain unsupported; see ADR0062.",
+      "reason": "Limited PHPCS flat/tag-transition fields and scalar positions on 26 inputs in both modes, including closing tags and comment newline boundaries. General maps, auxiliary state, wider tabs and other encodings remain unsupported; see ADR0063.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15643,6 +15647,14 @@
         "tokenizer-flat/phpcs/open-whitespace",
         "tokenizer-flat/phpcs/echo-tag",
         "tokenizer-flat/phpcs/short-tag",
+        "tokenizer-flat/phpcs/mixed-tags",
+        "tokenizer-flat/phpcs/upstream-line-endings-2",
+        "tokenizer-flat/phpcs/close-tag-at-eof",
+        "tokenizer-flat/phpcs/close-tag-lf",
+        "tokenizer-flat/phpcs/close-tag-cr",
+        "tokenizer-flat/phpcs/close-tag-adjacent-open",
+        "tokenizer-flat/phpcs/line-comment-lfcr",
+        "tokenizer-flat/phpcs/line-comment-cr",
         "tokenizer-flat/phpcbf/empty",
         "tokenizer-flat/phpcbf/inline-html",
         "tokenizer-flat/phpcbf/open-only",
@@ -15660,7 +15672,15 @@
         "tokenizer-flat/phpcbf/inline-tabs",
         "tokenizer-flat/phpcbf/open-whitespace",
         "tokenizer-flat/phpcbf/echo-tag",
-        "tokenizer-flat/phpcbf/short-tag"
+        "tokenizer-flat/phpcbf/short-tag",
+        "tokenizer-flat/phpcbf/mixed-tags",
+        "tokenizer-flat/phpcbf/upstream-line-endings-2",
+        "tokenizer-flat/phpcbf/close-tag-at-eof",
+        "tokenizer-flat/phpcbf/close-tag-lf",
+        "tokenizer-flat/phpcbf/close-tag-cr",
+        "tokenizer-flat/phpcbf/close-tag-adjacent-open",
+        "tokenizer-flat/phpcbf/line-comment-lfcr",
+        "tokenizer-flat/phpcbf/line-comment-cr"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/PHP.php"
@@ -15755,7 +15775,7 @@
         }
       ],
       "parent": null,
-      "reason": "Limited flat PHPCS token identities, splitting and scalar positions on 18 inputs in both modes, including observed enabled short tags. General mapping, auxiliary state parity, wider tabs and other encodings remain unsupported; see ADR0062.",
+      "reason": "Limited PHPCS flat/tag-transition fields and scalar positions on 26 inputs in both modes, including closing tags and comment newline boundaries. General maps, auxiliary state, wider tabs and other encodings remain unsupported; see ADR0063.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15776,6 +15796,14 @@
         "tokenizer-flat/phpcs/open-whitespace",
         "tokenizer-flat/phpcs/echo-tag",
         "tokenizer-flat/phpcs/short-tag",
+        "tokenizer-flat/phpcs/mixed-tags",
+        "tokenizer-flat/phpcs/upstream-line-endings-2",
+        "tokenizer-flat/phpcs/close-tag-at-eof",
+        "tokenizer-flat/phpcs/close-tag-lf",
+        "tokenizer-flat/phpcs/close-tag-cr",
+        "tokenizer-flat/phpcs/close-tag-adjacent-open",
+        "tokenizer-flat/phpcs/line-comment-lfcr",
+        "tokenizer-flat/phpcs/line-comment-cr",
         "tokenizer-flat/phpcbf/empty",
         "tokenizer-flat/phpcbf/inline-html",
         "tokenizer-flat/phpcbf/open-only",
@@ -15793,7 +15821,15 @@
         "tokenizer-flat/phpcbf/inline-tabs",
         "tokenizer-flat/phpcbf/open-whitespace",
         "tokenizer-flat/phpcbf/echo-tag",
-        "tokenizer-flat/phpcbf/short-tag"
+        "tokenizer-flat/phpcbf/short-tag",
+        "tokenizer-flat/phpcbf/mixed-tags",
+        "tokenizer-flat/phpcbf/upstream-line-endings-2",
+        "tokenizer-flat/phpcbf/close-tag-at-eof",
+        "tokenizer-flat/phpcbf/close-tag-lf",
+        "tokenizer-flat/phpcbf/close-tag-cr",
+        "tokenizer-flat/phpcbf/close-tag-adjacent-open",
+        "tokenizer-flat/phpcbf/line-comment-lfcr",
+        "tokenizer-flat/phpcbf/line-comment-cr"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/Tokenizer.php"
@@ -31796,23 +31832,24 @@
   },
   "m2_flat_token_adapter": {
     "status": "partial",
-    "scope": "Every lexical/mapped token field for 18 explicit flat sources; auxiliary state and general mapping excluded",
+    "scope": "Every lexical/mapped token field for 26 explicit flat and PHP/HTML transition sources; auxiliary/general maps excluded",
     "implementation_path": [
       "crates/tokenizer/src/phpcs.rs",
       "crates/xtask/src/tokenizer_parity.rs"
     ],
     "fixtures": "fixtures/tokenizer/flat-cases.json",
     "reference": "fixtures/tokenizer/flat-reference.json",
-    "evidence": "compatibility/baselines/phpcs-short-tags.json",
-    "native_comparisons": 36,
-    "unsupported_original_sources": 13,
-    "decision": "docs/adr/0061-flat-phpcs-token-adaptation.md",
+    "evidence": "compatibility/baselines/php-tag-transitions.json",
+    "native_comparisons": 52,
+    "unsupported_original_sources": 12,
+    "decision": "docs/adr/0063-php-tag-transition-mapping.md",
     "limits": [
       "No general scope/bracket/parenthesis/attribute/annotation maps",
       "No auxiliary tokenizer state comparison",
       "Full tokenizer and full project parity remain BLOCKED",
       "No complete tokenizer, stable CLI, fixing, ecosystem or performance claim; M1 and M2 incomplete"
-    ]
+    ],
+    "evidence_section": "tokenizer"
   },
   "first_native_rule_pipeline": {
     "status": "partial",
@@ -31824,17 +31861,18 @@
     ],
     "fixtures": "fixtures/engine/line-endings.json",
     "reference": "fixtures/engine/line-endings-reference.json",
-    "evidence": "compatibility/baselines/native-line-endings-engine.json",
-    "decision": "docs/adr/0062-first-native-rule-pipeline.md",
-    "native_comparisons": 15,
-    "explicit_native_mapping_rejections": 2,
-    "upstream_rule_fixture_gate": "BLOCKED: unchanged fixtures require unimplemented mapping",
+    "evidence": "compatibility/baselines/php-tag-transitions.json",
+    "decision": "docs/adr/0063-php-tag-transition-mapping.md",
+    "native_comparisons": 16,
+    "explicit_native_mapping_rejections": 1,
+    "upstream_rule_fixture_gate": "BLOCKED: fixture 1 requires function/call/scope mapping; unchanged fixture 2 passes native comparison",
     "local_command": "cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
       "Default UTF-8/tab-width/short-tag/check settings only",
       "XML includes, other directives, rules, overrides and patterns unsupported",
       "Full tokenizer, Runner/CLI, complete rule and fixing remain unavailable",
       "M1/M2 and all later acceptance gates remain incomplete; no performance claim"
-    ]
+    ],
+    "evidence_section": "engine"
   }
 }

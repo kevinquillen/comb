@@ -88,10 +88,10 @@ invalid bytes, truncations, typed errors and source-as-data with empty PATH.
 Those are raw-layer checks, not token metadata comparisons or a full M2 gate.
 
 `cargo xtask parity --suite tokenizer-flat` compares every lexical and mapped
-token field for 18 explicitly supported flat inputs in both modes, including tab
+token field for 26 explicitly supported flat inputs in both modes, including tab
 expansion, UTF-8 fallback, original byte ranges and integer/string code identity.
 Auxiliary tokenizer state and general mapping contexts are outside that focused
-gate. A compact actual oracle reference runs as native tests without PHP; all 13
+gate. A compact actual oracle reference runs as native tests without PHP; all 12
 unsupported original seeds have explicit rejection regressions. The full paired
 tokenizer remains BLOCKED. See [ADR0061](adr/0061-flat-phpcs-token-adaptation.md).
 
@@ -101,9 +101,13 @@ Both live tokenizer and engine gates now verify the observed short_open_tag=1.
 
 `cargo xtask parity --suite line-endings-engine` runs the actual pinned File,
 LineEndings rule, Reporter and default exit calculation. It compares exact JSON
-bytes, metrics and exit codes for 15 supported sources. The two unchanged upstream
-rule fixtures are captured and verified but explicitly rejected by native mapping;
-their rejections are not passing native comparisons. The local developer lint
+bytes, metrics and exit codes for 16 supported sources, including the second unchanged upstream rule fixture.
+The first remains captured and verified but explicitly rejected by native mapping;
+its rejection is not a passing native comparison. The local developer lint
 process test uses empty PATH and verifies findings exit status and unchanged source.
 See [fixture details](../fixtures/engine/README.md). Runner/CLI, full rule coverage
 and complete tokenizer parity remain unavailable.
+
+Closing-tag and line-comment boundaries extend the flat gate to 26 inputs/52
+comparisons and 193 retained tokens. The first failed reference test and exact
+upstream fixture promotion are recorded in [ADR0063](adr/0063-php-tag-transition-mapping.md).

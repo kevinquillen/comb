@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "scope": "PHP close-tag/HTML and line-comment boundaries; unchanged second upstream LineEndings fixture now matches native tokens and rule/report output",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "source_sha256": {
+    "crates/tokenizer/src/phpcs.rs": "c48a5d88b3f135430ce2d0d1b1d02c5937281e5bc6815974cc789f34ff19f422",
+    "crates/tokenizer/tests/phpcs.rs": "f53e4e03fca26f3520e43c2f47d25ddc0416c44905bed29967c5c3379c99fbb8",
+    "crates/engine/tests/line_endings.rs": "bef40ccc2336b25b1a87f0fd9c22e18febc286d3c66c8a5f69fbcc65d27537e9",
+    "fixtures/tokenizer/flat-cases.json": "a27c43fe992736ec4385bf9ffccf1aae81cf8d05ba2981481042a676b1663f7c",
+    "fixtures/tokenizer/flat-reference.json": "66b2f1de06e697dfe9b1b9a46d3d8fe84263c593a97ee0d58df874adcd45df16",
+    "fixtures/engine/line-endings.json": "164e4de898da21428c0d58f3c9cc3a8e7affa08e928894820583e37016a71374",
+    "fixtures/engine/line-endings-reference.json": "1d8425bd333ef9cab12d4d24554eea97cda9133aae899b1c8756475689ef8353"
+  },
+  "initial_failure": "Exact reference test failed on mixed-tags at byte 15, an unsupported closing tag; pinned PHP reference passed before implementation",
+  "tokenizer": {
+    "native_comparisons": 52,
+    "mismatches": 0,
+    "inputs": 26,
+    "reference_tokens": 193,
+    "unsupported_original_sources": 12,
+    "auxiliary_state_compared": false,
+    "artifacts": ".artifacts/tokenizer-flat-1797222794051529561-1593469",
+    "context_sha256": "987c85f3b13a47b068701e0ddb5d8368121e1b8abad469bcce1484a23b5ed2f7",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951"
+  },
+  "engine": {
+    "oracle_observations": 17,
+    "native_comparisons": 16,
+    "mismatches": 0,
+    "explicit_native_rejections": 1,
+    "promoted_fixture": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.2.inc",
+    "promoted_fixture_sha256": "71f0966011c6a377c893fde7154988bd3c756226a34f79fbdbea7d98030718a0",
+    "remaining_blocker": "upstream-1: function/call/scope mapping",
+    "artifacts": ".artifacts/line-endings-engine-1797222793271998093-1593467",
+    "context_sha256": "0528ddc907fe8efe5840064bda629e745eed703543f16ab01d252e8ddedb62fb",
+    "summary_sha256": "599522c93887c58b608975937dc003070f310f716b50b7374215d727a9d423fe",
+    "results": [
+      {
+        "id": "lf",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1",
+        "native_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1"
+      },
+      {
+        "id": "crlf",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c",
+        "native_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c"
+      },
+      {
+        "id": "cr",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "f724cbf63c24e364fc58f5cab7a65e5ce47f4a7dcd5e54b544eef44d7c50b380",
+        "native_report_sha256": "f724cbf63c24e364fc58f5cab7a65e5ce47f4a7dcd5e54b544eef44d7c50b380"
+      },
+      {
+        "id": "expected-crlf",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1",
+        "native_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1"
+      },
+      {
+        "id": "single-line",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1",
+        "native_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1"
+      },
+      {
+        "id": "single-line-ending",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "7c4a7cc7b1cf2f3b1e8a0641dd5ca741c8c5410e71b0b5b535d49c30596d9e0b",
+        "native_report_sha256": "7c4a7cc7b1cf2f3b1e8a0641dd5ca741c8c5410e71b0b5b535d49c30596d9e0b"
+      },
+      {
+        "id": "html",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1",
+        "native_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1"
+      },
+      {
+        "id": "empty",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1",
+        "native_report_sha256": "9c21e51ab178696c39431ce162dbd32fbd4e47702b240bbb10b45dc7a5a727e1"
+      },
+      {
+        "id": "empty-stdin",
+        "status": "compared",
+        "exit_code": 0,
+        "oracle_report_sha256": "20100470ec6bd3a6ea968f4ae4f404e6a1088f6ec0140927e7911b7af22b6591",
+        "native_report_sha256": "20100470ec6bd3a6ea968f4ae4f404e6a1088f6ec0140927e7911b7af22b6591"
+      },
+      {
+        "id": "mixed",
+        "status": "compared",
+        "exit_code": 3,
+        "oracle_report_sha256": "ccfabf011bef0f5e0dc07a8245afd0dbe94726dfab5036371f9ecc8b0b95395e",
+        "native_report_sha256": "ccfabf011bef0f5e0dc07a8245afd0dbe94726dfab5036371f9ecc8b0b95395e"
+      },
+      {
+        "id": "html-prefix",
+        "status": "compared",
+        "exit_code": 3,
+        "oracle_report_sha256": "ccfabf011bef0f5e0dc07a8245afd0dbe94726dfab5036371f9ecc8b0b95395e",
+        "native_report_sha256": "ccfabf011bef0f5e0dc07a8245afd0dbe94726dfab5036371f9ecc8b0b95395e"
+      },
+      {
+        "id": "custom-eol",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "95dc33e16a432b132b9c69741e89770665d6f337ec981e8709ea9d0b795d5bb5",
+        "native_report_sha256": "95dc33e16a432b132b9c69741e89770665d6f337ec981e8709ea9d0b795d5bb5"
+      },
+      {
+        "id": "unicode-eol",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "7c6a3e31f48025f080cb09cabc85773b207156e3b24afe140817f29bf83e0ab9",
+        "native_report_sha256": "7c6a3e31f48025f080cb09cabc85773b207156e3b24afe140817f29bf83e0ab9"
+      },
+      {
+        "id": "tabs",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c",
+        "native_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c"
+      },
+      {
+        "id": "short-tag",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c",
+        "native_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c"
+      },
+      {
+        "id": "upstream-1",
+        "status": "explicit_native_mapping_rejection",
+        "passing_native_comparison": false
+      },
+      {
+        "id": "upstream-2",
+        "status": "compared",
+        "exit_code": 1,
+        "oracle_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c",
+        "native_report_sha256": "64a7accfb866956d2ca5248f90ff913407c55c78e7600e04abd4873fa96ec08c"
+      }
+    ]
+  },
+  "gates": {
+    "unit_integration": 303,
+    "doctests": 23,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_tokenizer": "BLOCKED",
+    "full_project_parity": "BLOCKED"
+  },
+  "commands": [
+    "cargo test --workspace --locked",
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "target/debug/comb-xtask parity --suite tokenizer-flat",
+    "target/debug/comb-xtask parity --suite line-endings-engine",
+    "target/debug/comb-xtask inventory --check",
+    "target/debug/comb-xtask coverage --check"
+  ],
+  "limits": [
+    "Explicit flat/tag-transition contexts only; full token maps/auxiliary parity remain open",
+    "One upstream fixture still blocked; full rule and upstream PHPUnit harness not claimed",
+    "Stable CLI/native catalog, broader configuration, fixing and ecosystem parity unavailable",
+    "No performance claim or milestone completion"
+  ]
+}
