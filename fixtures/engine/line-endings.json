@@ -107,7 +107,7 @@
       "source_hex": "0d0a3c3f3d20276869273b203f3e0d0a0d0a3c6469763e2e2e2e6d6f72652048544d4c2e2e2e3c2f6469763e0d0a3c3f3d20276869273b203f3e0d0a",
       "eol_property": null,
       "stdin": false,
-      "native_outcome": "unsupported",
+      "native_outcome": "compare",
       "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.2.inc",
       "upstream_sha256": "71f0966011c6a377c893fde7154988bd3c756226a34f79fbdbea7d98030718a0"
     }

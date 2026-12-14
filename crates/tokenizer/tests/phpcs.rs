@@ -78,6 +78,7 @@ fn mapping_contexts_annotations_and_bad_settings_are_explicit_errors() {
         "invalid-utf8",
         "no-final-newline",
         "bom",
+        "mixed-tags",
     ];
     let mut rejected = 0;
     for case in original["cases"].as_array().unwrap() {
@@ -95,7 +96,7 @@ fn mapping_contexts_annotations_and_bad_settings_are_explicit_errors() {
         );
         rejected += 1;
     }
-    assert_eq!(rejected, 13);
+    assert_eq!(rejected, 12);
     assert!(matches!(
         phpcs::tokenize(b"", b"", 0),
         Err(phpcs::Error::Settings)
@@ -108,7 +109,6 @@ fn mapping_contexts_annotations_and_bad_settings_are_explicit_errors() {
         b"<?php // @PHPCS:ignore".as_slice(),
         b"<?php /** docs */",
         b"<?php b'bytes'",
-        b"<?php ?>",
     ] {
         assert!(matches!(
             phpcs::tokenize(source, b"\n", 0),

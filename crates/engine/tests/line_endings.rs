@@ -83,9 +83,9 @@ fn incomplete_execution_contexts_fail_closed() {
     assert!(check(&config, b"phpcs_input_file: ignored.php\n<?php echo 1;").is_err());
 }
 
-/// Both unchanged upstream rule fixtures remain explicit mapping blockers.
+/// Remaining unchanged upstream fixtures retain explicit mapping errors, not skips.
 #[test]
-fn upstream_fixtures_are_retained_and_not_counted_as_native_parity() {
+fn remaining_upstream_mapping_blocker_is_explicit() {
     let suite: Value =
         serde_json::from_slice(include_bytes!("../../../fixtures/engine/line-endings.json"))
             .unwrap();
@@ -107,5 +107,5 @@ fn upstream_fixtures_are_retained_and_not_counted_as_native_parity() {
         ));
         rejected += 1;
     }
-    assert_eq!(rejected, 2);
+    assert_eq!(rejected, 1);
 }
