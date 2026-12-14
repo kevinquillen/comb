@@ -37,8 +37,9 @@ fn native_startup_shares_nested_xml_property_precedence_and_settings() {
     assert_eq!(loaded.selected.plan.resolution.documents.len(), 2);
     let property = &loaded.selected.plan.rule_settings.targets[0].properties[0];
     assert_eq!(property.value, Value::Bytes(b"\\r\\n".to_vec()));
+    let expected = d.path().join("phpcs.xml").canonicalize().unwrap();
     assert!(
-        matches!(&property.origin, comb_config::Origin::Ruleset { path, .. } if path == &d.path().join("phpcs.xml"))
+        matches!(&property.origin, comb_config::Origin::Ruleset { path, .. } if path == &expected)
     );
     assert!(!d.path().join("src/Standards/Generic/Sniffs").exists());
 }
@@ -103,4 +104,21 @@ fn installation_symlinks_do_not_turn_bundled_standards_into_empty_native_plans()
     std::os::unix::fs::symlink(d.path(), &alias).unwrap();
     let initial = startup::initialize(&[], d.path(), &alias, &Data::default()).unwrap();
     assert!(startup::load_native(&initial, Mode::Check, &alias, d.path()).is_err());
+}
+
+#[cfg(unix)]
+#[test]
+fn native_property_origins_use_physical_xml_paths_through_a_project_symlink() {
+    let d = fixture(b"<ruleset><rule ref='Generic.Files.LineEndings'><properties><property name='eolChar' value='\\r\\n'/></properties></rule></ruleset>");
+    let alias_dir = tempfile::tempdir().unwrap();
+    let alias = alias_dir.path().join("project");
+    std::os::unix::fs::symlink(d.path(), &alias).unwrap();
+    let initial = startup::initialize(&[], &alias, d.path(), &Data::default()).unwrap();
+    let loaded = startup::load_native(&initial, Mode::Check, d.path(), &alias).unwrap();
+    let expected = alias.join("phpcs.xml").canonicalize().unwrap();
+    assert_ne!(alias.join("phpcs.xml"), expected);
+    let property = &loaded.selected.plan.rule_settings.targets[0].properties[0];
+    assert!(
+        matches!(&property.origin, comb_config::Origin::Ruleset { path, .. } if path == &expected)
+    );
 }

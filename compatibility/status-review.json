@@ -116,7 +116,7 @@
     "crates/config/tests/installed_names.rs": "c1887e7afeaff7079885dfed3cf8573a97375fd32fc087add962cfbe72c5c997",
     "crates/config/tests/installed_paths.rs": "da0f528d9adc90d2dbb8394a6e35f239b84b738e82a8b83f1ed4d9538a4f8e52",
     "crates/config/tests/missing_references.rs": "25827f9041365edfeb496e1b8678c05d82f34c7172c4e1c1fbfe3d6def0437ae",
-    "crates/config/tests/native_catalog.rs": "9988bb86d02969751b85dad74971632338c269e27714ec87e490da27973e5060",
+    "crates/config/tests/native_catalog.rs": "1a8b8dcafafae13ce9b88f7b5401da706f4dd60be920ee4a9c651dbee26ead39",
     "crates/config/tests/overrides.rs": "7ceb7c8022b3cfeeb8b456ab0f0667b23afd84b7aa1ca87dc1aa19a21b947051",
     "crates/config/tests/passive_settings.rs": "09d6bc2ec9cd27e9dcaf2baf5c75eff73129d2af6d8d4e0bf9aa1dfd79596507",
     "crates/config/tests/patterns.rs": "e193730b704759c046b2769f58b0d56fe514768763eefa914c60c7b87de6962c",

@@ -127,7 +127,7 @@
     "artifacts": ".artifacts/tokenizer-flat-1797259248589149313-1960443"
   },
   "gates": {
-    "workspace_unit_integration": 316,
+    "workspace_unit_integration": 317,
     "doctests": 23,
     "fmt": "passed",
     "clippy": "passed",
@@ -170,7 +170,7 @@
     "crates/config/src/ruleset/rules.rs": "249495356c6bb2922744ff56498e681921f5a2ec787389b88eb6b75ad5a4b557",
     "crates/config/src/ruleset/settings.rs": "d03e11ce70c6f285daeb26e29cba01221c4a9f63dfa415d1e09c2194a8706607",
     "crates/config/src/startup.rs": "a3d39d0a2a1754b096f0dcc8e9ea44c56971f49238cd89255888810b29cfb764",
-    "crates/config/tests/native_catalog.rs": "9988bb86d02969751b85dad74971632338c269e27714ec87e490da27973e5060",
+    "crates/config/tests/native_catalog.rs": "1a8b8dcafafae13ce9b88f7b5401da706f4dd60be920ee4a9c651dbee26ead39",
     "crates/engine/src/lib.rs": "1f1d22dc20dbdb5e2177a3e85140c18f2e6f5a117f59409f39fbf154a2e80661",
     "crates/cli/Cargo.toml": "d7ebc5ba4cb67a9e113cab1a75788019866a78c7b4df5d1c6a272b3887b10b3a",
     "crates/cli/src/configuration.rs": "900ae7a79d7c988b5e50bf4ead4516655d79da737c9eee2dd7dcce2035bebd86",
@@ -191,5 +191,18 @@
     "Whole bundled standards/categories, physical extensions, overrides, patterns, annotations, directories, stdin, fixing and other runtime configuration remain unsupported",
     "ASCII report paths only; no PHP/Docker invocation during native execution",
     "M1/M2 and complete rule/report/fixer/ecosystem acceptance remain open"
-  ]
+  ],
+  "initial_ci_failure": {
+    "run": 49312614747,
+    "platforms": [
+      "macos-latest",
+      "windows-latest"
+    ],
+    "test": "native_startup_shares_nested_xml_property_precedence_and_settings",
+    "cause": "Expected a lexical temporary-directory path instead of the canonical XML origin",
+    "fix": "Canonicalize the expected XML path, retain exact equality and add an explicit project-symlink origin regression",
+    "production_behavior_changed": false,
+    "local_workspace_unit_integration_after_fix": 317,
+    "doctests_after_fix": 23
+  }
 }
