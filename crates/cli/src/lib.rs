@@ -1,4 +1,5 @@
 mod configuration;
+mod native;
 
 use std::fmt;
 use std::io::{self, IsTerminal, Write};

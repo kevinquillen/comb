@@ -48,12 +48,13 @@ impl std::error::Error for Error {
 
 /// An immutable one-rule binding over the shared ordered XML semantic model.
 ///
-/// Supports explicit Generic.Files.LineEndings references and its string eolChar
-/// property. Repeated declarations use the existing ordered property table. XML
-/// includes, global arguments/config, overrides, patterns and other rules remain
-/// unsupported. No PHP sniff placeholders, autoloading or class execution occur.
+/// Supports compiled Generic.Files.LineEndings and its string eolChar property.
+/// `from_document` accepts a direct development ruleset; `from_plan` binds shared
+/// startup selections including resolved local XML includes. Both use the ordered
+/// property table. Overrides, patterns and other implementations remain unsupported.
+/// No PHP sniff placeholders, autoloading or class execution occur.
 pub struct Configuration {
-    document: Document,
+    documents: Vec<Document>,
     expected_eol: String,
 }
 impl Configuration {
@@ -104,28 +105,96 @@ impl Configuration {
         if !registered {
             return Err(Error::Unsupported("an empty native rule registry"));
         }
-        let mut expected_eol = "\\n".to_string();
-        for target in table.targets {
-            for property in target.properties {
-                if property.name != Key::Bytes(b"eolChar".to_vec()) {
-                    return Err(Error::Unsupported("unknown LineEndings property"));
-                }
-                let Value::Bytes(value) = property.value else {
-                    return Err(Error::Unsupported("non-string LineEndings property"));
-                };
-                expected_eol = String::from_utf8(value)
-                    .map_err(|_| Error::Unsupported("non-UTF-8 LineEndings property"))?;
-            }
-        }
         Ok(Self {
-            document,
-            expected_eol,
+            expected_eol: bind_line_endings(&table, &[])?,
+            documents: vec![document],
         })
     }
-    /// Borrow original configuration, including source bytes and directive order.
-    pub fn document(&self) -> &Document {
-        &self.document
+
+    /// Bind the supported native targets from the shared ordered ruleset planner.
+    ///
+    /// Nested XML and property precedence have already been resolved by
+    /// `comb_config::startup::load_native`. This method never reinterprets XML or
+    /// executes physical PHP selections. Runtime and reporting settings remain
+    /// the caller's responsibility; use only the supported default check profile.
+    /// Original documents remain available through [`Self::documents`].
+    ///
+    /// # Errors
+    /// Rejects empty selections, physical PHP extensions, unknown property targets,
+    /// diagnostic overrides and path patterns, with no partial configuration.
+    pub fn from_plan(
+        plan: comb_config::ruleset::includes::Plan<comb_config::ruleset::catalog::SniffTarget>,
+    ) -> Result<Self, Error> {
+        use comb_config::ruleset::catalog::{NativeSniff, SniffTarget};
+        if plan.resolution.documents.is_empty() || plan.sniffs.is_empty() {
+            return Err(Error::Unsupported("an empty native rule registry"));
+        }
+        if plan
+            .sniffs
+            .iter()
+            .any(|target| !matches!(target, SniffTarget::Native(NativeSniff::LineEndings)))
+        {
+            return Err(Error::Unsupported("physical PHP sniff execution"));
+        }
+        let inert_includes = plan
+            .rules
+            .iter()
+            .filter(|rule| {
+                rule.reference != NativeSniff::LineEndings.code().as_bytes()
+                    && !rule.expanded.is_empty()
+                    && rule.expanded.iter().all(|target| {
+                        matches!(target, SniffTarget::Native(NativeSniff::LineEndings))
+                    })
+            })
+            .map(|rule| rule.reference.as_slice())
+            .collect::<Vec<_>>();
+        Ok(Self {
+            expected_eol: bind_line_endings(&plan.rule_settings, &inert_includes)?,
+            documents: plan.resolution.documents,
+        })
     }
+
+    /// Borrow the first original XML document; both constructors retain at least one.
+    pub fn document(&self) -> &Document {
+        &self.documents[0]
+    }
+
+    /// Borrow all original XML visits in planner order, including repeated includes.
+    pub fn documents(&self) -> &[Document] {
+        &self.documents
+    }
+}
+
+/// Validate the one implemented sniff schema over already resolved declarations.
+/// The shared table also retains literal include-reference entries. Registration
+/// never binds those XML path keys; their expanded native entries are checked here.
+fn bind_line_endings(table: &rules::Table, inert_includes: &[&[u8]]) -> Result<String, Error> {
+    if !table.patterns.ignore.is_empty() || !table.patterns.include.is_empty() {
+        return Err(Error::Unsupported("rule path patterns"));
+    }
+    let mut expected_eol = "\\n".to_string();
+    for target in &table.targets {
+        if matches!(&target.code, Key::Bytes(code) if inert_includes.contains(&code.as_slice())) {
+            continue;
+        }
+        if target.code != Key::Bytes(b"Generic.Files.LineEndings".to_vec()) {
+            return Err(Error::Unsupported("other rule or message targets"));
+        }
+        if target.severity.is_some() || target.message_type.is_some() || target.message.is_some() {
+            return Err(Error::Unsupported("diagnostic overrides"));
+        }
+        for property in &target.properties {
+            if property.name != Key::Bytes(b"eolChar".to_vec()) {
+                return Err(Error::Unsupported("unknown LineEndings property"));
+            }
+            let Value::Bytes(value) = &property.value else {
+                return Err(Error::Unsupported("non-string LineEndings property"));
+            };
+            expected_eol = String::from_utf8(value.clone())
+                .map_err(|_| Error::Unsupported("non-UTF-8 LineEndings property"))?;
+        }
+    }
+    Ok(expected_eol)
 }
 
 /// A report severity, distinct from numeric diagnostic severity.

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "native_comparisons": 0,
+  "oracle_observations": 8,
+  "mismatches": [],
+  "results": [
+    {
+      "id": "invalid-eol",
+      "exit_code": 1,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 0,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
+      "mismatch": false
+    },
+    {
+      "id": "clean",
+      "exit_code": 0,
+      "report": {
+        "totals": {
+          "errors": 0,
+          "warnings": 0,
+          "fixable": 0
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 0,
+            "warnings": 0,
+            "messages": []
+          }
+        }
+      },
+      "normalized_report_sha256": "79fc43cb323ddf54e60b452c03458d7aefb3de18c181a51080ab8532ff796dbe",
+      "mismatch": false
+    },
+    {
+      "id": "mixed",
+      "exit_code": 3,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 1,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 1,
+            "messages": [
+              {
+                "message": "File has mixed line endings; this may cause incorrect results",
+                "source": "Internal.LineEndings.Mixed",
+                "severity": 5,
+                "fixable": false,
+                "type": "WARNING",
+                "line": 1,
+                "column": 1
+              },
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "4a134bcefb61881f068473918dfcd6c40f81f6eafe44be04b4a1ac00498648d6",
+      "mismatch": false
+    },
+    {
+      "id": "duplicate",
+      "exit_code": 1,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 0,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
+      "mismatch": false
+    },
+    {
+      "id": "nested-property",
+      "exit_code": 1,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 0,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
+      "mismatch": false
+    },
+    {
+      "id": "xml-file-defaults",
+      "exit_code": 1,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 0,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
+      "mismatch": false
+    },
+    {
+      "id": "empty",
+      "exit_code": 0,
+      "report": {
+        "totals": {
+          "errors": 0,
+          "warnings": 0,
+          "fixable": 0
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 0,
+            "warnings": 0,
+            "messages": []
+          }
+        }
+      },
+      "normalized_report_sha256": "79fc43cb323ddf54e60b452c03458d7aefb3de18c181a51080ab8532ff796dbe",
+      "mismatch": false
+    },
+    {
+      "id": "multiple-files",
+      "exit_code": 3,
+      "report": {
+        "totals": {
+          "errors": 2,
+          "warnings": 1,
+          "fixable": 2
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          },
+          "@FIXTURE@/source-1.php": {
+            "errors": 0,
+            "warnings": 0,
+            "messages": []
+          },
+          "@FIXTURE@/source-2.php": {
+            "errors": 1,
+            "warnings": 1,
+            "messages": [
+              {
+                "message": "File has mixed line endings; this may cause incorrect results",
+                "source": "Internal.LineEndings.Mixed",
+                "severity": 5,
+                "fixable": false,
+                "type": "WARNING",
+                "line": 1,
+                "column": 1
+              },
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "3824d63577cb6c7a821df399807c471edd012101fd61fb7e4bf8cbb8c300f825",
+      "mismatch": false
+    }
+  ],
+  "fixture_sha256": "23425dc20d783f4701951fbf14b1a45823d29e3e15159ee855c2e001904bf6e9",
+  "scope": "Real pinned quiet JSON PHPCS CLI, eight reviewed templates; fixture directory prefix only is normalized",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96"
+}

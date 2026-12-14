@@ -79,43 +79,47 @@ fn execute_inner(command: Command, args: &[Vec<u8>], path: &Path) -> Result<Outp
             Command::Phpcs => comb_config::ruleset::Mode::Check,
             Command::Phpcbf => comb_config::ruleset::Mode::Fix,
         };
-        if let Err(e) = comb_config::startup::load(&initialized, mode, installation, &cwd) {
-            if let comb_config::startup::LoadError::Plan(
-                comb_config::ruleset::includes::Error::MissingStandard(value),
-            ) = &e
-            {
-                return Ok(missing_standard_error(
-                    value,
-                    &standard_names(initialized.runtime.data(), path)?,
-                ));
+        let loaded = match comb_config::startup::load_native(&initialized, mode, installation, &cwd)
+        {
+            Ok(loaded) => loaded,
+            Err(e) => {
+                if let comb_config::startup::LoadError::Plan(
+                    comb_config::ruleset::includes::Error::MissingStandard(value),
+                ) = &e
+                {
+                    return Ok(missing_standard_error(
+                        value,
+                        &standard_names(initialized.runtime.data(), path)?,
+                    ));
+                }
+                if let comb_config::startup::LoadError::Plan(
+                    comb_config::ruleset::includes::Error::Read { path, source },
+                ) = &e
+                {
+                    let mut message = b"ERROR: Cannot read ruleset ".to_vec();
+                    message.extend_from_slice(path.as_os_str().as_encoded_bytes());
+                    message.extend_from_slice(format!(": {source}").as_bytes());
+                    return Ok(error(command, &message, b"", b""));
+                }
+                if let comb_config::startup::LoadError::Plan(
+                    comb_config::ruleset::includes::Error::Xml(xml),
+                ) = &e
+                    && let Some(message) = xml.phpcs_message(eol().as_bytes())
+                {
+                    return Ok(error(command, &message, b"", b""));
+                }
+                if let comb_config::startup::LoadError::Plan(plan) = &e
+                    && let Some(message) = plan.phpcs_message(eol().as_bytes())
+                {
+                    return Ok(error(command, &message, b"", b""));
+                }
+                if let comb_config::startup::LoadError::Settings(e) = &e {
+                    return Ok(settings_error(command, e));
+                }
+                return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
             }
-            if let comb_config::startup::LoadError::Plan(
-                comb_config::ruleset::includes::Error::Read { path, source },
-            ) = &e
-            {
-                let mut message = b"ERROR: Cannot read ruleset ".to_vec();
-                message.extend_from_slice(path.as_os_str().as_encoded_bytes());
-                message.extend_from_slice(format!(": {source}").as_bytes());
-                return Ok(error(command, &message, b"", b""));
-            }
-            if let comb_config::startup::LoadError::Plan(
-                comb_config::ruleset::includes::Error::Xml(xml),
-            ) = &e
-                && let Some(message) = xml.phpcs_message(eol().as_bytes())
-            {
-                return Ok(error(command, &message, b"", b""));
-            }
-            if let comb_config::startup::LoadError::Plan(plan) = &e
-                && let Some(message) = plan.phpcs_message(eol().as_bytes())
-            {
-                return Ok(error(command, &message, b"", b""));
-            }
-            if let comb_config::startup::LoadError::Settings(e) = &e {
-                return Ok(settings_error(command, e));
-            }
-            return Ok(error(command, format!("ERROR: {e}").as_bytes(), b"", b""));
-        }
-        return Ok(error(command, b"ERROR: Native analysis is not implemented; this build supports informational and configuration requests only.", b"", b""));
+        };
+        return Ok(super::native::execute(command, loaded));
     }
     let mut settings = Settings::restore_selection(&data, &standard_names(&data, path)?)
         .map_err(|e| format!("ERROR: {e}{}", eol()).into_bytes())?
