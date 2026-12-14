@@ -66,7 +66,7 @@ impl std::error::Error for Error {
 
 /// Adapt flat PHP source; unsupported contexts fail without returning partial tokens.
 ///
-/// Supports inline text, long/echo open tags, whitespace, ordinary comments,
+/// Supports inline text, long/short/echo open tags, whitespace, ordinary comments,
 /// variables, non-interpolated strings, numbers, echo, assignment and semicolons.
 /// Blocks, brackets, calls, declarations, annotations, docblocks, interpolation,
 /// binary strings and close tags remain explicitly unsupported. This is not a
@@ -109,7 +109,7 @@ pub fn tokenize<'source>(
             return Err(Error::Unsupported { byte: start });
         }
         let (name, code) = match token.kind {
-            RawKind::OpenTag => ("T_OPEN_TAG", Code::Native(394)),
+            RawKind::OpenTag | RawKind::ShortOpenTag => ("T_OPEN_TAG", Code::Native(394)),
             RawKind::EchoTag => ("T_OPEN_TAG_WITH_ECHO", Code::Native(395)),
             RawKind::Whitespace => ("T_WHITESPACE", Code::Native(397)),
             RawKind::InlineText => ("T_INLINE_HTML", Code::Native(267)),

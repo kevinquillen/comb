@@ -2,8 +2,8 @@
   "schema_version": 1,
   "scope": "Actual pinned flat token fields only; no general maps or auxiliary state parity",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
-  "capture": ".artifacts/tokenizer-flat-1797189014351196470-1294538",
-  "capture_sha256": "198688414f469e5f673eaac4ef94cd551aa036e386722b001d1bd3d838878496",
+  "capture": ".artifacts/tokenizer-flat-1797215208293900416-1508213",
+  "capture_sha256": "e56c8f54f39d64d2f52724c00e31ca8c0ae06db8b16bbec8cf3f7b6e6317b0ab",
   "columns": [
     "type",
     "code",
@@ -157,6 +157,15 @@
       ["T_LNUMBER", 260, "31", 4, 5, 1, 5, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
       ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 5, 6, 1, 6, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
       ["T_WHITESPACE", 397, "0a", 6, 7, 1, 7, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
+    ]},
+    {"id": "short-tag", "source_hex": "3c3f206563686f20313b0a", "eol_hex": "0a", "tab_width": 0, "tokens": [
+      ["T_OPEN_TAG", 394, "3c3f", 0, 2, 1, 1, 2, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 2, 3, 1, 3, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_ECHO", 291, "6563686f", 3, 7, 1, 4, 4, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "20", 7, 8, 1, 8, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_LNUMBER", 260, "31", 8, 9, 1, 9, 1, ["code", "type", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_SEMICOLON", "PHPCS_T_SEMICOLON", "3b", 9, 10, 1, 10, 1, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null],
+      ["T_WHITESPACE", 397, "0a", 10, 11, 1, 11, 0, ["type", "code", "content", "line", "column", "length", "level", "conditions"], null]
     ]}
   ]
 }

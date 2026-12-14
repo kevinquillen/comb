@@ -1,5 +1,16 @@
 use comb_tokenizer::{Error, lex};
 
+/// The pinned PHP oracle reports short_open_tag=1 and recognizes short PHP tags.
+#[test]
+fn short_tags_follow_the_observed_oracle_setting() {
+    let stream = lex(b"<? echo 1;\n").unwrap();
+    assert_eq!(
+        stream.tokens()[0].kind,
+        comb_tokenizer::RawKind::ShortOpenTag
+    );
+    assert_eq!(stream.content(0), Some(b"<?".as_slice()));
+}
+
 /// Every seed is exercised, including incomplete PHP and the full mapper's depth case.
 #[test]
 fn original_oracle_corpus_is_lossless_without_php() {

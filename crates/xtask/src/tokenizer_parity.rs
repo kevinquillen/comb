@@ -273,6 +273,11 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool) -> Result<()> {
             )));
         }
         let output: Value = serde_json::from_slice(&fs::read(capture_path.join("stdout.bin"))?)?;
+        if flat && output["short_open_tag"] != "1" {
+            return Err(Error::Blocked(
+                "flat native tokenizer expects the observed oracle short_open_tag=1".into(),
+            ));
+        }
         let observations = output["observations"]
             .as_array()
             .ok_or_else(|| Error::Blocked("missing tokenizer observations".into()))?;

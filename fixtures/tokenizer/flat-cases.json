@@ -155,6 +155,17 @@
       "tab_width": 0,
       "expected_status": "tokens",
       "expected_types": []
+    },
+    {
+      "id": "short-tag",
+      "source_hex": "3c3f206563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_OPEN_TAG",
+        "T_ECHO"
+      ]
     }
   ]
 }
