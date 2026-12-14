@@ -8,6 +8,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+comb-engine = { path = "../engine" }
 comb-tokenizer = { path = "../tokenizer" }
 comb-config = { path = "../config" }
 serde.workspace = true

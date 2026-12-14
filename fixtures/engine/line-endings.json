@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Actual File processing, Generic.Files.LineEndings, metrics, JSON report bytes and default exit bits; explicit flat PHP and one-rule XML only; not Runner/CLI/configuration/full tokenizer parity",
+  "cases": [
+    {
+      "id": "lf",
+      "source_hex": "3c3f7068700a6563686f20313b0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "crlf",
+      "source_hex": "3c3f7068700d0a6563686f20313b0d0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "cr",
+      "source_hex": "3c3f7068700d6563686f20313b0d",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "expected-crlf",
+      "source_hex": "3c3f7068700d0a6563686f20313b0d0a",
+      "eol_property": "\\r\\n",
+      "stdin": false
+    },
+    {
+      "id": "single-line",
+      "source_hex": "3c3f706870206563686f20313b",
+      "eol_property": "\\r\\n",
+      "stdin": false
+    },
+    {
+      "id": "single-line-ending",
+      "source_hex": "3c3f706870206563686f20313b0a",
+      "eol_property": "\\r",
+      "stdin": false
+    },
+    {
+      "id": "html",
+      "source_hex": "3c703e68656c6c6f3c2f703e0d0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "empty",
+      "source_hex": "",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "empty-stdin",
+      "source_hex": "",
+      "eol_property": null,
+      "stdin": true
+    },
+    {
+      "id": "mixed",
+      "source_hex": "3c3f7068700d0a6563686f20313b0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "html-prefix",
+      "source_hex": "3c703e783c2f703e0d0a3c3f7068700a6563686f20313b0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "custom-eol",
+      "source_hex": "3c3f7068700a6563686f20313b0a",
+      "eol_property": "x",
+      "stdin": false
+    },
+    {
+      "id": "unicode-eol",
+      "source_hex": "3c3f7068700a6563686f20313b0a",
+      "eol_property": "\u00e9",
+      "stdin": false
+    },
+    {
+      "id": "tabs",
+      "source_hex": "3c3f7068700d0a092478203d202761273b0d0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "short-tag",
+      "source_hex": "3c3f206563686f20313b0d0a",
+      "eol_property": null,
+      "stdin": false
+    },
+    {
+      "id": "upstream-1",
+      "source_hex": "0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a66756e6374696f6e20666f6f28290d0a7b0d0a092471756572792d3e67726f75702827612e69642c200d0a09090975632e6e616d652c200d0a09090961672e7469746c652c200d0a09090975612e6e616d65270d0a0909293b0d0a7d0d0a",
+      "eol_property": null,
+      "stdin": false,
+      "native_outcome": "unsupported",
+      "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
+      "upstream_sha256": "60c6256bde99be7902beccd6d313d779e838b7ea47b90549d54f18987305eacf"
+    },
+    {
+      "id": "upstream-2",
+      "source_hex": "0d0a3c3f3d20276869273b203f3e0d0a0d0a3c6469763e2e2e2e6d6f72652048544d4c2e2e2e3c2f6469763e0d0a3c3f3d20276869273b203f3e0d0a",
+      "eol_property": null,
+      "stdin": false,
+      "native_outcome": "unsupported",
+      "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.2.inc",
+      "upstream_sha256": "71f0966011c6a377c893fde7154988bd3c756226a34f79fbdbea7d98030718a0"
+    }
+  ]
+}

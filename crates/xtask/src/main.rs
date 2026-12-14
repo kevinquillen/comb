@@ -1,6 +1,7 @@
 mod config_commands_parity;
 mod config_parity;
 mod dev_catalog;
+mod engine_parity;
 mod includes_parity;
 mod native_tokenizer;
 mod oracle;
@@ -26,6 +27,7 @@ enum Error {
     Json(serde_json::Error),
     Invalid(String),
     Blocked(String),
+    LintFindings(u8),
 }
 
 impl fmt::Display for Error {
@@ -35,6 +37,7 @@ impl fmt::Display for Error {
             Self::Json(error) => write!(formatter, "{error}"),
             Self::Invalid(message) => write!(formatter, "{message}"),
             Self::Blocked(message) => write!(formatter, "BLOCKED: {message}"),
+            Self::LintFindings(code) => write!(formatter, "native lint findings (exit {code})"),
         }
     }
 }
@@ -81,6 +84,9 @@ fn run(arguments: &[String]) -> Result<()> {
         ["dev-catalog"] => dev_catalog::run(&root, false),
         ["dev-catalog", "--check"] => dev_catalog::run(&root, true),
         ["inventory"] => oracle::inventory(&root, false),
+        ["lint", "--standard", ruleset, file] => engine_parity::lint(&root, ruleset, file),
+        ["parity", "--suite", "line-endings-engine", "--oracle-only"] => engine_parity::run(&root, true),
+        ["parity", "--suite", "line-endings-engine"] => engine_parity::run(&root, false),
         ["parity", "--suite", "tokenizer-flat"] => tokenizer_parity::run_flat(&root, false),
         ["parity", "--suite", "tokenizer-flat", "--oracle-only"] => tokenizer_parity::run_flat(&root, true),
         ["inventory", "--check"] => oracle::inventory(&root, true),
@@ -134,7 +140,7 @@ fn run(arguments: &[String]) -> Result<()> {
         ["parity", "--suite", "tokenizer"] => tokenizer_parity::run(&root, false),
         ["parity", "--suite", "tokenizer", "--oracle-only"] => tokenizer_parity::run(&root, true),
         ["parity", "--suite", "all"] => Err(Error::Blocked(
-            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, and tokenizer-flat suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
+            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, tokenizer-flat, and line-endings-engine suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
         )),
         ["parity", "--suite", suite] => Err(Error::Blocked(format!(
             "parity suite '{suite}' is not implemented; available focused suites: cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands"
@@ -145,7 +151,7 @@ fn run(arguments: &[String]) -> Result<()> {
         )),
         [] | ["--help"] | ["-h"] => {
             println!(
-                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  dev-catalog [--check]\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  parity --suite tokenizer --oracle-only\n  parity --suite tokenizer-flat [--oracle-only]\n  tokenize --raw <file>\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  dev-catalog [--check]\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  parity --suite tokenizer --oracle-only\n  parity --suite tokenizer-flat [--oracle-only]\n  parity --suite line-endings-engine [--oracle-only]\n  lint --standard <xml> <file>\n  tokenize --raw <file>\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
             );
             Ok(())
         }
@@ -165,6 +171,7 @@ fn main() -> ExitCode {
         .collect::<Result<Vec<_>>>();
     match arguments.and_then(|arguments| run(&arguments)) {
         Ok(()) => ExitCode::SUCCESS,
+        Err(Error::LintFindings(code)) => ExitCode::from(code),
         Err(error) => {
             eprintln!("xtask: {error}");
             ExitCode::FAILURE

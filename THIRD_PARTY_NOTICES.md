@@ -11,6 +11,14 @@ translates portions of the pinned PHP tokenizer and base Tokenizer position/tab
 handling. These portions retain the PHPCS BSD-3-Clause notices below. Its
 supported flat subset does not implement general token/scope/annotation mapping.
 
+The first serial native engine translates the pinned
+`Generic/Sniffs/Files/LineEndingsSniff.php`, mixed-line-ending handling in File,
+JSON reporting and default ExitCode calculation. The two unchanged upstream rule
+fixtures are retained as hex with source hashes in `fixtures/engine/line-endings.json`;
+their native mapping dependencies remain explicit blockers. These portions and
+fixtures use the same retained PHPCS BSD-3-Clause notice. No PHP class executes
+in native analysis; the trusted oracle helper executes pinned upstream classes.
+
 PHPCS and PHPCBF are developed by PHPCSStandards and contributors, with earlier
 copyright held by Squiz Pty Ltd. The pinned reference is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`. Its complete BSD-3-Clause license

@@ -140,6 +140,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "comb-engine"
+version = "0.1.0"
+dependencies = [
+ "comb-config",
+ "comb-tokenizer",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "comb-tokenizer"
 version = "0.1.0"
 dependencies = [
@@ -154,6 +164,7 @@ name = "comb-xtask"
 version = "0.1.0"
 dependencies = [
  "comb-config",
+ "comb-engine",
  "comb-tokenizer",
  "serde",
  "serde_json",
