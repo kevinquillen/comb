@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Native LineEndings path verified on 16 inputs, including upstream fixture 2; fixture 1 scope/call maps and native catalog/startup integration remain next; M1/M2 acceptance open"
+    "active_work": "Native single/multi-file LineEndings reports verified, including 100-error batch and upstream fixture 2; native catalog/startup and remaining maps next; M1/M2 acceptance open"
   }
 }

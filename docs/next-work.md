@@ -15,6 +15,8 @@ regressions stay in the [exit checklist](m1-exit-checklist.md). See
    General mapping remains open; the first native rule/development engine path now runs.
 3. Connect existing XML configuration to a minimal native registry/serial engine
    and one dependency-complete rule chosen from pinned upstream code and tests.
+   The developer LineEndings single/multi-file path is working; catalog/startup
+   integration and remaining mapping dependencies are still open.
 4. Produce diagnostic output and exit status matching PHPCS for that real PHP path.
    Keep unsupported rules and PHPCBF explicit; the pilot does not establish an
    entire standard, full tokenizer/engine or fixing parity.
