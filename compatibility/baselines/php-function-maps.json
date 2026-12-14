@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded named functions/calls through mapped token fields, native rule reports and normal quiet JSON CLI; no full tokenizer/PHPUnit/fixing claim",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "tokenizer": {
+    "artifacts": ".artifacts/tokenizer-functions-1797261308610939024-2004280",
+    "context_sha256": "5408f00aefa44939549a1f6e518de60a5d7f265f3b9a2ad3fbab290bffd684d9",
+    "summary_sha256": "518ee38ec97ddede949d020d7432407ad694d68fea715ff5802ccd0cb41247ee",
+    "native_comparisons": 18,
+    "mismatches": 0,
+    "source_cases": 9,
+    "tokens_in_compact_reference": 207,
+    "auxiliary_state_compared": false,
+    "field_projection": "Complete ordered lexical and mapped token fields, including absent/null and ordered map keys"
+  },
+  "flat": {
+    "artifacts": ".artifacts/tokenizer-flat-1797261308594458580-2004278",
+    "context_sha256": "500ae5a92d789c73b85caea37efd0710f99e9f2359b691d6761a9eba2a77dc25",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "engine": {
+    "artifacts": ".artifacts/line-endings-engine-1797261308437816330-2004279",
+    "context_sha256": "e5ff120ad5c71f16220b73153394f2447b059161e8ee8b8f6621b2c28d5a7ad9",
+    "summary_sha256": "1fb7baf6035d4834b03aa8696364a6dde87eae2cb36e8261f1e932045dcf254b",
+    "native_comparisons": 17,
+    "mismatches": 0,
+    "explicit_native_rejections": 0,
+    "upstream_source_fixtures_passed": [
+      "upstream-1",
+      "upstream-2"
+    ]
+  },
+  "cli": {
+    "artifacts": ".artifacts/native-cli-1797261308416348973-2004277",
+    "context_sha256": "92ba2acffd2cd19e01e880635dfa3030a95f235c22d50aeb9b837c970a46ac36",
+    "summary_sha256": "4aa6793bedf35603b1ead41c4c4c92161ee115c0d0dde93c2a01bd62f9f7db17",
+    "native_comparisons": 9,
+    "mismatches": 0
+  },
+  "batch": {
+    "artifacts": ".artifacts/line-endings-batch-1797261347952609686-2006682",
+    "context_sha256": "22f5efea9e195f2bc0102e06be767822a27eac978c4221cec9ab393e968c5536",
+    "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+    "native_comparisons": 2,
+    "mismatches": 0,
+    "files": 104
+  },
+  "initial_native_failure": {
+    "command": "cargo test -p comb-tokenizer --test function_maps --locked",
+    "test": "function_and_call_maps_match_pinned_upstream_fields",
+    "observed_exit_code": 101,
+    "source_case": "bare-call",
+    "observed_failure": "PHPCS token adaptation is not implemented at byte 6",
+    "raw_process_capture_retained": false,
+    "note": "Observed in the tool transcript before implementation; original flat API rejected the first call. Independent PHP observations are retained under .artifacts/function-maps-initial."
+  },
+  "gates": {
+    "unit_integration": 321,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_project": "BLOCKED",
+    "full_tokenizer": "BLOCKED",
+    "complete_upstream_rule_phpunit": "BLOCKED: complete File/test-class/fixing acceptance remains open"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask parity --suite tokenizer-functions",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "rust_environment": "Rust commands ran with /home/kevinquillen/.cargo/bin prepended to PATH for the pinned Rust 1.96.0 toolchain",
+  "source_sha256": {
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "crates/tokenizer/src/phpcs.rs": "69ec148357a93752823ecaffa0c70741785de3c4d5f1e40d480b8940838ab47e",
+    "crates/tokenizer/src/phpcs/mapped.rs": "46ea37637022dcd25b38be71ef2bd9643acc3aafe6122fa1fbf0692af4612c01",
+    "crates/tokenizer/tests/function_maps.rs": "a97d746220d5b7d3f68cca141c08af8d9eb7146db89c65dd59dc59fdbc2eb3f4",
+    "fixtures/tokenizer/function-cases.json": "b8b10998baa5f2841085b587fb317518c6d6be818b816086e6deb240b8bb72eb",
+    "fixtures/tokenizer/function-reference.json": "7052a449b0ab258c7e893ff6b091d194777b0d50ca14dd7c8f6e821ab74f7474",
+    "crates/engine/src/lib.rs": "743d976e675228278a8ed77df2602859cd9b98282eff844701532950733f2436",
+    "crates/engine/tests/line_endings.rs": "3091f8296e595c7d532799cb6aafba85161f87727f8afdb5c7fdbe6e6b172366",
+    "fixtures/engine/line-endings.json": "2ca33118cb3b7cf4c666cfa794c0ad378ba4b9e0c26cf79fbee8f4842b0e8ec7",
+    "fixtures/engine/line-endings-reference.json": "c5f988b593f5b27e18e5081617958b9c250637e7a408fb2ef6304877a3709b39",
+    "fixtures/engine/native-cli.json": "4c4c7ac524f74ac85bb760d0bd4cfe94a390f5a2c3dc4b83b3e423d2a92f1444",
+    "fixtures/engine/native-cli-reference.json": "8af0d410de7a87b6acf7e3fbc50ed772eee94b3f40e8a01599b4fe36b425f201",
+    "crates/cli/tests/native_analysis.rs": "0e563fb0a4ed5c74a84abe921eea3fcc8d1b4c455823abcded63a5de9d4e6bc3",
+    "crates/xtask/src/main.rs": "121b6873541d8946a1e278e9e225f563440987eabd2b1a63883cb6959994a488",
+    "crates/xtask/src/tokenizer_parity.rs": "a70c1c4186aec853bfeca6857337417bb082f2dd43e88e4429aadfc9c051d772",
+    "crates/xtask/tests/harness.rs": "48b20a151ff11930561b77aa2b4a92f519bcaf13555b5b03e7c53cccde36c0a6",
+    ".github/workflows/ci.yml": "84d10ba6839efc6891f2335f02e7377a5807e98fd63a9df6559d489ec0f34a03",
+    "THIRD_PARTY_NOTICES.md": "8e9a7111265a3a69ed69657f64bb85ce087e9293585af75a99e71dfa4d2d3f00"
+  },
+  "unchanged_upstream_fixture": {
+    "source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
+    "sha256": "60c6256bde99be7902beccd6d313d779e838b7ea47b90549d54f18987305eacf",
+    "mapped_tab_widths": [
+      0,
+      4
+    ],
+    "engine_report_tab_width": 0
+  },
+  "imports": {
+    "function_fixture_report_capture": ".artifacts/line-endings-engine-1797259248942472964-1960441/oracle/stdout.bin",
+    "function_fixture_report_capture_sha256": "1bbf54f91e2dccd4ffbc526a6f1a73bce3b6f7fd1955e4c0a2f59738884567bb"
+  },
+  "source_mutations": false,
+  "new_registry_dependencies": false,
+  "oracle_pin_changed": false,
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "limits": [
+    "Named function scopes require empty parameter lists; simple nested calls/method calls and the existing flat subset only",
+    "Other scopes, parameters/types, anonymous functions, annotations, incomplete delimiters and PHP/HTML inside scopes fail explicitly",
+    "64 active parenthesis/curly entries and 100000 nested-parenthesis/condition snapshots; no partial token stream or report",
+    "Auxiliary tokenizer state, full PHP grammar, general File/Runner, fixing and ecosystem acceptance remain open",
+    "Native CLI keeps its documented quiet JSON/default-settings/explicit-ASCII-path profile; nine live report comparisons normalize only the fixture directory prefix",
+    "M1/M2 remain incomplete; no complete upstream PHPUnit or performance claim"
+  ]
+}

@@ -14,24 +14,25 @@ Paths are relative to the workspace root unless absolute. This development helpe
 supports 1 through 1,000 explicit inputs and JSON output with an 8 MiB per-input cap. Its processing errors
 use xtask's exit 1 and stderr; it is not the stable PHPCS CLI contract.
 
-The stable phpcs/phpcbf entry points still reject analysis. Native fixing, full
-configuration traversal and broader token mapping remain unimplemented. The pilot
-accepts direct LineEndings references and its string eolChar property. Includes,
-other XML execution settings, unknown rules and unsupported source contexts fail
-explicitly. Original XML bytes and ordered declarations remain available.
+The normal phpcs preview supports quiet JSON through shared XML startup, including
+local includes and XML file defaults. Native fixing, whole bundled standards and
+general token mapping remain unimplemented. The development helper accepts direct
+LineEndings references and its string eolChar property; includes and other XML
+execution settings remain unsupported by that helper's direct binder. Unknown
+rules and unsupported source contexts fail explicitly. Original XML bytes and
+ordered declarations remain available.
 
 `cargo xtask parity --suite line-endings-engine` invokes the actual pinned
 DummyFile, real rule, Reporter and default ExitCode calculator. It compares exact
 JSON report bytes, metrics and exit codes for supported inputs. This is a
 file-level development contract, not Runner/LocalFile/CLI, full rule or ecosystem
 parity. The two original LineEndings unit fixtures are retained unchanged as hex,
-verified against their pinned paths/hashes and observed through PHP. The second
-fixture now passes native token and rule/report comparisons. The first still
-requires function/call/scope mapping and remains an explicit blocker, separately
-reported and never counted as a passing native comparison. The PHPCS license is
+verified against their pinned paths/hashes and observed through PHP. Both fixtures
+now pass native token and default rule/report comparisons. Full upstream PHPUnit,
+File preprocessing and fixing acceptance remain open. The PHPCS license is
 retained in `compatibility/oracle/PHPCS-LICENSE.txt`.
 
-`line-endings-reference.json` retains 16 supported actual observations for
+`line-endings-reference.json` retains 17 supported actual observations for
 offline native tests. Complete raw captures remain ignored. Mixed line endings,
 default fixable/non-fixable exit bits, Unicode JSON escaping and the single-line
 exception have concrete oracle evidence. No performance claim follows.
@@ -79,7 +80,7 @@ regular PHP/inc files, 8 MiB each. Physical duplicate paths are checked once.
 Quiet mode avoids PHPCS's non-deterministic timing/memory footer; other report
 profiles remain explicitly unsupported. Native execution does not invoke PHP.
 
-`native-cli.json` contains eight compact source templates. The differential suite
+`native-cli.json` contains nine compact source templates. The differential suite
 runs the real pinned PHPCS command in a network-disabled read-only container and
 the native executable with no PHP on PATH. Only the fixture-directory prefix is
 normalized; JSON bytes, ordering, diagnostics, exit codes and empty stderr must
@@ -97,4 +98,14 @@ are rejected. Non-ASCII/control report paths, other extensions, files without PH
 open tags, annotations, directory/stdin/filter/cache/fixing and non-default
 processing settings remain unsupported. Source and XML files are never modified;
 a later unsupported source produces no partial report. No M1/M2 completion,
-ecosystem parity or benchmark claim follows from these eight cases.
+ecosystem parity or benchmark claim follows from these nine cases.
+
+## Function/call integration
+
+The engine now uses the bounded mapped-token API for simple calls and named
+functions with empty parameter lists. Both unchanged LineEndings fixtures pass
+the default File/Reporter comparison: 17 cases, zero explicit fixture rejections.
+This does not establish full upstream PHPUnit or fixing parity. Parameter and
+type syntax, other scopes and auxiliary tokenizer state remain open.
+The real native CLI suite now includes a function source: nine comparisons.
+See [ADR 0066](../../docs/adr/0066-bounded-function-token-maps.md).
