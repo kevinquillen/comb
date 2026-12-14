@@ -11,7 +11,8 @@ regressions stay in the [exit checklist](m1-exit-checklist.md). See
 2. Evaluate and implement a lossless native token stream against that oracle.
    Review dependencies/licenses before adoption and reject unsupported inputs
    explicitly while the supported contract grows. The raw byte layer now covers
-   the 22 seed sources; PHPCS adaptation and metadata are the active next work.
+   the 22 seed sources, and initial PHPCS token fields compare for 17 flat inputs.
+   General mapping remains open while the first rule/engine path is next.
 3. Connect existing XML configuration to a minimal native registry/serial engine
    and one dependency-complete rule chosen from pinned upstream code and tests.
 4. Produce diagnostic output and exit status matching PHPCS for that real PHP path.

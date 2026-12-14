@@ -14,7 +14,7 @@ Counts include abstract declarations and interfaces where present.
 | sniff | 204 | 0 | 0 | 0 |
 | source | 25 | 5 | 0 | 0 |
 | standard | 7 | 0 | 0 | 0 |
-| tokenizer | 3 | 0 | 0 | 0 |
+| tokenizer | 1 | 2 | 0 | 0 |
 
 This is an inventory, not a parity claim. Diagnostic suffixes, dynamic messages,
 resolved dependencies, and per-API fixture mapping still require review.

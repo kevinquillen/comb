@@ -86,3 +86,11 @@ dump limits input to 8 MiB and displays source bytes as hex. Its Mago kind names
 are not PHPCS codes. Native tests reconstruct all 22 seed sources and exercise
 invalid bytes, truncations, typed errors and source-as-data with empty PATH.
 Those are raw-layer checks, not token metadata comparisons or a full M2 gate.
+
+`cargo xtask parity --suite tokenizer-flat` compares every lexical and mapped
+token field for 17 explicitly supported flat inputs in both modes, including tab
+expansion, UTF-8 fallback, original byte ranges and integer/string code identity.
+Auxiliary tokenizer state and general mapping contexts are outside that focused
+gate. A compact actual oracle reference runs as native tests without PHP; all 13
+unsupported original seeds have explicit rejection regressions. The full paired
+tokenizer remains BLOCKED. See [ADR0061](adr/0061-flat-phpcs-token-adaptation.md).

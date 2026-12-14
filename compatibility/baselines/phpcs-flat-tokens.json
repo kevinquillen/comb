@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "scope": "Flat PHP token identities, ordered lexical/mapped fields and scalar positions; no general mapping contexts or auxiliary state parity",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "native_comparisons": 34,
+  "mismatches": 0,
+  "auxiliary_state_compared": false,
+  "supported_inputs": 17,
+  "reference_tokens": 106,
+  "unsupported_original_inputs_explicitly_rejected": 13,
+  "artifacts": ".artifacts/tokenizer-flat-1797214468225901645-1499499",
+  "context_sha256": "6fd3cdf129ca82e04ecf64c8212c1d66fdf311d0d4fe165922581a1fee367f83",
+  "summary_sha256": "326a00312d9c3c8d9cffc858b0019a3bc05ca6a6d6631bbd614310d30c23ad3e",
+  "source_sha256": {
+    "crates/tokenizer/src/phpcs.rs": "d2f45bdfa65cbaafcd4745d7d584f763ee02c09478048064659e7930f48e0a2e",
+    "crates/tokenizer/src/lib.rs": "e178b0fa2e450cbef0a1edab52c38b334652b62e4e6e0f8d397eff69cb646626",
+    "crates/tokenizer/tests/phpcs.rs": "a5763fe2a5ccf24d648f498ed721d5d80216af07af3901dfbeb6310c424a8dbd",
+    "crates/xtask/src/tokenizer_parity.rs": "669289645b0a08fb958d0b0625c1de38520cfd89c0c041b1763438be2c892d39",
+    "crates/xtask/src/main.rs": "3f64ca3ee2582c1f0580e6660abf8b59d25a5c275c08dd6d2761c3fb4eec8452",
+    "fixtures/tokenizer/flat-cases.json": "5ab7e1f4f5cbc79c1166479234b1721ed4e40c9f5e43bb88103a59e282357f07",
+    "fixtures/tokenizer/flat-reference.json": "a9e6b91bf75f2a679aae55b6de90229943e60791d8586de1830c48dacfda7eaa",
+    ".github/workflows/ci.yml": "211113b60d54984c1b6cddaf7ee52519da84e52243311b4faf12b65876231a4c"
+  },
+  "gates": {
+    "unit_integration": 298,
+    "doctests": 22,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 features verified",
+    "coverage": "passed",
+    "full_parity": "BLOCKED",
+    "full_paired_tokenizer": "BLOCKED"
+  },
+  "initial_failure": "Native reference regression failed on empty source while the adapter returned Unsupported; actual pinned oracle reference had passed. No upstream fixture edited.",
+  "commands": [
+    "cargo test --workspace --locked",
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "target/debug/comb-xtask parity --suite tokenizer-flat",
+    "target/debug/comb-xtask inventory --check",
+    "target/debug/comb-xtask coverage --check"
+  ],
+  "limits": [
+    "Explicit flat subset only; general token/scope/bracket/parenthesis/attribute/annotation maps unimplemented",
+    "Auxiliary tokenizer state retained but not compared",
+    "Native linting, fixing and complete tokenizer unavailable; M1 and M2 incomplete",
+    "No performance or ecosystem parity claim"
+  ],
+  "receipts": [
+    {
+      "mode": "phpcs",
+      "id": "empty",
+      "lexical_tokens": 0,
+      "mapped_tokens": 0
+    },
+    {
+      "mode": "phpcs",
+      "id": "inline-html",
+      "lexical_tokens": 1,
+      "mapped_tokens": 1
+    },
+    {
+      "mode": "phpcs",
+      "id": "open-only",
+      "lexical_tokens": 1,
+      "mapped_tokens": 1
+    },
+    {
+      "mode": "phpcs",
+      "id": "echo",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcs",
+      "id": "crlf",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcs",
+      "id": "unicode",
+      "lexical_tokens": 9,
+      "mapped_tokens": 9
+    },
+    {
+      "mode": "phpcs",
+      "id": "invalid-utf8",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcs",
+      "id": "bom",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcs",
+      "id": "no-final-newline",
+      "lexical_tokens": 6,
+      "mapped_tokens": 6
+    },
+    {
+      "mode": "phpcs",
+      "id": "cr",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcs",
+      "id": "visual-tabs",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcs",
+      "id": "invalid-tab-segments",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcs",
+      "id": "multiline-string",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcs",
+      "id": "multiline-comment",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcs",
+      "id": "inline-tabs",
+      "lexical_tokens": 2,
+      "mapped_tokens": 2
+    },
+    {
+      "mode": "phpcs",
+      "id": "open-whitespace",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcs",
+      "id": "echo-tag",
+      "lexical_tokens": 5,
+      "mapped_tokens": 5
+    },
+    {
+      "mode": "phpcbf",
+      "id": "empty",
+      "lexical_tokens": 0,
+      "mapped_tokens": 0
+    },
+    {
+      "mode": "phpcbf",
+      "id": "inline-html",
+      "lexical_tokens": 1,
+      "mapped_tokens": 1
+    },
+    {
+      "mode": "phpcbf",
+      "id": "open-only",
+      "lexical_tokens": 1,
+      "mapped_tokens": 1
+    },
+    {
+      "mode": "phpcbf",
+      "id": "echo",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcbf",
+      "id": "crlf",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcbf",
+      "id": "unicode",
+      "lexical_tokens": 9,
+      "mapped_tokens": 9
+    },
+    {
+      "mode": "phpcbf",
+      "id": "invalid-utf8",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcbf",
+      "id": "bom",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcbf",
+      "id": "no-final-newline",
+      "lexical_tokens": 6,
+      "mapped_tokens": 6
+    },
+    {
+      "mode": "phpcbf",
+      "id": "cr",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcbf",
+      "id": "visual-tabs",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcbf",
+      "id": "invalid-tab-segments",
+      "lexical_tokens": 7,
+      "mapped_tokens": 7
+    },
+    {
+      "mode": "phpcbf",
+      "id": "multiline-string",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcbf",
+      "id": "multiline-comment",
+      "lexical_tokens": 10,
+      "mapped_tokens": 10
+    },
+    {
+      "mode": "phpcbf",
+      "id": "inline-tabs",
+      "lexical_tokens": 2,
+      "mapped_tokens": 2
+    },
+    {
+      "mode": "phpcbf",
+      "id": "open-whitespace",
+      "lexical_tokens": 8,
+      "mapped_tokens": 8
+    },
+    {
+      "mode": "phpcbf",
+      "id": "echo-tag",
+      "lexical_tokens": 5,
+      "mapped_tokens": 5
+    }
+  ]
+}

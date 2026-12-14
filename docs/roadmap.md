@@ -38,11 +38,16 @@ The tokenizer oracle now captures the actual pinned lexical and mapped APIs.
 Its 44 observations include 42 token streams and two expected nesting errors;
 no native comparisons are counted. See the
 [fixture contract](../fixtures/tokenizer/README.md) and
-[retained baseline](../compatibility/baselines/tokenizer-oracle.json). The next
-native raw lexer now reconstructs all 22 seed sources without PHP. Raw Mago kinds
-and spans still require PHPCS adaptation and metadata; this is not native token
-parity. See [ADR0060](adr/0060-native-raw-lexer.md). The next implementation
-objective is that adaptation, followed by the first complete rule/diagnostic path.
+[retained baseline](../compatibility/baselines/tokenizer-oracle.json). The native
+raw lexer reconstructs all 22 seed sources without PHP. Raw Mago kinds and spans
+alone do not establish PHPCS token parity. See
+[ADR0060](adr/0060-native-raw-lexer.md).
+
+Initial PHPCS adaptation now compares the complete lexical/mapped token fields
+for 17 flat inputs in both modes. General maps and auxiliary state parity remain
+open, with unsupported contexts rejected explicitly. See
+[ADR0061](adr/0061-flat-phpcs-token-adaptation.md). The next integration target is
+the first native rule through a serial engine and matching diagnostic output.
 
 ## Remaining milestones
 
