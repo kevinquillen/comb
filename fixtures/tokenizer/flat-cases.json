@@ -166,6 +166,73 @@
         "T_OPEN_TAG",
         "T_ECHO"
       ]
+    },
+    {
+      "id": "mixed-tags",
+      "source_hex": "413c3f706870206563686f20313b203f3e423c3f3d2032203f3e430a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [
+        "T_INLINE_HTML",
+        "T_OPEN_TAG_WITH_ECHO"
+      ]
+    },
+    {
+      "id": "upstream-line-endings-2",
+      "source_hex": "0d0a3c3f3d20276869273b203f3e0d0a0d0a3c6469763e2e2e2e6d6f72652048544d4c2e2e2e3c2f6469763e0d0a3c3f3d20276869273b203f3e0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "close-tag-at-eof",
+      "source_hex": "3c3f706870203f3e",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "close-tag-lf",
+      "source_hex": "3c3f706870206563686f20313b203f3e0a746578740a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "close-tag-cr",
+      "source_hex": "3c3f7068700d6563686f20313b203f3e0d746578740d",
+      "eol_hex": "0d",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "close-tag-adjacent-open",
+      "source_hex": "3c3f706870203f3e3c3f706870206563686f20313b",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "line-comment-lfcr",
+      "source_hex": "3c3f706870202f2f20630a0d6563686f20313b0a0d",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "line-comment-cr",
+      "source_hex": "3c3f706870202f2f20630d6563686f20313b0d",
+      "eol_hex": "0d",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
     }
   ]
 }

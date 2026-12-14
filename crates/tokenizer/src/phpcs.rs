@@ -66,10 +66,10 @@ impl std::error::Error for Error {
 
 /// Adapt flat PHP source; unsupported contexts fail without returning partial tokens.
 ///
-/// Supports inline text, long/short/echo open tags, whitespace, ordinary comments,
+/// Supports inline text, PHP open/close tags, whitespace, ordinary comments,
 /// variables, non-interpolated strings, numbers, echo, assignment and semicolons.
 /// Blocks, brackets, calls, declarations, annotations, docblocks, interpolation,
-/// binary strings and close tags remain explicitly unsupported. This is not a
+/// binary strings remain explicitly unsupported. This is not a
 /// general PHP tokenizer or PHPCS mapping implementation. Encoding is UTF-8 with
 /// the pinned token-local byte fallback. EOL is explicit; tab width zero retains
 /// tabs and widths 1 through 16 expand to visual stops.
@@ -111,6 +111,16 @@ pub fn tokenize<'source>(
         let (name, code) = match token.kind {
             RawKind::OpenTag | RawKind::ShortOpenTag => ("T_OPEN_TAG", Code::Native(394)),
             RawKind::EchoTag => ("T_OPEN_TAG_WITH_ECHO", Code::Native(395)),
+            RawKind::CloseTag => {
+                end += if source[end..].starts_with(b"\r\n") {
+                    2
+                } else if matches!(source.get(end), Some(b'\r' | b'\n')) {
+                    1
+                } else {
+                    0
+                };
+                ("T_CLOSE_TAG", Code::Native(396))
+            }
             RawKind::Whitespace => ("T_WHITESPACE", Code::Native(397)),
             RawKind::InlineText => ("T_INLINE_HTML", Code::Native(267)),
             RawKind::Echo => ("T_ECHO", Code::Native(291)),
@@ -130,9 +140,11 @@ pub fn tokenize<'source>(
                     token.kind,
                     RawKind::SingleLineComment | RawKind::HashComment
                 ) {
-                    end += if source[end..].starts_with(b"\r\n") {
+                    end += if source[end..].starts_with(b"\r\n")
+                        || source[end..].starts_with(b"\n\r")
+                    {
                         2
-                    } else if matches!(source.get(end), Some(b'\r' | b'\n')) {
+                    } else if source.get(end) == Some(&b'\n') {
                         1
                     } else {
                         0
