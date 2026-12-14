@@ -106,6 +106,8 @@ jobs:
         run: cargo xtask parity --suite config-commands
       - name: Capture pinned tokenizer baseline (oracle only)
         run: cargo xtask parity --suite tokenizer --oracle-only
+      - name: Compare supported flat PHP token fields
+        run: cargo xtask parity --suite tokenizer-flat
       - name: Archive raw oracle evidence
         if: always()
         run: |
