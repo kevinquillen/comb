@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Native single/multi-file LineEndings reports verified, including 100-error batch and upstream fixture 2; native catalog/startup and remaining maps next; M1/M2 acceptance open"
+    "active_work": "One native rule now runs through normal phpcs quiet JSON startup with shared XML includes/properties and eight exact Runner comparisons; remaining function/call/scope maps next; M1/M2 acceptance open"
   }
 }

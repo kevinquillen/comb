@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "scope": "First normal native phpcs quiet JSON profile through shared XML startup; not full Runner/standard parity",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "native_comparisons": 8,
+  "mismatches": 0,
+  "results": [
+    {
+      "id": "invalid-eol",
+      "exit_code": 1,
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441"
+    },
+    {
+      "id": "clean",
+      "exit_code": 0,
+      "normalized_report_sha256": "79fc43cb323ddf54e60b452c03458d7aefb3de18c181a51080ab8532ff796dbe"
+    },
+    {
+      "id": "mixed",
+      "exit_code": 3,
+      "normalized_report_sha256": "4a134bcefb61881f068473918dfcd6c40f81f6eafe44be04b4a1ac00498648d6"
+    },
+    {
+      "id": "duplicate",
+      "exit_code": 1,
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441"
+    },
+    {
+      "id": "nested-property",
+      "exit_code": 1,
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441"
+    },
+    {
+      "id": "xml-file-defaults",
+      "exit_code": 1,
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441"
+    },
+    {
+      "id": "empty",
+      "exit_code": 0,
+      "normalized_report_sha256": "79fc43cb323ddf54e60b452c03458d7aefb3de18c181a51080ab8532ff796dbe"
+    },
+    {
+      "id": "multiple-files",
+      "exit_code": 3,
+      "normalized_report_sha256": "3824d63577cb6c7a821df399807c471edd012101fd61fb7e4bf8cbb8c300f825"
+    }
+  ],
+  "artifacts": ".artifacts/native-cli-1797259349258199944-1965822",
+  "context_sha256": "68cbf421cb13803f9d2b8a497291b6e1328d85795efb46afcef291016a5fba12",
+  "summary_sha256": "4b50494b65402027c8f08641d910b021f126a1bbe3a2913a5559dbd46f9a417f",
+  "native_binary_sha256": "0088484f927ab1b27fa8ce78d5aeff441bb00ad4335f42a84cc13bb077ceab7f",
+  "fixture_sha256": "23425dc20d783f4701951fbf14b1a45823d29e3e15159ee855c2e001904bf6e9",
+  "prior_native_rejection": {
+    "args": [
+      "-q",
+      "--standard=fixtures/engine/line-endings-ruleset.xml",
+      "--report=json",
+      "--no-cache",
+      "fixtures/engine/example.php"
+    ],
+    "exit_code": 16,
+    "binary_sha256": "4b84f99b3d467736f37cd1894fe55ff48e61a95ffae839c744dfb030723d12b5"
+  },
+  "regressions": {
+    "cli-info": {
+      "comparisons": 86,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-cli-info-1797256922440008671-1912195"
+    },
+    "config-discovery": {
+      "comparisons": 61,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-config-discovery-1797256922630567381-1912294"
+    },
+    "xml-model": {
+      "comparisons": 244,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-xml-model-1797256920656486988-1911897"
+    },
+    "xml-includes": {
+      "comparisons": 74,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-xml-includes-1797256922093032368-1912088"
+    },
+    "reference-lookup": {
+      "comparisons": 96,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-reference-lookup-1797259220360149320-1958647"
+    },
+    "ruleset-plan": {
+      "comparisons": 478,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-ruleset-plan-1797256647815895114-1908106"
+    },
+    "argument-settings": {
+      "comparisons": 1072,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-argument-settings-1797256646093763535-1907885"
+    },
+    "persistent-data": {
+      "comparisons": 22,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-persistent-data-1797259220592439525-1958686"
+    },
+    "config-commands": {
+      "comparisons": 1054,
+      "mismatches": 0,
+      "artifacts": ".artifacts/parity-config-commands-1797259220813699859-1958711"
+    }
+  },
+  "engine_regression": {
+    "comparisons": 16,
+    "mismatches": 0,
+    "explicit_mapping_rejections": 1,
+    "artifacts": ".artifacts/line-endings-engine-1797259248942472964-1960441"
+  },
+  "batch_regression": {
+    "reports": 2,
+    "files": 104,
+    "mismatches": 0,
+    "artifacts": ".artifacts/line-endings-batch-1797259249209070651-1960442"
+  },
+  "token_regression": {
+    "comparisons": 52,
+    "mismatches": 0,
+    "artifacts": ".artifacts/tokenizer-flat-1797259248589149313-1960443"
+  },
+  "gates": {
+    "workspace_unit_integration": 316,
+    "doctests": 23,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_parity": "BLOCKED: complete configuration/tokenizer/sniff/report/fixer/cache/parallel/corpus suites unavailable",
+    "full_tokenizer": "BLOCKED"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "cargo test -p comb-xtask --locked",
+    "comb-xtask parity --suite native-cli --oracle-only",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite cli-info",
+    "comb-xtask parity --suite config-discovery",
+    "comb-xtask parity --suite xml-model",
+    "comb-xtask parity --suite xml-includes",
+    "comb-xtask parity --suite reference-lookup",
+    "comb-xtask parity --suite ruleset-plan",
+    "comb-xtask parity --suite argument-settings",
+    "comb-xtask parity --suite persistent-data",
+    "comb-xtask parity --suite config-commands",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "crates/config/src/ruleset/catalog.rs": "f0f9977ef6bdf4536ae825f7dda50f511e2df8ececb97a422dcbbe12a9407062",
+    "crates/config/src/ruleset/includes.rs": "ac42337a202326a877eb5698fde1ff446f6bf10b229a700367fa9171757af794",
+    "crates/config/src/ruleset/rules.rs": "249495356c6bb2922744ff56498e681921f5a2ec787389b88eb6b75ad5a4b557",
+    "crates/config/src/ruleset/settings.rs": "d03e11ce70c6f285daeb26e29cba01221c4a9f63dfa415d1e09c2194a8706607",
+    "crates/config/src/startup.rs": "a3d39d0a2a1754b096f0dcc8e9ea44c56971f49238cd89255888810b29cfb764",
+    "crates/config/tests/native_catalog.rs": "9988bb86d02969751b85dad74971632338c269e27714ec87e490da27973e5060",
+    "crates/engine/src/lib.rs": "1f1d22dc20dbdb5e2177a3e85140c18f2e6f5a117f59409f39fbf154a2e80661",
+    "crates/cli/Cargo.toml": "d7ebc5ba4cb67a9e113cab1a75788019866a78c7b4df5d1c6a272b3887b10b3a",
+    "crates/cli/src/configuration.rs": "900ae7a79d7c988b5e50bf4ead4516655d79da737c9eee2dd7dcce2035bebd86",
+    "crates/cli/src/native.rs": "11fba864af2aae0012ad1dc154a106da148318703ac098dea29ffd3b8b08d7af",
+    "crates/cli/tests/native_analysis.rs": "d8600780372b0778b687c01e504f5beac7a59479b28c958a90449eb2f85f2ae3",
+    "crates/xtask/src/native_cli_parity.rs": "75efe0fb1af23ef5cd04f27e39e1190c73601d2cc2435fdfe8bd32f596835ced",
+    "fixtures/engine/native-cli.json": "23425dc20d783f4701951fbf14b1a45823d29e3e15159ee855c2e001904bf6e9",
+    "fixtures/engine/native-cli-reference.json": "08ab06e7ccd18e860f134273f7ef47bc36c730f8320bb44f98ec07d660034c57",
+    ".github/workflows/ci.yml": "39b4ebfa1840bf22b167dae9b530e7d02295fd4e4d7deb03604727feb10183ef"
+  },
+  "normalization": "Only isolated fixture-directory prefixes in live CLI reports; offline cross-platform tests compare structured report content",
+  "source_mutations": false,
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "limits": [
+    "One canonical exact compiled rule on the supported flat token subset",
+    "Quiet JSON/default check settings and explicit regular PHP/inc files; unsupported settings fail closed before report emission",
+    "Whole bundled standards/categories, physical extensions, overrides, patterns, annotations, directories, stdin, fixing and other runtime configuration remain unsupported",
+    "ASCII report paths only; no PHP/Docker invocation during native execution",
+    "M1/M2 and complete rule/report/fixer/ecosystem acceptance remain open"
+  ]
+}

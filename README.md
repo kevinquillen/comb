@@ -4,8 +4,8 @@ Comb is a behavioral Rust port of PHPCS and PHPCBF. The initial M1
 CLI/configuration slice is in progress after the Phase Zero bootstrap.
 The repository contains native informational entry points, development tooling,
 an upstream inventory, and oracle baselines. A limited native rule pipeline is
-available through development tooling; stable CLI analysis and fixing remain
-unavailable.
+available through a limited native phpcs preview and development tooling. Complete
+CLI analysis, bundled standards and fixing remain unavailable.
 
 Existing XML rulesets and upstream CLI behavior are the compatibility contract.
 Optional TOML configuration follows core parity. No compatibility or speedup is
@@ -13,7 +13,22 @@ claimed beyond the explicitly tested scopes.
 
 ## Native CLI preview
 
-The first native rule can be exercised locally with
+The normal binary now supports the first native rule through shared XML startup:
+
+```sh
+cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php
+```
+
+This preview accepts explicit PHP/inc files, quiet JSON output and default check
+settings. Local XML includes, property precedence and XML file defaults use the
+shared planner. Duplicate physical files are checked once. It exits 1 for the
+example's deliberately mismatched line ending. PHP and Docker are not required.
+Only `Generic.Files.LineEndings` and the tested flat PHP token subset are
+implemented. Whole bundled standards, general syntax, fixing, annotations,
+directories, stdin, other reports, overrides, filters and alternate processing
+settings fail explicitly. Do not infer full PHPCS compatibility from this preview.
+
+The separate developer helper remains available with
 `cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php`.
 It emits JSON and exits 1 for the deliberately mismatched line ending. This
 single-rule development path uses the shared XML model without PHP or Docker;
@@ -31,8 +46,8 @@ upstream, including early help/version exits and first-value precedence.
 Version output identifies the upstream compatibility target, not complete PHPCS
 support. Help retains upstream descriptions of the target CLI; other listed
 features remain unimplemented and return explicit errors. Native persistent
-config commands are available as described below. Analysis, fixing, full standard/
-XML integration, complete default/startup composition and bootstrap scripts remain pending.
+config commands are available as described below. Full analysis/fixing, bundled standard support, complete default/startup
+composition and bootstrap scripts remain pending.
 Executable PHP configuration is rejected without execution.
 
 The configuration library also implements project XML selection from already
@@ -56,12 +71,13 @@ selection. Rule exclusions now filter sniff selections or set message severity,
 including the side effects of referenced exclusion rulesets. Global and per-rule
 pattern declarations now retain their raw maps, modes and replacement order. Regex
 compilation/path matching, sniff property validation, class-default merging,
-complete persistent-default/startup integration, remaining options and native execution
-remain pending.
+complete persistent-default/startup integration, remaining options and general native
+execution remain pending.
 The settings API also selects positional/list targets and records stdin requests
 and paths. It reads bounded file lists and offers explicit Unix stdin capture,
 while target source files remain unread;
-these capabilities are not yet wired into native analysis. XML file defaults are
+explicit regular-file targets and XML file defaults now reach the native preview;
+stdin and general discovery remain unsupported. XML file defaults are
 retained as conditional batch inputs and applied only when earlier CLI/nested
 batches have no file targets, before the current batch changes that state.
 
@@ -104,6 +120,7 @@ cargo xtask parity --suite ruleset-plan
 cargo xtask parity --suite argument-settings
 cargo xtask parity --suite persistent-data
 cargo xtask parity --suite config-commands
+cargo xtask parity --suite native-cli
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

@@ -64,3 +64,37 @@ PHP/native corpus benchmarks. Redirecting JSON reduces terminal-rendering noise.
 per-file metrics and default exit codes with the actual pinned PHP Reporter on
 100-file and mixed-result batches. Compact hashes in batch-reference.json support
 offline tests; complete captures remain ignored.
+
+## Native phpcs startup preview
+
+```sh
+cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php
+cargo xtask parity --suite native-cli
+```
+
+The native binary now uses shared startup, XML discovery/selection, ordered
+includes, property declarations and XML file defaults before binding the one
+implemented rule. It emits one buffered JSON report for up to 1,000 explicit
+regular PHP/inc files, 8 MiB each. Physical duplicate paths are checked once.
+Quiet mode avoids PHPCS's non-deterministic timing/memory footer; other report
+profiles remain explicitly unsupported. Native execution does not invoke PHP.
+
+`native-cli.json` contains eight compact source templates. The differential suite
+runs the real pinned PHPCS command in a network-disabled read-only container and
+the native executable with no PHP on PATH. Only the fixture-directory prefix is
+normalized; JSON bytes, ordering, diagnostics, exit codes and empty stderr must
+match. It retains raw captures and compares the reviewed reference digest.
+Offline process tests compare report content with those actual Runner snapshots
+on Linux, macOS and Windows. Real PHP differential coverage remains Linux-only.
+
+The native catalog represents compiled IDs separately from physical PHP files.
+Canonical exact LineEndings references are supported. Broader categories/whole
+bundled standards, other rules, diagnostic overrides and patterns fail closed.
+Physical PHP selections are metadata, never executable native extensions. No
+placeholder sniff PHP files are generated. Filesystem lookup currently remains
+authoritative, so shadowing/history contexts that select a physical extension
+are rejected. Non-ASCII/control report paths, other extensions, files without PHP
+open tags, annotations, directory/stdin/filter/cache/fixing and non-default
+processing settings remain unsupported. Source and XML files are never modified;
+a later unsupported source produces no partial report. No M1/M2 completion,
+ecosystem parity or benchmark claim follows from these eight cases.
