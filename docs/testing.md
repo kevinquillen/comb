@@ -111,3 +111,10 @@ and complete tokenizer parity remain unavailable.
 Closing-tag and line-comment boundaries extend the flat gate to 26 inputs/52
 comparisons and 193 retained tokens. The first failed reference test and exact
 upstream fixture promotion are recorded in [ADR0063](adr/0063-php-tag-transition-mapping.md).
+
+`cargo xtask parity --suite line-endings-batch` compares exact ordered multi-file
+JSON bytes, per-file metrics and default exit codes for a 100-error batch and a
+four-file mixed-result batch. Offline tests use actual PHP report digests; process
+tests verify empty PATH, unchanged sources, duplicate/empty input rejection and no
+partial JSON on later failure. The generated smoke workload is documented in
+[the engine fixtures](../fixtures/engine/README.md); no paired speed claim follows.

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "scope": "Ordered multi-file JSON bytes, counts, metrics and default exit bits with one native rule; explicit files only, no Runner discovery or performance claim",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "native_report_comparisons": 2,
+  "files_in_comparisons": 104,
+  "mismatches": 0,
+  "results": [
+    {
+      "id": "hundred-errors",
+      "files": 100,
+      "totals": {
+        "errors": 100,
+        "warnings": 0,
+        "fixable": 100
+      },
+      "exit_code": 1,
+      "oracle_report_sha256": "b70821bd0546c169e045a93729c1869410888ee8fa985d16a64d7a297bfe242a",
+      "native_report_sha256": "b70821bd0546c169e045a93729c1869410888ee8fa985d16a64d7a297bfe242a"
+    },
+    {
+      "id": "mixed-results",
+      "files": 4,
+      "totals": {
+        "errors": 1,
+        "warnings": 1,
+        "fixable": 1
+      },
+      "exit_code": 3,
+      "oracle_report_sha256": "21924bc1da709cf64123a5f97e18767d6131441f5e58fd65fb0480fb5bd5f753",
+      "native_report_sha256": "21924bc1da709cf64123a5f97e18767d6131441f5e58fd65fb0480fb5bd5f753"
+    }
+  ],
+  "artifacts": ".artifacts/line-endings-batch-1797224701199637533-1622253",
+  "context_sha256": "b4ab0334ec929f21ba6ae4b691fba9f2e373b9cfdeee162788da011aa12c4b7a",
+  "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+  "single_file_regression": {
+    "native_comparisons": 16,
+    "mismatches": 0,
+    "remaining_explicit_mapping_rejections": 1,
+    "artifacts": ".artifacts/line-endings-engine-1797224700932988500-1622252"
+  },
+  "source_sha256": {
+    "Cargo.lock": "ecf5c572fb6719e563e5bd7b4562904d257ef34f57701563ad038848881ccca7",
+    "crates/engine/Cargo.toml": "4896a466570ba5c8b8faa6c05a7d7edeaaaaf928443a0b22e2f7bd2f7daf70ef",
+    "crates/engine/src/lib.rs": "619f076e96e019e6e6ccaf1abe6480c37a57fe6473bd446278068a4918fa1aed",
+    "crates/engine/tests/batch.rs": "a25772312b18ac6f3c3bb86947eed9c6fc8ef425d77f37194d3b916f40f7cbc1",
+    "crates/xtask/src/main.rs": "3b3e9d7c0e967947acfefeddf32ed1b492f2b6ad24dbdd68f61162f69a87be5e",
+    "crates/xtask/src/engine_parity.rs": "c1a7ddf344873f7422bc9ba86a316ca61066580a69d231ebd830ab711df1cecd",
+    "crates/xtask/src/oracle.rs": "ea1d0ccdb4ce685be982957ee5195841b506efea5c049602caced2d3d2dfdd9c",
+    "crates/xtask/tests/harness.rs": "603d07c1e1a8f1567079fee0352810494ef42d960ba8748df04220f311333659",
+    "compatibility/oracle/line-endings-batch.php": "ca832a9ecb1f5c14780087a3034f30e390895125c6b3a718d87d0584bb6aad96",
+    "fixtures/engine/batch-cases.json": "092336f75200a5b737dd88ece94f9a338e876c7ab72c024361559c14bf64759c",
+    "fixtures/engine/batch-reference.json": "afb5c72e91b64ac57aeb2753ae65a9359fd97dfe4f3b732af1aa5da947a6e2b7",
+    "fixtures/engine/generate-smoke.py": "9f38ddaa62f7f1a2e520b3eba7373bbe5761316a1dadc9e581b248ca637a8805",
+    ".github/workflows/ci.yml": "d3cdbd79605a88039a337ada373548ca740e305024512a65ad6815294e4c2c9f"
+  },
+  "prior_binary_failure": {
+    "binary_sha256": "e55ef3ce931e7f9a79e00b04d92bf84a4e04869834c68cffcc056f26cd1c7d71",
+    "verified_prior_context": ".artifacts/line-endings-engine-1797222793271998093-1593467/context.json",
+    "inputs": 100,
+    "exit_code": 1,
+    "stdout_bytes": 0,
+    "stderr": "xtask: unknown xtask command; use --help\n"
+  },
+  "gates": {
+    "unit_integration": 307,
+    "doctests": 23,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_project": "BLOCKED",
+    "full_tokenizer": "BLOCKED"
+  },
+  "commands": [
+    "cargo test --workspace --locked",
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "target/debug/comb-xtask parity --suite line-endings-batch",
+    "target/debug/comb-xtask parity --suite line-endings-engine",
+    "target/debug/comb-xtask inventory --check",
+    "target/debug/comb-xtask coverage --check",
+    "python3 fixtures/engine/generate-smoke.py"
+  ],
+  "user_reported_smoke_seconds": {
+    "tiny_single": 0.002,
+    "large_single": 0.018,
+    "hundred_files": 0.017,
+    "paired_benchmark": false,
+    "speedup_claim": false
+  },
+  "limits": [
+    "Explicit distinct files in caller order; no directory discovery/canonicalization or stable Runner/CLI parity",
+    "One native rule on supported token subset; one unchanged upstream fixture still blocked",
+    "Missing/unsupported later input yields no partial JSON; no source mutation",
+    "Native catalog/startup, full tokenizer/config/rule/fixing/ecosystem and milestone gates remain open"
+  ]
+}

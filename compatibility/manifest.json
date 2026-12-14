@@ -2270,7 +2270,9 @@
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
         "line-endings-engine/short-tag",
-        "line-endings-engine/upstream-2"
+        "line-endings-engine/upstream-2",
+        "line-endings-batch/hundred-errors",
+        "line-endings-batch/mixed-results"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Reports/Json.php"
@@ -3705,7 +3707,9 @@
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
         "line-endings-engine/short-tag",
-        "line-endings-engine/upstream-2"
+        "line-endings-engine/upstream-2",
+        "line-endings-batch/hundred-errors",
+        "line-endings-batch/mixed-results"
       ],
       "upstream_fixtures": [
         "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
@@ -12646,7 +12650,9 @@
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
         "line-endings-engine/short-tag",
-        "line-endings-engine/upstream-2"
+        "line-endings-engine/upstream-2",
+        "line-endings-batch/hundred-errors",
+        "line-endings-batch/mixed-results"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Files/File.php"
@@ -14594,7 +14600,9 @@
         "line-endings-engine/unicode-eol",
         "line-endings-engine/tabs",
         "line-endings-engine/short-tag",
-        "line-endings-engine/upstream-2"
+        "line-endings-engine/upstream-2",
+        "line-endings-batch/hundred-errors",
+        "line-endings-batch/mixed-results"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Util/ExitCode.php"
@@ -31874,5 +31882,27 @@
       "M1/M2 and all later acceptance gates remain incomplete; no performance claim"
     ],
     "evidence_section": "engine"
+  },
+  "native_batch_smoke": {
+    "status": "partial",
+    "scope": "One-process explicit-file development lint and ordered aggregate JSON; no Runner/file-discovery/full stable CLI parity",
+    "implementation_path": [
+      "crates/engine/src/lib.rs",
+      "crates/xtask/src/engine_parity.rs"
+    ],
+    "fixtures": "fixtures/engine/batch-cases.json",
+    "reference": "fixtures/engine/batch-reference.json",
+    "generator": "fixtures/engine/generate-smoke.py",
+    "evidence": "compatibility/baselines/native-batch-smoke.json",
+    "decision": "docs/adr/0064-native-batch-smoke.md",
+    "native_report_comparisons": 2,
+    "files_in_comparisons": 104,
+    "source_mutations": false,
+    "limits": [
+      "Known single native rule; explicit distinct file labels only",
+      "No directories, canonicalization or full Runner/CLI semantics",
+      "Generated timing inputs and single user observations are not paired benchmarks",
+      "M1/M2, full rule/fixing/ecosystem acceptance remain open"
+    ]
   }
 }
