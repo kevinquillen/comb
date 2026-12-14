@@ -25,12 +25,13 @@ DummyFile, real rule, Reporter and default ExitCode calculator. It compares exac
 JSON report bytes, metrics and exit codes for supported inputs. This is a
 file-level development contract, not Runner/LocalFile/CLI, full rule or ecosystem
 parity. The two original LineEndings unit fixtures are retained unchanged as hex,
-verified against their pinned paths/hashes and observed through PHP. Their native
-close-tag/call/scope dependencies remain explicit mapping blockers, separately
-reported and never counted as passing native comparisons. The PHPCS license is
+verified against their pinned paths/hashes and observed through PHP. The second
+fixture now passes native token and rule/report comparisons. The first still
+requires function/call/scope mapping and remains an explicit blocker, separately
+reported and never counted as a passing native comparison. The PHPCS license is
 retained in `compatibility/oracle/PHPCS-LICENSE.txt`.
 
-`line-endings-reference.json` retains the initial 14 actual observations for
+`line-endings-reference.json` retains 16 supported actual observations for
 offline native tests. Complete raw captures remain ignored. Mixed line endings,
 default fixable/non-fixable exit bits, Unicode JSON escaping and the single-line
 exception have concrete oracle evidence. No performance claim follows.

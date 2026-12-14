@@ -51,3 +51,7 @@ runtime settings remain unsupported. The next integration step is native catalog
 resolution and stable CLI dispatch through the existing startup plan, extending
 token mapping to run the retained upstream fixtures and broader real sources.
 M1 and M2 are still open; no later milestone is complete and no speed claim is made.
+
+Subsequent progress: [ADR0063](0063-php-tag-transition-mapping.md) adds closing-tag
+boundaries and runs the second unchanged upstream fixture. The first fixture's
+function/call/scope dependencies remain blocked.

@@ -40,16 +40,16 @@ tokenization, File/CLI preprocessing, engine behavior or framework-standard pari
 ## Native flat token adaptation
 
 `cargo xtask parity --suite tokenizer-flat` compares all lexical and mapped token
-fields for the explicit 18 inputs in `flat-cases.json`, in both command modes.
-The 36 comparisons include integer/string code identity, PHP field order, original
+fields for the explicit 26 inputs in `flat-cases.json`, in both command modes.
+The 52 comparisons include integer/string code identity, PHP field order, original
 byte spans, display content, tab orig_content, UTF-8/invalid-byte lengths and scalar
 positions. It captures auxiliary state but does not compare it. Scope, bracket,
 parenthesis, annotation and other general mapping contexts are outside this suite.
 The full paired tokenizer command remains BLOCKED.
 
-`flat-reference.json` retains 113 actual oracle tokens in compact rows for native
+`flat-reference.json` retains 193 actual oracle tokens in compact rows for native
 tests without PHP. Its header names each column and records capture provenance.
 Missing original content stays null in this compact test representation; the live
 comparator still distinguishes field absence and exact upstream field order.
-Native tests also require explicit rejection for all 13 original seed sources
+Native tests also require explicit rejection for all 12 original seed sources
 outside the current flat contract. They are not counted as passing token parity.
