@@ -31861,7 +31861,7 @@
   },
   "first_native_rule_pipeline": {
     "status": "partial",
-    "scope": "First native shared-XML/direct-rule/serial File/JSON development path; stable CLI and Runner remain unimplemented",
+    "scope": "First one-rule serial engine with developer lint and a limited normal phpcs quiet JSON preview; full Runner remains unimplemented",
     "implementation_path": [
       "crates/engine/src/lib.rs",
       "crates/xtask/src/engine_parity.rs",
@@ -31877,8 +31877,8 @@
     "local_command": "cargo xtask lint --standard fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
       "Default UTF-8/tab-width/short-tag/check settings only",
-      "XML includes, other directives, rules, overrides and patterns unsupported",
-      "Full tokenizer, Runner/CLI, complete rule and fixing remain unavailable",
+      "Developer from_document entry rejects includes; native CLI uses the shared planner for local includes",
+      "Full tokenizer, Runner/CLI, bundled standard closure, complete rule and fixing remain unavailable",
       "M1/M2 and all later acceptance gates remain incomplete; no performance claim"
     ],
     "evidence_section": "engine"
@@ -31903,6 +31903,34 @@
       "No directories, canonicalization or full Runner/CLI semantics",
       "Generated timing inputs and single user observations are not paired benchmarks",
       "M1/M2, full rule/fixing/ecosystem acceptance remain open"
+    ]
+  },
+  "native_cli_startup": {
+    "status": "partial",
+    "scope": "Normal phpcs quiet JSON checking with one compiled rule through shared XML startup; not full Runner/standard parity",
+    "implementation_path": [
+      "crates/config/src/ruleset/catalog.rs",
+      "crates/config/src/ruleset/includes.rs",
+      "crates/config/src/startup.rs",
+      "crates/engine/src/lib.rs",
+      "crates/cli/src/native.rs",
+      "crates/xtask/src/native_cli_parity.rs"
+    ],
+    "fixtures": "fixtures/engine/native-cli.json",
+    "reference": "fixtures/engine/native-cli-reference.json",
+    "evidence": "compatibility/baselines/native-catalog-startup.json",
+    "decision": "docs/adr/0065-native-catalog-startup.md",
+    "native_comparisons": 8,
+    "mismatches": 0,
+    "local_command": "cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
+    "limits": [
+      "Only canonical exact Generic.Files.LineEndings; whole bundled standards/categories and PHP extensions rejected",
+      "Local XML includes/properties/file defaults share the existing planner; no new required configuration",
+      "Quiet JSON, explicit regular PHP/inc files, default processing settings; no directories/stdin/cache/filter/fixing/general syntax",
+      "ASCII report paths only; source annotations and nonempty files without PHP open tags rejected",
+      "Filesystem lookup remains authoritative; physical shadow/history selections fail explicitly",
+      "Native execution invokes no PHP/Docker or extension code and writes no source; later errors emit no partial JSON",
+      "M1/M2 and complete rule/report/fixer/ecosystem acceptance remain open; no benchmark claim"
     ]
   }
 }
