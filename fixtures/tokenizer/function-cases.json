@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Named functions with empty parameter lists, simple calls/method calls, parenthesis/bracket/scope maps and ordered fields; no full tokenizer or auxiliary state claim",
+  "cases": [
+    {
+      "id": "bare-call",
+      "source_hex": "3c3f70687020666f6f28293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "named-function",
+      "source_hex": "3c3f7068702066756e6374696f6e20666f6f2829207b206563686f20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-call",
+      "source_hex": "3c3f7068702024712d3e67726f757028666f6f2827782729293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "upstream-1",
+      "source_hex": "0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a66756e6374696f6e20666f6f28290d0a7b0d0a092471756572792d3e67726f75702827612e69642c200d0a09090975632e6e616d652c200d0a09090961672e7469746c652c200d0a09090975612e6e616d65270d0a0909293b0d0a7d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [],
+      "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
+      "upstream_sha256": "60c6256bde99be7902beccd6d313d779e838b7ea47b90549d54f18987305eacf"
+    },
+    {
+      "id": "nested-functions",
+      "source_hex": "3c3f7068702066756e6374696f6e206f757465722829207b2066756e6374696f6e20696e6e65722829207b206563686f20313b207d20696e6e657228293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "argument-list",
+      "source_hex": "3c3f70687020666f6f28312c2024712c20277827293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "paren-comments",
+      "source_hex": "3c3f7068702066756e6374696f6e202f2a206e6f7465202a2f20666f6f282f2a20656d707479202a2f29207b20666f6f28312c20283229293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "echo-parentheses",
+      "source_hex": "3c3f706870206563686f282478293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "upstream-1-expanded-tabs",
+      "source_hex": "0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a6563686f20276869273b0d0a3f3e0d0a0d0a3c3f7068700d0a66756e6374696f6e20666f6f28290d0a7b0d0a092471756572792d3e67726f75702827612e69642c200d0a09090975632e6e616d652c200d0a09090961672e7469746c652c200d0a09090975612e6e616d65270d0a0909293b0d0a7d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": [],
+      "upstream_source": "src/Standards/Generic/Tests/Files/LineEndingsUnitTest.1.inc",
+      "upstream_sha256": "60c6256bde99be7902beccd6d313d779e838b7ea47b90549d54f18987305eacf"
+    }
+  ]
+}
