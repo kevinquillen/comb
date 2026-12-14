@@ -112,6 +112,8 @@ jobs:
         run: cargo xtask parity --suite line-endings-engine
       - name: Compare native ordered multi-file reports
         run: cargo xtask parity --suite line-endings-batch
+      - name: Compare native quiet JSON startup
+        run: cargo xtask parity --suite native-cli
       - name: Archive raw oracle evidence
         if: always()
         run: |
