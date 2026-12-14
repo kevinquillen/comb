@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Ordered multi-file JSON bytes, counts, metrics and default exit bits with one native rule; explicit files only, no Runner discovery or performance claim",
+  "header_hex": "3c3f7068700a",
+  "line_hex": "6563686f20274e617469766520736d6f6b65206578616d706c65273b0a",
+  "lines": 100,
+  "batches": [
+    {"id": "hundred-errors", "repeated_files": 100, "files": []},
+    {"id": "mixed-results", "repeated_files": 0, "files": [
+      {"name": "clean.php", "source_hex": "3c3f7068700d0a6563686f20313b0d0a"},
+      {"name": "bad.php", "source_hex": "3c3f7068700a6563686f20313b0a"},
+      {"name": "mixed.php", "source_hex": "3c3f7068700d0a6563686f20313b0a"},
+      {"name": "empty.php", "source_hex": ""}
+    ]}
+  ]
+}

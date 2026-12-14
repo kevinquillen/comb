@@ -175,6 +175,11 @@ impl Analysis {
     /// # Errors
     /// Returns JSON serialization errors; report creation never writes a file.
     pub fn json_report(&self, filename: &str) -> Result<Vec<u8>, Error> {
+        json_report(&[(filename, self)])
+    }
+
+    /// Return errors, warnings and fixable counts from stored diagnostics.
+    fn counts(&self) -> (usize, usize, usize) {
         let errors = self
             .messages
             .iter()
@@ -182,6 +187,12 @@ impl Analysis {
             .count();
         let warnings = self.messages.len() - errors;
         let fixable = self.messages.iter().filter(|m| m.fixable).count();
+        (errors, warnings, fixable)
+    }
+
+    /// Render one file entry for both single-file and aggregate reports.
+    fn file_report(&self, filename: &str) -> Result<String, Error> {
+        let (errors, warnings, _) = self.counts();
         let messages = self
             .messages
             .iter()
@@ -196,9 +207,41 @@ impl Analysis {
             .collect::<Vec<_>>();
         let messages = php_json(serde_json::to_string(&messages).map_err(Error::Json)?);
         let filename = php_json(serde_json::to_string(filename).map_err(Error::Json)?);
-        let eol = if cfg!(windows) { "\r\n" } else { "\n" };
-        Ok(format!("{{\"totals\":{{\"errors\":{errors},\"warnings\":{warnings},\"fixable\":{fixable}}},\"files\":{{{filename}:{{\"errors\":{errors},\"warnings\":{warnings},\"messages\":{messages}}}}}}}{eol}").into_bytes())
+        Ok(format!(
+            "{filename}:{{\"errors\":{errors},\"warnings\":{warnings},\"messages\":{messages}}}"
+        ))
     }
+}
+
+/// Serialize one native JSON report for distinct files in caller-provided order.
+///
+/// Analyses must be complete before this call; no report is returned on failure.
+/// File names are report labels, not paths opened by this function. Totals include
+/// every supplied diagnostic, with PHP slash/Unicode escaping and platform EOL.
+/// This does not provide Runner discovery, canonicalization or duplicate handling.
+///
+/// # Errors
+/// Rejects an empty list, duplicate labels or JSON serialization failure.
+pub fn json_report(files: &[(&str, &Analysis)]) -> Result<Vec<u8>, Error> {
+    if files.is_empty() {
+        return Err(Error::Unsupported("empty report file lists"));
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut errors, mut warnings, mut fixable) = (0, 0, 0);
+    let mut entries = Vec::new();
+    for (name, analysis) in files {
+        if !seen.insert(*name) {
+            return Err(Error::Unsupported("duplicate report filenames"));
+        }
+        let counts = analysis.counts();
+        errors += counts.0;
+        warnings += counts.1;
+        fixable += counts.2;
+        entries.push(analysis.file_report(name)?);
+    }
+    let entries = entries.join(",");
+    let eol = if cfg!(windows) { "\r\n" } else { "\n" };
+    Ok(format!("{{\"totals\":{{\"errors\":{errors},\"warnings\":{warnings},\"fixable\":{fixable}}},\"files\":{{{entries}}}}}{eol}").into_bytes())
 }
 
 /// Execute the bound native rule serially on bytes without reading or executing PHP.

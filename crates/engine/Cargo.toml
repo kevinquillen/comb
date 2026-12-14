@@ -13,3 +13,6 @@ comb-config = { path = "../config" }
 comb-tokenizer = { path = "../tokenizer" }
 serde.workspace = true
 serde_json.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true

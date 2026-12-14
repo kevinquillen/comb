@@ -670,6 +670,25 @@ pub(crate) fn tokenizer(
 }
 
 /// Run the real pinned LineEndings rule on trusted generated XML and source data.
+pub(crate) fn line_endings_batch(
+    root: &Path,
+    input: &Path,
+    artifacts: &Path,
+) -> Result<process::Capture> {
+    let lock = load(root)?;
+    let relative = input
+        .strip_prefix(root)
+        .map_err(|e| Error::Invalid(e.to_string()))?;
+    record(
+        docker_at(root, &lock, "php", "/tmp", true)
+            .arg("/work/compatibility/oracle/line-endings-batch.php")
+            .arg(format!("/work/{}", relative.display())),
+        artifacts,
+        Duration::from_secs(30),
+    )
+}
+
+/// Run the real pinned LineEndings rule on trusted generated XML and source data.
 pub(crate) fn line_endings(
     root: &Path,
     input: &Path,
