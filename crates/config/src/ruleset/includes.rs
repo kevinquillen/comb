@@ -1,4 +1,5 @@
 //! Local ruleset include traversal; standard/sniff execution is not implemented.
+use super::catalog::{NativeCatalog, SniffTarget};
 use super::{ConfigurationDiagnostic as Diagnostic, Document, Mode};
 use crate::persistent::{Data, Runtime};
 use std::path::{Path, PathBuf};
@@ -12,7 +13,10 @@ pub struct Resolution {
     pub configs: Vec<Assignment>,
 }
 
-/// Ordered filesystem plan; selected PHP paths are not registered or executed.
+/// Ordered ruleset plan; selections are not registered or executed.
+///
+/// The default target type preserves filesystem-only APIs. Native startup uses
+/// [`SniffTarget`] to distinguish compiled symbols from physical PHP extensions.
 ///
 /// Documents retain original XML bytes and directive order. Rules are in
 /// reference-visit order, with an including rule before its nested rules. Final
@@ -26,11 +30,11 @@ pub struct Resolution {
 /// declaration scope and array-extension policy;
 /// sniff schemas and class-default merging are not applied.
 #[derive(Debug)]
-pub struct Plan {
+pub struct Plan<T = PathBuf> {
     pub runtime: Runtime,
     pub resolution: Resolution,
-    pub sniffs: Vec<PathBuf>,
-    pub rules: Vec<PlannedRule>,
+    pub sniffs: Vec<T>,
+    pub rules: Vec<PlannedRule<T>>,
     pub history: Vec<PathBuf>,
     pub arguments: Vec<super::arguments::ArgumentBatch>,
     pub rule_settings: super::rules::Table,
@@ -38,7 +42,8 @@ pub struct Plan {
 
 /// One source rule in visit order, populated with its completed expansion.
 ///
-/// Expanded paths retain lookup's lexical spelling. new_sniffs is the string
+/// Expanded filesystem paths retain lookup's lexical spelling; native targets
+/// retain compiled identities. new_sniffs is the lexical selection
 /// difference against earlier included references in this document, before own
 /// sniffs are merged. Origin and decoded reference bytes remain available for
 /// later rule processing. Rule settings include explicit overrides and implicit
@@ -46,12 +51,52 @@ pub struct Plan {
 /// erasing expansion or metadata. Pattern declarations retain raw ordered metadata;
 /// regex compilation and path matching remain unimplemented.
 #[derive(Debug)]
-pub struct PlannedRule {
+pub struct PlannedRule<T = PathBuf> {
     pub reference: Vec<u8>,
     pub origin: crate::Origin,
     pub depth: usize,
-    pub expanded: Vec<PathBuf>,
-    pub new_sniffs: Vec<PathBuf>,
+    pub expanded: Vec<T>,
+    pub new_sniffs: Vec<T>,
+}
+
+impl Plan<SniffTarget> {
+    /// Preserve the filesystem-only public API without disguising native IDs as paths.
+    fn into_files(self) -> Result<Plan, Error> {
+        let rules = self
+            .rules
+            .into_iter()
+            .map(|rule| {
+                Ok(PlannedRule {
+                    reference: rule.reference,
+                    origin: rule.origin,
+                    depth: rule.depth,
+                    expanded: rule
+                        .expanded
+                        .into_iter()
+                        .map(SniffTarget::into_file)
+                        .collect::<Result<_, _>>()?,
+                    new_sniffs: rule
+                        .new_sniffs
+                        .into_iter()
+                        .map(SniffTarget::into_file)
+                        .collect::<Result<_, _>>()?,
+                })
+            })
+            .collect::<Result<_, Error>>()?;
+        Ok(Plan {
+            runtime: self.runtime,
+            resolution: self.resolution,
+            sniffs: self
+                .sniffs
+                .into_iter()
+                .map(SniffTarget::into_file)
+                .collect::<Result<_, _>>()?,
+            rules,
+            history: self.history,
+            arguments: self.arguments,
+            rule_settings: self.rule_settings,
+        })
+    }
 }
 
 /// Build an isolated ordered ruleset plan without loading PHP.
@@ -148,6 +193,7 @@ pub fn plan_with_runtime(
     };
     let sniffs = state.visit(&path, 0)?;
     let (plan, diagnostics) = state.finish(sniffs, path)?;
+    let plan = plan.into_files()?;
     check_diagnostics(diagnostics, !plan.sniffs.is_empty(), false).map_err(planning_error)?;
     Ok(plan)
 }
@@ -156,10 +202,10 @@ pub fn plan_with_runtime(
 /// Paths are resolved before XML changes config, retaining duplicates. Name bytes
 /// follow upstream concatenation of top-level ruleset names, not included names.
 #[derive(Debug)]
-pub struct SelectedPlan {
+pub struct SelectedPlan<T = PathBuf> {
     pub paths: Vec<PathBuf>,
     pub name: Vec<u8>,
-    pub plan: Plan,
+    pub plan: Plan<T>,
 }
 
 /// Resolve selected standards first, then process all XML roots in order.
@@ -196,23 +242,23 @@ pub fn plan_selected(
 
 /// Selected metadata awaiting deferred XML settings and cached-error finalization.
 /// This internal state cannot escape through the public successful-plan APIs.
-pub(crate) struct PreparedSelected {
-    pub selected: SelectedPlan,
+pub(crate) struct PreparedSelected<T = PathBuf> {
+    pub selected: SelectedPlan<T>,
     diagnostics: Vec<Diagnostic>,
 }
-impl PreparedSelected {
+impl<T> PreparedSelected<T> {
     /// Reject cached failures at the public planning API boundary.
-    fn complete(self) -> Result<SelectedPlan, Error> {
+    fn complete(self) -> Result<SelectedPlan<T>, Error> {
         self.finalize(false)
     }
 
     /// Mark XML settings applied before producing a startup-finalized error.
-    pub(crate) fn finish_startup(self) -> Result<SelectedPlan, Error> {
+    pub(crate) fn finish_startup(self) -> Result<SelectedPlan<T>, Error> {
         self.finalize(true)
     }
 
     /// Keep planning-only errors distinguishable from finalized startup messages.
-    fn finalize(self, startup_finalized: bool) -> Result<SelectedPlan, Error> {
+    fn finalize(self, startup_finalized: bool) -> Result<SelectedPlan<T>, Error> {
         check_diagnostics(
             self.diagnostics,
             !self.selected.plan.sniffs.is_empty(),
@@ -302,6 +348,26 @@ pub(crate) fn prepare_selected(
     cwd: &Path,
     runtime: &Runtime,
 ) -> Result<PreparedSelected, Error> {
+    let prepared = prepare_selected_catalog(standards, mode, installation, cwd, runtime, None)?;
+    Ok(PreparedSelected {
+        selected: SelectedPlan {
+            paths: prepared.selected.paths,
+            name: prepared.selected.name,
+            plan: prepared.selected.plan.into_files()?,
+        },
+        diagnostics: prepared.diagnostics,
+    })
+}
+
+/// Prepare shared traversal with typed native selections; cached errors remain deferred.
+pub(crate) fn prepare_selected_catalog(
+    standards: &[Vec<u8>],
+    mode: Mode,
+    installation: &Path,
+    cwd: &Path,
+    runtime: &Runtime,
+    catalog: Option<NativeCatalog>,
+) -> Result<PreparedSelected<SniffTarget>, Error> {
     if standards.is_empty() {
         return Err(Error::NoStandards);
     }
@@ -312,6 +378,7 @@ pub(crate) fn prepare_selected(
         return Err(Error::Limit);
     }
     let mut state = State::planner(mode, installation, cwd, runtime, cwd)?;
+    state.catalog = catalog;
     let roots = state.roots()?;
     let mut paths = Vec::with_capacity(standards.len());
     for value in standards {
@@ -478,6 +545,7 @@ struct State {
     standards: Vec<PathBuf>,
     registry: Option<Registry>,
     planning: Option<Planning>,
+    catalog: Option<NativeCatalog>,
 }
 /// Explicit per-resolution installation context; never shared across calls.
 struct Registry {
@@ -488,7 +556,7 @@ struct Registry {
 /// Planner-only rule visits and history; selection is never executable registration.
 struct Planning {
     diagnostics: Vec<Diagnostic>,
-    rules: Vec<PlannedRule>,
+    rules: Vec<PlannedRule<SniffTarget>>,
     history: Vec<PathBuf>,
     selections: usize,
     argument_selector: super::arguments::Selector,
@@ -528,9 +596,9 @@ impl State {
     /// Public callers reject cached errors before exposing a successful plan.
     fn finish(
         self,
-        sniffs: Vec<PathBuf>,
+        sniffs: Vec<SniffTarget>,
         source: PathBuf,
-    ) -> Result<(Plan, Vec<Diagnostic>), Error> {
+    ) -> Result<(Plan<SniffTarget>, Vec<Diagnostic>), Error> {
         let planning = self.planning.ok_or(Error::Unsupported(source))?;
         Ok((
             Plan {
@@ -578,7 +646,7 @@ impl State {
         parent: &Path,
         source: &Path,
         nested_depth: usize,
-    ) -> Result<Vec<PathBuf>, Error> {
+    ) -> Result<Vec<SniffTarget>, Error> {
         let roots = self.roots()?;
         let registry = self
             .registry
@@ -600,6 +668,15 @@ impl State {
         let lookup = match lookup {
             Ok(lookup) => lookup,
             Err(error) => {
+                if matches!(error, super::references::Error::Missing(_))
+                    && let Some(catalog) = &self.catalog
+                    && let Some(id) = catalog
+                        .resolve(reference, &roots)
+                        .map_err(Error::Reference)?
+                {
+                    self.reserve(1)?;
+                    return Ok(vec![SniffTarget::Native(id)]);
+                }
                 let diagnostic = Diagnostic::from_reference(error).map_err(Error::Reference)?;
                 self.record_diagnostic(diagnostic, source)?;
                 return Ok(Vec::new());
@@ -613,7 +690,9 @@ impl State {
                 let path = registry.cwd.join(path);
                 self.visit(&path, nested_depth)?
             }
-            super::references::Selection::Sniffs(files) => files,
+            super::references::Selection::Sniffs(files) => {
+                files.into_iter().map(SniffTarget::PhpFile).collect()
+            }
             super::references::Selection::InternalMessage(_) => Vec::new(),
         };
         self.reserve(files.len())?;
@@ -656,6 +735,7 @@ impl State {
             standards,
             registry: None,
             planning: None,
+            catalog: None,
         }
     }
 
@@ -737,7 +817,7 @@ impl State {
     }
 
     /// Read bounded immutable source and process the same config/include passes.
-    fn visit(&mut self, path: &Path, depth: usize) -> Result<Vec<PathBuf>, Error> {
+    fn visit(&mut self, path: &Path, depth: usize) -> Result<Vec<SniffTarget>, Error> {
         use super::{Kind, SettingName};
         use std::io::Read;
         if self.active.len() >= 64 || self.result.documents.len() >= 256 {
@@ -750,6 +830,13 @@ impl State {
                 return Err(Error::Unsupported(path));
             }
             path = path.canonicalize().map_err(Error::Io)?;
+        }
+        if self
+            .catalog
+            .as_ref()
+            .is_some_and(|catalog| catalog.owns_ruleset(&path))
+        {
+            return Err(Error::Unsupported(path));
         }
         if self.active.contains(&path) {
             return Err(Error::Cycle(path));
@@ -794,7 +881,10 @@ impl State {
                 .cwd;
             if parent.join("Sniffs").is_dir() {
                 own_sniffs = super::references::directory(&parent.join("Sniffs"), cwd)
-                    .map_err(Error::Reference)?;
+                    .map_err(Error::Reference)?
+                    .into_iter()
+                    .map(SniffTarget::PhpFile)
+                    .collect();
             }
             self.reserve(own_sniffs.len())?;
         }
@@ -900,9 +990,9 @@ impl State {
             .unwrap_or_default();
         self.result.documents.push(document);
         self.active.push(path.clone());
-        let mut included = Vec::<PathBuf>::new();
+        let mut included = Vec::<SniffTarget>::new();
         let mut included_seen = std::collections::BTreeSet::new();
-        let mut excluded = std::collections::BTreeSet::<std::ffi::OsString>::new();
+        let mut excluded = std::collections::BTreeSet::new();
         for (reference, mut directive) in references {
             if self.planning.is_none() {
                 let target = self.reference(&reference, parent, &path)?;
@@ -924,10 +1014,10 @@ impl State {
             let expanded = self.expand(&reference, parent, &path, depth + 2)?;
             let new_sniffs = expanded
                 .iter()
-                .filter(|file| !included_seen.contains(file.as_os_str()))
+                .filter(|file| !included_seen.contains(&file.identity()))
                 .cloned()
                 .collect::<Vec<_>>();
-            included_seen.extend(expanded.iter().map(|file| file.as_os_str().to_os_string()));
+            included_seen.extend(expanded.iter().map(SniffTarget::identity));
             included.extend(expanded.iter().cloned());
             let planning = self
                 .planning
@@ -958,7 +1048,7 @@ impl State {
                     let reference = std::str::from_utf8(&name.decoded)
                         .map_err(|_| Error::Unsupported(path.clone()))?;
                     let files = self.expand(reference, parent, &path, depth + 3)?;
-                    excluded.extend(files.into_iter().map(PathBuf::into_os_string));
+                    excluded.extend(files.into_iter().map(|file| file.identity()));
                 }
             }
             directive
@@ -1025,14 +1115,8 @@ impl State {
         let mut seen = std::collections::BTreeSet::new();
         let mut files = Vec::new();
         for file in own_sniffs.into_iter().chain(included) {
-            if seen.insert(file.as_os_str().to_os_string()) && !excluded.contains(file.as_os_str())
-            {
-                let file = if file.is_absolute() {
-                    file
-                } else {
-                    cwd.join(file)
-                };
-                files.push(file.canonicalize().map_err(Error::Io)?);
+            if seen.insert(file.identity()) && !excluded.contains(&file.identity()) {
+                files.push(file.canonical(cwd).map_err(Error::Io)?);
             }
         }
         Ok(files)

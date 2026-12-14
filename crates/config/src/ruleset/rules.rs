@@ -1,4 +1,5 @@
 //! Ordered diagnostic overrides and property declarations before native binding.
+use super::catalog::SniffTarget;
 use super::properties::{Array, Key, Property, Scope, Value};
 use super::{Directive, Kind, Mode, SettingName};
 use crate::Origin;
@@ -110,7 +111,12 @@ impl Table {
         new_sniffs: &[PathBuf],
         mode: Mode,
     ) -> Result<(), Error> {
-        let (next, _) = self.prepare_application(rule, new_sniffs, mode, false)?;
+        let targets = new_sniffs
+            .iter()
+            .cloned()
+            .map(SniffTarget::PhpFile)
+            .collect::<Vec<_>>();
+        let (next, _) = self.prepare_application(rule, &targets, mode, false)?;
         *self = next;
         Ok(())
     }
@@ -125,7 +131,7 @@ impl Table {
     pub(super) fn apply_with_diagnostics(
         &mut self,
         rule: &Directive,
-        new_sniffs: &[PathBuf],
+        new_sniffs: &[SniffTarget],
         mode: Mode,
     ) -> Result<Vec<Error>, Error> {
         let (next, diagnostics) = self.prepare_application(rule, new_sniffs, mode, true)?;
@@ -137,7 +143,7 @@ impl Table {
     fn prepare_application(
         &self,
         rule: &Directive,
-        new_sniffs: &[PathBuf],
+        new_sniffs: &[SniffTarget],
         mode: Mode,
         cache_errors: bool,
     ) -> Result<(Self, Vec<Error>), Error> {
@@ -174,11 +180,11 @@ impl Table {
             || parts.iter().any(|p| p.is_empty() || *p == b"0")
             || new_sniffs
                 .iter()
-                .any(|p| p.as_os_str().as_encoded_bytes() == reference);
+                .any(|target| target.is_path_reference(reference));
         let mut targets = vec![reference.to_vec()];
         if expand {
             for file in new_sniffs {
-                targets.push(sniff_code(file)?);
+                targets.push(file.code()?);
             }
         }
         let mut next = self.clone();
@@ -271,8 +277,8 @@ impl Table {
     pub(super) fn include_message(
         &mut self,
         rule: &Directive,
-        new_sniffs: &[PathBuf],
-        own_sniffs: &[PathBuf],
+        new_sniffs: &[SniffTarget],
+        own_sniffs: &[SniffTarget],
     ) -> Result<(), Error> {
         let reference = bytes(rule, SettingName::Reference);
         let parts = reference.split(|b| *b == b'.').collect::<Vec<_>>();
@@ -479,7 +485,7 @@ fn bytes(directive: &Directive, name: SettingName) -> &[u8] {
 }
 
 /// Derive the processRule target from its lexical file path, without registration.
-fn sniff_code(file: &std::path::Path) -> Result<Vec<u8>, Error> {
+pub(crate) fn sniff_code(file: &std::path::Path) -> Result<Vec<u8>, Error> {
     let path = file.as_os_str().as_encoded_bytes();
     let separator = std::path::MAIN_SEPARATOR as u8;
     let mut parts = path.split(|b| *b == separator).collect::<Vec<_>>();

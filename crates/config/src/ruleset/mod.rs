@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use crate::Origin;
 
 pub mod arguments;
+pub mod catalog;
 mod diagnostics;
 pub use diagnostics::ConfigurationDiagnostic;
 pub mod includes;
