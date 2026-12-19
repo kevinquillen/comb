@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "native_comparisons": 0,
-  "oracle_observations": 9,
+  "oracle_observations": 10,
   "mismatches": [],
   "results": [
     {
@@ -291,9 +291,39 @@
       },
       "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
       "mismatch": false
+    },
+    {
+      "id": "namespace-imports",
+      "exit_code": 1,
+      "report": {
+        "totals": {
+          "errors": 1,
+          "warnings": 0,
+          "fixable": 1
+        },
+        "files": {
+          "@FIXTURE@/source-0.php": {
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "message": "End of line character is invalid; expected \"\\r\\n\" but found \"\\n\"",
+                "source": "Generic.Files.LineEndings.InvalidEOLChar",
+                "severity": 5,
+                "fixable": true,
+                "type": "ERROR",
+                "line": 1,
+                "column": 1
+              }
+            ]
+          }
+        }
+      },
+      "normalized_report_sha256": "47506023f672dd9c94f69e58b0071a5cc83af5638359f22d203957ed5a7af441",
+      "mismatch": false
     }
   ],
-  "fixture_sha256": "4c4c7ac524f74ac85bb760d0bd4cfe94a390f5a2c3dc4b83b3e423d2a92f1444",
-  "scope": "Real pinned quiet JSON PHPCS CLI, nine reviewed templates; fixture directory prefix only is normalized",
+  "fixture_sha256": "4bb03019799a9c6f565f09a31cba804abc62ce7209d332a9b062b68b19ba7136",
+  "scope": "Real pinned quiet JSON PHPCS CLI, ten reviewed templates; fixture directory prefix only is normalized",
   "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96"
 }
