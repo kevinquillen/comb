@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Eight unchanged pinned PHP source probes under one explicit LineEndings rule; not framework standards, ecosystem parity or benchmark workloads",
+  "projects": [
+    {
+      "id": "drupal",
+      "repository": "drupal/drupal",
+      "tag": "12.0.0",
+      "tag_object": "f1b9e3259ce48a5514aeb2ebd607e1ce648250da",
+      "commit": "d9a0b989fdafb193900009e9e10f741b1822d5a1",
+      "license_expression": "GPL-2.0-or-later",
+      "license": {
+        "path": "core/LICENSE.txt",
+        "bytes": 18002,
+        "sha256": "87d7c32e09f941ff3815cd9eb6989506a652c18fd9620cb0e7e3ef7c979592ed"
+      },
+      "files": [
+        {
+          "id": "entry",
+          "path": "index.php",
+          "bytes": 396,
+          "sha256": "e34b23487b77a0a58cbd2b0228c92ccbdb7cbeb84d62bd50005cbad1fb0b39e0"
+        },
+        {
+          "id": "bytes",
+          "path": "core/lib/Drupal/Component/Utility/Bytes.php",
+          "bytes": 3523,
+          "sha256": "6d99317dd5796a28474e8ea27ab5769b7977ff95e9218145e06b2ebb71284507"
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "repository": "WordPress/wordpress-develop",
+      "tag": "7.0.0",
+      "tag_object": "26b68024931348d267b70e2a29910e1320d0094f",
+      "commit": "26b68024931348d267b70e2a29910e1320d0094f",
+      "license_expression": "GPL-2.0-or-later",
+      "license": {
+        "path": "src/license.txt",
+        "bytes": 19519,
+        "sha256": "dec703cdb49042ca367f71c3982dee4552ffef395225f1fe9f14d29a4a0cb0ff"
+      },
+      "files": [
+        {
+          "id": "silence",
+          "path": "src/wp-content/index.php",
+          "bytes": 28,
+          "sha256": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1"
+        },
+        {
+          "id": "scripts",
+          "path": "src/wp-includes/functions.wp-scripts.php",
+          "bytes": 20492,
+          "sha256": "7f1c8945f97711927196d6e01216443b43b70bd1530c5013d53f20238757cad4"
+        }
+      ]
+    },
+    {
+      "id": "symfony",
+      "repository": "symfony/symfony",
+      "tag": "v8.2.0",
+      "tag_object": "b0e6d37b89cf5b9b4c6a317c1356e48d2f3a0959",
+      "commit": "bf87b9fa8fb16095fe4293f9b32d961bdc44079d",
+      "license_expression": "MIT",
+      "license": {
+        "path": "LICENSE",
+        "bytes": 1068,
+        "sha256": "18da7e490d2aa77197a0619b25bcc771a0110132a9d76071665718d3295e73cb"
+      },
+      "files": [
+        {
+          "id": "parameters",
+          "path": "src/Symfony/Component/HttpFoundation/ParameterBag.php",
+          "bytes": 11332,
+          "sha256": "ddc290545dd371c2436ce02622aa03c6dd266fc3f07dd80850745833bea562b6"
+        },
+        {
+          "id": "strings",
+          "path": "src/Symfony/Component/String/Resources/functions.php",
+          "bytes": 852,
+          "sha256": "974e6a19bccfc71615061207a08243311152b4759ce416b8f2bc3390790b1644"
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "repository": "laravel/framework",
+      "tag": "v13.0.0",
+      "tag_object": "3e33f431a05365d008742ff8001b92641086d5f8",
+      "commit": "3e33f431a05365d008742ff8001b92641086d5f8",
+      "license_expression": "MIT",
+      "license": {
+        "path": "LICENSE.md",
+        "bytes": 1075,
+        "sha256": "7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7"
+      },
+      "files": [
+        {
+          "id": "helpers",
+          "path": "src/Illuminate/Collections/helpers.php",
+          "bytes": 8232,
+          "sha256": "0ab3c32b59702c826377fa2af8246cc11c803f7f69f86c41bfe84ab8fb86a8df"
+        },
+        {
+          "id": "macroable",
+          "path": "src/Illuminate/Macroable/Traits/Macroable.php",
+          "bytes": 2861,
+          "sha256": "50fa4e0aa4e5c0b0e7fb6566fb3fc991808681fba5c81db09e0f8641c7e9d524"
+        }
+      ]
+    }
+  ]
+}
