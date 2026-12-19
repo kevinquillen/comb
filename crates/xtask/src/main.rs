@@ -9,6 +9,7 @@ mod oracle;
 mod parity;
 mod persistent_parity;
 mod plan_parity;
+mod project_probes;
 mod reference_parity;
 mod settings_parity;
 mod status;
@@ -82,6 +83,9 @@ fn run(arguments: &[String]) -> Result<()> {
         ["upstream", "capture"] => oracle::capture_cli(&root),
         ["upstream", "cli-data"] => oracle::cli_data(&root, false),
         ["upstream", "cli-data", "--check"] => oracle::cli_data(&root, true),
+        ["projects", "fetch"] => project_probes::fetch(&root),
+        ["projects", "verify"] => project_probes::verify(&root),
+        ["parity", "--suite", "project-probes"] => project_probes::run(&root),
         ["dev-catalog"] => dev_catalog::run(&root, false),
         ["dev-catalog", "--check"] => dev_catalog::run(&root, true),
         ["inventory"] => oracle::inventory(&root, false),
@@ -147,10 +151,10 @@ fn run(arguments: &[String]) -> Result<()> {
         ["parity", "--suite", "tokenizer"] => tokenizer_parity::run(&root, false),
         ["parity", "--suite", "tokenizer", "--oracle-only"] => tokenizer_parity::run(&root, true),
         ["parity", "--suite", "all"] => Err(Error::Blocked(
-            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, tokenizer-flat, line-endings-engine, line-endings-batch, native-cli, and tokenizer-functions suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
+            "full parity is not implemented: only focused cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, tokenizer-flat, line-endings-engine, line-endings-batch, native-cli, tokenizer-functions, and project-probes suites are available; complete configuration, tokenizer, sniff, report, fixer, cache, parallel, and corpus suites remain pending".into()
         )),
         ["parity", "--suite", suite] => Err(Error::Blocked(format!(
-            "parity suite '{suite}' is not implemented; available focused suites: cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, tokenizer-flat, line-endings-engine, line-endings-batch, native-cli, tokenizer-functions"
+            "parity suite '{suite}' is not implemented; available focused suites: cli-info, config-discovery, xml-model, xml-includes, reference-lookup, ruleset-plan, argument-settings, persistent-data, config-commands, tokenizer-flat, line-endings-engine, line-endings-batch, native-cli, tokenizer-functions, project-probes"
         ))),
         ["bench", ..] | ["package-test", ..] => Err(Error::Blocked(
             "this xtask command is not implemented; no benchmark or packaging gate has passed"
@@ -158,7 +162,7 @@ fn run(arguments: &[String]) -> Result<()> {
         )),
         [] | ["--help"] | ["-h"] => {
             println!(
-                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  dev-catalog [--check]\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  parity --suite tokenizer --oracle-only\n  parity --suite tokenizer-flat [--oracle-only]\n  parity --suite tokenizer-functions [--oracle-only]\n  parity --suite line-endings-engine [--oracle-only]\n  parity --suite line-endings-batch [--oracle-only]\n  parity --suite native-cli [--oracle-only]\n  lint --standard <xml> <file>...\n  tokenize --raw <file>\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
+                "Development tooling for Comb\n\nCommands:\n  upstream setup\n  upstream verify\n  upstream test\n  upstream capture\n  upstream cli-data [--check]\n  dev-catalog [--check]\n  projects fetch\n  projects verify\n  parity --suite project-probes\n  inventory [--check]\n  coverage [--check]\n  status [--check | --review]\n  parity --suite cli-info [--oracle-only]\n  parity --suite config-discovery [--oracle-only]\n  parity --suite xml-model [--oracle-only]\n  parity --suite xml-includes [--oracle-only]\n  parity --suite reference-lookup [--oracle-only]\n  parity --suite ruleset-plan [--oracle-only]\n  parity --suite argument-settings [--oracle-only]\n  parity --suite persistent-data [--oracle-only]\n  parity --suite config-commands [--oracle-only]\n  parity --suite tokenizer --oracle-only\n  parity --suite tokenizer-flat [--oracle-only]\n  parity --suite tokenizer-functions [--oracle-only]\n  parity --suite line-endings-engine [--oracle-only]\n  parity --suite line-endings-batch [--oracle-only]\n  parity --suite native-cli [--oracle-only]\n  lint --standard <xml> <file>...\n  tokenize --raw <file>\n  bench --oracle --corpus phpcs-source --workers N --runs N\n\nFull parity, comparative benchmarks, and packaging remain explicit blockers."
             );
             Ok(())
         }
