@@ -30,14 +30,29 @@ fn relation(value: &Relationship) -> Value {
 /// Compare all mapped fields with actual pinned tokens, including the original rule fixture.
 #[test]
 fn function_and_call_maps_match_pinned_upstream_fields() {
-    let suite: Value = serde_json::from_slice(include_bytes!(
-        "../../../fixtures/tokenizer/function-cases.json"
-    ))
-    .unwrap();
-    let reference: Value = serde_json::from_slice(include_bytes!(
-        "../../../fixtures/tokenizer/function-reference.json"
-    ))
-    .unwrap();
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/function-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/function-reference.json"),
+    );
+}
+
+/// Compare namespace/import fields against the unchanged pinned tokenizer APIs.
+#[test]
+fn namespaces_and_imports_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/namespace-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/namespace-reference.json"),
+    );
+}
+
+/// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
+fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
+    let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
+    let reference: Value = serde_json::from_slice(reference_bytes).unwrap();
+    assert_eq!(
+        suite["cases"].as_array().unwrap().len(),
+        reference["cases"].as_array().unwrap().len()
+    );
     for (case, expected) in suite["cases"]
         .as_array()
         .unwrap()
@@ -157,4 +172,40 @@ fn mapping_limits_reject_excess_work_without_partial_tokens() {
         ")".repeat(50)
     );
     assert!(mapped::tokenize(source.as_bytes(), b"\n", 0).is_err());
+}
+
+/// Unported namespace/import scopes, incomplete declarations and keyword forms fail closed.
+#[test]
+fn namespace_and_import_boundaries_reject_unported_contexts() {
+    for source in [
+        "<?php namespace App { echo 1; }",
+        "<?php namespace { foo(); }",
+        "<?php use Vendor\\Group\\{One, Two};",
+        "<?php use function Vendor\\Group\\{one, two};",
+        "<?php function f() { use Vendor\\Name; }",
+        "<?php namespace App",
+        "<?php use",
+        "<?php use Vendor\\Name as;",
+        "<?php use Vendor\\Name,;",
+        "<?php use function;",
+        "<?php use Vendor\\Name as Alias\\Name;",
+        "<?php namespace App; /** docs */ foo();",
+        "<?php \\true;",
+        "<?php \\exit();",
+        "<?php namespace App; class Example {}",
+        "<?php foo(use Example;)",
+        "<?php foo(namespace Example;)",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php namespace App;".as_slice(),
+        b"<?php use Vendor\\Name;",
+        b"<?php Vendor\\run();",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
 }

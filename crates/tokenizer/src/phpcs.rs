@@ -96,6 +96,8 @@ pub fn tokenize<'source>(
 }
 
 /// Share byte splitting and position handling while keeping mapping admission explicit.
+/// Identifier key order follows PHP.php's contextual T_STRING preservation and
+/// standardiseToken branches; import markers retain their original native order.
 fn tokenize_inner<'source>(
     source: &'source [u8],
     eol: &[u8],
@@ -109,6 +111,7 @@ fn tokenize_inner<'source>(
     let raw = crate::lex(source).map_err(Error::Raw)?;
     let mut tokens = Vec::new();
     let mut cursor = 0;
+    let mut previous = "";
     for (index, token) in raw.tokens().iter().enumerate() {
         if token.span.end <= cursor {
             continue;
@@ -163,6 +166,37 @@ fn tokenize_inner<'source>(
                 }
                 ("T_COMMENT", Code::Native(392))
             }
+            RawKind::Namespace if mapping => ("T_NAMESPACE", Code::Native(342)),
+            RawKind::Use if mapping => ("T_USE", Code::Native(318)),
+            RawKind::As if mapping => ("T_AS", Code::Native(301)),
+            RawKind::Function | RawKind::Const if mapping && previous == "T_USE" => {
+                ("T_STRING", Code::Native(262))
+            }
+            RawKind::QualifiedIdentifier if mapping => {
+                if content
+                    .get(..10)
+                    .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"namespace\\"))
+                {
+                    ("T_NAME_RELATIVE", Code::Native(264))
+                } else {
+                    ("T_NAME_QUALIFIED", Code::Native(265))
+                }
+            }
+            RawKind::FullyQualifiedIdentifier if mapping => {
+                if [
+                    b"\\true".as_slice(),
+                    b"\\false",
+                    b"\\null",
+                    b"\\exit",
+                    b"\\die",
+                ]
+                .iter()
+                .any(|keyword| content.eq_ignore_ascii_case(keyword))
+                {
+                    return Err(Error::Unsupported { byte: start });
+                }
+                ("T_NAME_FULLY_QUALIFIED", Code::Native(263))
+            }
             RawKind::Function if mapping => ("T_FUNCTION", Code::Native(310)),
             RawKind::Identifier if mapping => ("T_STRING", Code::Native(262)),
             RawKind::MinusGreaterThan if mapping => ("T_OBJECT_OPERATOR", Code::Native(389)),
@@ -197,7 +231,27 @@ fn tokenize_inner<'source>(
             start += first;
         }
         let has_eol = source[start..end].windows(eol.len()).any(|b| b == eol);
-        let code_first = !matches!(code, Code::Custom(_)) && !has_eol;
+        let preserved_identifier = token.kind != RawKind::Identifier
+            || matches!(
+                previous,
+                "T_FUNCTION" | "T_OBJECT_OPERATOR" | "T_NAMESPACE" | "T_USE"
+            )
+            || raw.tokens()[index + 1..]
+                .iter()
+                .find(|token| {
+                    !matches!(
+                        token.kind,
+                        RawKind::Whitespace
+                            | RawKind::SingleLineComment
+                            | RawKind::HashComment
+                            | RawKind::MultiLineComment
+                    )
+                })
+                .is_some_and(|token| token.kind == RawKind::LeftParenthesis);
+        let code_first = !matches!(code, Code::Custom(_)) && !has_eol && preserved_identifier;
+        if !matches!(name, "T_WHITESPACE" | "T_COMMENT") {
+            previous = name;
+        }
         while start < end {
             let next = source[start..end]
                 .windows(eol.len())

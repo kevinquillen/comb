@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 7,
-        "raw_kind": "Namespace",
-        "context": "Namespace"
+        "byte": 112,
+        "raw_kind": "DocBlockComment",
+        "context": "docblock"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73"
+      "native_stderr_sha256": "e12aed03fb0dd1244a7819f229db29b242016c839840366fbfac18c442d913e5"
     },
     {
       "project": "wordpress",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 238,
-        "raw_kind": "Namespace",
-        "context": "Namespace"
+        "byte": 425,
+        "raw_kind": "DocBlockComment",
+        "context": "docblock"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "439b11abdf959b7046f9908abd4b8b8679524a1557097a54fe529407ca79a112"
+      "native_stderr_sha256": "aa845874913f782b2eb462dc31f329dae85a8b3f19ddd2dc911e6d5edcffdb91"
     },
     {
       "project": "symfony",
@@ -333,12 +333,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 238,
-        "raw_kind": "Namespace",
-        "context": "Namespace"
+        "byte": 275,
+        "raw_kind": "If",
+        "context": "If"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "439b11abdf959b7046f9908abd4b8b8679524a1557097a54fe529407ca79a112"
+      "native_stderr_sha256": "6d630c424a77c9dde513eae81427a66202ea5fd817ce594e37260f27833848b4"
     },
     {
       "project": "laravel",
@@ -401,12 +401,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 7,
-        "raw_kind": "Use",
-        "context": "Use"
+        "byte": 71,
+        "raw_kind": "If",
+        "context": "If"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73"
+      "native_stderr_sha256": "2d4e0d7d0fbbbe644cff62f90b53c15ae339fcc88f9ad08d02c3110af678103f"
     },
     {
       "project": "laravel",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 7,
-        "raw_kind": "Namespace",
-        "context": "Namespace"
+        "byte": 130,
+        "raw_kind": "Trait",
+        "context": "Trait"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73"
+      "native_stderr_sha256": "4d50dc1c6d689245d0207a456117973d58f78c4647716cee4539a22465714e19"
     }
   ]
 }
