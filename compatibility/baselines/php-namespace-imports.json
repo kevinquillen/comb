@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Unbracketed namespaces, ungrouped class/function/constant imports and qualified names with existing bounded function/call maps; no full grammar or auxiliary state parity",
+  "native_token_comparisons": 24,
+  "source_cases": 12,
+  "tokens_in_compact_reference": 207,
+  "auxiliary_state_compared": false,
+  "initial_native_failure": {
+    "command": "cargo test -p comb-tokenizer --test function_maps namespaces_and_imports --locked",
+    "exit_code": 101,
+    "position": 6,
+    "context": "namespace",
+    "log": ".artifacts/namespace-initial/native-test.log",
+    "log_sha256": "0561da767da8b5bcd15c221dc67353e8fdb302b41ed629d8bf0e7d20df1fd54f",
+    "oracle_capture": ".artifacts/namespace-initial/phpcs.json",
+    "oracle_sha256": "61ed32fc6cb50a36b76daad183fc5e3c11d7327f49a7a77910235ca8710e441b"
+  },
+  "reviewed_project_rejection_changes": [
+    {
+      "project": "drupal",
+      "id": "bytes",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 7,
+            "raw_kind": "Namespace",
+            "context": "Namespace"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 112,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73",
+          "after": "e12aed03fb0dd1244a7819f229db29b242016c839840366fbfac18c442d913e5"
+        }
+      }
+    },
+    {
+      "project": "symfony",
+      "id": "parameters",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 238,
+            "raw_kind": "Namespace",
+            "context": "Namespace"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 425,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "439b11abdf959b7046f9908abd4b8b8679524a1557097a54fe529407ca79a112",
+          "after": "aa845874913f782b2eb462dc31f329dae85a8b3f19ddd2dc911e6d5edcffdb91"
+        }
+      }
+    },
+    {
+      "project": "symfony",
+      "id": "strings",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 238,
+            "raw_kind": "Namespace",
+            "context": "Namespace"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 275,
+            "raw_kind": "If",
+            "context": "If"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "439b11abdf959b7046f9908abd4b8b8679524a1557097a54fe529407ca79a112",
+          "after": "6d630c424a77c9dde513eae81427a66202ea5fd817ce594e37260f27833848b4"
+        }
+      }
+    },
+    {
+      "project": "laravel",
+      "id": "helpers",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 7,
+            "raw_kind": "Use",
+            "context": "Use"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 71,
+            "raw_kind": "If",
+            "context": "If"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73",
+          "after": "2d4e0d7d0fbbbe644cff62f90b53c15ae339fcc88f9ad08d02c3110af678103f"
+        }
+      }
+    },
+    {
+      "project": "laravel",
+      "id": "macroable",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 7,
+            "raw_kind": "Namespace",
+            "context": "Namespace"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 130,
+            "raw_kind": "Trait",
+            "context": "Trait"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73",
+          "after": "4d50dc1c6d689245d0207a456117973d58f78c4647716cee4539a22465714e19"
+        }
+      }
+    }
+  ],
+  "gates": {
+    "unit_integration": 329,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "full_parity": "BLOCKED",
+    "M1": "incomplete",
+    "M2": "incomplete",
+    "inventory": "321 verified",
+    "coverage": "passed"
+  },
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "source_mutations": false,
+  "new_registry_dependencies": false,
+  "oracle_pin_changed": false,
+  "namespaces": {
+    "artifacts": ".artifacts/tokenizer-namespaces-1797691942908358343-218045",
+    "context_sha256": "38f4c275477f7061799bafbb07d80a41718deb59c305260f9ba6ec94d67fc63a",
+    "summary_sha256": "902676f151300b5b4bca02ef8f0aa1ce356639b8846d7b2b65e045251ea5d12e",
+    "native_comparisons": 24,
+    "mismatches": 0
+  },
+  "functions": {
+    "artifacts": ".artifacts/tokenizer-functions-1797691943251073017-218046",
+    "context_sha256": "0c47414554de6c97949553fa2d758b112afcfaa6c27f49cce844a6ea2b8449e9",
+    "summary_sha256": "518ee38ec97ddede949d020d7432407ad694d68fea715ff5802ccd0cb41247ee",
+    "native_comparisons": 18,
+    "mismatches": 0
+  },
+  "flat": {
+    "artifacts": ".artifacts/tokenizer-flat-1797691943298627936-218050",
+    "context_sha256": "ebb830f167d189a980be3a8433e4955677e2224e495ac4015b40658194f36c0e",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "engine": {
+    "artifacts": ".artifacts/line-endings-engine-1797691943329196424-218048",
+    "context_sha256": "801487571b46747146fd10a14cae5b1a7d0f9b4313c1162c17638ad99b7a348b",
+    "summary_sha256": "1fb7baf6035d4834b03aa8696364a6dde87eae2cb36e8261f1e932045dcf254b",
+    "native_comparisons": 17,
+    "mismatches": 0
+  },
+  "cli": {
+    "artifacts": ".artifacts/native-cli-1797691943159436184-218049",
+    "context_sha256": "f517d429bb2d783f5aedf98c312854eb62baf44e02c32f38f491373a897e2f48",
+    "summary_sha256": "9c1a6ca5b930ea4d77d7945a3a58ed285cc458d9b6443a9210cb80f48c465375",
+    "native_comparisons": 10,
+    "mismatches": 0
+  },
+  "project_probes": {
+    "artifacts": ".artifacts/project-probes-1797691943297582554-218047",
+    "context_sha256": "d8c7085b0fe36f94bf9c0c647a4af4adf4e8444164617091c50963cd2780c697",
+    "summary_sha256": "f5c28f00e325efa19b9c3d3a7106424120daa335cc0e86f4d85235f4d6638e73",
+    "native_report_comparisons": 1,
+    "explicit_native_rejections": 7,
+    "first_blockers": {
+      "If": 2,
+      "Trait": 1,
+      "docblock": 4
+    },
+    "mismatches": [],
+    "blocked_batch": {
+      "native_status": "explicit_rejection_no_partial_report",
+      "native_exit_code": 16,
+      "oracle_exit_code": 1,
+      "oracle_totals": {
+        "errors": 8,
+        "warnings": 0,
+        "fixable": 8
+      },
+      "oracle_report_sha256": "f5c5f7e26d9cb1d4388fd4fdfa8546f5332a12defc834d6e6014a751b2a39361",
+      "passing_native_report_comparison": false
+    }
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask parity --suite tokenizer-namespaces",
+    "comb-xtask parity --suite tokenizer-functions",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite project-probes",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask status --review",
+    "comb-xtask status --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "crates/tokenizer/src/phpcs.rs": "bb089ff8abaebcbdab7c26306d3a62cfa658c6c477c784bde9312a77c6492bbc",
+    "crates/tokenizer/src/phpcs/mapped.rs": "94d7cd5c1aba0da632eaff3aa26c120179548741e95a6144c4b635b8e937f25c",
+    "crates/tokenizer/tests/function_maps.rs": "cc2d9806d4d40f6a07ac3f70e4745e1e56681ada81be08f356efe13db29f5262",
+    "crates/xtask/src/tokenizer_parity.rs": "e4419565d1bc5cc32300b32151898bc61de6a0467f7b536c193c5abe72440080",
+    "crates/xtask/src/project_probes.rs": "1afa0aeac1c3d3133a8f884907fd1ffe9b9774d5a11f737adc5ba788ce2d27ff",
+    "crates/xtask/src/main.rs": "799c6e077bc1c9cb829ea70c6dc14a7f58d540fd3d8f2cfde162ebe057b000fa",
+    "fixtures/tokenizer/namespace-cases.json": "ae22482f48532f81d3a47f80ca6b6dc422e202bc9d55076f2f18708696737ac2",
+    "fixtures/tokenizer/namespace-reference.json": "068ee029e1af8f8dac97aa22f039a706f45690305f552672e4aa890afd391f84",
+    "fixtures/engine/native-cli.json": "4bb03019799a9c6f565f09a31cba804abc62ce7209d332a9b062b68b19ba7136",
+    "fixtures/engine/native-cli-reference.json": "01e4de135565b0268df5d1a860cfd3e652dbafacd0ecd15f1066dcd46d637fa1",
+    "fixtures/projects/sources.json": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "fixtures/projects/reference.json": "6847a93b42eb9c225ed5695aaec1da82d64981d7f7874efe7e9fe98556a43d46",
+    ".github/workflows/ci.yml": "652fdb11aa4c140c5cfab33198f58f71e73e0903509b0b98559703a0aa01ab20"
+  },
+  "batch": {
+    "artifacts": ".artifacts/line-endings-batch-1797691995995981941-221642",
+    "context_sha256": "dee346073146947b33c304a064c343d782a400795048ccb1c572533c0f8ecdb7",
+    "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+    "native_comparisons": 2,
+    "mismatches": 0,
+    "files": 104
+  },
+  "initial_normal_cli_oracle": {
+    "command": "docker run --rm --init --network none --security-opt label=disable --volume /home/kevinquillen/Projects/comb:/work:ro --workdir /work/.artifacts/namespace-cli-oracle --entrypoint php comb-oracle:php8.5.12 /work/.upstream/PHP_CodeSniffer/bin/phpcs -q --report=json --no-cache --standard=rules.xml source-0.php",
+    "exit_code": 1,
+    "report": ".artifacts/namespace-cli-oracle/report.json",
+    "report_sha256": "34dde5b3eeb2bebec89544398eae52f687c6a0859bab78ab801ec82bb79facf6"
+  }
+}

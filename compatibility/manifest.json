@@ -15635,7 +15635,7 @@
         }
       ],
       "parent": "PHP_CodeSniffer\\Tokenizers\\Tokenizer",
-      "reason": "Limited flat/tag-transition fields plus bounded named-function/call maps: 52 flat and 18 function/call comparisons, including both unchanged LineEndings source fixtures. Other grammar, auxiliary state, annotations and encodings remain unsupported; M2 remains incomplete. See ADR0066.",
+      "reason": "Bounded flat/tag-transition, named-function/call and unbracketed namespace/ungrouped import fields: 52 flat, 18 function/call and 24 namespace/import comparisons. Other scopes/grammar, auxiliary state, docblocks and annotations remain open; M2 incomplete. See ADR0068.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15707,7 +15707,31 @@
         "tokenizer-functions/phpcbf/argument-list",
         "tokenizer-functions/phpcbf/paren-comments",
         "tokenizer-functions/phpcbf/echo-parentheses",
-        "tokenizer-functions/phpcbf/upstream-1-expanded-tabs"
+        "tokenizer-functions/phpcbf/upstream-1-expanded-tabs",
+        "tokenizer-namespaces/phpcs/namespace",
+        "tokenizer-namespaces/phpcs/qualified-namespace",
+        "tokenizer-namespaces/phpcs/class-import",
+        "tokenizer-namespaces/phpcs/alias-import",
+        "tokenizer-namespaces/phpcs/multiple-imports",
+        "tokenizer-namespaces/phpcs/function-import",
+        "tokenizer-namespaces/phpcs/const-import",
+        "tokenizer-namespaces/phpcs/qualified-calls",
+        "tokenizer-namespaces/phpcs/namespace-functions",
+        "tokenizer-namespaces/phpcs/comments-tabs",
+        "tokenizer-namespaces/phpcs/unicode-name",
+        "tokenizer-namespaces/phpcs/multiple-namespaces",
+        "tokenizer-namespaces/phpcbf/namespace",
+        "tokenizer-namespaces/phpcbf/qualified-namespace",
+        "tokenizer-namespaces/phpcbf/class-import",
+        "tokenizer-namespaces/phpcbf/alias-import",
+        "tokenizer-namespaces/phpcbf/multiple-imports",
+        "tokenizer-namespaces/phpcbf/function-import",
+        "tokenizer-namespaces/phpcbf/const-import",
+        "tokenizer-namespaces/phpcbf/qualified-calls",
+        "tokenizer-namespaces/phpcbf/namespace-functions",
+        "tokenizer-namespaces/phpcbf/comments-tabs",
+        "tokenizer-namespaces/phpcbf/unicode-name",
+        "tokenizer-namespaces/phpcbf/multiple-namespaces"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/PHP.php"
@@ -31391,8 +31415,12 @@
   "m1_config_permission_acceptance": {
     "status": "partial",
     "scope": "Existing read-only persistent configuration diagnostics and runtime-protected no-write behavior",
-    "implementation_path": ["crates/cli/src/configuration.rs"],
-    "upstream_source": ["src/Config.php::setConfigData"],
+    "implementation_path": [
+      "crates/cli/src/configuration.rs"
+    ],
+    "upstream_source": [
+      "src/Config.php::setConfigData"
+    ],
     "test_ids": ["config-commands/phpcs/read-only-config/1", "config-commands/phpcbf/read-only-config/2", "config-commands/phpcs/read-only-runtime-protection/0"],
     "evidence": "compatibility/baselines/config-permission-acceptance.json",
     "limitations": [
@@ -31405,12 +31433,19 @@
     "status": "partial",
     "scope": "Load relative Ruleset lookup selections against explicit cwd, preserving dotted ruleset-parent selection and absolute paths",
     "document": "docs/adr/0009-ordered-filesystem-ruleset-plan.md",
-    "implementation_path": ["crates/config/src/ruleset/includes.rs"],
-    "upstream_source": ["src/Ruleset.php::expandRulesetReference", "src/Ruleset.php::processRuleset"],
+    "implementation_path": [
+      "crates/config/src/ruleset/includes.rs"
+    ],
+    "upstream_source": [
+      "src/Ruleset.php::expandRulesetReference",
+      "src/Ruleset.php::processRuleset"
+    ],
     "test_ids": ["ruleset-plan/phpcs/bare-xml-explicit-cwd", "ruleset-plan/phpcbf/bare-directory-explicit-cwd", "ruleset-plan/phpcs/xsi-opaque-include"],
     "native_test": "crates/config/tests/plan.rs::relative_xml_targets_keep_explicit_cwd_and_ruleset_parent_distinct",
     "evidence": "compatibility/baselines/xml-startup-compatibility.json",
-    "limitations": ["Scoped Linux oracle evidence; broader filesystem/startup/platform acceptance remains incomplete"]
+    "limitations": [
+      "Scoped Linux oracle evidence; broader filesystem/startup/platform acceptance remains incomplete"
+    ]
   },
   "m1_exit_audit": {
     "status": "partial",
@@ -31421,7 +31456,10 @@
     "retained_evidence": "compatibility/baselines/xml-startup-compatibility.json",
     "retained_comparisons": 2333,
     "new_runtime_or_parity_test_results": false,
-    "limitations": ["M1 and the complete configuration gate remain incomplete", "No new native compatibility, platform or performance claim"]
+    "limitations": [
+      "M1 and the complete configuration gate remain incomplete",
+      "No new native compatibility, platform or performance claim"
+    ]
   },
   "status_tracking": {
     "status": "partial",
@@ -31431,16 +31469,28 @@
     "generated_status": "docs/status.md",
     "review_record": "compatibility/status-review.json",
     "check_command": "cargo xtask status --check",
-    "limitations": ["Input fingerprints force review but do not establish semantic accuracy", "Recorded evidence remains historical; generation does not rerun tests", "Git enumeration and regular repository-local files are required"]
+    "limitations": [
+      "Input fingerprints force review but do not establish semantic accuracy",
+      "Recorded evidence remains historical; generation does not rerun tests",
+      "Git enumeration and regular repository-local files are required"
+    ]
   },
   "m1_cli_dispatch_coverage": {
     "status": "partial",
     "scope": "Primary dispatch anchors for 49 CLI entries; 83 curated receipts in both modes plus exact spelling rejection/report-fallback regressions",
     "map": "compatibility/m1-cli-coverage.json",
     "evidence": "compatibility/baselines/cli-dispatch-coverage.json",
-    "implementation_path": ["crates/xtask/src/config_commands_parity.rs", "crates/xtask/src/status.rs"],
+    "implementation_path": [
+      "crates/xtask/src/config_commands_parity.rs",
+      "crates/xtask/src/status.rs"
+    ],
     "native_regression": "crates/cli/tests/config_commands.rs::option_dispatch_spellings_preserve_errors_and_report_fallback_without_php",
-    "limitations": ["No native runtime fix was required", "Primary anchors do not establish exhaustive conditional/constructor coverage", "Projected settings do not establish downstream execution or platform parity", "INI retains explicit rejection and known mismatches; M1 remains incomplete"]
+    "limitations": [
+      "No native runtime fix was required",
+      "Primary anchors do not establish exhaustive conditional/constructor coverage",
+      "Projected settings do not establish downstream execution or platform parity",
+      "INI retains explicit rejection and known mismatches; M1 remains incomplete"
+    ]
   },
   "m1_unicode_namespace_names": {
     "status": "partial",
@@ -31450,7 +31500,10 @@
     "evidence": "compatibility/baselines/unicode-namespaces.json",
     "initial_model_mismatches": 84,
     "initial_plan_mismatches": 2,
-    "limitations": ["Full namespace warning/error recovery and CLI mapping remain incomplete", "Metadata names and ranges have native assertions; model projection compares ordinary fields and validity"]
+    "limitations": [
+      "Full namespace warning/error recovery and CLI mapping remain incomplete",
+      "Metadata names and ranges have native assertions; model projection compares ordinary fields and validity"
+    ]
   },
   "m1_qualified_xml_elements": {
     "status": "partial",
@@ -31955,9 +32008,9 @@
     ],
     "fixtures": "fixtures/engine/native-cli.json",
     "reference": "fixtures/engine/native-cli-reference.json",
-    "evidence": "compatibility/baselines/php-function-maps.json",
-    "decision": "docs/adr/0066-bounded-function-token-maps.md",
-    "native_comparisons": 9,
+    "evidence": "compatibility/baselines/php-namespace-imports.json",
+    "decision": "docs/adr/0068-unbracketed-namespace-import-tokens.md",
+    "native_comparisons": 10,
     "mismatches": 0,
     "local_command": "cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
@@ -32001,16 +32054,16 @@
     "sources": "fixtures/projects/sources.json",
     "reference": "fixtures/projects/reference.json",
     "decision": "docs/adr/0067-pinned-project-source-probes.md",
-    "evidence": "compatibility/baselines/project-source-probes.json",
+    "evidence": "compatibility/baselines/php-namespace-imports.json",
     "source_files": 8,
     "source_bytes": 47716,
     "projects": 4,
     "native_report_comparisons": 1,
     "explicit_native_rejections": 7,
     "first_blockers": {
-      "docblock": 2,
-      "Namespace": 4,
-      "Use": 1
+      "docblock": 4,
+      "If": 2,
+      "Trait": 1
     },
     "commands": [
       "cargo xtask projects fetch",
@@ -32025,6 +32078,29 @@
       "Native batch rejects unsupported source with exit 16 and no partial JSON; complete PHP batch is captured separately",
       "Explicit network fetch, fixed repository/commit/path/hash/size bounds, verified license resources and no overwrite of conflicting cache data",
       "Framework coding standards, complete tokenizer/rule/fixing, M1/M2 and ecosystem gates remain open; no benchmark claim"
+    ],
+    "evidence_section": "project_probes"
+  },
+  "m2_namespace_import_tokens": {
+    "status": "partial",
+    "scope": "Unbracketed namespaces, ungrouped class/function/constant imports and qualified names with existing bounded function/call maps; no full grammar or auxiliary state parity",
+    "implementation_path": [
+      "crates/tokenizer/src/phpcs.rs",
+      "crates/tokenizer/src/phpcs/mapped.rs",
+      "crates/xtask/src/tokenizer_parity.rs"
+    ],
+    "fixtures": "fixtures/tokenizer/namespace-cases.json",
+    "reference": "fixtures/tokenizer/namespace-reference.json",
+    "evidence": "compatibility/baselines/php-namespace-imports.json",
+    "decision": "docs/adr/0068-unbracketed-namespace-import-tokens.md",
+    "native_comparisons": 24,
+    "oracle_tokens_in_compact_reference": 207,
+    "auxiliary_state_compared": false,
+    "limits": [
+      "Unbracketed top-level namespaces and ungrouped class/function/constant imports only; aliases, comma lists and qualified names supported",
+      "Grouped imports, bracketed namespaces, trait/closure uses, fully qualified special keywords, docblocks and other unported grammar fail explicitly",
+      "Flat API admission unchanged; existing map depth/snapshot bounds and no-partial-output guarantees retained",
+      "No PHP/application execution, source mutation, dependency/pin change, benchmark or milestone completion claim"
     ]
   }
 }
