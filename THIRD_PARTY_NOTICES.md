@@ -226,3 +226,11 @@ The complete MIT permission/disclaimer notice is retained in
 [LIBXML2-LICENSE.txt](compatibility/oracle/LIBXML2-LICENSE.txt).
 Source and notice digests are recorded in
 [dependency-licenses.json](compatibility/oracle/dependency-licenses.json).
+
+Project source probes download unchanged Drupal and WordPress files declared
+GPL-2.0-or-later and Symfony and Laravel files declared MIT. Their fixed repository
+commits, source/license paths and digests are recorded in
+`fixtures/projects/sources.json`. Original source headers and full pinned license
+files remain together in the ignored source cache and CI artifacts. The repository
+tracks provenance and observations; project source code is not linked into the
+native implementation or executed by the probes.

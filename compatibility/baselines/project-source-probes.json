@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-19 04:16:31 UTC",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Eight unchanged pinned PHP source probes under one explicit LineEndings rule; not framework standards, ecosystem parity or benchmark workloads",
+  "source_files": 8,
+  "source_bytes": 47716,
+  "native_report_comparisons": 1,
+  "explicit_native_rejections": 7,
+  "first_blockers": {
+    "Namespace": 4,
+    "Use": 1,
+    "docblock": 2
+  },
+  "mismatches": [],
+  "blocked_batch": {
+    "native_status": "explicit_rejection_no_partial_report",
+    "native_exit_code": 16,
+    "oracle_exit_code": 1,
+    "oracle_totals": {
+      "errors": 8,
+      "warnings": 0,
+      "fixable": 8
+    },
+    "oracle_report_sha256": "f5c5f7e26d9cb1d4388fd4fdfa8546f5332a12defc834d6e6014a751b2a39361",
+    "passing_native_report_comparison": false
+  },
+  "results": [
+    {
+      "project": "drupal",
+      "id": "entry",
+      "native": {
+        "status": "rejected",
+        "byte": 7,
+        "raw_kind": "DocBlockComment",
+        "context": "docblock"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "5f1f72499fc8a3ee95a67bb9921aef74e83eeba6c1657cf65f3e8428bf1502f1"
+    },
+    {
+      "project": "drupal",
+      "id": "bytes",
+      "native": {
+        "status": "rejected",
+        "byte": 7,
+        "raw_kind": "Namespace",
+        "context": "Namespace"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "8f7afb6371f0290ef5cfe7f86dbdf22066105b4c1f28240befe40853c06e26ee"
+    },
+    {
+      "project": "wordpress",
+      "id": "silence",
+      "native": {
+        "status": "compared"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 1,
+      "oracle_report_sha256": "cf424216290a82e3a36fff1c308d1bbbe17c66124060f54a4a24ffb2a5de800e"
+    },
+    {
+      "project": "wordpress",
+      "id": "scripts",
+      "native": {
+        "status": "rejected",
+        "byte": 6,
+        "raw_kind": "DocBlockComment",
+        "context": "docblock"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "b6c0187e65575486e4aceca9330a417f4d95e663f07d49d850e05221faa0c51f"
+    },
+    {
+      "project": "symfony",
+      "id": "parameters",
+      "native": {
+        "status": "rejected",
+        "byte": 238,
+        "raw_kind": "Namespace",
+        "context": "Namespace"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "6f032f106ba39edc8c4a95b33f55b8acf52e33b1a002553afc97789c9353ff5d"
+    },
+    {
+      "project": "symfony",
+      "id": "strings",
+      "native": {
+        "status": "rejected",
+        "byte": 238,
+        "raw_kind": "Namespace",
+        "context": "Namespace"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "f325a468ba319c95b3c88a99df1c1743f158989b78dc3e006ed81ce1b6fda6e1"
+    },
+    {
+      "project": "laravel",
+      "id": "helpers",
+      "native": {
+        "status": "rejected",
+        "byte": 7,
+        "raw_kind": "Use",
+        "context": "Use"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "7c6224a75fe84f63e1af7f9b0d7f4a9bd78fff82947eb2c008eac302c339d810"
+    },
+    {
+      "project": "laravel",
+      "id": "macroable",
+      "native": {
+        "status": "rejected",
+        "byte": 7,
+        "raw_kind": "Namespace",
+        "context": "Namespace"
+      },
+      "oracle_exit_code": 1,
+      "native_exit_code": 16,
+      "oracle_report_sha256": "453f3ef4d35b93520d8fdb7379125884954df91237b4879100ec5fd2215c2b93"
+    }
+  ],
+  "artifacts": ".artifacts/project-probes-1797653686276540672-168054",
+  "context_sha256": "fa7f392b7ba8ca284ac99c50b2e9e495e18731cd3b8a5b09d92eac14e922f348",
+  "summary_sha256": "f6101cab05db3a2b5271bf65f481694e2bb664331449dc351b8ac3236ac3bdec",
+  "source_manifest_sha256": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+  "reference_sha256": "de14a17e3050ece3ad0f97adc81de9bd644cff27ec9748a4d9711ab48fb71da7",
+  "initial_baseline": {
+    "artifacts": ".artifacts/project-probe-initial",
+    "context_sha256": "e9e8f555775a7780bfa86896744cd273964c6a3ea2b9911c8c035e2ed9b08c16",
+    "native_observations_sha256": "79f0a3bbd5f131286612f9df0c22daad9b33dc69dd290aad2ae15ebb767a6918",
+    "native_report_comparisons": 1,
+    "explicit_native_rejections": 7,
+    "native_binary_verified_against": ".artifacts/native-cli-1797261308416348973-2004277/context.json"
+  },
+  "fetch_verification": {
+    "resources": 12,
+    "sources": 8,
+    "licenses": 4,
+    "cold_fetch_downloaded": 12,
+    "warm_fetch_downloaded": 0,
+    "cold_artifacts": ".artifacts/project-source-fetch-1797651919463651310-163193",
+    "warm_artifacts": ".artifacts/project-source-fetch-1797652096935391231-164450",
+    "cache": ".artifacts/project-sources/8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "missing_cache_check": "BLOCKED as expected before fetch",
+    "source_mutations": false
+  },
+  "gates": {
+    "unit_integration": 327,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "inventory": "321 verified",
+    "coverage": "passed",
+    "full_project": "BLOCKED",
+    "full_tokenizer": "BLOCKED",
+    "framework_standards": "not tested"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask projects verify (missing cache: expected BLOCKED)",
+    "comb-xtask projects fetch",
+    "comb-xtask projects verify",
+    "comb-xtask projects fetch (verified cache: zero downloads)",
+    "comb-xtask parity --suite project-probes",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "crates/xtask/src/project_probes.rs": "e8f915f8ffe68eee9520623fb5eb3d88ab47f2912607281eab4ef76fdc09915d",
+    "crates/xtask/src/main.rs": "11b6beee8c17c52c45360b8370662f2bcc1e98e769af94430c3391e8aae58abe",
+    "fixtures/projects/sources.json": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "fixtures/projects/reference.json": "de14a17e3050ece3ad0f97adc81de9bd644cff27ec9748a4d9711ab48fb71da7",
+    ".github/workflows/ci.yml": "5b6ac47c7c410378aea9105c931477f608e6a4ee39ae280c23c7564e673c9f1a"
+  },
+  "native_engine_behavior_changed": false,
+  "new_registry_dependencies": false,
+  "benchmark_artifacts": [],
+  "performance_claim": false,
+  "limits": [
+    "One matched source is a trivial WordPress silence-file control; seven required analyses still reject with no report",
+    "First blockers do not enumerate subsequent missing syntax or mapping relationships",
+    "Raw Mago counts are observational and are not PHPCS token-field parity",
+    "Oracle and native CLI use only one explicit CRLF LineEndings ruleset, not framework standards",
+    "Sources/license files remain unchanged and ignored; no application/project code executes",
+    "Native batch is explicitly blocked and is not counted as a passing report comparison",
+    "M1/M2, complete tokenizer/rule/report/fixing and ecosystem acceptance remain open"
+  ],
+  "next_implementation": "Prioritize namespace/import handling and docblock tokenization with complete actual-tokenizer differential coverage, then rerun the unchanged project probes"
+}

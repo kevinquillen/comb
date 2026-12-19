@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Normal phpcs quiet JSON startup and bounded function/call maps work; both original LineEndings fixtures pass the default report gate. Pinned real-project source probes next; M1/M2 and full rule/fixing acceptance remain open"
+    "active_work": "Pinned eight-file project sample: one matching silence-file control and seven explicit syntax rejections. Namespace/import handling and docblock tokenization next; M1/M2 acceptance remains open"
   }
 }
