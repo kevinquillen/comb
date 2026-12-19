@@ -1,4 +1,4 @@
-//! Bounded function/call token maps over the shared PHPCS byte adaptation.
+//! Bounded namespace/import and function/call token maps over the shared PHPCS byte adaptation.
 //!
 //! Translates the supported branches of PHPCS 4.0.4 Tokenizer.php's token,
 //! parenthesis-nesting, scope and level maps. The original Squiz/PHPCSStandards
@@ -65,7 +65,9 @@ pub struct MappedToken<'source> {
 /// This entry point preserves relationship field presence and order. The older
 /// flat adapter continues to reject mapping contexts. Supports named functions
 /// with empty parameter lists, their curly scopes and simple nested calls/method
-/// calls. Other scope kinds, parameters, return types, anonymous functions,
+/// calls, unbracketed namespaces, ungrouped imports and qualified names.
+/// Bracketed namespaces, grouped imports, trait/closure uses and other scope kinds,
+/// parameters, return types, anonymous functions,
 /// incomplete delimiter pairs and PHP/HTML transitions inside scopes fail closed.
 /// General PHP syntax and auxiliary tokenizer state remain unsupported.
 /// No PHP or source execution occurs.
@@ -98,6 +100,7 @@ pub fn tokenize<'source>(
             conditions: vec![],
         })
         .collect::<Vec<_>>();
+    declarations(&tokens)?;
     let mut owners = vec![None; tokens.len()];
     for i in 0..tokens.len() {
         if tokens[i].scalar.name != "T_FUNCTION" {
@@ -287,4 +290,73 @@ fn unsupported(token: &MappedToken<'_>) -> Error {
     Error::Unsupported {
         byte: token.scalar.span.start,
     }
+}
+
+/// Admit only unbracketed top-level namespace declarations and ungrouped imports.
+/// This guard prevents trait/closure uses and unported namespace/group scope maps
+/// from acquiring plausible but incomplete metadata. It is not a PHP parser.
+fn declarations(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
+    let mut depth = 0usize;
+    let mut parentheses = 0usize;
+    for (i, token) in tokens.iter().enumerate() {
+        let kind = token.scalar.name;
+        if kind == "T_OPEN_PARENTHESIS" {
+            parentheses += 1;
+        }
+        if kind == "T_CLOSE_PARENTHESIS" {
+            parentheses = parentheses.saturating_sub(1);
+        }
+        if kind == "T_OPEN_CURLY_BRACKET" {
+            depth += 1;
+        }
+        if kind == "T_CLOSE_CURLY_BRACKET" {
+            depth = depth.saturating_sub(1);
+        }
+        if !matches!(kind, "T_NAMESPACE" | "T_USE") {
+            continue;
+        }
+        if depth != 0 || parentheses != 0 {
+            return Err(unsupported(token));
+        }
+        let mut cursor = next(tokens, i + 1).ok_or_else(|| unsupported(token))?;
+        if kind == "T_NAMESPACE" {
+            if !matches!(tokens[cursor].scalar.name, "T_STRING" | "T_NAME_QUALIFIED") {
+                return Err(unsupported(&tokens[cursor]));
+            }
+            cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?;
+            if tokens[cursor].scalar.name != "T_SEMICOLON" {
+                return Err(unsupported(&tokens[cursor]));
+            }
+            continue;
+        }
+        if tokens[cursor].scalar.name == "T_STRING"
+            && [b"function".as_slice(), b"const"]
+                .iter()
+                .any(|keyword| tokens[cursor].scalar.content.eq_ignore_ascii_case(keyword))
+        {
+            cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?;
+        }
+        loop {
+            if !matches!(
+                tokens[cursor].scalar.name,
+                "T_STRING" | "T_NAME_QUALIFIED" | "T_NAME_FULLY_QUALIFIED"
+            ) {
+                return Err(unsupported(&tokens[cursor]));
+            }
+            cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?;
+            if tokens[cursor].scalar.name == "T_AS" {
+                cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?;
+                if tokens[cursor].scalar.name != "T_STRING" {
+                    return Err(unsupported(&tokens[cursor]));
+                }
+                cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?;
+            }
+            match tokens[cursor].scalar.name {
+                "T_SEMICOLON" => break,
+                "T_COMMA" => cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(token))?,
+                _ => return Err(unsupported(&tokens[cursor])),
+            }
+        }
+    }
+    Ok(())
 }

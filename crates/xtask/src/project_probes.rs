@@ -913,8 +913,8 @@ mod tests {
         .unwrap();
         for (source, context) in [
             ("<?php\n\n/** docs */\necho 1;", "docblock"),
-            ("<?php\n\nnamespace Example;", "Namespace"),
-            ("<?php\n\nuse Example;", "Use"),
+            ("<?php\n\nclass Example {}", "Class"),
+            ("<?php\n\nif (1) {}", "If"),
         ] {
             let (native, count, kinds) = inspect(&config, source.as_bytes()).unwrap();
             assert!(matches!(native,Native::Rejected{byte:7,context:ref name,..} if name==context));
@@ -922,6 +922,12 @@ mod tests {
         }
         assert!(matches!(
             inspect(&config, b"<?php echo 1;\n").unwrap().0,
+            Native::Compared
+        ));
+        assert!(matches!(
+            inspect(&config, b"<?php namespace Example; use Vendor\\Name;\n")
+                .unwrap()
+                .0,
             Native::Compared
         ));
         assert!(inspect(&config, b"<?php \0").is_err());
