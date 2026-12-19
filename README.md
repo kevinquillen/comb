@@ -25,7 +25,8 @@ shared planner. Duplicate physical files are checked once. It exits 1 for the
 example's deliberately mismatched line ending. PHP and Docker are not required.
 Only `Generic.Files.LineEndings` and the tested flat PHP token subset are
 implemented, including bounded named functions with empty parameter lists and
-simple calls with their token maps. Whole bundled standards, general syntax, fixing, annotations,
+simple calls with their token maps, unbracketed namespaces, ungrouped imports
+and qualified names. Whole bundled standards, general syntax, fixing, annotations,
 directories, stdin, other reports, overrides, filters and alternate processing
 settings fail explicitly. Do not infer full PHPCS compatibility from this preview.
 
@@ -104,7 +105,8 @@ Eight pinned source probes from Drupal, WordPress, Symfony and Laravel now
 exercise the real CLI with the single LineEndings rule. Run `cargo xtask projects fetch`, then `cargo xtask projects verify` and
 `cargo xtask parity --suite project-probes`.
 The baseline has one matching silence-file control and seven explicit syntax
-rejections. These gaps guide the next tokenizer work; see the
+rejections. Five files now advance beyond namespaces/imports to docblocks,
+control flow and traits. These gaps guide the next tokenizer work; see the
 [project probe scope and inputs](fixtures/projects/README.md).
 
 The primary oracle is PHPCS 4.0.4 at
@@ -130,6 +132,7 @@ cargo xtask parity --suite persistent-data
 cargo xtask parity --suite config-commands
 cargo xtask parity --suite native-cli
 cargo xtask parity --suite tokenizer-functions
+cargo xtask parity --suite tokenizer-namespaces
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

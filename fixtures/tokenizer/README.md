@@ -71,3 +71,18 @@ types, anonymous functions, annotations, incomplete delimiters and PHP/HTML insi
 scopes remain unsupported. Depth and cumulative map-entry bounds return explicit
 errors without partial tokens. Auxiliary state is retained by the oracle but is
 not compared natively. This does not complete M2 or the full tokenizer gate.
+
+
+## Unbracketed namespaces and ungrouped imports
+
+`cargo xtask parity --suite tokenizer-namespaces` compares all ordered lexical
+and mapped fields for twelve sources in both tokenizer modes: 24 comparisons.
+The compact references preserve original bytes, spans, PHP integer/custom codes,
+positions, relationships and condition order. Namespaced function/call scopes,
+class/function/constant imports, aliases, comma lists, qualified/fully qualified/
+namespace-relative names, comments, Unicode and expanded tabs are included.
+
+Grouped imports, bracketed namespaces, trait/closure uses and fully qualified
+special keywords remain explicit errors. The flat API keeps its original scope.
+This gate does not compare auxiliary tokenizer state or complete PHP grammar.
+See [ADR 0068](../../docs/adr/0068-unbracketed-namespace-import-tokens.md).
