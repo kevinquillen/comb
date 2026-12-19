@@ -201,7 +201,7 @@ fn stage(value: &Value, source: &[u8], mapped: bool) -> Result<(usize, BTreeSet<
 /// environments, pin drift, failed processes or malformed/unexpected observations.
 /// Only ignored artifacts are written; native commands never invoke PHP.
 pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
-    run_inner(root, oracle_only, false, false)
+    run_inner(root, oracle_only, Profile::Oracle)
 }
 
 /// Compare every lexical and mapped token field in the explicit flat-source suite.
@@ -210,7 +210,7 @@ pub fn run(root: &Path, oracle_only: bool) -> Result<()> {
 /// # Errors
 /// Returns oracle, native adapter, integrity or exact token-field mismatch errors.
 pub fn run_flat(root: &Path, oracle_only: bool) -> Result<()> {
-    run_inner(root, oracle_only, true, false)
+    run_inner(root, oracle_only, Profile::Flat)
 }
 
 /// Compare complete lexical/mapped fields for bounded named functions and calls.
@@ -218,12 +218,34 @@ pub fn run_flat(root: &Path, oracle_only: bool) -> Result<()> {
 /// Returns the pin, capture and exact field comparison errors of the flat suite.
 /// Auxiliary tokenizer state and other mapping contexts remain outside this gate.
 pub fn run_functions(root: &Path, oracle_only: bool) -> Result<()> {
-    run_inner(root, oracle_only, false, true)
+    run_inner(root, oracle_only, Profile::Functions)
 }
 
-/// Capture shared pinned APIs, optionally comparing the bounded flat native adapter.
-fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Result<()> {
-    if !oracle_only && !flat && !functions {
+/// Compare lexical/mapped namespace and ungrouped import fields with pinned PHP.
+///
+/// # Errors
+/// Returns pin, capture, native admission or exact ordered field mismatch errors.
+/// Auxiliary tokenizer state and general PHP grammar remain outside this gate.
+pub fn run_namespaces(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Namespaces)
+}
+
+/// Select a reviewed fixture scope without changing the shared capture contract.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Profile {
+    Oracle,
+    Flat,
+    Functions,
+    Namespaces,
+}
+
+/// Capture shared pinned APIs and optionally compare every supported token field.
+fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let functions = profile == Profile::Functions;
+    let flat = profile == Profile::Flat;
+    let namespaces = profile == Profile::Namespaces;
+    let compare = profile != Profile::Oracle;
+    if !oracle_only && !compare {
         return Err(Error::Blocked("native tokenizer comparison is not implemented; use --oracle-only for the pinned baseline".into()));
     }
     if std::env::consts::OS != "linux" {
@@ -231,7 +253,9 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if functions {
+    let suite_bytes = fs::read(root.join(if namespaces {
+        "fixtures/tokenizer/namespace-cases.json"
+    } else if functions {
         "fixtures/tokenizer/function-cases.json"
     } else if flat {
         "fixtures/tokenizer/flat-cases.json"
@@ -271,7 +295,9 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
     }
     let directory = oracle::artifacts(
         root,
-        if functions {
+        if namespaces {
+            "tokenizer-namespaces"
+        } else if functions {
             "tokenizer-functions"
         } else if flat {
             "tokenizer-flat"
@@ -309,7 +335,7 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
             )));
         }
         let output: Value = serde_json::from_slice(&fs::read(capture_path.join("stdout.bin"))?)?;
-        if (flat || functions) && output["short_open_tag"] != "1" {
+        if compare && output["short_open_tag"] != "1" {
             return Err(Error::Blocked(
                 "flat native tokenizer expects the observed oracle short_open_tag=1".into(),
             ));
@@ -358,7 +384,7 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
                 bytes(outcome["message_hex"].as_str().unwrap_or("invalid"))?;
                 json!({"tokenizer_error":outcome["class"]})
             };
-            if (flat || functions) && !oracle_only {
+            if compare && !oracle_only {
                 let native =
                     native_stages(&source, &bytes(&case.eol_hex)?, case.tab_width as usize)
                         .map_err(|error| {
@@ -390,7 +416,13 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if functions { "Function/call" } else { "Flat" },
+            if namespaces {
+                "Namespace/import"
+            } else if functions {
+                "Function/call"
+            } else {
+                "Flat"
+            },
             receipts.len(),
             mismatches.len(),
             directory.display()
@@ -398,7 +430,7 @@ fn run_inner(root: &Path, oracle_only: bool, flat: bool, functions: bool) -> Res
         return if mismatches.is_empty() {
             Ok(())
         } else {
-            Err(Error::Blocked("flat token field comparisons failed".into()))
+            Err(Error::Blocked("token field comparisons failed".into()))
         };
     }
     println!(
@@ -474,27 +506,34 @@ mod tests {
     /// Compact function-map records remain tied to the reviewed fixture bytes and pin.
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
-        let bytes = include_bytes!("../../../fixtures/tokenizer/function-cases.json");
-        let suite: Suite = serde_json::from_slice(bytes).unwrap();
-        let reference: Value = serde_json::from_slice(include_bytes!(
-            "../../../fixtures/tokenizer/function-reference.json"
-        ))
-        .unwrap();
-        assert_eq!(
-            reference["fixture_sha256"],
-            format!("{:x}", Sha256::digest(bytes))
-        );
-        assert_eq!(reference["upstream_commit"], suite.upstream_commit);
-        assert_eq!(
-            reference["cases"].as_array().unwrap().len(),
-            suite.cases.len()
-        );
-        for (case, record) in suite
-            .cases
-            .iter()
-            .zip(reference["cases"].as_array().unwrap())
-        {
-            assert_eq!(record["id"], case.id);
+        for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/function-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/function-reference.json").as_slice(),
+            ),
+            (
+                include_bytes!("../../../fixtures/tokenizer/namespace-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/namespace-reference.json").as_slice(),
+            ),
+        ] {
+            let suite: Suite = serde_json::from_slice(bytes).unwrap();
+            let reference: Value = serde_json::from_slice(reference_bytes).unwrap();
+            assert_eq!(
+                reference["fixture_sha256"],
+                format!("{:x}", Sha256::digest(bytes))
+            );
+            assert_eq!(reference["upstream_commit"], suite.upstream_commit);
+            assert_eq!(
+                reference["cases"].as_array().unwrap().len(),
+                suite.cases.len()
+            );
+            for (case, record) in suite
+                .cases
+                .iter()
+                .zip(reference["cases"].as_array().unwrap())
+            {
+                assert_eq!(record["id"], case.id);
+            }
         }
     }
 

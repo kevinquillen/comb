@@ -110,6 +110,8 @@ jobs:
         run: cargo xtask parity --suite tokenizer-flat
       - name: Compare bounded function and call token maps
         run: cargo xtask parity --suite tokenizer-functions
+      - name: Compare namespace and import token fields
+        run: cargo xtask parity --suite tokenizer-namespaces
       - name: Compare first native rule and file/report pipeline
         run: cargo xtask parity --suite line-endings-engine
       - name: Compare native ordered multi-file reports
