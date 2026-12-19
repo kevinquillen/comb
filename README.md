@@ -100,6 +100,13 @@ cargo test --workspace --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
 ```
 
+Eight pinned source probes from Drupal, WordPress, Symfony and Laravel now
+exercise the real CLI with the single LineEndings rule. Run `cargo xtask projects fetch`, then `cargo xtask projects verify` and
+`cargo xtask parity --suite project-probes`.
+The baseline has one matching silence-file control and seven explicit syntax
+rejections. These gaps guide the next tokenizer work; see the
+[project probe scope and inputs](fixtures/projects/README.md).
+
 The primary oracle is PHPCS 4.0.4 at
 `bbdc3d0532623e21838b7041a4364383a8126f96`, running PHP 8.5.12.
 

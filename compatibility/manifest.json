@@ -31991,5 +31991,40 @@
       "64 active parenthesis/curly entries; 100000 nested-parenthesis/condition snapshot entries",
       "No PHP/Docker invocation in native execution, no source mutation or performance claim; M1/M2 remain incomplete"
     ]
+  },
+  "project_source_probes": {
+    "status": "partial",
+    "scope": "Eight unchanged fixed-commit files from four projects under one explicit LineEndings rule; source probes only",
+    "implementation_path": [
+      "crates/xtask/src/project_probes.rs"
+    ],
+    "sources": "fixtures/projects/sources.json",
+    "reference": "fixtures/projects/reference.json",
+    "decision": "docs/adr/0067-pinned-project-source-probes.md",
+    "evidence": "compatibility/baselines/project-source-probes.json",
+    "source_files": 8,
+    "source_bytes": 47716,
+    "projects": 4,
+    "native_report_comparisons": 1,
+    "explicit_native_rejections": 7,
+    "first_blockers": {
+      "docblock": 2,
+      "Namespace": 4,
+      "Use": 1
+    },
+    "commands": [
+      "cargo xtask projects fetch",
+      "cargo xtask projects verify",
+      "cargo xtask parity --suite project-probes"
+    ],
+    "limits": [
+      "The only completed native source is a tiny WordPress silence-file control; no application compatibility claim",
+      "Rejected files are retained as explicit gaps, never passing native report comparisons",
+      "Raw Mago kind counts describe syntax but do not establish PHPCS token-field parity or all later blockers",
+      "Downloaded source/license files stay ignored and byte-exact; no project code, bootstrap or dependency install executes",
+      "Native batch rejects unsupported source with exit 16 and no partial JSON; complete PHP batch is captured separately",
+      "Explicit network fetch, fixed repository/commit/path/hash/size bounds, verified license resources and no overwrite of conflicting cache data",
+      "Framework coding standards, complete tokenizer/rule/fixing, M1/M2 and ecosystem gates remain open; no benchmark claim"
+    ]
   }
 }
