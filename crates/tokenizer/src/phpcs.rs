@@ -46,6 +46,8 @@ pub struct Token<'source> {
     pub length: usize,
     /// Whether PHP's code key precedes its type key in lexical output.
     pub code_first: bool,
+    /// Whether content precedes code/type, as on comments and some nullable markers.
+    pub content_first: bool,
     /// Lexical docblock relationships; docblock fields begin with content/code/type.
     pub comment: Option<Comment>,
 }
@@ -247,6 +249,9 @@ fn tokenize_inner<'source>(
                     ("T_STRING", Code::Native(262))
                 }
             }
+            RawKind::Colon if mapping => ("T_COLON", Code::Custom("PHPCS_T_COLON")),
+            RawKind::Question if mapping => ("T_NULLABLE", Code::Custom("PHPCS_T_NULLABLE")),
+            RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
             RawKind::Const if mapping => ("T_CONST", Code::Native(312)),
             RawKind::LeftBracket if mapping => (
                 "T_OPEN_SQUARE_BRACKET",
@@ -337,7 +342,9 @@ fn tokenize_inner<'source>(
                     )
                 })
                 .is_some_and(|token| token.kind == RawKind::LeftParenthesis);
-        let code_first = !matches!(code, Code::Custom(_)) && !has_eol && preserved_identifier;
+        let content_first = name == "T_NULLABLE" && previous != "T_COLON";
+        let code_first = name == "T_NULLABLE"
+            || (!matches!(code, Code::Custom(_)) && !has_eol && preserved_identifier);
         if !matches!(name, "T_WHITESPACE" | "T_COMMENT") {
             previous = name;
         }
@@ -347,6 +354,9 @@ fn tokenize_inner<'source>(
                 .position(|b| b == eol)
                 .map_or(end, |offset| start + offset + eol.len());
             append(&mut tokens, source, start..next, name, code, code_first);
+            if let Some(token) = tokens.last_mut() {
+                token.content_first = content_first;
+            }
             start = next;
         }
         cursor = end;
@@ -392,6 +402,7 @@ fn append<'source>(
         column: 0,
         length: 0,
         code_first,
+        content_first: name.starts_with("T_DOC_COMMENT_"),
         comment: None,
     });
 }

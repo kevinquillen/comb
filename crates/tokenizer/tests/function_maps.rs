@@ -81,6 +81,15 @@ fn member_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare ordinary named signatures, nullable type fields and return statements with PHPCS.
+#[test]
+fn signature_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/signature-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/signature-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -126,6 +135,10 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
                         fields.push(json!(["comment_tags", tags]));
                     }
                     fields.push(json!(["comment_closer", comment.closer]));
+                } else if t.content_first {
+                    fields.push(json!(["content", hex(content)]));
+                    fields.push(json!(["code", code]));
+                    fields.push(json!(["type", name]));
                 } else {
                     if t.code_first {
                         fields.push(json!(["code", code]));
@@ -185,9 +198,9 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
 #[test]
 fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
     for source in [
-        "<?php function f($x) {}",
+        "<?php function f(int|string $x) {}",
         "<?php function () {}",
-        "<?php function f() : string {}",
+        "<?php function f() : int|string {}",
         "<?php function f();",
         "<?php function f() {",
         "<?php foo(",
@@ -323,8 +336,8 @@ fn class_and_trait_boundaries_reject_unported_contexts() {
         "<?php class Example { public int $x { get; } }",
         "<?php class Example { use SomeTrait; }",
         "<?php class Example { abstract public function f(); }",
-        "<?php class Example { function f($x) {} }",
-        "<?php class Example { function f(): int {} }",
+        "<?php class Example { function f(&$x) {} }",
+        "<?php class Example { function f(): int|string {} }",
         "<?php new class {};",
         "<?php interface Example {}",
         "<?php enum Example {}",
@@ -376,7 +389,7 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php $a = [...$b];",
         "<?php $a = [&$b];",
         "<?php $a = [-1];",
-        "<?php function f(array $a) {}",
+        "<?php function f(array|string $a) {}",
         "<?php class Example { public array|string $a; }",
         "<?php $o->array();",
         "<?php $o->true();",
@@ -415,7 +428,7 @@ fn array_bracket_depth_is_bounded() {
 fn member_boundaries_reject_unported_forms() {
     for source in [
         "<?php class C { public int|string $x; }",
-        "<?php class C { public ?int $x; }",
+        "<?php class C { public ?int|string $x; }",
         "<?php class C { public int $x { get; } }",
         "<?php class C { const int X = 1; }",
         "<?php class C { const X; }",
@@ -430,6 +443,36 @@ fn member_boundaries_reject_unported_forms() {
         "<?php class C { $x = 1; }",
         "<?php class C { use Helper; }",
         "<?php class C { public int $x,; }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+}
+
+/// Unported signature operators, promotion and stray type markers fail atomically.
+#[test]
+fn signature_boundaries_reject_unported_forms() {
+    for source in [
+        "<?php function f(int|string $x) {}",
+        "<?php function f(A&B $x) {}",
+        "<?php function f(&$x) {}",
+        "<?php function f(...$x) {}",
+        "<?php function &f() {}",
+        "<?php function f(public int $x) {}",
+        "<?php function f(int) {}",
+        "<?php function f(? $x) {}",
+        "<?php function f($x = ) {}",
+        "<?php function f($x = foo()) {}",
+        "<?php function f(): {}",
+        "<?php function f(): int|string {}",
+        "<?php function f(): static {}",
+        "<?php function f(): int;",
+        "<?php function f() { return $x ? 1 : 2; }",
+        "<?php label: echo 1;",
+        "<?php $x = ?Thing;",
+        "<?php function f($x $y) {}",
     ] {
         assert!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),

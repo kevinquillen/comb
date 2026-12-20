@@ -17,6 +17,8 @@ Array parenthesis/square links and reverse short-array retokenization translate
 the same pinned base/PHP tokenizers under the existing BSD-3-Clause notices.
 Bounded property/constant identity handling follows the same pinned PHP.php;
 member admission in mapped/members.rs reuses these class scopes without PHP execution.
+Ordinary signature/nullable identity handling follows the same pinned PHP.php and
+base maps under these BSD notices; defaults and return statements are never executed.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned

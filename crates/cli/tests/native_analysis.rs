@@ -138,6 +138,16 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
     fs::write(root.join("doc-unclosed.php"), "<?php /** Unclosed").unwrap();
     fs::write(root.join("array-unclosed.php"), "<?php $a = [1;").unwrap();
     fs::write(root.join("array-destructure.php"), "<?php [$a] = $value;").unwrap();
+    fs::write(
+        root.join("signature-incomplete.php"),
+        "<?php function f(int $n): {}",
+    )
+    .unwrap();
+    fs::write(
+        root.join("signature-marker.php"),
+        "<?php function f() { ?Thing; }",
+    )
+    .unwrap();
     for extra in [
         vec!["--cache"],
         vec!["--parallel=2"],
@@ -150,6 +160,8 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         vec!["doc-unclosed.php"],
         vec!["array-unclosed.php"],
         vec!["array-destructure.php"],
+        vec!["signature-incomplete.php"],
+        vec!["signature-marker.php"],
         vec!["."],
     ] {
         let output = Command::new(&bin)
