@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "scope": "Closed annotation-free docblock token splits and ordered comment fields through bounded existing function/namespace maps; no full tokenizer/annotation/PHPUnit acceptance",
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "native_token_comparisons": 32,
+  "source_cases": 16,
+  "tokens_in_compact_reference": 362,
+  "auxiliary_state_compared": false,
+  "initial_native_failure": {
+    "command": "cargo test -p comb-tokenizer --test function_maps docblocks_match --locked",
+    "exit_code": 101,
+    "position": 6,
+    "context": "single-line docblock",
+    "log": ".artifacts/docblock-initial/native-test.log",
+    "log_sha256": "6aa276c56956c9c67a25b7893cf196ec7d7fbc3264bb203b0d9e2108f59f2587",
+    "oracle_capture": ".artifacts/docblock-initial/phpcs.json",
+    "oracle_sha256": "ace39f933bb0b69d1ea40a601e72d948d479daaf32c66e3a36adc442179094d2"
+  },
+  "reviewed_project_rejection_changes": [
+    {
+      "project": "drupal",
+      "id": "entry",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 7,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 268,
+            "raw_kind": "RequireOnce",
+            "context": "RequireOnce"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "6b454613239eab04dd1925030f256d020728fb8c74193939b6883429f09f2a73",
+          "after": "2873664492176fa847616dad3319c293e40ad7ee00386b0669710b76f0cdf1b3"
+        }
+      }
+    },
+    {
+      "project": "drupal",
+      "id": "bytes",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 112,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 169,
+            "raw_kind": "Class",
+            "context": "Class"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "e12aed03fb0dd1244a7819f229db29b242016c839840366fbfac18c442d913e5",
+          "after": "680173aed6721768f4d48d3157e443cef4081ed6aa7a491831aeaab885eeb509"
+        }
+      }
+    },
+    {
+      "project": "wordpress",
+      "id": "scripts",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 6,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 312,
+            "raw_kind": "Global",
+            "context": "Global"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "2a583764ae4e9a698e7ab27b3cf6ca18927082daafb921add224b8d65b16cfff",
+          "after": "4191785b28de6b4cee162aed42d480801427ec2a6e65b27d77ac5fcd56d69c5e"
+        }
+      }
+    },
+    {
+      "project": "symfony",
+      "id": "parameters",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 425,
+            "raw_kind": "DocBlockComment",
+            "context": "docblock"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 589,
+            "raw_kind": "Class",
+            "context": "Class"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "aa845874913f782b2eb462dc31f329dae85a8b3f19ddd2dc911e6d5edcffdb91",
+          "after": "2de2740d6790ae03c106bc88c490d3bba69187de637d7c058d5907cbce5a5f47"
+        }
+      }
+    }
+  ],
+  "gates": {
+    "unit_integration": 332,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "full_parity": "BLOCKED",
+    "M1": "incomplete",
+    "M2": "incomplete",
+    "inventory": "321 verified",
+    "coverage": "passed"
+  },
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "source_mutations": false,
+  "new_registry_dependencies": false,
+  "oracle_pin_changed": false,
+  "docblocks": {
+    "artifacts": ".artifacts/tokenizer-docblocks-1797736942241926022-277312",
+    "context_sha256": "ae54008d3c45e90012e9bab9e512945ac97ea8ba3c93acdd4be10d5f53f43535",
+    "summary_sha256": "4b71b5dd07304e01cbc93497c615014158181166ea7e5ee319f726af21b03063",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "namespaces": {
+    "artifacts": ".artifacts/tokenizer-namespaces-1797736941537572925-277310",
+    "context_sha256": "7c55a67013e38380ce62477c795593020909e1c413c54e386e53125c06752a2e",
+    "summary_sha256": "902676f151300b5b4bca02ef8f0aa1ce356639b8846d7b2b65e045251ea5d12e",
+    "native_comparisons": 24,
+    "mismatches": 0
+  },
+  "functions": {
+    "artifacts": ".artifacts/tokenizer-functions-1797736942022510657-277311",
+    "context_sha256": "96dfdf96e986177cf81b3fc61ce9f0f17c8684d12ae082e72996f9423797e70d",
+    "summary_sha256": "518ee38ec97ddede949d020d7432407ad694d68fea715ff5802ccd0cb41247ee",
+    "native_comparisons": 18,
+    "mismatches": 0
+  },
+  "flat": {
+    "artifacts": ".artifacts/tokenizer-flat-1797736942131500859-277313",
+    "context_sha256": "e791d762d830e2e588adb6362d178916aeb0bc6e07476b07ac256749509ddfac",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "engine": {
+    "artifacts": ".artifacts/line-endings-engine-1797736942240162989-277317",
+    "context_sha256": "c1e477dadb978e30ee8c33833ed7934531d9dab9222c79d2c1971e8c32672470",
+    "summary_sha256": "1fb7baf6035d4834b03aa8696364a6dde87eae2cb36e8261f1e932045dcf254b",
+    "native_comparisons": 17,
+    "mismatches": 0
+  },
+  "cli": {
+    "artifacts": ".artifacts/native-cli-1797736942171680330-277316",
+    "context_sha256": "5c3ad407906e042eb2a958e3a3c659efcc5fde72f1c65972df6bc4616818e343",
+    "summary_sha256": "88aad61e33e25a9026d4bba938427ba4f335203abc074f6fde0a2ded6decd637",
+    "native_comparisons": 11,
+    "mismatches": 0
+  },
+  "batch": {
+    "artifacts": ".artifacts/line-endings-batch-1797736942300768352-277314",
+    "context_sha256": "6149f0daaccd9f3faa3a30f0f707ebc6a0267710684cbaace4678ed2628e81ff",
+    "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+    "native_comparisons": 2,
+    "mismatches": 0,
+    "files": 104
+  },
+  "project_probes": {
+    "artifacts": ".artifacts/project-probes-1797736942117831129-277315",
+    "context_sha256": "b37084f8f380590fb62aef09bc5e2459caef1679c8bda137203563e534d98f17",
+    "summary_sha256": "686a7a6c614f7a9b3fc9ca4d80914c286e37c7c3056bebbed5218191134508e9",
+    "native_comparisons": 1,
+    "mismatches": 0,
+    "native_report_comparisons": 1,
+    "explicit_native_rejections": 7,
+    "first_blockers": {
+      "Class": 2,
+      "Global": 1,
+      "If": 2,
+      "RequireOnce": 1,
+      "Trait": 1
+    },
+    "blocked_batch": {
+      "native_status": "explicit_rejection_no_partial_report",
+      "native_exit_code": 16,
+      "oracle_exit_code": 1,
+      "oracle_totals": {
+        "errors": 8,
+        "warnings": 0,
+        "fixable": 8
+      },
+      "oracle_report_sha256": "f5c5f7e26d9cb1d4388fd4fdfa8546f5332a12defc834d6e6014a751b2a39361",
+      "passing_native_report_comparison": false
+    }
+  },
+  "initial_normal_cli_oracle": {
+    "report": ".artifacts/docblock-cli-oracle/report.json",
+    "report_sha256": "9b5e256646eb22d8baaf73bb55db12503a2fa0ee9889460ea781d10a7e6bbba0",
+    "exit_code": 1,
+    "command": "docker run --rm --init --network none --security-opt label=disable --volume /home/kevinquillen/Projects/comb:/work:ro --workdir /work/.artifacts/docblock-cli-oracle --entrypoint php comb-oracle:php8.5.12 /work/.upstream/PHP_CodeSniffer/bin/phpcs -q --report=json --no-cache --standard=rules.xml source-0.php"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask parity --suite tokenizer-docblocks",
+    "comb-xtask parity --suite tokenizer-namespaces",
+    "comb-xtask parity --suite tokenizer-functions",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask parity --suite project-probes",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage",
+    "comb-xtask coverage --check",
+    "comb-xtask status --review",
+    "comb-xtask status --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "crates/tokenizer/src/phpcs.rs": "8fa7e0388478fce3ebb375931afef0235cb56f0839478e82ac69b885d30f7320",
+    "crates/tokenizer/src/phpcs/comment.rs": "46461bfa77ad66ff44c2ccb373b15844483dab1cb6c764771b995ed1c865a775",
+    "crates/tokenizer/src/phpcs/mapped.rs": "118d178880dbe4bf77a77bbf593536ce79a341a41aede4ba2e8101fa3b61cf27",
+    "crates/tokenizer/tests/function_maps.rs": "a05d83a7b5c97b2e6acca1807c06ae89092e53ec0fc9ac214280a9c49c7835e8",
+    "crates/cli/tests/native_analysis.rs": "fc1e2787abdc5520292616cc651a835b16494750bceb258834efcb97caa7a403",
+    "crates/xtask/src/tokenizer_parity.rs": "68f405e01dbee7202304e8ae809ed16b36b06a6425bfd01410c11051de6522cd",
+    "crates/xtask/src/project_probes.rs": "50bdce079eb1e537201268c72f4ef3e1319a32546026ceb1ec4c101da13291a3",
+    "crates/xtask/src/main.rs": "4dc944eda8fe4eb11dfe97995f0dec079f241c5a66985fb5f2321b6ad3269ecf",
+    "fixtures/tokenizer/docblock-cases.json": "5eca182d0f7278b0a1002ce58d621da8d59f97ea7fec5bca16a302d7c870807f",
+    "fixtures/tokenizer/docblock-reference.json": "8032ad57c9fa158aa71a567ea9fcefef74b9fb8432b42cf7aca882379f4b9f84",
+    "fixtures/engine/native-cli.json": "af1d3a8ec8983f62b6d2ff356db2fd4c51f53cb2b40ff4c14150ee3a557b9250",
+    "fixtures/engine/native-cli-reference.json": "3a3c92ff05d2362d7d3a9fe15a5fa28db1884b05c4639eb6519ac1f0944cf2fd",
+    "fixtures/projects/sources.json": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "fixtures/projects/reference.json": "f0eebd75296525d4be819772ac369a434fbca9a808e9df88d504a621d9189e77",
+    ".github/workflows/ci.yml": "5b6804ec46dc2dd2e367f6c2c42e8443432b06fe707ddbb8a2747aef2978d0f6",
+    "THIRD_PARTY_NOTICES.md": "98f653b0b36ef5204d9f8f5d7591b3646e6b101ecb0270aa5711709e1db7c4f7"
+  },
+  "upstream_fixture": {
+    "upstream_source": "tests/Core/Tokenizers/Comment/SingleLineDocBlockTest.inc",
+    "upstream_sha256": "ed8e791980793772ef0e42de4f57579cdc33a22c5d9b54511819b4f98fc056ae"
+  },
+  "non_lossless_tag_search_boundary": {
+    "capture": ".artifacts/docblock-tagsearch/phpcs.json",
+    "capture_sha256": "253a038c9c6c3362d345c1e1aa6435cd3dea112f3947ab070bba4070a1ab6075",
+    "input_sha256": "7b177b8995b6b9143f2a62929f7406a7d672471f80ec219f8eec9d85ed998c56",
+    "lexical_reconstructs_source": false,
+    "mapped_reconstructs_source": false,
+    "native_behavior": "Explicit positioned rejection; no borrowed spans for changed bytes",
+    "test": "docblock_failures_and_cumulative_token_budget_are_explicit"
+  }
+}
