@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "PHPCS braced if/elseif/else scope maps and admitted boolean/comparison predicates; no unbraced/alternate/else-if spelling or auxiliary-state parity",
+  "cases": [
+    {
+      "id": "if",
+      "source_hex": "3c3f7068702069662028247829207b206563686f20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "if-else",
+      "source_hex": "3c3f7068702069662028247829207b20666f6f28293b207d20656c7365207b2062617228293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "elseif-chain",
+      "source_hex": "3c3f7068702069662028247829207b7d20656c736569662028247929207b7d20656c7365207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-if",
+      "source_hex": "3c3f7068702069662028247829207b2069662028247929207b20666f6f28293b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "negation",
+      "source_hex": "3c3f70687020696620282166756e6374696f6e5f657869737473282766272929207b2066756e6374696f6e20662829207b7d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comparisons",
+      "source_hex": "3c3f70687020696620282461203d3d3d203129207b7d20656c736569662028246120213d3d203229207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "equality",
+      "source_hex": "3c3f70687020696620282461203d3d2031207c7c20246220213d203229207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "boolean",
+      "source_hex": "3c3f706870206966202824612026262021246229207b206563686f20747275653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "ordering",
+      "source_hex": "3c3f70687020696620282461203c2031207c7c202461203e3d203329207b7d20696620282462203e2031202626202462203c3d203429207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "method-if",
+      "source_hex": "3c3f70687020636c6173732043207b2066756e6374696f6e206628696e74202478293a20696e74207b2069662028247829207b2072657475726e20313b207d20656c7365207b2072657475726e20323b207d207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "array-predicate",
+      "source_hex": "3c3f706870206966202824615b305d203d3d3d206e756c6c29207b202461203d205b5d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f70687020696620282f2a2a206e6f7465202a2f20246129202f2a2a20626f6479202a2f207b20666f6f28293b207d202f2a206272616e6368202a2f20656c7365202f2a2a20626f6479202a2f207b2062617228293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a66756e6374696f6e206628247829207b0d0a0969662028247829207b0d0a09096563686f20313b0d0a097d20656c736569662028247929207b0d0a09096563686f20323b0d0a097d0d0a7d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiple",
+      "source_hex": "3c3f7068702069662028247829207b7d2069662028247929207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-chains",
+      "source_hex": "3c3f7068702069662028247829207b2069662028247929207b7d20656c7365207b7d207d20656c736569662028247a29207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "function-condition",
+      "source_hex": "3c3f7068702066756e6374696f6e206628247829207b2069662028666f6f2824782c205b315d2929207b2072657475726e205b5d3b207d2072657475726e206e756c6c3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}

@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1540,
-        "raw_kind": "If",
-        "context": "If"
+        "byte": 1707,
+        "raw_kind": "Asterisk",
+        "context": "Asterisk"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "dc22b7edef2eb680bca567491fa632812e68178e067342352ec3e5177df9cd32"
+      "native_stderr_sha256": "4769dca934b0a96debd7f0d3268cf511e9033affb3612cf91d3e25efe23c5544"
     },
     {
       "project": "wordpress",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1114,
-        "raw_kind": "If",
-        "context": "If"
+        "byte": 1240,
+        "raw_kind": "QuestionQuestion",
+        "context": "QuestionQuestion"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "de0623ec20df1d78538805512547ab2264c2a7e4b89bcedb903d82897d70b25e"
+      "native_stderr_sha256": "61b29d1a8db642ecdc4ee4fcf35d6049b7f14216deb497f9f994671f1bf7b011"
     },
     {
       "project": "symfony",
@@ -333,12 +333,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 275,
-        "raw_kind": "If",
-        "context": "If"
+        "byte": 298,
+        "raw_kind": "ColonColon",
+        "context": "ColonColon"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "6d630c424a77c9dde513eae81427a66202ea5fd817ce594e37260f27833848b4"
+      "native_stderr_sha256": "baf8d020808c34884af8e2416bdb9e1f91bacaaaa6dd72fcbb8b006dd4d468f8"
     },
     {
       "project": "laravel",
@@ -401,12 +401,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 71,
-        "raw_kind": "If",
-        "context": "If"
+        "byte": 477,
+        "raw_kind": "New",
+        "context": "New"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "2d4e0d7d0fbbbe644cff62f90b53c15ae339fcc88f9ad08d02c3110af678103f"
+      "native_stderr_sha256": "854648faec7e5455df0988c44d548126d36b8dab8c9d048d62bb9c3fc26574d0"
     },
     {
       "project": "laravel",

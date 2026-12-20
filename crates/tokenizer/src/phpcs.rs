@@ -249,6 +249,22 @@ fn tokenize_inner<'source>(
                     ("T_STRING", Code::Native(262))
                 }
             }
+            RawKind::If if mapping => ("T_IF", Code::Native(287)),
+            RawKind::ElseIf if mapping => ("T_ELSEIF", Code::Native(288)),
+            RawKind::Else if mapping => ("T_ELSE", Code::Native(289)),
+            RawKind::Bang if mapping => ("T_BOOLEAN_NOT", Code::Custom("PHPCS_T_BOOLEAN_NOT")),
+            RawKind::EqualEqual if mapping => ("T_IS_EQUAL", Code::Native(370)),
+            RawKind::BangEqual if mapping => ("T_IS_NOT_EQUAL", Code::Native(371)),
+            RawKind::EqualEqualEqual if mapping => ("T_IS_IDENTICAL", Code::Native(372)),
+            RawKind::BangEqualEqual if mapping => ("T_IS_NOT_IDENTICAL", Code::Native(373)),
+            RawKind::PipePipe if mapping => ("T_BOOLEAN_OR", Code::Native(368)),
+            RawKind::AmpersandAmpersand if mapping => ("T_BOOLEAN_AND", Code::Native(369)),
+            RawKind::LessThan if mapping => ("T_LESS_THAN", Code::Custom("PHPCS_T_LESS_THAN")),
+            RawKind::GreaterThan if mapping => {
+                ("T_GREATER_THAN", Code::Custom("PHPCS_T_GREATER_THAN"))
+            }
+            RawKind::LessThanEqual if mapping => ("T_IS_SMALLER_OR_EQUAL", Code::Native(374)),
+            RawKind::GreaterThanEqual if mapping => ("T_IS_GREATER_OR_EQUAL", Code::Native(375)),
             RawKind::Colon if mapping => ("T_COLON", Code::Custom("PHPCS_T_COLON")),
             RawKind::Question if mapping => ("T_NULLABLE", Code::Custom("PHPCS_T_NULLABLE")),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),

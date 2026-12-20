@@ -4,6 +4,7 @@
 //! parenthesis-nesting, scope and level maps. The original Squiz/PHPCSStandards
 //! copyright and BSD-3-Clause terms are retained in THIRD_PARTY_NOTICES.md and
 //! compatibility/oracle/PHPCS-LICENSE.txt.
+mod conditionals;
 mod members;
 mod signatures;
 mod types;
@@ -25,7 +26,7 @@ pub enum Relationship {
     BracketOpener(usize),
     /// Token index of the closing curly or square bracket.
     BracketCloser(usize),
-    /// Token index of the scope's declaring function, class or trait.
+    /// Token index of the scope's declaring construct.
     ScopeCondition(usize),
     /// Token index of the scope's opening curly bracket.
     ScopeOpener(usize),
@@ -86,7 +87,9 @@ pub struct MappedToken<'source> {
 /// Bracketed namespaces, grouped imports, trait/closure uses, other scope kinds,
 /// incomplete delimiter pairs and PHP/HTML transitions inside scopes fail closed.
 /// General PHP syntax and auxiliary tokenizer state remain unsupported.
-/// No PHP or source execution occurs.
+/// Braced if/elseif/else predicates and bodies retain their owner/scope fields.
+/// Unbraced/alternate forms, separate else-if spelling and other control structures
+/// remain explicit gaps. No PHP or source execution occurs.
 ///
 /// ```
 /// use comb_tokenizer::phpcs::mapped::{self, Relationship};
@@ -130,7 +133,9 @@ pub fn tokenize<'source>(
                 }
                 next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
-            "T_ARRAY" => next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?,
+            "T_ARRAY" | "T_IF" | "T_ELSEIF" => {
+                next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?
+            }
             _ => continue,
         };
         if tokens[open].scalar.name != "T_OPEN_PARENTHESIS" {
@@ -247,6 +252,8 @@ pub fn tokenize<'source>(
         let body = match tokens[i].scalar.name {
             "T_FUNCTION" => signatures::body(&tokens, i, &mut type_markers)?,
             "T_CLASS" | "T_TRAIT" => class_body(&tokens, i)?,
+            "T_IF" | "T_ELSEIF" => conditionals::body(&tokens, i)?,
+            "T_ELSE" => next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?,
             _ => continue,
         };
         if tokens[body].scalar.name != "T_OPEN_CURLY_BRACKET" {
@@ -268,6 +275,7 @@ pub fn tokenize<'source>(
             put(&mut tokens[index], ScopeCloser(end));
         }
     }
+    conditionals::branches(&tokens)?;
     let codes = tokens
         .iter()
         .map(|token| token.scalar.code)

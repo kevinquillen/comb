@@ -148,6 +148,12 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         "<?php function f() { ?Thing; }",
     )
     .unwrap();
+    fs::write(root.join("conditional-orphan.php"), "<?php else {}").unwrap();
+    fs::write(
+        root.join("conditional-unbraced.php"),
+        "<?php if ($x) echo 1;",
+    )
+    .unwrap();
     for extra in [
         vec!["--cache"],
         vec!["--parallel=2"],
@@ -162,6 +168,8 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         vec!["array-destructure.php"],
         vec!["signature-incomplete.php"],
         vec!["signature-marker.php"],
+        vec!["conditional-orphan.php"],
+        vec!["conditional-unbraced.php"],
         vec!["."],
     ] {
         let output = Command::new(&bin)

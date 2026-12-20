@@ -90,6 +90,15 @@ fn signature_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare braced conditional owners/scopes and predicate token identities with PHPCS.
+#[test]
+fn conditional_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/conditional-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/conditional-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -207,7 +216,7 @@ fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
         "<?php )",
         "<?php { echo 1; }",
         "<?php interface Example {}",
-        "<?php if ($x) {}",
+        "<?php while ($x) {}",
         "<?php function f() { ?> text <?php }",
         "<?php /** phpcs:ignore Generic.Files.LineEndings */ foo();",
     ] {
@@ -479,4 +488,28 @@ fn signature_boundaries_reject_unported_forms() {
             "{source}"
         );
     }
+}
+
+/// Other conditional spellings, orphan branches and unported control structures fail closed.
+#[test]
+fn conditional_boundaries_reject_unported_forms() {
+    for source in [
+        "<?php if ($x) echo 1;",
+        "<?php if ($x): echo 1; endif;",
+        "<?php if ($x) {} else if ($y) {}",
+        "<?php else {}",
+        "<?php elseif ($x) {}",
+        "<?php if () {}",
+        "<?php if ($x) {",
+        "<?php if ($x) {} else {} else {}",
+        "<?php function f() {} else {}",
+        "<?php while ($x) {}",
+        "<?php switch ($x) {}",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php if ($x) {}", b"\n", 0).is_err());
 }

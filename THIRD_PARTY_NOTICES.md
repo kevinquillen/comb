@@ -19,6 +19,8 @@ Bounded property/constant identity handling follows the same pinned PHP.php;
 member admission in mapped/members.rs reuses these class scopes without PHP execution.
 Ordinary signature/nullable identity handling follows the same pinned PHP.php and
 base maps under these BSD notices; defaults and return statements are never executed.
+Braced if/elseif/else scope maps and admitted predicates follow the same pinned
+PHP/base tokenizers under these notices; conditionals.rs never executes conditions.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned
