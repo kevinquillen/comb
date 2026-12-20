@@ -1,0 +1,49 @@
+//! Ordinary named parameter lists and simple return types, without source execution.
+use super::{Error, MappedToken, Relationship, closer, members, next, types, unsupported};
+
+/// Validate a named signature and locate the following curly body.
+/// Single/nullable types, ordinary variables, admitted defaults and trailing commas
+/// are supported. References, variadics, promotion, compound types and semicolon
+/// methods remain errors. Relationship indexes are established before this pass.
+pub(super) fn body(
+    tokens: &[MappedToken<'_>],
+    owner: usize,
+    markers: &mut [bool],
+) -> Result<usize, Error> {
+    let step = |start| next(tokens, start).ok_or_else(|| unsupported(&tokens[owner]));
+    let open = tokens[owner]
+        .relationships
+        .iter()
+        .find_map(|r| match r {
+            Relationship::ParenthesisOpener(n) => Some(*n),
+            _ => None,
+        })
+        .ok_or_else(|| unsupported(&tokens[owner]))?;
+    let close = closer(&tokens[owner])?;
+    let mut cursor = step(open + 1)?;
+    while cursor < close {
+        if tokens[cursor].scalar.name != "T_VARIABLE" {
+            cursor = types::end(tokens, cursor, markers)?;
+        }
+        if tokens[cursor].scalar.name != "T_VARIABLE" {
+            return Err(unsupported(&tokens[cursor]));
+        }
+        cursor = step(cursor + 1)?;
+        if tokens[cursor].scalar.name == "T_EQUAL" {
+            cursor = members::default_end(tokens, step(cursor + 1)?, close)?;
+        }
+        if cursor == close {
+            break;
+        }
+        if tokens[cursor].scalar.name != "T_COMMA" {
+            return Err(unsupported(&tokens[cursor]));
+        }
+        cursor = step(cursor + 1)?;
+    }
+    cursor = step(close + 1)?;
+    if tokens[cursor].scalar.name == "T_COLON" {
+        markers[cursor] = true;
+        cursor = types::end(tokens, step(cursor + 1)?, markers)?;
+    }
+    Ok(cursor)
+}

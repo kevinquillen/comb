@@ -5,6 +5,8 @@
 //! copyright and BSD-3-Clause terms are retained in THIRD_PARTY_NOTICES.md and
 //! compatibility/oracle/PHPCS-LICENSE.txt.
 mod members;
+mod signatures;
+mod types;
 use super::{Code, Error, Token};
 
 /// One optional PHPCS relationship field, retained in assignment order.
@@ -68,20 +70,20 @@ pub struct MappedToken<'source> {
 ///
 /// This entry point preserves relationship field presence and order. The older
 /// flat adapter continues to reject mapping contexts. Supports named functions
-/// with empty parameter lists, their curly scopes and simple nested calls/method
+/// with ordinary parameter lists, their curly scopes and simple nested calls/method
 /// calls, unbracketed namespaces, ungrouped imports and qualified names.
 /// Named class/trait declarations support inheritance headers and simple methods
-/// with empty parameter lists, including verified class/method modifiers.
+/// with ordinary parameter lists, including verified class/method modifiers.
 /// Long/short array expressions and dereferencing retain distinct lexical/mapped
 /// identities and exact square/parenthesis relationships. Destructuring, unpacking,
-/// references, array type contexts and unported expressions fail explicitly.
-/// Properties with one simple type and untyped constants admit bounded literal
-/// defaults. Hooks, promotion, compound types, trait composition, anonymous classes
-/// and general signatures fail closed.
+/// references and unported expressions fail explicitly.
+/// Parameters/properties and return types admit one ordinary or nullable type,
+/// with bounded literal defaults and return statements. Untyped constants are supported.
+/// Hooks, promotion, compound/reference/variadic types, trait composition and anonymous
+/// functions/classes fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
-/// Bracketed namespaces, grouped imports, trait/closure uses and other scope kinds,
-/// parameters, return types, anonymous functions,
+/// Bracketed namespaces, grouped imports, trait/closure uses, other scope kinds,
 /// incomplete delimiter pairs and PHP/HTML transitions inside scopes fail closed.
 /// General PHP syntax and auxiliary tokenizer state remain unsupported.
 /// No PHP or source execution occurs.
@@ -238,25 +240,12 @@ pub fn tokenize<'source>(
             nesting.push((i, closer(token)?));
         }
     }
+    let mut type_markers = vec![false; tokens.len()];
     let mut scope_start = vec![None; tokens.len()];
     let mut scope_end = vec![None; tokens.len()];
     for i in 0..tokens.len() {
         let body = match tokens[i].scalar.name {
-            "T_FUNCTION" => {
-                let open = tokens[i]
-                    .relationships
-                    .iter()
-                    .find_map(|r| match r {
-                        ParenthesisOpener(n) => Some(*n),
-                        _ => None,
-                    })
-                    .ok_or_else(|| unsupported(&tokens[i]))?;
-                let close = closer(&tokens[i])?;
-                if next(&tokens, open + 1) != Some(close) {
-                    return Err(unsupported(&tokens[i]));
-                }
-                next(&tokens, close + 1).ok_or_else(|| unsupported(&tokens[i]))?
-            }
+            "T_FUNCTION" => signatures::body(&tokens, i, &mut type_markers)?,
             "T_CLASS" | "T_TRAIT" => class_body(&tokens, i)?,
             _ => continue,
         };
@@ -311,7 +300,12 @@ pub fn tokenize<'source>(
             conditions.push((owner, codes[owner]));
         }
     }
-    members::validate(&tokens)?;
+    members::validate(&tokens, &mut type_markers)?;
+    for (index, token) in tokens.iter().enumerate() {
+        if matches!(token.scalar.name, "T_COLON" | "T_NULLABLE") && !type_markers[index] {
+            return Err(unsupported(token));
+        }
+    }
     arrays(&mut tokens)?;
     Ok(tokens)
 }

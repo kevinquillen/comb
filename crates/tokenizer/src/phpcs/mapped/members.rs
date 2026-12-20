@@ -4,7 +4,7 @@ use super::{Code, Error, MappedToken, Relationship, class_name, next, scope, uns
 /// Admit simple methods, single-type properties and untyped constants in class bodies.
 /// Modifiers are accepted only in the verified declaration context; defaults reuse
 /// the admitted literal/array token profile. No source or initializer executes.
-pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
+pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Result<(), Error> {
     let mut admitted = vec![false; tokens.len()];
     for (owner, token) in tokens.iter().enumerate() {
         if token.scalar.name == "T_CONST"
@@ -60,8 +60,8 @@ pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
                 if start == target {
                     return Err(unsupported(&tokens[target]));
                 }
-                if class_name(&tokens[cursor]) {
-                    cursor = step(tokens, cursor + 1)?;
+                if class_name(&tokens[cursor]) || tokens[cursor].scalar.name == "T_NULLABLE" {
+                    cursor = super::types::end(tokens, cursor, markers)?;
                 }
             }
             loop {
@@ -177,7 +177,11 @@ pub(super) fn default_end(
         }
         cursor = step(tokens, cursor + 1)?;
     }
-    Err(unsupported(&tokens[start]))
+    if value && closers.is_empty() {
+        Ok(end)
+    } else {
+        Err(unsupported(&tokens[start]))
+    }
 }
 
 /// Require a following meaningful token without exposing an out-of-range cursor.

@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1310,
-        "raw_kind": "Colon",
-        "context": "Colon"
+        "byte": 1540,
+        "raw_kind": "If",
+        "context": "If"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "5146758d7946bed47b03329b486b550524370d028a3d703ebd6d87ea6f343b71"
+      "native_stderr_sha256": "dc22b7edef2eb680bca567491fa632812e68178e067342352ec3e5177df9cd32"
     },
     {
       "project": "wordpress",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1072,
-        "raw_kind": "Question",
-        "context": "Question"
+        "byte": 1114,
+        "raw_kind": "If",
+        "context": "If"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "e30dc6c22dd0511b01ebf9dbe5433130b4b01e5387d234e62893a87237e50723"
+      "native_stderr_sha256": "de0623ec20df1d78538805512547ab2264c2a7e4b89bcedb903d82897d70b25e"
     },
     {
       "project": "symfony",
