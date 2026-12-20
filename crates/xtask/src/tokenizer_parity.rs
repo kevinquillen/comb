@@ -248,6 +248,15 @@ pub fn run_classes(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Classes)
 }
 
+/// Compare PHPCS array identities and delimiter maps over unchanged Mago lexing.
+///
+/// # Errors
+/// Returns pin, capture, admission or exact lexical/mapped field mismatch errors.
+/// Destructuring, member/signature syntax and auxiliary state remain outside this gate.
+pub fn run_arrays(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Arrays)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -257,10 +266,12 @@ enum Profile {
     Namespaces,
     Docblocks,
     Classes,
+    Arrays,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let arrays = profile == Profile::Arrays;
     let classes = profile == Profile::Classes;
     let docblocks = profile == Profile::Docblocks;
     let functions = profile == Profile::Functions;
@@ -275,7 +286,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if classes {
+    let suite_bytes = fs::read(root.join(if arrays {
+        "fixtures/tokenizer/array-cases.json"
+    } else if classes {
         "fixtures/tokenizer/class-cases.json"
     } else if docblocks {
         "fixtures/tokenizer/docblock-cases.json"
@@ -325,7 +338,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if classes {
+        if arrays {
+            "tokenizer-arrays"
+        } else if classes {
             "tokenizer-classes"
         } else if docblocks {
             "tokenizer-docblocks"
@@ -450,7 +465,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if classes {
+            if arrays {
+                "PHPCS array adaptation"
+            } else if classes {
                 "PHPCS class/trait adaptation"
             } else if docblocks {
                 "Docblock"
@@ -501,14 +518,15 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
             .collect::<Vec<_>>();
         let records = tokens.iter().enumerate().map(|(index, mapped_token)| {
             let token = &mapped_token.scalar;
-            let code = match token.code { Code::Native(n) => integer(n as usize), Code::Custom(s) => binary(s.as_bytes()) };
+            let (name, code) = if mapped { (token.name, token.code) } else { mapped_token.lexical_identity.unwrap_or((token.name,token.code)) };
+            let code = match code { Code::Native(n) => integer(n as usize), Code::Custom(s) => binary(s.as_bytes()) };
             let mut fields = Vec::new();
             let mut field = |name: &str, value: Value| fields.push(json!({"name":name,"value":value}));
             let content = binary(if mapped { &token.content } else { &source[token.span.clone()] });
             if let Some(comment) = &token.comment {
                 field("content", content);
                 field("code", code);
-                field("type", binary(token.name.as_bytes()));
+                field("type", binary(name.as_bytes()));
                 field("comment_opener", integer(comment.opener));
                 if let Some(tags) = &comment.tags {
                     field("comment_tags", json!({"kind":"array","entries":tags.iter().enumerate().map(|(index,value)|vec![integer(index),integer(*value)]).collect::<Vec<_>>()}));
@@ -516,7 +534,7 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
                 field("comment_closer", integer(comment.closer));
             } else {
                 if token.code_first { field("code", code.clone()); }
-                field("type", binary(token.name.as_bytes()));
+                field("type", binary(name.as_bytes()));
                 if !token.code_first { field("code", code); }
                 field("content", content);
             }
@@ -557,6 +575,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/array-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/array-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/class-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/class-reference.json").as_slice(),
