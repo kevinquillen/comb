@@ -313,6 +313,14 @@ pub fn run_loading(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Loading)
 }
 
+/// Compare ordinary operators and expression references without evaluating operands.
+/// # Errors
+/// Returns pin/capture/admission errors or exact field mismatches. Compound/ref
+/// signatures, pipe expressions and operator defaults remain explicit gaps.
+pub fn run_operators(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Operators)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -330,10 +338,12 @@ enum Profile {
     Construction,
     Casts,
     Loading,
+    Operators,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let operators = profile == Profile::Operators;
     let loading = profile == Profile::Loading;
     let casts = profile == Profile::Casts;
     let construction = profile == Profile::Construction;
@@ -356,7 +366,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if loading {
+    let suite_bytes = fs::read(root.join(if operators {
+        "fixtures/tokenizer/operator-cases.json"
+    } else if loading {
         "fixtures/tokenizer/loading-cases.json"
     } else if casts {
         "fixtures/tokenizer/cast-cases.json"
@@ -422,7 +434,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if loading {
+        if operators {
+            "tokenizer-operators"
+        } else if loading {
             "tokenizer-loading"
         } else if casts {
             "tokenizer-casts"
@@ -563,7 +577,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if loading {
+            if operators {
+                "PHPCS ordinary operator adaptation"
+            } else if loading {
                 "PHPCS globals/loading adaptation"
             } else if casts {
                 "PHPCS cast adaptation"
@@ -691,6 +707,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/operator-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/operator-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/loading-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/loading-reference.json").as_slice(),

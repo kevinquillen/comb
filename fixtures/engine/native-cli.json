@@ -166,6 +166,14 @@
         "<?php\nfunction f() { global $path, $value; return require __DIR__ . '/file.php'; }\ninclude_once $path;\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "ordinary-operators",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f($x, $y) { if ($x instanceof Foo) { $x ??= $y; } $x += 1; return $x & $y; }\n$a = [&$b, 1 | 2];\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
