@@ -83,7 +83,7 @@ pub struct MappedToken<'source> {
 /// Parameters/properties and return types admit ordinary, nullable and flat compound types,
 /// with bounded literal defaults and return statements. Untyped constants are supported.
 /// Hooks, promotion, DNF/reference/variadic declarations, trait composition and anonymous
-/// functions/classes fail closed.
+/// classes fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
 /// Bracketed namespaces, grouped imports, trait/closure uses, other scope kinds,
@@ -110,6 +110,9 @@ pub struct MappedToken<'source> {
 /// Flat unions/intersections and tested literal/contextual/callable atoms retain
 /// separate lexical/mapped identities; type names are never resolved.
 /// Nullable compounds, mixed operator families and DNF remain explicit gaps.
+/// Ordinary anonymous/static closures share signature/scope maps, retain lexical
+/// T_FUNCTION identity and use mapped T_CLOSURE condition codes. Capture lists,
+/// reference/variadic closures and arrow functions remain explicit gaps.
 /// No PHP or source execution occurs.
 ///
 /// ```
@@ -145,14 +148,19 @@ pub fn tokenize<'source>(
         .collect::<Vec<_>>();
     declarations(&tokens)?;
     let mut owners = vec![None; tokens.len()];
+    let mut closures = vec![false; tokens.len()];
     for i in 0..tokens.len() {
         let open = match tokens[i].scalar.name {
             "T_FUNCTION" => {
                 let name = next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?;
-                if tokens[name].scalar.name != "T_STRING" {
+                if tokens[name].scalar.name == "T_OPEN_PARENTHESIS" {
+                    closures[i] = true;
+                    name
+                } else if tokens[name].scalar.name == "T_STRING" {
+                    next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
+                } else {
                     return Err(unsupported(&tokens[i]));
                 }
-                next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
             "T_ARRAY" | "T_IF" | "T_ELSEIF" | "T_FOREACH" | "T_EMPTY" | "T_ISSET" | "T_UNSET" => {
                 next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?
@@ -298,6 +306,13 @@ pub fn tokenize<'source>(
         }
     }
     conditionals::branches(&tokens)?;
+    for (token, closure) in tokens.iter_mut().zip(closures) {
+        if closure {
+            token.lexical_identity = Some((token.scalar.name, token.scalar.code));
+            token.scalar.name = "T_CLOSURE";
+            token.scalar.code = Code::Custom("PHPCS_T_CLOSURE");
+        }
+    }
     let codes = tokens
         .iter()
         .map(|token| token.scalar.code)

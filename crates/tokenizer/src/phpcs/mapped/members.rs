@@ -91,9 +91,9 @@ pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Resu
         if !modifier(tokens[start].scalar.name)
             || admitted[start]
             || (tokens[start].scalar.name == "T_STATIC"
-                && (next(tokens, start + 1)
-                    .is_some_and(|n| tokens[n].scalar.name == "T_DOUBLE_COLON")
-                    || super::expressions::constructed_static(tokens, start)
+                && (next(tokens, start + 1).is_some_and(|n| {
+                    matches!(tokens[n].scalar.name, "T_DOUBLE_COLON" | "T_CLOSURE")
+                }) || super::expressions::constructed_static(tokens, start)
                     || markers[start]))
         {
             cursor = start + 1;

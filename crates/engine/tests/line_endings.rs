@@ -96,7 +96,7 @@ fn unsupported_mapping_contexts_remain_explicit() {
     .unwrap();
     for source in [
         b"<?php function f((A&B)|C $x) {}".as_slice(),
-        b"<?php function () {}",
+        b"<?php function () use ($x) {}",
         b"<?php interface Example {}",
         b"<?php foo(",
     ] {

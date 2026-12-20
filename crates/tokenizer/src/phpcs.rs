@@ -441,11 +441,15 @@ fn tokenize_inner<'source>(
             RawKind::Final if mapping => ("T_FINAL", Code::Native(323)),
             RawKind::Abstract if mapping => ("T_ABSTRACT", Code::Native(322)),
             RawKind::Readonly if mapping => ("T_READONLY", Code::Native(330)),
-            RawKind::Static if mapping => ("T_STATIC", Code::Native(321)),
+            RawKind::Static if mapping && !name_context(previous) => {
+                ("T_STATIC", Code::Native(321))
+            }
             RawKind::Public if mapping => ("T_PUBLIC", Code::Native(326)),
             RawKind::Protected if mapping => ("T_PROTECTED", Code::Native(325)),
             RawKind::Private if mapping => ("T_PRIVATE", Code::Native(324)),
-            RawKind::Function if mapping => ("T_FUNCTION", Code::Native(310)),
+            RawKind::Function if mapping && !name_context(previous) => {
+                ("T_FUNCTION", Code::Native(310))
+            }
             RawKind::Identifier if mapping => ("T_STRING", Code::Native(262)),
             RawKind::MinusGreaterThan if mapping => ("T_OBJECT_OPERATOR", Code::Native(389)),
             RawKind::LeftParenthesis if mapping => (
