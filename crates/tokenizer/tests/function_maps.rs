@@ -117,6 +117,15 @@ fn construction_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare current and legacy cast fields without executing the source.
+#[test]
+fn cast_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/cast-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/cast-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -589,4 +598,27 @@ fn construction_boundaries_fail_closed() {
     for source in [b"<?php new C();".as_slice(), b"<?php throw $e;"] {
         assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
     }
+}
+
+/// Fail closed where Mago's cast tokenization differs from the pinned PHP version.
+#[test]
+fn cast_boundaries_fail_closed() {
+    for source in [
+        "<?php $x = (\nint\n) $v;",
+        "<?php $x = (i n t) $v;",
+        "<?php $x = (\rvoid) $v;",
+        "<?php $x = (\u{000b}int) $v;",
+        "<?php $x = (\u{000c}int) $v;",
+        "<?php $x = b'bytes';",
+        "<?php $x = B\"bytes\";",
+        "<?php function f($x = (int) 1) {}",
+        "<?php class C { public $x = (array) []; }",
+        "<?php $x = (int",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php (int) $v;", b"\n", 0).is_err());
 }

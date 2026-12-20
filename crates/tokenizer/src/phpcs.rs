@@ -185,7 +185,13 @@ fn tokenize_inner<'source>(
                 };
                 ("T_CLOSE_TAG", Code::Native(396))
             }
-            RawKind::Whitespace => ("T_WHITESPACE", Code::Native(397)),
+            RawKind::Whitespace
+                if content
+                    .iter()
+                    .all(|b| matches!(b, b' ' | b'\t' | b'\r' | b'\n')) =>
+            {
+                ("T_WHITESPACE", Code::Native(397))
+            }
             RawKind::InlineText => ("T_INLINE_HTML", Code::Native(267)),
             RawKind::Echo => ("T_ECHO", Code::Native(291)),
             RawKind::Variable => ("T_VARIABLE", Code::Native(266)),
@@ -266,6 +272,23 @@ fn tokenize_inner<'source>(
                 } else {
                     ("T_STRING", Code::Native(262))
                 }
+            }
+            RawKind::IntCast
+            | RawKind::IntegerCast
+            | RawKind::BoolCast
+            | RawKind::BooleanCast
+            | RawKind::FloatCast
+            | RawKind::DoubleCast
+            | RawKind::RealCast
+            | RawKind::UnsetCast
+            | RawKind::StringCast
+            | RawKind::BinaryCast
+            | RawKind::ArrayCast
+            | RawKind::ObjectCast
+            | RawKind::VoidCast
+                if mapping =>
+            {
+                cast_identity(token.kind, content, start)?
             }
             RawKind::Asterisk if mapping => ("T_MULTIPLY", Code::Custom("PHPCS_T_MULTIPLY")),
             RawKind::Plus if mapping => ("T_PLUS", Code::Custom("PHPCS_T_PLUS")),
@@ -398,7 +421,7 @@ fn tokenize_inner<'source>(
                 })
                 .is_some_and(|token| token.kind == RawKind::LeftParenthesis);
         let content_first = name == "T_NULLABLE" && previous != "T_COLON";
-        let code_first = name == "T_NULLABLE"
+        let code_first = matches!(name, "T_NULLABLE" | "T_BINARY_CAST")
             || (!matches!(code, Code::Custom(_)) && !has_eol && preserved_identifier);
         if !matches!(name, "T_WHITESPACE" | "T_COMMENT") {
             previous = name;
@@ -422,7 +445,20 @@ fn tokenize_inner<'source>(
         token.line = line;
         token.column = column;
         let original = token.content.as_ref();
-        let (content, length) = expand_tabs(original, column, tab_width);
+        let width = if matches!(
+            token.name,
+            "T_WHITESPACE"
+                | "T_COMMENT"
+                | "T_DOC_COMMENT_WHITESPACE"
+                | "T_DOC_COMMENT_STRING"
+                | "T_CONSTANT_ENCAPSED_STRING"
+                | "T_INLINE_HTML"
+        ) {
+            tab_width
+        } else {
+            0
+        };
+        let (content, length) = expand_tabs(original, column, width);
         if let Some(content) = content {
             token.orig_content = Some(&source[token.span.clone()]);
             token.content = Cow::Owned(content);
@@ -484,6 +520,48 @@ fn expand_tabs(content: &[u8], column: usize, width: usize) -> (Option<Vec<u8>>,
         total += length(segment);
     }
     (Some(result), total)
+}
+
+/// Match pinned PHP cast spellings, whose whitespace is narrower than Mago's.
+/// Casts have no parenthesis-map entries. Legacy real/unset casts retain their tokens;
+/// embedded whitespace or line breaks return the original byte-positioned error.
+fn cast_identity(
+    kind: crate::RawKind,
+    content: &[u8],
+    byte: usize,
+) -> Result<(&'static str, Code), Error> {
+    use crate::RawKind;
+    let (spelling, name, code): (&[u8], _, _) = match kind {
+        RawKind::IntCast => (b"int", "T_INT_CAST", Code::Native(381)),
+        RawKind::IntegerCast => (b"integer", "T_INT_CAST", Code::Native(381)),
+        RawKind::BoolCast => (b"bool", "T_BOOL_CAST", Code::Native(386)),
+        RawKind::BooleanCast => (b"boolean", "T_BOOL_CAST", Code::Native(386)),
+        RawKind::FloatCast => (b"float", "T_DOUBLE_CAST", Code::Native(382)),
+        RawKind::RealCast => (b"real", "T_DOUBLE_CAST", Code::Native(382)),
+        RawKind::UnsetCast => (b"unset", "T_UNSET_CAST", Code::Native(387)),
+        RawKind::DoubleCast => (b"double", "T_DOUBLE_CAST", Code::Native(382)),
+        RawKind::StringCast => (b"string", "T_STRING_CAST", Code::Native(383)),
+        RawKind::BinaryCast => (
+            b"binary",
+            "T_BINARY_CAST",
+            Code::Custom("PHPCS_T_BINARY_CAST"),
+        ),
+        RawKind::ArrayCast => (b"array", "T_ARRAY_CAST", Code::Native(384)),
+        RawKind::ObjectCast => (b"object", "T_OBJECT_CAST", Code::Native(385)),
+        RawKind::VoidCast => (b"void", "T_VOID_CAST", Code::Native(388)),
+        _ => return Err(Error::Unsupported { byte }),
+    };
+    let inner = content
+        .strip_prefix(b"(")
+        .and_then(|c| c.strip_suffix(b")"));
+    if content
+        .iter()
+        .any(|b| b.is_ascii_whitespace() && !matches!(b, b' ' | b'\t'))
+        || !inner.is_some_and(|c| c.trim_ascii().eq_ignore_ascii_case(spelling))
+    {
+        return Err(Error::Unsupported { byte });
+    }
+    Ok((name, code))
 }
 
 /// Keep newly admitted boolean/null literals out of unported contextual keyword names.
