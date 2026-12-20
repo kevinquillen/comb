@@ -119,13 +119,23 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         "<ruleset><rule ref='Generic.Files.LineEndings'/></ruleset>",
     )
     .unwrap();
-    fs::write(root.join("good.php"), "<?php\necho 1;\n").unwrap();
+    fs::write(
+        root.join("good.php"),
+        "<?php\n/** @file Supported input. */\necho 1;\n",
+    )
+    .unwrap();
     fs::write(root.join("bad.php"), "<?php class Example {}\n").unwrap();
     fs::write(
         root.join("annotation.php"),
         "<?php // phpcs:ignorefile\necho 1;\n",
     )
     .unwrap();
+    fs::write(
+        root.join("doc-annotation.php"),
+        "<?php /** @phpcs:disable */ echo 1;\n",
+    )
+    .unwrap();
+    fs::write(root.join("doc-unclosed.php"), "<?php /** Unclosed").unwrap();
     for extra in [
         vec!["--cache"],
         vec!["--parallel=2"],
@@ -134,6 +144,8 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         vec!["--runtime-set", "ignore_errors_on_exit", "1"],
         vec!["bad.php"],
         vec!["annotation.php"],
+        vec!["doc-annotation.php"],
+        vec!["doc-unclosed.php"],
         vec!["."],
     ] {
         let output = Command::new(&bin)
