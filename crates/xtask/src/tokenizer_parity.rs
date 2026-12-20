@@ -337,6 +337,14 @@ pub fn run_constructs(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Constructs)
 }
 
+/// Compare flat compound and admitted contextual type fields without resolving names.
+/// # Errors
+/// Returns pin/capture/admission errors or exact field mismatches. DNF, mixed/nullable
+/// compounds and reference/variadic declarations remain explicit gaps.
+pub fn run_types(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Types)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -357,10 +365,12 @@ enum Profile {
     Operators,
     Iteration,
     Constructs,
+    Types,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let types = profile == Profile::Types;
     let constructs = profile == Profile::Constructs;
     let iteration = profile == Profile::Iteration;
     let operators = profile == Profile::Operators;
@@ -386,7 +396,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if constructs {
+    let suite_bytes = fs::read(root.join(if types {
+        "fixtures/tokenizer/type-cases.json"
+    } else if constructs {
         "fixtures/tokenizer/construct-cases.json"
     } else if iteration {
         "fixtures/tokenizer/iteration-cases.json"
@@ -458,7 +470,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if constructs {
+        if types {
+            "tokenizer-types"
+        } else if constructs {
             "tokenizer-constructs"
         } else if iteration {
             "tokenizer-iteration"
@@ -605,7 +619,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if constructs {
+            if types {
+                "PHPCS flat compound type adaptation"
+            } else if constructs {
                 "PHPCS empty/isset/unset adaptation"
             } else if iteration {
                 "PHPCS braced foreach adaptation"
@@ -739,6 +755,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/type-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/type-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/construct-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/construct-reference.json").as_slice(),
