@@ -188,3 +188,13 @@ Dynamic braces, parenthesized class expressions, contextual keyword members,
 assignment/bitwise operators and broader default expressions remain explicit gaps.
 `::class` is admitted as a string token. Static access never invokes source code.
 See [ADR 0075](../../docs/adr/0075-expression-static-access.md).
+
+Named construction and throw cases bind actual pinned lexical/mapped fields in
+construction-cases.json and construction-reference.json. Fifteen sources (328
+tokens) cover named/qualified/relative/self/parent/static classes, constructors
+with or without parentheses, nested arguments/arrays, throw/coalescing, braced
+conditions, dereferencing, comments and CRLF/tabs. Native tests compare all fields;
+`parity --suite tokenizer-construction` compares both PHPCS and PHPCBF modes.
+Anonymous/dynamic construction and declaration defaults remain explicit gaps.
+No constructor or source code executes. This is bounded token adaptation over
+Mago, not complete grammar or auxiliary-state parity. See ADR 0076.
