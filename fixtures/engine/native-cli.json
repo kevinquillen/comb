@@ -94,6 +94,14 @@
         "<?php\n/**\n * @file Example.\n */\nnamespace App;\nfunction f() { /** @var int $a */ echo 1; }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "class-trait-scopes",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nnamespace App;\n/** @file Example. */\nfinal class Example extends Base implements First {\n    public function f() { echo 1; }\n}\ntrait Helper { protected function g() {} }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
