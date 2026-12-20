@@ -88,7 +88,12 @@ pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Resu
     }
     let mut cursor = 0;
     while let Some(start) = next(tokens, cursor) {
-        if !modifier(tokens[start].scalar.name) || admitted[start] {
+        if !modifier(tokens[start].scalar.name)
+            || admitted[start]
+            || (tokens[start].scalar.name == "T_STATIC"
+                && next(tokens, start + 1)
+                    .is_some_and(|n| tokens[n].scalar.name == "T_DOUBLE_COLON"))
+        {
             cursor = start + 1;
             continue;
         }

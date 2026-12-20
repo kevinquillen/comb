@@ -99,6 +99,15 @@ fn conditional_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare admitted arithmetic, coalescing and static access with actual PHPCS fields.
+#[test]
+fn expression_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/expression-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/expression-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -397,7 +406,7 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php list($a) = $value;",
         "<?php $a = [...$b];",
         "<?php $a = [&$b];",
-        "<?php $a = [-1];",
+        "<?php $a = [1 | 2];",
         "<?php function f(array|string $a) {}",
         "<?php class Example { public array|string $a; }",
         "<?php $o->array();",
@@ -512,4 +521,36 @@ fn conditional_boundaries_reject_unported_forms() {
         );
     }
     assert!(comb_tokenizer::phpcs::tokenize(b"<?php if ($x) {}", b"\n", 0).is_err());
+}
+
+/// More general access/default grammar stays outside the admitted expression profile.
+#[test]
+fn expression_boundaries_reject_unported_forms() {
+    for source in [
+        "<?php Foo::{$name}();",
+        "<?php Foo::true;",
+        "<?php Foo::null;",
+        "<?php Foo::1;",
+        "<?php (foo())::run();",
+        "<?php Foo::;",
+        "<?php $a ??= 1;",
+        "<?php $a += 1;",
+        "<?php $a | $b;",
+        "<?php function f(): self {}",
+        "<?php function f($x = 1 + 2) {}",
+        "<?php class C { const X = Foo::VALUE; }",
+        "<?php class C { public $x = -1; }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php Foo::run();".as_slice(),
+        b"<?php $x = 1 * 2;",
+        b"<?php $a ?? null;",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
 }
