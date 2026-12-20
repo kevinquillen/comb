@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Braced conditional maps add 32 exact PHPCS comparisons. All four former If blockers advance; the sample retains one report match/seven gaps (Asterisk, QuestionQuestion, two ColonColon, New, Global, RequireOnce). Expression/static access next; M1/M2 remain incomplete."
+    "active_work": "Expression/static access adds 36 exact PHPCS comparisons. Four probes advance; the sample retains one report match/seven explicit gaps (FloatCast, Throw, three New, Global, RequireOnce). Construction/throw and casts next; M1/M2 remain incomplete."
   }
 }

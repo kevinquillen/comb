@@ -175,3 +175,16 @@ comments and existing class/signature/array contexts.
 Unbraced/alternate syntax, separate else-if spelling, orphan branches and other
 control structures remain explicit gaps. This is not general PHP/PHPUnit or
 auxiliary-state acceptance. See [ADR 0074](../../docs/adr/0074-braced-conditional-maps.md).
+
+
+## PHPCS expressions and static access
+
+`cargo xtask parity --suite tokenizer-expressions` compares all lexical/mapped
+fields for eighteen sources in both modes: 36 comparisons, 401 reference tokens.
+Arithmetic/signs/power, coalescing and bounded static methods/properties/constants/
+class-name access preserve exact PHPCS identities over unchanged Mago lexing.
+
+Dynamic braces, parenthesized class expressions, contextual keyword members,
+assignment/bitwise operators and broader default expressions remain explicit gaps.
+`::class` is admitted as a string token. Static access never invokes source code.
+See [ADR 0075](../../docs/adr/0075-expression-static-access.md).
