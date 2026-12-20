@@ -238,3 +238,13 @@ CRLF/tabs are covered. Unbraced/alternate forms, destructuring/dynamic targets,
 reference keys, other loop kinds and malformed headers remain explicit gaps.
 Depth64 passes and depth65 rejects atomically. No iteration/binding executes.
 See ADR0080.
+
+Construct cases bind actual lexical/mapped fields in construct-cases.json and
+construct-reference.json:20 sources/439 tokens,40 comparisons across PHPCS/PHPCBF
+via `parity --suite tokenizer-constructs`. Empty/isset/unset retain parenthesis
+owners/nesting and existing surrounding conditions without creating scopes. Cases
+cover nested/multiple arguments, array/property access, expressions, named scopes,
+braced conditions/iteration, trivia/case/CRLF/tabs, qualified-name controls and
+legacy (unset) casts. No operand or binding is evaluated/removed. Missing/empty
+arguments, unsupported names/defaults and other constructs fail explicitly; depth64
+passes and depth65 rejects atomically. See ADR0081.

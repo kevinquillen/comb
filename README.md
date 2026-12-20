@@ -33,7 +33,8 @@ nullable types and admitted defaults/returns, braced if/elseif/else maps, and
 bounded arithmetic/coalescing/static access, named construction, throw expressions, current/legacy casts, simple globals and include/require
 expressions with magic constants and concatenation, ordinary assignment/bitwise/
 shift/logical/inc-dec/instanceof operators, expression references and bounded
-braced foreach with ordinary variable/key/reference targets and break/continue.
+braced foreach with ordinary variable/key/reference targets and break/continue,
+and parenthesized empty/isset/unset constructs.
 Mago supplies the raw tokens; Comb adapts PHPCS metadata.
 Whole bundled standards,
 general syntax, fixing, annotations,
@@ -157,6 +158,7 @@ cargo xtask parity --suite tokenizer-casts
 cargo xtask parity --suite tokenizer-loading
 cargo xtask parity --suite tokenizer-operators
 cargo xtask parity --suite tokenizer-iteration
+cargo xtask parity --suite tokenizer-constructs
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
