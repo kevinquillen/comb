@@ -124,7 +124,7 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         "<?php\n/** @file Supported input. */\necho 1;\n",
     )
     .unwrap();
-    fs::write(root.join("bad.php"), "<?php class Example {}\n").unwrap();
+    fs::write(root.join("bad.php"), "<?php interface Example {}\n").unwrap();
     fs::write(
         root.join("annotation.php"),
         "<?php // phpcs:ignorefile\necho 1;\n",

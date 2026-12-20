@@ -11,7 +11,8 @@ translates portions of the pinned PHP tokenizer and base Tokenizer position/tab
 handling. These portions retain the PHPCS BSD-3-Clause notices below. Its
 flat subset remains separate from bounded function/call mapping in
 `crates/tokenizer/src/phpcs/mapped.rs`, which translates portions of Tokenizer's
-createTokenMap, createParenthesisNestingMap, createScopeMap and createLevelMap.
+createTokenMap, createParenthesisNestingMap, createScopeMap and createLevelMap,
+including bounded named class/trait scopes and inheritance headers from PHP.php.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned

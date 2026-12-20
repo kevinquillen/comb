@@ -1,4 +1,4 @@
-//! Bounded namespace/import and function/call token maps over the shared PHPCS byte adaptation.
+//! Bounded PHPCS namespace/import, class/trait and function/call token maps over the shared PHPCS byte adaptation.
 //!
 //! Translates the supported branches of PHPCS 4.0.4 Tokenizer.php's token,
 //! parenthesis-nesting, scope and level maps. The original Squiz/PHPCSStandards
@@ -22,7 +22,7 @@ pub enum Relationship {
     BracketOpener(usize),
     /// Token index of the closing curly bracket.
     BracketCloser(usize),
-    /// Token index of the scope's declaring function.
+    /// Token index of the scope's declaring function, class or trait.
     ScopeCondition(usize),
     /// Token index of the scope's opening curly bracket.
     ScopeOpener(usize),
@@ -66,6 +66,10 @@ pub struct MappedToken<'source> {
 /// flat adapter continues to reject mapping contexts. Supports named functions
 /// with empty parameter lists, their curly scopes and simple nested calls/method
 /// calls, unbracketed namespaces, ungrouped imports and qualified names.
+/// Named class/trait declarations support inheritance headers and simple methods
+/// with empty parameter lists, including verified class/method modifiers.
+/// Properties, trait composition, anonymous classes and general signatures fail closed.
+/// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
 /// Bracketed namespaces, grouped imports, trait/closure uses and other scope kinds,
 /// parameters, return types, anonymous functions,
@@ -192,22 +196,25 @@ pub fn tokenize<'source>(
     let mut scope_start = vec![None; tokens.len()];
     let mut scope_end = vec![None; tokens.len()];
     for i in 0..tokens.len() {
-        if tokens[i].scalar.name != "T_FUNCTION" {
-            continue;
-        }
-        let open = tokens[i]
-            .relationships
-            .iter()
-            .find_map(|r| match r {
-                ParenthesisOpener(n) => Some(*n),
-                _ => None,
-            })
-            .ok_or_else(|| unsupported(&tokens[i]))?;
-        let close = closer(&tokens[i])?;
-        if next(&tokens, open + 1) != Some(close) {
-            return Err(unsupported(&tokens[i]));
-        }
-        let body = next(&tokens, close + 1).ok_or_else(|| unsupported(&tokens[i]))?;
+        let body = match tokens[i].scalar.name {
+            "T_FUNCTION" => {
+                let open = tokens[i]
+                    .relationships
+                    .iter()
+                    .find_map(|r| match r {
+                        ParenthesisOpener(n) => Some(*n),
+                        _ => None,
+                    })
+                    .ok_or_else(|| unsupported(&tokens[i]))?;
+                let close = closer(&tokens[i])?;
+                if next(&tokens, open + 1) != Some(close) {
+                    return Err(unsupported(&tokens[i]));
+                }
+                next(&tokens, close + 1).ok_or_else(|| unsupported(&tokens[i]))?
+            }
+            "T_CLASS" | "T_TRAIT" => class_body(&tokens, i)?,
+            _ => continue,
+        };
         if tokens[body].scalar.name != "T_OPEN_CURLY_BRACKET" {
             return Err(unsupported(&tokens[body]));
         }
@@ -227,6 +234,10 @@ pub fn tokenize<'source>(
             put(&mut tokens[index], ScopeCloser(end));
         }
     }
+    let codes = tokens
+        .iter()
+        .map(|token| token.scalar.code)
+        .collect::<Vec<_>>();
     let mut conditions = Vec::new();
     for (i, token) in tokens.iter_mut().enumerate() {
         if matches!(
@@ -238,7 +249,7 @@ pub fn tokenize<'source>(
             return Err(unsupported(token));
         }
         if let Some(owner) = scope_end[i]
-            && conditions.pop() != Some((owner, Code::Native(310)))
+            && conditions.pop() != Some((owner, codes[owner]))
         {
             return Err(unsupported(token));
         }
@@ -252,9 +263,10 @@ pub fn tokenize<'source>(
         token.level = conditions.len();
         token.conditions = conditions.clone();
         if let Some(owner) = scope_start[i] {
-            conditions.push((owner, Code::Native(310)));
+            conditions.push((owner, codes[owner]));
         }
     }
+    class_members(&tokens)?;
     Ok(tokens)
 }
 
@@ -365,4 +377,133 @@ fn declarations(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
         }
     }
     Ok(())
+}
+
+/// Locate a named class/trait body within the admitted inheritance-header grammar.
+/// Namespace-relative bases retain one T_NAME_RELATIVE token rather than starting
+/// a namespace scope, matching the pinned upstream namespace-operator regression.
+fn class_body(tokens: &[MappedToken<'_>], owner: usize) -> Result<usize, Error> {
+    let step = |i| next(tokens, i).ok_or_else(|| unsupported(&tokens[owner]));
+    let name = step(owner + 1)?;
+    if tokens[name].scalar.name != "T_STRING" {
+        return Err(unsupported(&tokens[name]));
+    }
+    let mut cursor = step(name + 1)?;
+    if tokens[owner].scalar.name == "T_CLASS" {
+        if tokens[cursor].scalar.name == "T_EXTENDS" {
+            cursor = step(cursor + 1)?;
+            if !class_name(&tokens[cursor]) {
+                return Err(unsupported(&tokens[cursor]));
+            }
+            cursor = step(cursor + 1)?;
+        }
+        if tokens[cursor].scalar.name == "T_IMPLEMENTS" {
+            loop {
+                cursor = step(cursor + 1)?;
+                if !class_name(&tokens[cursor]) {
+                    return Err(unsupported(&tokens[cursor]));
+                }
+                cursor = step(cursor + 1)?;
+                if tokens[cursor].scalar.name != "T_COMMA" {
+                    break;
+                }
+            }
+        }
+    }
+    if tokens[cursor].scalar.name != "T_OPEN_CURLY_BRACKET" {
+        return Err(unsupported(&tokens[cursor]));
+    }
+    Ok(cursor)
+}
+
+/// Recognize an ordinary or qualified parent/interface name without inventing scopes.
+fn class_name(token: &MappedToken<'_>) -> bool {
+    matches!(
+        token.scalar.name,
+        "T_STRING" | "T_NAME_QUALIFIED" | "T_NAME_FULLY_QUALIFIED" | "T_NAME_RELATIVE"
+    )
+}
+
+/// Retrieve a completed scope boundary after the mapping pass has established it.
+fn scope(token: &MappedToken<'_>, opening: bool) -> Result<usize, Error> {
+    token
+        .relationships
+        .iter()
+        .find_map(|field| match field {
+            Relationship::ScopeOpener(n) if opening => Some(*n),
+            Relationship::ScopeCloser(n) if !opening => Some(*n),
+            _ => None,
+        })
+        .ok_or_else(|| unsupported(token))
+}
+
+/// Restrict class bodies and modifier contexts to verified simple methods.
+/// Properties, trait composition/adaptations, abstract method semicolons, keyword
+/// method names and other unported declaration forms remain positioned errors.
+fn class_members(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
+    for (owner, token) in tokens.iter().enumerate() {
+        if matches!(token.scalar.name, "T_CLASS" | "T_TRAIT") {
+            let end = scope(token, false)?;
+            let mut cursor = next(tokens, scope(token, true)? + 1).unwrap_or(end);
+            while cursor < end {
+                while modifier(tokens[cursor].scalar.name) {
+                    cursor =
+                        next(tokens, cursor + 1).ok_or_else(|| unsupported(&tokens[cursor]))?;
+                }
+                if tokens[cursor].scalar.name != "T_FUNCTION" {
+                    return Err(unsupported(&tokens[cursor]));
+                }
+                if tokens[cursor].conditions.last().map(|(i, _)| *i) != Some(owner) {
+                    return Err(unsupported(&tokens[cursor]));
+                }
+                cursor = next(tokens, scope(&tokens[cursor], false)? + 1).unwrap_or(end);
+            }
+        }
+    }
+    let mut cursor = 0;
+    while let Some(start) = next(tokens, cursor) {
+        if !modifier(tokens[start].scalar.name) {
+            cursor = start + 1;
+            continue;
+        }
+        let mut target = next(tokens, start + 1).ok_or_else(|| unsupported(&tokens[start]))?;
+        while modifier(tokens[target].scalar.name) {
+            target = next(tokens, target + 1).ok_or_else(|| unsupported(&tokens[start]))?;
+        }
+        for token in tokens[start..target]
+            .iter()
+            .filter(|token| modifier(token.scalar.name))
+        {
+            let allowed = match tokens[target].scalar.name {
+                "T_CLASS" => matches!(token.scalar.name, "T_FINAL" | "T_ABSTRACT" | "T_READONLY"),
+                "T_FUNCTION" => {
+                    token.scalar.name != "T_READONLY"
+                        && token
+                            .conditions
+                            .last()
+                            .is_some_and(|(_, code)| matches!(code, Code::Native(336 | 337)))
+                }
+                _ => false,
+            };
+            if !allowed {
+                return Err(unsupported(token));
+            }
+        }
+        cursor = target + 1;
+    }
+    Ok(())
+}
+
+/// Identify admitted class/method modifiers, before validating their declaration context.
+fn modifier(name: &str) -> bool {
+    matches!(
+        name,
+        "T_PUBLIC"
+            | "T_PROTECTED"
+            | "T_PRIVATE"
+            | "T_STATIC"
+            | "T_FINAL"
+            | "T_ABSTRACT"
+            | "T_READONLY"
+    )
 }

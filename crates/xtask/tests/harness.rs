@@ -64,7 +64,7 @@ fn native_batch_failures_emit_no_partial_report() {
     let bad = directory.path().join("bad.php");
     let missing = directory.path().join("missing.php");
     std::fs::write(&good, b"<?php echo 1;\n").unwrap();
-    std::fs::write(&bad, b"<?php class Unsupported {}\n").unwrap();
+    std::fs::write(&bad, b"<?php interface Unsupported {}\n").unwrap();
     for inputs in [
         vec![],
         vec![&good, &bad],

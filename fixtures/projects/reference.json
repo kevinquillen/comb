@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 169,
-        "raw_kind": "Class",
-        "context": "Class"
+        "byte": 288,
+        "raw_kind": "Const",
+        "context": "Const"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "680173aed6721768f4d48d3157e443cef4081ed6aa7a491831aeaab885eeb509"
+      "native_stderr_sha256": "01a85e65b01eeb7eecd537371eaa04d82e99bb06251e824a204249ff3c6fea6e"
     },
     {
       "project": "wordpress",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 589,
-        "raw_kind": "Class",
-        "context": "Class"
+        "byte": 758,
+        "raw_kind": "Array",
+        "context": "Array"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "2de2740d6790ae03c106bc88c490d3bba69187de637d7c058d5907cbce5a5f47"
+      "native_stderr_sha256": "330562c41dd1b0826761b5e5cb9733305be8832bbeccc2f4ea1176b1601d93d2"
     },
     {
       "project": "symfony",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 130,
-        "raw_kind": "Trait",
-        "context": "Trait"
+        "byte": 257,
+        "raw_kind": "LeftBracket",
+        "context": "LeftBracket"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "4d50dc1c6d689245d0207a456117973d58f78c4647716cee4539a22465714e19"
+      "native_stderr_sha256": "2eda35a98e0a6af52ea3f7e6910961c904189b1343b3ec6a6589d6ae9a9787c0"
     }
   ]
 }

@@ -227,6 +227,17 @@ fn tokenize_inner<'source>(
                 }
                 ("T_NAME_FULLY_QUALIFIED", Code::Native(263))
             }
+            RawKind::Class if mapping => ("T_CLASS", Code::Native(336)),
+            RawKind::Trait if mapping => ("T_TRAIT", Code::Native(337)),
+            RawKind::Extends if mapping => ("T_EXTENDS", Code::Native(340)),
+            RawKind::Implements if mapping => ("T_IMPLEMENTS", Code::Native(341)),
+            RawKind::Final if mapping => ("T_FINAL", Code::Native(323)),
+            RawKind::Abstract if mapping => ("T_ABSTRACT", Code::Native(322)),
+            RawKind::Readonly if mapping => ("T_READONLY", Code::Native(330)),
+            RawKind::Static if mapping => ("T_STATIC", Code::Native(321)),
+            RawKind::Public if mapping => ("T_PUBLIC", Code::Native(326)),
+            RawKind::Protected if mapping => ("T_PROTECTED", Code::Native(325)),
+            RawKind::Private if mapping => ("T_PRIVATE", Code::Native(324)),
             RawKind::Function if mapping => ("T_FUNCTION", Code::Native(310)),
             RawKind::Identifier if mapping => ("T_STRING", Code::Native(262)),
             RawKind::MinusGreaterThan if mapping => ("T_OBJECT_OPERATOR", Code::Native(389)),
@@ -264,7 +275,14 @@ fn tokenize_inner<'source>(
         let preserved_identifier = token.kind != RawKind::Identifier
             || matches!(
                 previous,
-                "T_FUNCTION" | "T_OBJECT_OPERATOR" | "T_NAMESPACE" | "T_USE"
+                "T_FUNCTION"
+                    | "T_OBJECT_OPERATOR"
+                    | "T_NAMESPACE"
+                    | "T_USE"
+                    | "T_CLASS"
+                    | "T_TRAIT"
+                    | "T_EXTENDS"
+                    | "T_IMPLEMENTS"
             )
             || raw.tokens()[index + 1..]
                 .iter()
