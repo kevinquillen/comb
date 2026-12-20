@@ -45,6 +45,15 @@ fn namespaces_and_imports_match_pinned_upstream_fields() {
     );
 }
 
+/// Preserve closed docblock splits and every comment index field from actual PHP.
+#[test]
+fn docblocks_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/docblock-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/docblock-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -73,19 +82,37 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
                 Code::Native(n) => json!(n),
                 Code::Custom(s) => json!(s),
             };
-            let mut fields = Vec::new();
-            if t.code_first {
-                fields.push(json!(["code", code]));
-            }
-            fields.push(json!(["type", t.name]));
-            if !t.code_first {
-                fields.push(json!(["code", code]));
-            }
             let hex = |v: &[u8]| v.iter().map(|b| format!("{b:02x}")).collect::<String>();
-            let mut raw_fields = fields.clone();
-            raw_fields.push(json!(["content", hex(&source[t.span.clone()])]));
-            lexical.push(json!([i, t.span.start, t.span.end, raw_fields]));
-            fields.push(json!(["content", hex(&t.content)]));
+            let identity = |content: &[u8]| {
+                let mut fields = Vec::new();
+                if let Some(comment) = &t.comment {
+                    fields.push(json!(["content", hex(content)]));
+                    fields.push(json!(["code", code]));
+                    fields.push(json!(["type", t.name]));
+                    fields.push(json!(["comment_opener", comment.opener]));
+                    if let Some(tags) = &comment.tags {
+                        fields.push(json!(["comment_tags", tags]));
+                    }
+                    fields.push(json!(["comment_closer", comment.closer]));
+                } else {
+                    if t.code_first {
+                        fields.push(json!(["code", code]));
+                    }
+                    fields.push(json!(["type", t.name]));
+                    if !t.code_first {
+                        fields.push(json!(["code", code]));
+                    }
+                    fields.push(json!(["content", hex(content)]));
+                }
+                fields
+            };
+            lexical.push(json!([
+                i,
+                t.span.start,
+                t.span.end,
+                identity(&source[t.span.clone()])
+            ]));
+            let mut fields = identity(&t.content);
             fields.push(json!(["line", t.line]));
             fields.push(json!(["column", t.column]));
             if let Some(value) = t.orig_content {
@@ -137,7 +164,7 @@ fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
         "<?php class Example {}",
         "<?php if ($x) {}",
         "<?php function f() { ?> text <?php }",
-        "<?php /** docs */ foo();",
+        "<?php /** phpcs:ignore Generic.Files.LineEndings */ foo();",
     ] {
         assert!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
@@ -189,7 +216,7 @@ fn namespace_and_import_boundaries_reject_unported_contexts() {
         "<?php use Vendor\\Name,;",
         "<?php use function;",
         "<?php use Vendor\\Name as Alias\\Name;",
-        "<?php namespace App; /** docs */ foo();",
+        "<?php namespace App; /** phpcs:ignore */ foo();",
         "<?php \\true;",
         "<?php \\exit();",
         "<?php namespace App; class Example {}",
@@ -208,4 +235,41 @@ fn namespace_and_import_boundaries_reject_unported_contexts() {
     ] {
         assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
     }
+}
+
+/// Incomplete or directive-bearing comments fail atomically; docblock expansion is bounded.
+#[test]
+fn docblock_failures_and_cumulative_token_budget_are_explicit() {
+    for source in [
+        "<?php /**",
+        "<?php /** Unclosed\n * text",
+        "<?php /** @phpcs:disable */ echo 1;",
+        "<?php /** PHPcs:ignore */ echo 1;",
+        "<?php /** @ text @later */",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for (count, accepted) in [(50_000, true), (50_001, false)] {
+        let source = format!("<?php {}", "/***/ ".repeat(count));
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
+    }
+    let source = format!("<?php /**\n{} */", " * @tag text\n".repeat(25_000));
+    assert!(mapped::tokenize(source.as_bytes(), b"\n", 0).is_err());
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php /** docs */", b"\n", 0).is_err());
+}
+
+/// Docblock-looking inline HTML stays inline HTML instead of acquiring comment metadata.
+#[test]
+fn docblock_admission_requires_a_php_comment_token() {
+    let source = b"/** text */<?php echo 1;";
+    let tokens = mapped::tokenize(source, b"\n", 0).unwrap();
+    assert_eq!(tokens[0].scalar.name, "T_INLINE_HTML");
+    assert!(tokens[0].scalar.comment.is_none());
+    assert_eq!(tokens[0].scalar.content.as_ref(), b"/** text */");
 }

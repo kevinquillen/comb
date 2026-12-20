@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Closed annotation-free docblock token splits and ordered comment fields through bounded existing function/namespace maps; no full tokenizer/annotation/PHPUnit acceptance",
+  "cases": [
+    {
+      "id": "single-line",
+      "source_hex": "3c3f706870202f2a2a204a75737420736f6d652074657874202a2f206563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "empty-forms",
+      "source_hex": "3c3f706870202f2a2a2f202f2a2a2a2f202f2a2a202a2f202f2a2a2a2a2a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "tags",
+      "source_hex": "3c3f706870202f2a2a0a202a204465736372697074696f6e20776974682040656d6265646465642074616720746578742e0a202a2040706172616d20737472696e6720246e616d65204465736372697074696f6e2e0a202a204072657475726e20766f69640a202a2f0a666f6f28293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "no-stars",
+      "source_hex": "3c3f706870202f2a2a2a2a0a2020204465736372697074696f6e20776974686f75742073746172732e0a0a202020204073696e636520312e300a202a2a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "doc-in-scope",
+      "source_hex": "3c3f7068702066756e6374696f6e20662829207b202f2a2a204076617220696e74202461202a2f206563686f20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "doc-in-parentheses",
+      "source_hex": "3c3f70687020666f6f282f2a2a206e6f7465202a2f2031293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "doc-between-names",
+      "source_hex": "3c3f7068702066756e6374696f6e202f2a2a20646f6373202a2f2066282f2a2a20656d707479202a2f29207b206628293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a2f2a2a0d0a092a205465787409776f7264732e0d0a092a2040736565094578616d706c650d0a092a2f0d0a666f6f28293b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "cr-only",
+      "source_hex": "3c3f7068700d2f2a2a0d202a20546578742e0d202a204073696e636520310d202a2f0d",
+      "eol_hex": "0d",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "blank-stars",
+      "source_hex": "3c3f706870202f2a2a0a202a0a0a202a20407461672d776974682d646173680a202a20407461675f776974685f756e64657273636f726520746578740a202a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "unicode",
+      "source_hex": "3c3f706870202f2a2a20436166c3a90a202a204074616720c39c62657220746578740a202a2f206563686f20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "invalid-utf8",
+      "source_hex": "3c3f706870202f2a2a20ff0a202a204074616720fe0a202a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "tag-space",
+      "source_hex": "3c3f706870202f2a2a20407461670b746578740c6d6f7265202a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "standalone-at",
+      "source_hex": "3c3f706870202f2a2a2040202a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "stars-inline",
+      "source_hex": "3c3f706870202f2a2a2054657874202a2a2f202f2a2a2f202f2a2a204e657874202a2f0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "upstream-single-line",
+      "source_hex": "3c3f7068700a0a2f2a2074657374456d707479426c6f636b436f6d6d656e744e6f57686974655370616365202a2f0a2f2a2a2f0a0a2f2a2074657374456d707479446f63626c6f636b4e6f57686974655370616365202a2f0a2f2a2a2a2f0a0a2f2a2074657374456d707479446f63626c6f636b5769746857686974655370616365202a2f0a2f2a2a202a2f0a0a2f2a207465737453696e676c654c696e65446f63626c6f636b4e6f546167202a2f0a2f2a2a204a75737420736f6d652074657874202a2f0a24766172203d20646f536f6d657468696e6728293b0a0a2f2a207465737453696e676c654c696e65446f63626c6f636b5769746854616731202a2f0a2f2a2a2040766172205c536f6d65436c6173735b5d2024766172202a2f0a24766172203d20646f536f6d657468696e6728293b0a0a2f2a207465737453696e676c654c696e65446f63626c6f636b5769746854616732202a2f0a2f2a2a20407661722024766172205c536f6d65436c6173735b5d202a2f0a24766172203d20646f536f6d657468696e6728293b0a0a2f2a207465737453696e676c654c696e65446f63626c6f636b5769746854616733202a2f0a2f2a2a204073656520536f6d657468696e673a3a456c7365202a2f0a24766172203d20646f536f6d657468696e6728293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": [],
+      "upstream_source": "tests/Core/Tokenizers/Comment/SingleLineDocBlockTest.inc",
+      "upstream_sha256": "ed8e791980793772ef0e42de4f57579cdc33a22c5d9b54511819b4f98fc056ae"
+    }
+  ]
+}

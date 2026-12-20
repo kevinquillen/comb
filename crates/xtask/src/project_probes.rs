@@ -912,7 +912,7 @@ mod tests {
         )
         .unwrap();
         for (source, context) in [
-            ("<?php\n\n/** docs */\necho 1;", "docblock"),
+            ("<?php\n\n/** phpcs:ignore */\necho 1;", "docblock"),
             ("<?php\n\nclass Example {}", "Class"),
             ("<?php\n\nif (1) {}", "If"),
         ] {
