@@ -265,6 +265,14 @@ pub fn run_members(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Members)
 }
 
+/// Compare ordinary named signatures and nullable marker layouts against PHPCS.
+/// # Errors
+/// Returns pin/capture/admission or exact field mismatch errors. Compound, reference,
+/// variadic, promoted and anonymous signatures remain outside this bounded gate.
+pub fn run_signatures(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Signatures)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -276,10 +284,12 @@ enum Profile {
     Classes,
     Arrays,
     Members,
+    Signatures,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let signatures = profile == Profile::Signatures;
     let members = profile == Profile::Members;
     let arrays = profile == Profile::Arrays;
     let classes = profile == Profile::Classes;
@@ -296,7 +306,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if members {
+    let suite_bytes = fs::read(root.join(if signatures {
+        "fixtures/tokenizer/signature-cases.json"
+    } else if members {
         "fixtures/tokenizer/member-cases.json"
     } else if arrays {
         "fixtures/tokenizer/array-cases.json"
@@ -350,7 +362,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if members {
+        if signatures {
+            "tokenizer-signatures"
+        } else if members {
             "tokenizer-members"
         } else if arrays {
             "tokenizer-arrays"
@@ -479,7 +493,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if members {
+            if signatures {
+                "PHPCS signature adaptation"
+            } else if members {
                 "PHPCS member adaptation"
             } else if arrays {
                 "PHPCS array adaptation"
@@ -548,6 +564,10 @@ fn native_stages(source: &[u8], eol: &[u8], width: usize) -> Result<Value> {
                     field("comment_tags", json!({"kind":"array","entries":tags.iter().enumerate().map(|(index,value)|vec![integer(index),integer(*value)]).collect::<Vec<_>>()}));
                 }
                 field("comment_closer", integer(comment.closer));
+            } else if token.content_first {
+                field("content",content);
+                field("code",code);
+                field("type",binary(name.as_bytes()));
             } else {
                 if token.code_first { field("code", code.clone()); }
                 field("type", binary(name.as_bytes()));
@@ -591,6 +611,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/signature-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/signature-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/member-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/member-reference.json").as_slice(),

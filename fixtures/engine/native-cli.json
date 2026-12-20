@@ -118,6 +118,14 @@
         "<?php\nclass Example { public array $items = [1, true]; protected const NAME = 'x'; function f() { echo 1; } }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "signature-declarations",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nclass Example { public ?array $items = null; function f(?array $items = null): array { return []; } }\nfunction f(int $n = 1): int { return $n; }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
