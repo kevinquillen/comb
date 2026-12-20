@@ -29,7 +29,7 @@ simple calls with their token maps, unbracketed namespaces, ungrouped imports
 and qualified names, closed annotation-free docblocks and bounded named class/trait
 scopes with simple methods, long/short array expressions and access, and bounded
 properties/untyped class constants and ordinary named signatures with simple or
-nullable types and admitted defaults/returns.
+nullable types and admitted defaults/returns, plus braced if/elseif/else maps.
 Mago supplies the raw tokens; Comb adapts PHPCS metadata.
 Whole bundled standards,
 general syntax, fixing, annotations,
@@ -112,7 +112,7 @@ exercise the real CLI with the single LineEndings rule. Run `cargo xtask project
 `cargo xtask parity --suite project-probes`.
 The baseline has one matching silence-file control and seven explicit syntax
 rejections. Namespace/import and docblock work now advances the probes to
-control flow, double-colon access, global and require_once
+expression/static access, new, global and require_once
 syntax. These gaps guide the
 next tokenizer work; see the
 [project probe scope and inputs](fixtures/projects/README.md).
@@ -146,6 +146,7 @@ cargo xtask parity --suite tokenizer-classes
 cargo xtask parity --suite tokenizer-arrays
 cargo xtask parity --suite tokenizer-members
 cargo xtask parity --suite tokenizer-signatures
+cargo xtask parity --suite tokenizer-conditionals
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

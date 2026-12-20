@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Ordinary named signatures and nullable fields add 36 exact PHPCS comparisons. Drupal and Symfony now reach If; the sample retains one report match and seven explicit gaps (four If, ColonColon, Global, RequireOnce). Control flow next; M1/M2 remain incomplete."
+    "active_work": "Braced conditional maps add 32 exact PHPCS comparisons. All four former If blockers advance; the sample retains one report match/seven gaps (Asterisk, QuestionQuestion, two ColonColon, New, Global, RequireOnce). Expression/static access next; M1/M2 remain incomplete."
   }
 }

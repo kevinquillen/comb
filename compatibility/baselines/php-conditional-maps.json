@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "PHPCS braced if/elseif/else scope maps and admitted boolean/comparison predicates; no unbraced/alternate/else-if spelling or auxiliary-state parity",
+  "raw_lexer": "Pinned Mago1.40.0, unchanged",
+  "source_cases": 16,
+  "tokens_in_compact_reference": 508,
+  "auxiliary_state_compared": false,
+  "gates": {
+    "unit_integration": 344,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "full_parity": "BLOCKED",
+    "M1": "incomplete",
+    "M2": "incomplete"
+  },
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "new_registry_dependencies": false,
+  "oracle_pin_changed": false,
+  "source_mutations": false,
+  "tokenizer-conditionals": {
+    "artifacts": ".artifacts/tokenizer-conditionals-1797780559228798088-357930",
+    "context_sha256": "d141c3dbedef991ab0b56e035b6ac2008b0dceb6c3643fc08a39d32e39e788c9",
+    "summary_sha256": "9c5c4cba6d7fef6bbe0b25760fb17a2234a122acaa928e245ae1802977330c0e",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-signatures": {
+    "artifacts": ".artifacts/tokenizer-signatures-1797780558589622097-357932",
+    "context_sha256": "38acfcca243b099c7e89c9dbf4b842c1713c2e7cad37e28ba855a1a18ada5ed1",
+    "summary_sha256": "46ddc7428c0e9ce6adf2704be4fee857c97216aebb980023d053fa6b79b964af",
+    "native_comparisons": 36,
+    "mismatches": 0
+  },
+  "tokenizer-members": {
+    "artifacts": ".artifacts/tokenizer-members-1797780559222606711-357933",
+    "context_sha256": "fb2ecf20cc9f1987441591a6e6279c927a9b18625a829f4896b83796ec95465d",
+    "summary_sha256": "26926cca6bf28eb8a574f3af3ab187d9f9f3b1ba6dbea6b7cd123c9cc4c73331",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-arrays": {
+    "artifacts": ".artifacts/tokenizer-arrays-1797780558569492806-357934",
+    "context_sha256": "c6d9fcd9a91f057b8fd3097d6d34aeaca1002c2a844cb0a1221e224e5aa8fc21",
+    "summary_sha256": "130ad49ff72fdb73905bbdec070fdcdc29c6e8669cdbfb5dd2d219d5dda694cc",
+    "native_comparisons": 40,
+    "mismatches": 0
+  },
+  "tokenizer-classes": {
+    "artifacts": ".artifacts/tokenizer-classes-1797780558741438398-357936",
+    "context_sha256": "ced6021c32881af0f30a911d77fb8b0578b66daaf8b6fd69a8cce1a7a4ed7127",
+    "summary_sha256": "e07ae63338b7a72ca86a507a9da115720fd5c6aad6f10554ce01aa03ec022601",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-docblocks": {
+    "artifacts": ".artifacts/tokenizer-docblocks-1797780559079389394-357938",
+    "context_sha256": "981a687c3b4fcaa8547ba1cef300e3cbedd53cb40d05d252d5d3416e6f55ac38",
+    "summary_sha256": "4b71b5dd07304e01cbc93497c615014158181166ea7e5ee319f726af21b03063",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-namespaces": {
+    "artifacts": ".artifacts/tokenizer-namespaces-1797780559015852617-357941",
+    "context_sha256": "0b925f7fa63d265bf7ace64a8e6dd277ee8240d5a903764b7b2eb413583b9112",
+    "summary_sha256": "902676f151300b5b4bca02ef8f0aa1ce356639b8846d7b2b65e045251ea5d12e",
+    "native_comparisons": 24,
+    "mismatches": 0
+  },
+  "tokenizer-functions": {
+    "artifacts": ".artifacts/tokenizer-functions-1797780558423402722-357931",
+    "context_sha256": "2a4269820d5de41c818a366ff802f47af3fc635645e4cdbfd0aac16720108438",
+    "summary_sha256": "518ee38ec97ddede949d020d7432407ad694d68fea715ff5802ccd0cb41247ee",
+    "native_comparisons": 18,
+    "mismatches": 0
+  },
+  "tokenizer-flat": {
+    "artifacts": ".artifacts/tokenizer-flat-1797780558833094468-357940",
+    "context_sha256": "db015c87cd8f72e9595f2c3b1543915f3b58e621bf177045554675270e901f96",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "line-endings-engine": {
+    "artifacts": ".artifacts/line-endings-engine-1797780558487433775-357935",
+    "context_sha256": "f109286528381a7999ebf0a27d26309d50e53e8fac2963dc5c402cabc0ad99c5",
+    "summary_sha256": "1fb7baf6035d4834b03aa8696364a6dde87eae2cb36e8261f1e932045dcf254b",
+    "native_comparisons": 17,
+    "mismatches": 0
+  },
+  "native-cli": {
+    "artifacts": ".artifacts/native-cli-1797780559075554709-357937",
+    "context_sha256": "085dc0c80fa94bcc48d99ee505d9d04083f997135b40f9d61e93f11c822f038e",
+    "summary_sha256": "dd904c5426082e70cecfda5fda233d2d9e8ad844c0831c2e79c6596a400c21fd",
+    "native_comparisons": 16,
+    "mismatches": 0
+  },
+  "line-endings-batch": {
+    "artifacts": ".artifacts/line-endings-batch-1797780559096505036-357942",
+    "context_sha256": "0096c8af44c11ab005db310ba3248529ab963dce04966ad1a503068c5a25091f",
+    "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+    "native_comparisons": 2,
+    "mismatches": 0
+  },
+  "native_token_comparisons": 32,
+  "project_probes": {
+    "artifacts": ".artifacts/project-probes-1797780558995258575-357939",
+    "context_sha256": "ab6e99f110c1a7b5058e587de2b1d4e4d3c798acbe48eb1f57514c76e5f34b5d",
+    "summary_sha256": "66bfb8e211547206991c21e5096fefec4d06e2a9d8ef71121872879b6c75ef7f",
+    "native_comparisons": 1,
+    "mismatches": 0,
+    "explicit_native_rejections": 7,
+    "first_blockers": {
+      "Asterisk": 1,
+      "ColonColon": 2,
+      "Global": 1,
+      "New": 1,
+      "QuestionQuestion": 1,
+      "RequireOnce": 1
+    },
+    "blocked_batch": {
+      "native_status": "explicit_rejection_no_partial_report",
+      "native_exit_code": 16,
+      "oracle_exit_code": 1,
+      "oracle_totals": {
+        "errors": 8,
+        "warnings": 0,
+        "fixable": 8
+      },
+      "oracle_report_sha256": "f5c5f7e26d9cb1d4388fd4fdfa8546f5332a12defc834d6e6014a751b2a39361",
+      "passing_native_report_comparison": false
+    }
+  },
+  "reviewed_project_rejection_changes": [
+    {
+      "project": "drupal",
+      "id": "bytes",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 1540,
+            "raw_kind": "If",
+            "context": "If"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 1707,
+            "raw_kind": "Asterisk",
+            "context": "Asterisk"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "dc22b7edef2eb680bca567491fa632812e68178e067342352ec3e5177df9cd32",
+          "after": "4769dca934b0a96debd7f0d3268cf511e9033affb3612cf91d3e25efe23c5544"
+        }
+      }
+    },
+    {
+      "project": "symfony",
+      "id": "parameters",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 1114,
+            "raw_kind": "If",
+            "context": "If"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 1240,
+            "raw_kind": "QuestionQuestion",
+            "context": "QuestionQuestion"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "de0623ec20df1d78538805512547ab2264c2a7e4b89bcedb903d82897d70b25e",
+          "after": "61b29d1a8db642ecdc4ee4fcf35d6049b7f14216deb497f9f994671f1bf7b011"
+        }
+      }
+    },
+    {
+      "project": "symfony",
+      "id": "strings",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 275,
+            "raw_kind": "If",
+            "context": "If"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 298,
+            "raw_kind": "ColonColon",
+            "context": "ColonColon"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "6d630c424a77c9dde513eae81427a66202ea5fd817ce594e37260f27833848b4",
+          "after": "baf8d020808c34884af8e2416bdb9e1f91bacaaaa6dd72fcbb8b006dd4d468f8"
+        }
+      }
+    },
+    {
+      "project": "laravel",
+      "id": "helpers",
+      "changes": {
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 71,
+            "raw_kind": "If",
+            "context": "If"
+          },
+          "after": {
+            "status": "rejected",
+            "byte": 477,
+            "raw_kind": "New",
+            "context": "New"
+          }
+        },
+        "native_stderr_sha256": {
+          "before": "2d4e0d7d0fbbbe644cff62f90b53c15ae339fcc88f9ad08d02c3110af678103f",
+          "after": "854648faec7e5455df0988c44d548126d36b8dab8c9d048d62bb9c3fc26574d0"
+        }
+      }
+    }
+  ],
+  "initial_native_failure": {
+    "log": ".artifacts/conditional-initial/native-test.log",
+    "log_sha256": "36aed524c2fbfb786577fd23211d0f5321847c337206ef53cadf5668307ef78c",
+    "exit_code": 101,
+    "position": 6,
+    "oracle_capture": ".artifacts/conditional-initial/phpcs.json",
+    "oracle_sha256": "d15ca8ebcc1cf506004b2f5a6d42af39843957eca386172aafb601c127e52ba7"
+  },
+  "initial_cli_oracle": {
+    "report": ".artifacts/conditional-cli-oracle/report.json",
+    "sha256": "c3f75c64ef2f9851397e0c56254d96d51af4b61677519b120865cd9df2f987eb",
+    "exit_code": 1
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "66141a9bada561c665c3598ecd0d64b73c455fbfb9fbdff8188f33885e0ae9b8",
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "THIRD_PARTY_NOTICES.md": "03c5e78a4c31d708eb12def27c0086dd530bf13e29b729392cd7b587e635e736",
+    "crates/cli/tests/native_analysis.rs": "48a35f50f1bb51534ccc704057c3b3f508c5952f35bf642b2cb60478342747e1",
+    "crates/tokenizer/src/lib.rs": "bb1d1ff23e0da85477409d2e758257783ec50c942a3c2b5cb9a8142c20750003",
+    "crates/tokenizer/src/phpcs.rs": "ae6461456c13c9fac74adcda2cd595a1405f859ffb8bf59955fade67ad8750e6",
+    "crates/tokenizer/src/phpcs/mapped.rs": "86097a407dc5da157d49514754b222895da362cc1f8c53a4fe8203be8493afff",
+    "crates/tokenizer/src/phpcs/mapped/conditionals.rs": "f2b266b08836648b1061427fe444dbf6d909fa26d68aee40f5a3543e66a9218c",
+    "crates/tokenizer/tests/function_maps.rs": "ea2445f5ebeae4cbec9babc573dffc83de6fd52f6a1fe5ea57e6a8f467cff219",
+    "crates/xtask/src/main.rs": "bf79da83e218bc775344dd873fcda1a56812a8ecc71d2641a64590bf87458099",
+    "crates/xtask/src/project_probes.rs": "aa3ecfb1a423fe9ffd7e0d0e18da4017fcb613c2ee5a170a8207b72f3ad5b26a",
+    "crates/xtask/src/tokenizer_parity.rs": "80d352a076f71d73b8caaa39729566a40cc31b3be47996f1bf44a09976ffb1f0",
+    "fixtures/engine/native-cli-reference.json": "7806a8dd52b3283eb11cb25b9c79a60317aec229a91c72f0009dcc7d40e6b104",
+    "fixtures/engine/native-cli.json": "38518cf809abbcc6ae3940e22a0d0ff41b8a60ea2684086ebaac6915bff92e65",
+    "fixtures/projects/reference.json": "de10d1ad335c464930d19cc2d350df578f0973e93f7e3b6903b8390a0977dc9d",
+    "fixtures/projects/sources.json": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "fixtures/tokenizer/conditional-cases.json": "eaf7f7d96e3d90403dde1cf38512639852f3e2832a6b8075e9a3990ed8e55e25",
+    "fixtures/tokenizer/conditional-reference.json": "1f891dfadf5d815909f505a26aa80935dd9b771d61c4d092fb2b748dcd74f7a5"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask parity --suite tokenizer-conditionals",
+    "comb-xtask parity --suite tokenizer-signatures",
+    "comb-xtask parity --suite tokenizer-members",
+    "comb-xtask parity --suite tokenizer-arrays",
+    "comb-xtask parity --suite tokenizer-classes",
+    "comb-xtask parity --suite tokenizer-docblocks",
+    "comb-xtask parity --suite tokenizer-namespaces",
+    "comb-xtask parity --suite tokenizer-functions",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask parity --suite project-probes",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask status --review",
+    "comb-xtask status --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ]
+}

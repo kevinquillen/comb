@@ -21,10 +21,10 @@ The selected source files total 47716 bytes. No full project checkout is needed.
 
 | Project | Release | Selected files | Native result |
 | --- | --- | --- | --- |
-| Drupal | 12.0.0 | index.php, Component/Utility/Bytes.php | Require-once and if-statement rejections |
+| Drupal | 12.0.0 | index.php, Component/Utility/Bytes.php | Require-once and multiplication rejections |
 | WordPress | 7.0.0 | wp-content/index.php, functions.wp-scripts.php | Silence-file control matches; scripts file rejects global syntax |
-| Symfony | v8.2.0 | HttpFoundation/ParameterBag.php, String/Resources/functions.php | Two if-statement rejections |
-| Laravel | v13.0.0 | Collections/helpers.php, Macroable/Traits/Macroable.php | If-statement and double-colon rejections |
+| Symfony | v8.2.0 | HttpFoundation/ParameterBag.php, String/Resources/functions.php | Null-coalescing and double-colon rejections |
+| Laravel | v13.0.0 | Collections/helpers.php, Macroable/Traits/Macroable.php | New-expression and double-colon rejections |
 
 The full repository paths, immutable commits, tag objects and per-file digests are
 in sources.json. Drupal and WordPress declare GPL-2.0-or-later; Symfony and Laravel
@@ -38,9 +38,9 @@ The ruleset deliberately requests CRLF while preserving the original LF source
 bytes. The actual PHPCS CLI reports one fixable finding per file, confirming that
 the selected rule ran. Individual native reports are compared byte for byte with
 only the source cache prefix normalized. Seven files currently return exit 16 and
-no JSON: four first hit if statements, and one each double colon, global and
-require_once. Signature adaptation advances Drupal and Symfony beyond their
-former colon/question markers. These
+no JSON: two first hit double colon, and one each multiplication, null coalescing,
+new, global and require_once. Braced conditionals advance all four former If
+blockers. These
 are recorded coverage gaps and are excluded from passing report comparisons.
 The matching input is a tiny WordPress silence-file control, not application code.
 
@@ -56,4 +56,4 @@ classified as expected gaps. Raw-kind counts belong to the pinned Mago lexer;
 they do not establish PHPCS token metadata parity or identify every later blocker.
 No benchmark, framework parity, complete tokenizer or M1/M2 completion is claimed.
 See ADR 0067 for the initial baseline, ADR 0068 for namespace/import progress,
-ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members and ADR 0073 for ordinary signatures.
+ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members, ADR 0073 for ordinary signatures and ADR 0074 for braced conditionals.

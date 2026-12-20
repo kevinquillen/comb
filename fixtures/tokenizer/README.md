@@ -162,3 +162,16 @@ functions and semicolon methods remain explicit gaps. Stray colon/question synta
 is rejected; no general ternary/label support is implied. Historical profiles above
 retain their original fixture scopes; newer member/signature support is additive.
 See [ADR 0073](../../docs/adr/0073-ordinary-function-signatures.md).
+
+
+## PHPCS braced conditionals
+
+`cargo xtask parity --suite tokenizer-conditionals` compares all lexical/mapped
+fields for sixteen inputs in both command modes: 32 comparisons, 508 tokens.
+Braced if/elseif/else owner/scope/condition maps are checked over unchanged Mago
+lexing with admitted negation, boolean/comparison tokens, nested declarations,
+comments and existing class/signature/array contexts.
+
+Unbraced/alternate syntax, separate else-if spelling, orphan branches and other
+control structures remain explicit gaps. This is not general PHP/PHPUnit or
+auxiliary-state acceptance. See [ADR 0074](../../docs/adr/0074-braced-conditional-maps.md).
