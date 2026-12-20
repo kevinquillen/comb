@@ -37,13 +37,10 @@
         "fixable": 1
       },
       "native": {
-        "status": "rejected",
-        "byte": 320,
-        "raw_kind": "Function",
-        "context": "Function"
+        "status": "compared"
       },
-      "native_exit_code": 16,
-      "native_stderr_sha256": "87c649305d5188301323fa77642987b560379976563be5bb8ef599a8dfc3ad65"
+      "native_exit_code": 1,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "project": "drupal",
