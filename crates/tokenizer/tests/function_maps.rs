@@ -180,6 +180,15 @@ fn closure_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare variadic declarations, unpacking and first-class callable token fields with PHP.
+#[test]
+fn ellipsis_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/ellipsis-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/ellipsis-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -476,7 +485,7 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php $a = array([1)];",
         "<?php [$a,$b] = $value;",
         "<?php list($a) = $value;",
-        "<?php $a = [...$b];",
+        "<?php $a = [...];",
         "<?php function f((A&B)|C $a) {}",
         "<?php class Example { public (A&B)|C $a; }",
         "<?php $o->array();",
@@ -546,7 +555,7 @@ fn signature_boundaries_reject_unported_forms() {
         "<?php function f((A&B)|C $x) {}",
         "<?php function f(A&B|C $x) {}",
         "<?php function f(&$x) {}",
-        "<?php function f(...$x) {}",
+        "<?php function f(&...$x) {}",
         "<?php function &f() {}",
         "<?php function f(public int $x) {}",
         "<?php function f(int) {}",
@@ -725,7 +734,7 @@ fn operator_boundaries_fail_closed() {
         "<?php $o->instanceof();",
         "<?php function and() {}",
         "<?php [$a] = $b;",
-        "<?php $a = [...$b];",
+        "<?php $a = [...];",
     ] {
         assert!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
@@ -840,7 +849,7 @@ fn type_boundaries_fail_closed() {
         "<?php function f(|A $x) {}",
         "<?php function f(A||B $x) {}",
         "<?php function f(A|B &$x) {}",
-        "<?php function f(A|B ...$x) {}",
+        "<?php function f(A|B &...$x) {}",
         "<?php function &f(): A|B {}",
         "<?php class C { const A|B X = 1; }",
         "<?php function f(): A| {}",
@@ -865,7 +874,7 @@ fn closure_boundaries_fail_closed() {
         "<?php $f = function() use (&$x) {};",
         "<?php $f = function &() {};",
         "<?php $f = function(&$x) {};",
-        "<?php $f = function(...$x) {};",
+        "<?php $f = function(&...$x) {};",
         "<?php $f = fn($x) => $x;",
         "<?php $f = function(): (A&B)|C {};",
         "<?php $f = function();",
@@ -894,5 +903,36 @@ fn closure_boundaries_fail_closed() {
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
             accepted
         );
+    }
+}
+
+/// Reject references, non-final/defaulted variadics and unsupported ellipsis positions.
+#[test]
+fn ellipsis_boundaries_fail_closed() {
+    for source in [
+        "<?php function f(&...$xs) {}",
+        "<?php function f(A &...$xs) {}",
+        "<?php function f(...$xs, $y) {}",
+        "<?php function f(...$xs = []) {}",
+        "<?php function f(...) {}",
+        "<?php function f(A ...) {}",
+        "<?php $f = function(&...$xs) {};",
+        "<?php $x = ...$xs;",
+        "<?php $x = [...];",
+        "<?php f(..., 1);",
+        "<?php f($x, ...);",
+        "<?php $a[...$x];",
+        "<?php function f($x = [...$a]) {}",
+        "<?php class C { public ...$xs; }",
+        "<?php class C { const XS = [...$a]; }",
+        "<?php f(name: ...$a);",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [b"<?php f(...$xs);".as_slice(), b"<?php $x = [...$xs];"] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
     }
 }
