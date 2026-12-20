@@ -25,6 +25,8 @@ Arithmetic/coalescing and scope-resolution identities also follow the pinned
 PHP.php standardisation/context rules under the same BSD-3-Clause notices.
 Named construction/throw identities and contextual constructor names follow the same
 pinned PHP.php rules under these BSD notices; no constructor or exception executes.
+Current/legacy cast identities and cast tab handling follow PHP.php and the base
+Tokenizer TOKENS_WITH_TABS list under the same BSD notices; casts never execute.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned

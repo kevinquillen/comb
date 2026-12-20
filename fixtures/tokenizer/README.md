@@ -198,3 +198,16 @@ conditions, dereferencing, comments and CRLF/tabs. Native tests compare all fiel
 Anonymous/dynamic construction and declaration defaults remain explicit gaps.
 No constructor or source code executes. This is bounded token adaptation over
 Mago, not complete grammar or auxiliary-state parity. See ADR 0076.
+
+Cast cases bind actual PHP8.5.12 lexical/mapped fields in cast-cases.json and
+cast-reference.json. Twenty-one sources (289 tokens) cover every current/legacy
+cast spelling, aliases/case/spacing, tabs/CRLF, chained casts, arrays, named
+functions and conditionals, plus ordinary non-cast parentheses. Both PHPCS and
+PHPCBF modes are compared by `parity --suite tokenizer-casts`. Tabs inside casts
+remain original bytes and count as one column; only PHPCS-approved token kinds
+receive tab expansion. Native guards reject newline/interletter cast grouping,
+binary-prefixed strings and cast defaults. Vertical tabs/form feeds fail as
+unsupported PHP bad characters. Actual PHP boundary observations remain in the
+ignored cast-boundaries artifacts and are hashed in the baseline. No cast or
+source executes; legacy token support does not imply PHP evaluation validity.
+See ADR 0077.

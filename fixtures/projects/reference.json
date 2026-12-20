@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1845,
-        "raw_kind": "FloatCast",
-        "context": "FloatCast"
+        "byte": 3084,
+        "raw_kind": "Pipe",
+        "context": "Pipe"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "ab8e045e6d1fc0d8bbeba8fe24c7be9a9020252cac38033df86a6e7c948f50a7"
+      "native_stderr_sha256": "7862ef9fd9f7845effe7e8b09ec751f22064a5b2abadeac33acdde7da57bfae0"
     },
     {
       "project": "wordpress",
