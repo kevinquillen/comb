@@ -96,6 +96,8 @@ pub struct MappedToken<'source> {
 /// constructors never execute. Anonymous/dynamic construction remains unsupported.
 /// Current and legacy cast tokens retain their original bytes, including tabs.
 /// Mago-only cast whitespace and binary-prefixed strings remain explicit gaps.
+/// Simple global-variable lists, include/require operands, magic constants and
+/// concatenation retain token fields. Includes and constants are never resolved.
 /// No PHP or source execution occurs.
 ///
 /// ```

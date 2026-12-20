@@ -1,7 +1,7 @@
-//! Named construction and ordinary scope-resolution admission; source never executes.
+//! Bounded globals, loading, construction and scope-resolution admission; source never executes.
 use super::{Error, MappedToken, next, unsupported};
 
-/// Require named constructor targets and supported class/member shapes around double colons.
+/// Require bounded globals/loading operands, named constructors and ordinary static access.
 /// Ordinary names, self/parent/static and variable classes support ordinary names
 /// or variable members. Dynamic braces and contextual keyword names fail closed.
 pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
@@ -11,6 +11,28 @@ pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
             || matches!(token.scalar.name, "T_WHITESPACE" | "T_COMMENT")
         {
             continue;
+        }
+        if token.scalar.name == "T_GLOBAL" {
+            validate_global(tokens, index)?;
+        }
+        if matches!(
+            token.scalar.name,
+            "T_REQUIRE" | "T_REQUIRE_ONCE" | "T_INCLUDE" | "T_INCLUDE_ONCE"
+        ) {
+            let operand = next(tokens, index + 1).ok_or_else(|| unsupported(token))?;
+            if matches!(
+                tokens[operand].scalar.name,
+                "T_SEMICOLON"
+                    | "T_COMMA"
+                    | "T_CLOSE_PARENTHESIS"
+                    | "T_CLOSE_CURLY_BRACKET"
+                    | "T_CLOSE_TAG"
+            ) || (tokens[operand].scalar.name == "T_OPEN_PARENTHESIS"
+                && next(tokens, operand + 1)
+                    .is_some_and(|i| tokens[i].scalar.name == "T_CLOSE_PARENTHESIS"))
+            {
+                return Err(unsupported(token));
+            }
         }
         if token.scalar.name == "T_NEW" {
             let target = next(tokens, index + 1).ok_or_else(|| unsupported(token))?;
@@ -65,4 +87,23 @@ pub(super) fn constructed_static(tokens: &[MappedToken<'_>], index: usize) -> bo
                 && !matches!(token.scalar.name, "T_WHITESPACE" | "T_COMMENT")
         })
         .is_some_and(|token| token.scalar.name == "T_NEW")
+}
+
+/// Admit a semicolon-terminated list of ordinary global variables without binding them.
+/// Dynamic globals and incomplete or mixed declarations return a positioned error.
+fn validate_global(tokens: &[MappedToken<'_>], owner: usize) -> Result<(), Error> {
+    let mut cursor = next(tokens, owner + 1).ok_or_else(|| unsupported(&tokens[owner]))?;
+    loop {
+        if tokens[cursor].scalar.name != "T_VARIABLE" {
+            return Err(unsupported(&tokens[cursor]));
+        }
+        cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(&tokens[owner]))?;
+        match tokens[cursor].scalar.name {
+            "T_SEMICOLON" => return Ok(()),
+            "T_COMMA" => {
+                cursor = next(tokens, cursor + 1).ok_or_else(|| unsupported(&tokens[owner]))?
+            }
+            _ => return Err(unsupported(&tokens[cursor])),
+        }
+    }
 }

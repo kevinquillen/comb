@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Bounded global declarations and loading/magic-constant/concatenation token fields over unchanged Mago; no includes, constants or expressions execute",
+  "cases": [
+    {
+      "id": "global",
+      "source_hex": "3c3f70687020676c6f62616c2024613b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "global-list",
+      "source_hex": "3c3f7068702066756e6374696f6e20662829207b20676c6f62616c2024612c2024623b2072657475726e2024613b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "global-comments",
+      "source_hex": "3c3f7068702066756e6374696f6e20662829207b20676c6f62616c202f2a206669727374202a2f2024612c202f2a207365636f6e64202a2f2024623b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "include",
+      "source_hex": "3c3f70687020696e636c756465202766696c652e706870273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "include-once",
+      "source_hex": "3c3f70687020696e636c7564655f6f6e6365202766696c652e706870273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "require",
+      "source_hex": "3c3f7068702072657175697265202766696c652e706870273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "require-once",
+      "source_hex": "3c3f70687020726571756972655f6f6e6365202766696c652e706870273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "parenthesized",
+      "source_hex": "3c3f706870202461203d2072657175697265285f5f4449525f5f202e20272f66696c652e70687027293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-loading",
+      "source_hex": "3c3f70687020666f6f2872657175697265202766696c652e706870272c20696e636c7564655f6f6e6365202470617468293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "path-call",
+      "source_hex": "3c3f7068702072657175697265206469726e616d65285f5f46494c455f5f29202e20272f66696c652e706870273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "dir-file-line",
+      "source_hex": "3c3f706870202478203d205b5f5f4449525f5f2c205f5f46494c455f5f2c205f5f4c494e455f5f5d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "function-method",
+      "source_hex": "3c3f70687020636c6173732043207b2066756e6374696f6e20662829207b2072657475726e205b5f5f46554e4354494f4e5f5f2c205f5f4d4554484f445f5f2c205f5f434c4153535f5f5d3b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "namespace-trait",
+      "source_hex": "3c3f706870206e616d657370616365204170703b2074726169742054207b2066756e6374696f6e20662829207b2072657475726e205b5f5f4e414d4553504143455f5f2c205f5f54524149545f5f5d3b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "magic-case",
+      "source_hex": "3c3f706870202478203d205b5f5f6469725f5f2c205f5f46696c655f5f2c205f5f4c694e655f5f5d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "concat",
+      "source_hex": "3c3f706870202478203d20276127202e202470617274202e202762273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "conditional-loading",
+      "source_hex": "3c3f7068702066756e6374696f6e206628247029207b2069662028247029207b2072657475726e20726571756972652024703b207d20656c7365207b2072657475726e20696e636c756465202766616c6c6261636b2e706870273b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a09676c6f62616c2024612c2024623b0d0a09726571756972655f6f6e6365205f5f4449525f5f202e20272f66696c652e706870273b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "global-method",
+      "source_hex": "3c3f70687020636c6173732043207b2066756e6374696f6e20662829207b20676c6f62616c2024613b2072657475726e2024613b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "no-execution",
+      "source_hex": "3c3f706870207265717569726520272f746d702f636f6d622d746f6b656e697a65722d6d7573742d6e6f742d72756e273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}
