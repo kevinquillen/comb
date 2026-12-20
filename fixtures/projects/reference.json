@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1262,
-        "raw_kind": "Throw",
-        "context": "Throw"
+        "byte": 1597,
+        "raw_kind": "Foreach",
+        "context": "Foreach"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "5dcb16329c38038a989792df881135b105a20e59d965126d26a8eb64f20be102"
+      "native_stderr_sha256": "1cbf341e771d7f10cff24966053857bc405afed1b83a7ee3c9f3da8947044c55"
     },
     {
       "project": "symfony",
@@ -333,12 +333,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 383,
-        "raw_kind": "New",
-        "context": "New"
+        "byte": 737,
+        "raw_kind": "QuestionQuestionEqual",
+        "context": "QuestionQuestionEqual"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "16b060fa94fe2dd5bb4250db93ff07ab7397157352dbf298d046ab7e8863452e"
+      "native_stderr_sha256": "cb38981a5353de896c4b83305524a6a892d728d16b85250c40d2117ea0604b03"
     },
     {
       "project": "laravel",
@@ -401,12 +401,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 477,
-        "raw_kind": "New",
-        "context": "New"
+        "byte": 748,
+        "raw_kind": "Ampersand",
+        "context": "Ampersand"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "854648faec7e5455df0988c44d548126d36b8dab8c9d048d62bb9c3fc26574d0"
+      "native_stderr_sha256": "4246d20e22027f8ef82f74d0bc78bdc9fb5e89be065ac9395e28201ecd558fd5"
     },
     {
       "project": "laravel",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 835,
-        "raw_kind": "New",
-        "context": "New"
+        "byte": 917,
+        "raw_kind": "Pipe",
+        "context": "Pipe"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "3eed2370f8c2d7c57baca2adca37aeff1d8c6bb9a49b6a6ed4081edfd8c2bc66"
+      "native_stderr_sha256": "15f1895445dc2db3661bed956df13d026885b73f601ea7e2acfe1a10f968b3c7"
     }
   ]
 }
