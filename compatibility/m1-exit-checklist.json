@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "PHPCS array expression/access maps now have40 exact comparisons over unchanged Mago lexing. Laravel advances from LeftBracket to ColonColon; sample still one report match/seven explicit rejections (Array type, ColonColon, Const, Global, two If, RequireOnce). Member/type/signature and control-flow dependencies next; M1/M2 acceptance remains open"
+    "active_work": "Bounded member declarations add 32 exact PHPCS comparisons. Drupal reaches Colon and Symfony reaches Question; the unchanged sample retains one report match and seven explicit gaps. Signature metadata next; M1/M2 remain incomplete."
   }
 }
