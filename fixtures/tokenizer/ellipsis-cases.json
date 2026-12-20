@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "T_ELLIPSIS fields for final variadic parameters, call/array unpacking and first-class callable syntax; ref/capture/DNF/broader defaults remain explicit gaps; no values execute",
+  "cases": [
+    {
+      "id": "variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e2066282e2e2e24787329207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "typed-variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e20662841202e2e2e247873293a206172726179207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "union-variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e206628417c42202e2e2e247873293a206172726179207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nullable-variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e2066283f41202e2e2e247873293a206172726179207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "callable-variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e20662863616c6c61626c65202e2e2e24787329207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "mixed-parameters",
+      "source_hex": "3c3f7068702066756e6374696f6e206628696e742024782c20737472696e67202e2e2e2472657374293a206172726179207b2072657475726e2024726573743b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "trailing-comma",
+      "source_hex": "3c3f7068702066756e6374696f6e2066282e2e2e2478732c29207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "method",
+      "source_hex": "3c3f70687020636c6173732043207b207075626c6963207374617469632066756e6374696f6e20662873656c66202e2e2e247873293a206172726179207b2072657475726e202478733b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "closure",
+      "source_hex": "3c3f706870202466203d2066756e6374696f6e282e2e2e24787329207b2072657475726e202478733b207d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "static-closure",
+      "source_hex": "3c3f706870202466203d207374617469632066756e6374696f6e28417c42202e2e2e247873293a206172726179207b2072657475726e202478733b207d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "call-unpack",
+      "source_hex": "3c3f7068702072756e282e2e2e247873293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "mixed-call",
+      "source_hex": "3c3f7068702072756e28312c202e2e2e24612c202e2e2e2462293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "variable-call",
+      "source_hex": "3c3f7068702072657475726e20246d6163726f282e2e2e24706172616d6574657273293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "method-call",
+      "source_hex": "3c3f70687020246f2d3e72756e282e2e2e247873293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "constructor",
+      "source_hex": "3c3f706870202478203d206e65772043282e2e2e247873293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "short-array",
+      "source_hex": "3c3f706870202478203d205b2e2e2e24615d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "mixed-array",
+      "source_hex": "3c3f706870202478203d205b2761272c202e2e2e24612c20276b657927203d3e20312c202e2e2e24625d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-array",
+      "source_hex": "3c3f706870202478203d206172726179282e2e2e2461293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested",
+      "source_hex": "3c3f7068702072756e282e2e2e5b2e2e2e2478735d293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "first-class-function",
+      "source_hex": "3c3f706870202466203d2072756e282e2e2e293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "first-class-method",
+      "source_hex": "3c3f706870202466203d20433a3a72756e282e2e2e293b202467203d20246f2d3e72756e282e2e2e293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "first-class-variable",
+      "source_hex": "3c3f706870202466203d202463616c6c61626c65282e2e2e293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f7068702066756e6374696f6e20662841202f2a2074797065202a2f202e2e2e202f2a206e616d65202a2f2024787329207b2072756e282e2e2e202f2a2076616c756573202a2f20247873293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a0966756e6374696f6e20662841092e2e2e247873293a206172726179207b2072657475726e205b2e2e2e2478735d3b207d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "numeric-dot-control",
+      "source_hex": "3c3f706870202478203d20312e2e2e24613b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "intersection-variadic",
+      "source_hex": "3c3f7068702066756e6374696f6e206628412642202e2e2e247873293a206172726179207b2072657475726e202478733b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}

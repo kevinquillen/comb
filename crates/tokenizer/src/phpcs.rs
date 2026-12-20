@@ -409,6 +409,7 @@ fn tokenize_inner<'source>(
             RawKind::Callable if mapping && !name_context(previous) => {
                 ("T_CALLABLE", Code::Native(345))
             }
+            RawKind::DotDotDot if mapping => ("T_ELLIPSIS", Code::Native(404)),
             RawKind::New if mapping => ("T_NEW", Code::Native(284)),
             RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),

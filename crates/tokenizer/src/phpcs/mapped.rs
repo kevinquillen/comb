@@ -82,7 +82,7 @@ pub struct MappedToken<'source> {
 /// and unported expressions fail explicitly.
 /// Parameters/properties and return types admit ordinary, nullable and flat compound types,
 /// with bounded literal defaults and return statements. Untyped constants are supported.
-/// Hooks, promotion, DNF/reference/variadic declarations, trait composition and anonymous
+/// Hooks, promotion, DNF/reference declarations, trait composition and anonymous
 /// classes fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
@@ -112,7 +112,10 @@ pub struct MappedToken<'source> {
 /// Nullable compounds, mixed operator families and DNF remain explicit gaps.
 /// Ordinary anonymous/static closures share signature/scope maps, retain lexical
 /// T_FUNCTION identity and use mapped T_CLOSURE condition codes. Capture lists,
-/// reference/variadic closures and arrow functions remain explicit gaps.
+/// reference closures and arrow functions remain explicit gaps.
+/// Final variadic parameters, call/array unpacking and first-class callable forms
+/// retain T_ELLIPSIS fields; no arguments, arrays or callables are evaluated/created.
+/// Variadic defaults, non-final parameters and reference signatures fail explicitly.
 /// No PHP or source execution occurs.
 ///
 /// ```
@@ -274,12 +277,12 @@ pub fn tokenize<'source>(
             nesting.push((i, closer(token)?));
         }
     }
-    let mut type_markers = vec![false; tokens.len()];
+    let mut declaration_markers = vec![false; tokens.len()];
     let mut scope_start = vec![None; tokens.len()];
     let mut scope_end = vec![None; tokens.len()];
     for i in 0..tokens.len() {
         let body = match tokens[i].scalar.name {
-            "T_FUNCTION" => signatures::body(&tokens, i, &mut type_markers)?,
+            "T_FUNCTION" => signatures::body(&tokens, i, &mut declaration_markers)?,
             "T_CLASS" | "T_TRAIT" => class_body(&tokens, i)?,
             "T_IF" | "T_ELSEIF" => conditionals::body(&tokens, i)?,
             "T_FOREACH" => iteration::body(&tokens, i)?,
@@ -345,17 +348,17 @@ pub fn tokenize<'source>(
             conditions.push((owner, codes[owner]));
         }
     }
-    members::validate(&tokens, &mut type_markers)?;
+    members::validate(&tokens, &mut declaration_markers)?;
     for (index, token) in tokens.iter().enumerate() {
         if matches!(token.scalar.name, "T_COLON" | "T_NULLABLE" | "T_CALLABLE")
-            && !type_markers[index]
+            && !declaration_markers[index]
         {
             return Err(unsupported(token));
         }
     }
-    types::retokenize(&mut tokens, &type_markers);
-    expressions::validate(&tokens)?;
+    types::retokenize(&mut tokens, &declaration_markers);
     arrays(&mut tokens)?;
+    expressions::validate(&tokens, &declaration_markers)?;
     Ok(tokens)
 }
 

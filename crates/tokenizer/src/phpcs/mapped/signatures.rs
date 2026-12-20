@@ -3,7 +3,8 @@ use super::{Error, MappedToken, Relationship, closer, members, next, types, unsu
 
 /// Validate an admitted function/closure signature and locate its following curly body.
 /// Ordinary/nullable/flat compound types, variables, admitted defaults and trailing commas
-/// are supported. References, variadics, promotion, DNF types and semicolon
+/// and final variadic parameters without defaults are supported. References, promotion,
+/// DNF types and semicolon
 /// methods remain errors. Relationship indexes are established before this pass.
 pub(super) fn body(
     tokens: &[MappedToken<'_>],
@@ -22,14 +23,22 @@ pub(super) fn body(
     let close = closer(&tokens[owner])?;
     let mut cursor = step(open + 1)?;
     while cursor < close {
-        if tokens[cursor].scalar.name != "T_VARIABLE" {
+        if !matches!(tokens[cursor].scalar.name, "T_VARIABLE" | "T_ELLIPSIS") {
             cursor = types::end(tokens, cursor, markers)?;
+        }
+        let variadic = tokens[cursor].scalar.name == "T_ELLIPSIS";
+        if variadic {
+            markers[cursor] = true;
+            cursor = step(cursor + 1)?;
         }
         if tokens[cursor].scalar.name != "T_VARIABLE" {
             return Err(unsupported(&tokens[cursor]));
         }
         cursor = step(cursor + 1)?;
         if tokens[cursor].scalar.name == "T_EQUAL" {
+            if variadic {
+                return Err(unsupported(&tokens[cursor]));
+            }
             cursor = members::default_end(tokens, step(cursor + 1)?, close)?;
         }
         if cursor == close {
@@ -39,6 +48,9 @@ pub(super) fn body(
             return Err(unsupported(&tokens[cursor]));
         }
         cursor = step(cursor + 1)?;
+        if variadic && cursor != close {
+            return Err(unsupported(&tokens[cursor]));
+        }
     }
     cursor = step(close + 1)?;
     if tokens[cursor].scalar.name == "T_COLON" {

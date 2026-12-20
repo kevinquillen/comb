@@ -4,13 +4,33 @@ use super::{Error, MappedToken, closer, next, unsupported};
 /// Require nonempty construct/loading operands, bounded globals and ordinary class access.
 /// Ordinary names, self/parent/static and variable classes support ordinary names
 /// or variable members. Dynamic braces and contextual keyword names fail closed.
-pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
+/// Declaration markers distinguish variadic parameters from expression ellipses.
+pub(super) fn validate(tokens: &[MappedToken<'_>], admitted: &[bool]) -> Result<(), Error> {
     let mut previous: Option<usize> = None;
     for (index, token) in tokens.iter().enumerate() {
         if token.scalar.comment.is_some()
             || matches!(token.scalar.name, "T_WHITESPACE" | "T_COMMENT")
         {
             continue;
+        }
+        if token.scalar.name == "T_ELLIPSIS" && !admitted[index] {
+            let left = previous.ok_or_else(|| unsupported(token))?;
+            let right = next(tokens, index + 1).ok_or_else(|| unsupported(token))?;
+            if !matches!(
+                tokens[left].scalar.name,
+                "T_OPEN_PARENTHESIS" | "T_OPEN_SHORT_ARRAY" | "T_COMMA"
+            ) || matches!(
+                tokens[right].scalar.name,
+                "T_COMMA"
+                    | "T_SEMICOLON"
+                    | "T_CLOSE_SHORT_ARRAY"
+                    | "T_CLOSE_SQUARE_BRACKET"
+                    | "T_CLOSE_CURLY_BRACKET"
+            ) || (tokens[right].scalar.name == "T_CLOSE_PARENTHESIS"
+                && tokens[left].scalar.name != "T_OPEN_PARENTHESIS")
+            {
+                return Err(unsupported(token));
+            }
         }
         if matches!(token.scalar.name, "T_EMPTY" | "T_ISSET" | "T_UNSET") {
             let open = next(tokens, index + 1).ok_or_else(|| unsupported(token))?;
