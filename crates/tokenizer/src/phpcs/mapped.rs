@@ -5,6 +5,7 @@
 //! copyright and BSD-3-Clause terms are retained in THIRD_PARTY_NOTICES.md and
 //! compatibility/oracle/PHPCS-LICENSE.txt.
 mod conditionals;
+mod expressions;
 mod members;
 mod signatures;
 mod types;
@@ -89,7 +90,9 @@ pub struct MappedToken<'source> {
 /// General PHP syntax and auxiliary tokenizer state remain unsupported.
 /// Braced if/elseif/else predicates and bodies retain their owner/scope fields.
 /// Unbraced/alternate forms, separate else-if spelling and other control structures
-/// remain explicit gaps. No PHP or source execution occurs.
+/// remain explicit gaps. Admitted arithmetic/coalescing and ordinary static access
+/// preserve PHPCS identities, including self/parent/static and ::class contexts.
+/// No PHP or source execution occurs.
 ///
 /// ```
 /// use comb_tokenizer::phpcs::mapped::{self, Relationship};
@@ -314,6 +317,7 @@ pub fn tokenize<'source>(
             return Err(unsupported(token));
         }
     }
+    expressions::validate(&tokens)?;
     arrays(&mut tokens)?;
     Ok(tokens)
 }

@@ -101,12 +101,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1707,
-        "raw_kind": "Asterisk",
-        "context": "Asterisk"
+        "byte": 1845,
+        "raw_kind": "FloatCast",
+        "context": "FloatCast"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "4769dca934b0a96debd7f0d3268cf511e9033affb3612cf91d3e25efe23c5544"
+      "native_stderr_sha256": "ab8e045e6d1fc0d8bbeba8fe24c7be9a9020252cac38033df86a6e7c948f50a7"
     },
     {
       "project": "wordpress",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1240,
-        "raw_kind": "QuestionQuestion",
-        "context": "QuestionQuestion"
+        "byte": 1262,
+        "raw_kind": "Throw",
+        "context": "Throw"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "61b29d1a8db642ecdc4ee4fcf35d6049b7f14216deb497f9f994671f1bf7b011"
+      "native_stderr_sha256": "5dcb16329c38038a989792df881135b105a20e59d965126d26a8eb64f20be102"
     },
     {
       "project": "symfony",
@@ -333,12 +333,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 298,
-        "raw_kind": "ColonColon",
-        "context": "ColonColon"
+        "byte": 383,
+        "raw_kind": "New",
+        "context": "New"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "baf8d020808c34884af8e2416bdb9e1f91bacaaaa6dd72fcbb8b006dd4d468f8"
+      "native_stderr_sha256": "16b060fa94fe2dd5bb4250db93ff07ab7397157352dbf298d046ab7e8863452e"
     },
     {
       "project": "laravel",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 529,
-        "raw_kind": "ColonColon",
-        "context": "ColonColon"
+        "byte": 835,
+        "raw_kind": "New",
+        "context": "New"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "0510e43f5694976dc0e1f9a17a4f3c073f3b502bd4a3b8f3119a341c52add77d"
+      "native_stderr_sha256": "3eed2370f8c2d7c57baca2adca37aeff1d8c6bb9a49b6a6ed4081edfd8c2bc66"
     }
   ]
 }

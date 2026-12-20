@@ -249,6 +249,20 @@ fn tokenize_inner<'source>(
                     ("T_STRING", Code::Native(262))
                 }
             }
+            RawKind::Asterisk if mapping => ("T_MULTIPLY", Code::Custom("PHPCS_T_MULTIPLY")),
+            RawKind::Plus if mapping => ("T_PLUS", Code::Custom("PHPCS_T_PLUS")),
+            RawKind::Minus if mapping => ("T_MINUS", Code::Custom("PHPCS_T_MINUS")),
+            RawKind::Slash if mapping => ("T_DIVIDE", Code::Custom("PHPCS_T_DIVIDE")),
+            RawKind::Percent if mapping => ("T_MODULUS", Code::Custom("PHPCS_T_MODULUS")),
+            RawKind::AsteriskAsterisk if mapping => ("T_POW", Code::Native(406)),
+            RawKind::QuestionQuestion if mapping => ("T_COALESCE", Code::Native(405)),
+            RawKind::ColonColon if mapping => ("T_DOUBLE_COLON", Code::Native(402)),
+            RawKind::Self_ if mapping && !name_context(previous) => {
+                ("T_SELF", Code::Custom("PHPCS_T_SELF"))
+            }
+            RawKind::Parent if mapping && !name_context(previous) => {
+                ("T_PARENT", Code::Custom("PHPCS_T_PARENT"))
+            }
             RawKind::If if mapping => ("T_IF", Code::Native(287)),
             RawKind::ElseIf if mapping => ("T_ELSEIF", Code::Native(288)),
             RawKind::Else if mapping => ("T_ELSE", Code::Native(289)),
@@ -286,6 +300,9 @@ fn tokenize_inner<'source>(
             }
             RawKind::Null if mapping && !name_context(previous) => {
                 ("T_NULL", Code::Custom("PHPCS_T_NULL"))
+            }
+            RawKind::Class if mapping && previous == "T_DOUBLE_COLON" => {
+                ("T_STRING", Code::Native(262))
             }
             RawKind::Class if mapping => ("T_CLASS", Code::Native(336)),
             RawKind::Trait if mapping => ("T_TRAIT", Code::Native(337)),
@@ -344,6 +361,7 @@ fn tokenize_inner<'source>(
                     | "T_EXTENDS"
                     | "T_IMPLEMENTS"
                     | "T_CONST"
+                    | "T_DOUBLE_COLON"
             )
             || raw.tokens()[index + 1..]
                 .iter()
@@ -460,5 +478,6 @@ fn name_context(previous: &str) -> bool {
             | "T_EXTENDS"
             | "T_IMPLEMENTS"
             | "T_AS"
+            | "T_DOUBLE_COLON"
     )
 }
