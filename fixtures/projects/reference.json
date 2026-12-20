@@ -38,12 +38,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 268,
-        "raw_kind": "RequireOnce",
-        "context": "RequireOnce"
+        "byte": 320,
+        "raw_kind": "Function",
+        "context": "Function"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "2873664492176fa847616dad3319c293e40ad7ee00386b0669710b76f0cdf1b3"
+      "native_stderr_sha256": "87c649305d5188301323fa77642987b560379976563be5bb8ef599a8dfc3ad65"
     },
     {
       "project": "drupal",
@@ -190,12 +190,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 312,
-        "raw_kind": "Global",
-        "context": "Global"
+        "byte": 355,
+        "raw_kind": "Instanceof",
+        "context": "Instanceof"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "4191785b28de6b4cee162aed42d480801427ec2a6e65b27d77ac5fcd56d69c5e"
+      "native_stderr_sha256": "487003374cbed87bab059047275c9ba7cbc88ef9406f6e4ce16c0df6aa53d187"
     },
     {
       "project": "symfony",

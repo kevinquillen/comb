@@ -30,7 +30,8 @@ and qualified names, closed annotation-free docblocks and bounded named class/tr
 scopes with simple methods, long/short array expressions and access, and bounded
 properties/untyped class constants and ordinary named signatures with simple or
 nullable types and admitted defaults/returns, braced if/elseif/else maps, and
-bounded arithmetic/coalescing/static access, named construction, throw expressions and current/legacy casts.
+bounded arithmetic/coalescing/static access, named construction, throw expressions, current/legacy casts, simple globals and include/require
+expressions with magic constants and concatenation.
 Mago supplies the raw tokens; Comb adapts PHPCS metadata.
 Whole bundled standards,
 general syntax, fixing, annotations,
@@ -151,6 +152,7 @@ cargo xtask parity --suite tokenizer-conditionals
 cargo xtask parity --suite tokenizer-expressions
 cargo xtask parity --suite tokenizer-construction
 cargo xtask parity --suite tokenizer-casts
+cargo xtask parity --suite tokenizer-loading
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

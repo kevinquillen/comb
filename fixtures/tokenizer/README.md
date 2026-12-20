@@ -211,3 +211,11 @@ unsupported PHP bad characters. Actual PHP boundary observations remain in the
 ignored cast-boundaries artifacts and are hashed in the baseline. No cast or
 source executes; legacy token support does not imply PHP evaluation validity.
 See ADR 0077.
+
+Loading cases bind actual PHPCS lexical/mapped fields in loading-cases.json and
+loading-reference.json:19 sources/349 tokens,38 comparisons across both PHPCS and
+PHPCBF modes via `parity --suite tokenizer-loading`. They cover ordinary global
+lists/trivia, include/require forms, parenthesized/nested path operands, magic
+constants/case, concatenation, named scopes/conditions and CRLF/tabs. No included
+file is read or magic constant resolved. Dynamic globals, empty operands, broader
+defaults/contextual names and __PROPERTY__ remain explicit gaps. See ADR 0078.
