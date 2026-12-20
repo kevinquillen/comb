@@ -126,6 +126,15 @@ fn cast_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare global/loading/path tokens as data, without resolving magic constants or includes.
+#[test]
+fn loading_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/loading-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/loading-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -621,4 +630,41 @@ fn cast_boundaries_fail_closed() {
         );
     }
     assert!(comb_tokenizer::phpcs::tokenize(b"<?php (int) $v;", b"\n", 0).is_err());
+}
+
+/// Reject dynamic globals, missing loading operands, contextual names and wider defaults.
+#[test]
+fn loading_boundaries_fail_closed() {
+    for source in [
+        "<?php global;",
+        "<?php global $a",
+        "<?php global $a,;",
+        "<?php global name;",
+        "<?php global $$name;",
+        "<?php global ${name};",
+        "<?php global $a = 1;",
+        "<?php require;",
+        "<?php include;",
+        "<?php require();",
+        "<?php include_once( /* none */ );",
+        "<?php Foo::global;",
+        "<?php function __FILE__() {}",
+        "<?php function f($x = __DIR__) {}",
+        "<?php class C { public $x = 'a' . 'b'; }",
+        "<?php $x .= 'a';",
+        "<?php __PROPERTY__;",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php global $a;".as_slice(),
+        b"<?php require 'file';",
+        b"<?php __DIR__;",
+        b"<?php 'a' . 'b';",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
 }

@@ -322,6 +322,46 @@ fn tokenize_inner<'source>(
             RawKind::GreaterThanEqual if mapping => ("T_IS_GREATER_OR_EQUAL", Code::Native(375)),
             RawKind::Colon if mapping => ("T_COLON", Code::Custom("PHPCS_T_COLON")),
             RawKind::Question if mapping => ("T_NULLABLE", Code::Custom("PHPCS_T_NULLABLE")),
+            RawKind::Global if mapping && !name_context(previous) => {
+                ("T_GLOBAL", Code::Native(320))
+            }
+            RawKind::Include if mapping && !name_context(previous) => {
+                ("T_INCLUDE", Code::Native(272))
+            }
+            RawKind::IncludeOnce if mapping && !name_context(previous) => {
+                ("T_INCLUDE_ONCE", Code::Native(273))
+            }
+            RawKind::Require if mapping && !name_context(previous) => {
+                ("T_REQUIRE", Code::Native(275))
+            }
+            RawKind::RequireOnce if mapping && !name_context(previous) => {
+                ("T_REQUIRE_ONCE", Code::Native(276))
+            }
+            RawKind::DirConstant if mapping && !name_context(previous) => {
+                ("T_DIR", Code::Native(348))
+            }
+            RawKind::FileConstant if mapping && !name_context(previous) => {
+                ("T_FILE", Code::Native(347))
+            }
+            RawKind::LineConstant if mapping && !name_context(previous) => {
+                ("T_LINE", Code::Native(346))
+            }
+            RawKind::FunctionConstant if mapping && !name_context(previous) => {
+                ("T_FUNC_C", Code::Native(352))
+            }
+            RawKind::MethodConstant if mapping && !name_context(previous) => {
+                ("T_METHOD_C", Code::Native(351))
+            }
+            RawKind::ClassConstant if mapping && !name_context(previous) => {
+                ("T_CLASS_C", Code::Native(349))
+            }
+            RawKind::TraitConstant if mapping && !name_context(previous) => {
+                ("T_TRAIT_C", Code::Native(350))
+            }
+            RawKind::NamespaceConstant if mapping && !name_context(previous) => {
+                ("T_NS_C", Code::Native(354))
+            }
+            RawKind::Dot if mapping => ("T_STRING_CONCAT", Code::Custom("PHPCS_T_STRING_CONCAT")),
             RawKind::New if mapping => ("T_NEW", Code::Native(284)),
             RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
