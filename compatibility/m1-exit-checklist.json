@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Flat compound types add 52 exact PHPCS comparisons. Drupal Bytes now matches the complete LineEndings report alongside the WordPress control; six explicit gaps remain (Function, DoubleQuote, Question, Try, Match, DotDotDot). Closures/ternaries and remaining observed gaps next; M1/M2 remain incomplete."
+    "active_work": "Ordinary closures add 48 exact PHPCS comparisons. Both selected Drupal files and the WordPress control match complete LineEndings reports; five explicit gaps remain (DoubleQuote, Question, Try, Match, DotDotDot). Project summary counts/blockers are regression-bound to receipts. Ternaries and remaining observed gaps next; M1/M2 remain incomplete."
   }
 }

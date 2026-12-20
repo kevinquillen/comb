@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Ordinary anonymous/static closure maps with lexical T_FUNCTION retained and mapped T_CLOSURE conditions; capture/ref/variadic/arrow forms remain explicit gaps; no source executes",
+  "raw_lexer": "Pinned Mago1.40.0, unchanged",
+  "source_cases": 24,
+  "tokens_in_compact_reference": 708,
+  "auxiliary_state_compared": false,
+  "gates": {
+    "unit_integration": 362,
+    "doctests": 24,
+    "fmt": "passed",
+    "clippy": "passed",
+    "rustdoc": "passed",
+    "build": "passed",
+    "full_parity": "BLOCKED",
+    "M1": "incomplete",
+    "M2": "incomplete"
+  },
+  "benchmark_artifacts": [],
+  "speedup_claim": false,
+  "new_registry_dependencies": false,
+  "oracle_pin_changed": false,
+  "source_mutations": false,
+  "tokenizer-closures": {
+    "artifacts": ".artifacts/tokenizer-closures-1797801532038295963-506489",
+    "context_sha256": "26e21094abc690272e56ce2db13a791eaa055899abb18cf74e07e5391b0a1409",
+    "summary_sha256": "9a411a1b9d4912521be757a6a6fc10922dee2ca39b00d925e3058222a896c39d",
+    "native_comparisons": 48,
+    "mismatches": 0
+  },
+  "tokenizer-types": {
+    "artifacts": ".artifacts/tokenizer-types-1797801532310551966-506756",
+    "context_sha256": "348060cb61629f58e995cefb934f426021d320d19fb025d246873cf2151cdccb",
+    "summary_sha256": "e4b326e42e7a9e9d69256b034e2a3c7d78657c7e0464e2c8b2b35ab49e5e2e1d",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "tokenizer-constructs": {
+    "artifacts": ".artifacts/tokenizer-constructs-1797801533000292265-507076",
+    "context_sha256": "af8e87cb21b28e5116801e6d9bccf4cb3de726759e06ec0ad8f79497903d235e",
+    "summary_sha256": "d667a29350f7dc492ea9e1f62e5a571ed6e00ae009325ec0b04914968c173d58",
+    "native_comparisons": 40,
+    "mismatches": 0
+  },
+  "tokenizer-iteration": {
+    "artifacts": ".artifacts/tokenizer-iteration-1797801530879874395-506097",
+    "context_sha256": "841af743920318bc7f9aed4dfbbcc939075563b7cf0d8fb2f94edeae030d2e94",
+    "summary_sha256": "b40bf611f40dffd98f7d34e0ca7f83f4eefa493b4eb2bfb134f220c89195d327",
+    "native_comparisons": 38,
+    "mismatches": 0
+  },
+  "tokenizer-operators": {
+    "artifacts": ".artifacts/tokenizer-operators-1797801531349659934-506633",
+    "context_sha256": "d70ed72ccecb736b08801909611f1c2c3cc14147e7818f814ff9cea253b91e15",
+    "summary_sha256": "b2592ce7364cccea800f6897218610413009ae6879e350d5dbd3085b586ba626",
+    "native_comparisons": 46,
+    "mismatches": 0
+  },
+  "tokenizer-loading": {
+    "artifacts": ".artifacts/tokenizer-loading-1797801532383537655-506872",
+    "context_sha256": "18f01ade26934c98e45cfcbf94d307ea769d9402270538dd54341d6b3f400832",
+    "summary_sha256": "5a89e016c2933daed9a3d40fe413ddd4c443847e5ac812a67b7bc08c9731ca21",
+    "native_comparisons": 38,
+    "mismatches": 0
+  },
+  "tokenizer-casts": {
+    "artifacts": ".artifacts/tokenizer-casts-1797801530897119388-506220",
+    "context_sha256": "6ea52c00e5705700602dc1684c1ee37b42eae9876828fbbb02217ac5a57a81a5",
+    "summary_sha256": "c0cd2482a8ccff3cb23ce18774ecba38d3141ec0dddc6f0edf07f0c431f2ad45",
+    "native_comparisons": 42,
+    "mismatches": 0
+  },
+  "tokenizer-construction": {
+    "artifacts": ".artifacts/tokenizer-construction-1797801533092392077-507365",
+    "context_sha256": "eb7f986df09301537f68b719324ffdbe21908bed6c121da879ebaff2aefa6abd",
+    "summary_sha256": "414a5831893d85bdb761cc9584bc27b101d541232d9f50483f4b388b69893637",
+    "native_comparisons": 30,
+    "mismatches": 0
+  },
+  "tokenizer-expressions": {
+    "artifacts": ".artifacts/tokenizer-expressions-1797801530923699126-506507",
+    "context_sha256": "671c8cd0bc56731518c59ca836ecb7d37d73f9eb8911ac0363375bbd0e50dc81",
+    "summary_sha256": "02923e7e1439bcba760d9ccd5e14a04e7d4f2723d28e9e6c0e135c7d8e46cfb3",
+    "native_comparisons": 36,
+    "mismatches": 0
+  },
+  "tokenizer-conditionals": {
+    "artifacts": ".artifacts/tokenizer-conditionals-1797801526835891331-505931",
+    "context_sha256": "706c68023dd7f46ca19dbbafdc32be859c1c745f544e09c3c75ab0700bee112a",
+    "summary_sha256": "9c5c4cba6d7fef6bbe0b25760fb17a2234a122acaa928e245ae1802977330c0e",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-signatures": {
+    "artifacts": ".artifacts/tokenizer-signatures-1797801532022307592-506634",
+    "context_sha256": "be475605a71a269df676d88b52537c6d2234d2d981592db5e05f6ca77c4b64f9",
+    "summary_sha256": "46ddc7428c0e9ce6adf2704be4fee857c97216aebb980023d053fa6b79b964af",
+    "native_comparisons": 36,
+    "mismatches": 0
+  },
+  "tokenizer-members": {
+    "artifacts": ".artifacts/tokenizer-members-1797801533539302137-507074",
+    "context_sha256": "86cefe08eb36262c7b41bc2b586f5de298c3ed38eac5fd086e3415be65737f14",
+    "summary_sha256": "26926cca6bf28eb8a574f3af3ab187d9f9f3b1ba6dbea6b7cd123c9cc4c73331",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-arrays": {
+    "artifacts": ".artifacts/tokenizer-arrays-1797801529659555303-506041",
+    "context_sha256": "b6908869c1afcbeafdd13219d1034d3f34f828d704ed978a8e6bf763406ee91d",
+    "summary_sha256": "130ad49ff72fdb73905bbdec070fdcdc29c6e8669cdbfb5dd2d219d5dda694cc",
+    "native_comparisons": 40,
+    "mismatches": 0
+  },
+  "tokenizer-classes": {
+    "artifacts": ".artifacts/tokenizer-classes-1797801533092452818-507236",
+    "context_sha256": "9ca64cccf1853b63acd22b3eff24bbf8cb4fe66b4e8cb0fac63862c81ee9394d",
+    "summary_sha256": "e07ae63338b7a72ca86a507a9da115720fd5c6aad6f10554ce01aa03ec022601",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-docblocks": {
+    "artifacts": ".artifacts/tokenizer-docblocks-1797801532181779569-506868",
+    "context_sha256": "1802218b5b8730db7937e4a7357c3c428fc372db64e73d051fad56fe84ed632a",
+    "summary_sha256": "4b71b5dd07304e01cbc93497c615014158181166ea7e5ee319f726af21b03063",
+    "native_comparisons": 32,
+    "mismatches": 0
+  },
+  "tokenizer-namespaces": {
+    "artifacts": ".artifacts/tokenizer-namespaces-1797801528671082082-506038",
+    "context_sha256": "675d91deba0aec2d0acbd8a6f2698b5999417b4b667f0d03dec470393f647bc1",
+    "summary_sha256": "902676f151300b5b4bca02ef8f0aa1ce356639b8846d7b2b65e045251ea5d12e",
+    "native_comparisons": 24,
+    "mismatches": 0
+  },
+  "tokenizer-functions": {
+    "artifacts": ".artifacts/tokenizer-functions-1797801531525794344-506300",
+    "context_sha256": "531efaf45b554856ec2289b03201af95d07d2e8c38bcf910bc269b596ebc6912",
+    "summary_sha256": "518ee38ec97ddede949d020d7432407ad694d68fea715ff5802ccd0cb41247ee",
+    "native_comparisons": 18,
+    "mismatches": 0
+  },
+  "tokenizer-flat": {
+    "artifacts": ".artifacts/tokenizer-flat-1797801532050784812-506773",
+    "context_sha256": "52230ea3f056787200ef4ff8e4ccf31c796be40ed7cd04cb2a6f82268622509a",
+    "summary_sha256": "794751cb6a097f6e9d5f7207f8a4a6e00edc62eeb58a543e7f38bf5e1d9e9951",
+    "native_comparisons": 52,
+    "mismatches": 0
+  },
+  "line-endings-engine": {
+    "artifacts": ".artifacts/line-endings-engine-1797801533089191784-507351",
+    "context_sha256": "aa441082de6fe2325ff7b86d34a3d53e4eeb22b0ae6abe49a974bf473941b699",
+    "summary_sha256": "1fb7baf6035d4834b03aa8696364a6dde87eae2cb36e8261f1e932045dcf254b",
+    "native_comparisons": 17,
+    "mismatches": 0
+  },
+  "native-cli": {
+    "artifacts": ".artifacts/native-cli-1797801530992819149-507075",
+    "context_sha256": "59f9d78ac990e36a248a2cc6f6dafc0242013fcffb98078648ea528f18543420",
+    "summary_sha256": "022a381213928a2eaf7a976b42f3b31a38ac7d0bbe76ccd5030488c1f23afed3",
+    "native_comparisons": 25,
+    "mismatches": 0
+  },
+  "line-endings-batch": {
+    "artifacts": ".artifacts/line-endings-batch-1797801531117524864-506263",
+    "context_sha256": "69928c303ddb9f44c7b96cb2b54d8b4776b118621d2f5b4804d31756787370ae",
+    "summary_sha256": "d2a764b109e1725040fb828b0f982e4ee62f640120ebfcc52d8787841ca515b5",
+    "native_comparisons": 2,
+    "mismatches": 0
+  },
+  "native_token_comparisons": 48,
+  "project_probes": {
+    "artifacts": ".artifacts/project-probes-1797801532455486235-506766",
+    "context_sha256": "b3fc44976147de99a3c83abb0fd485e71864ead753e7bc13bb37a8cc9309365a",
+    "summary_sha256": "2367ed8a818f676a6f4bf030dd4ae4f024916ea92e19d1f51c103671047e1e23",
+    "native_comparisons": 3,
+    "mismatches": 0,
+    "explicit_native_rejections": 5,
+    "first_blockers": {
+      "DotDotDot": 1,
+      "DoubleQuote": 1,
+      "Match": 1,
+      "Question": 1,
+      "Try": 1
+    },
+    "blocked_batch": {
+      "native_status": "explicit_rejection_no_partial_report",
+      "native_exit_code": 16,
+      "oracle_exit_code": 1,
+      "oracle_totals": {
+        "errors": 8,
+        "warnings": 0,
+        "fixable": 8
+      },
+      "oracle_report_sha256": "0fbc9d00f061255ac768cbdccb27c523ae7698f442c945faf330276b5353ba4b",
+      "passing_native_report_comparison": false
+    }
+  },
+  "reviewed_project_changes": [
+    {
+      "project": "drupal",
+      "id": "entry",
+      "changes": {
+        "native_stderr_sha256": {
+          "before": "87c649305d5188301323fa77642987b560379976563be5bb8ef599a8dfc3ad65",
+          "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native_exit_code": {
+          "before": 16,
+          "after": 1
+        },
+        "native": {
+          "before": {
+            "status": "rejected",
+            "byte": 320,
+            "raw_kind": "Function",
+            "context": "Function"
+          },
+          "after": {
+            "status": "compared"
+          }
+        }
+      }
+    }
+  ],
+  "initial_native_failure": {
+    "log": ".artifacts/closure-initial/native-test.log",
+    "log_sha256": "b27a6dac8d5123f8c951af350fed738632814f0e1c78c876fc972b84f931204e",
+    "exit_code": 101,
+    "position": 11,
+    "oracle_capture": ".artifacts/closure-initial/phpcs.json",
+    "oracle_sha256": "ec10c7783d7c8448386d046b2050cc88d6b4768a5557cc58c80585572dd965f4"
+  },
+  "initial_cli_oracle": {
+    "report": ".artifacts/closure-cli-oracle/report.json",
+    "sha256": "bf19bd8d34bb40a7f968d2ee8b1f306d927d7b81a47c76402b33ec24cb872fb5",
+    "exit_code": 1
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "b13308ff9e2e365d7619bbb9142b62a7b69f973489c50f9d00d6b89f48e74750",
+    "Cargo.lock": "70579e941b3c40421140f77dea11d6d8bf322ffc906e6a5d6ee25c3649a04343",
+    "THIRD_PARTY_NOTICES.md": "585a67c2a49f61b905ab6c1c3f9e7c0f67ff37f0bcdb1ffb1df1c375910aed81",
+    "crates/engine/tests/line_endings.rs": "eee8a5b453fe10a24161b57c80aeebdd66362ee32900ff729dbd5752947aaf3c",
+    "crates/tokenizer/src/lib.rs": "bb1d1ff23e0da85477409d2e758257783ec50c942a3c2b5cb9a8142c20750003",
+    "crates/tokenizer/src/phpcs.rs": "dfd9ced5700f8bd12c55243560d7adb3f9981706f2b19ba714df3f584ec6deea",
+    "crates/tokenizer/src/phpcs/mapped.rs": "0d3a6b4f41ac23a4c200f455e0175128df0d8bcf79f39051acbd33a77c41ee6a",
+    "crates/tokenizer/src/phpcs/mapped/members.rs": "c1f65c068054385e9e25af374bedb561db695f347276491f27ac3217671cf2d4",
+    "crates/tokenizer/src/phpcs/mapped/signatures.rs": "50a8acff0f23afea86c0b72dafac9c18ac2c6307e94ffa6f71c27257233423a8",
+    "crates/tokenizer/tests/function_maps.rs": "0c25aa4676098ff7ed4571c514a2b406111d2689a236a3c63f9bc7b05d9f7217",
+    "crates/xtask/src/main.rs": "feeaaa8b21618c2a8168dcc60e68522c20d91003b56cb30bdbce2b1608397445",
+    "crates/xtask/src/project_probes.rs": "0ce0368f89524f909981e8fe5ef78468ef04ab42027f1960911fade24a877c42",
+    "crates/xtask/src/tokenizer_parity.rs": "3d46bb899fcf68b1abe8bcf322cf2f5e71c692506b8999dfe61f005a9cbe3555",
+    "fixtures/engine/native-cli-reference.json": "0a1f1589699f6ac9c358f73ceb1f334066926d86f69e0211a22477e36d5946a7",
+    "fixtures/engine/native-cli.json": "c867c4b02db78d156bf146bd7d316df306bf00b23d250b1c12f6a3497188cce8",
+    "fixtures/projects/reference.json": "ab3042e5b397997b45914615b4fe1ae9d139cff36a0c74894b7adfddcb027e2b",
+    "fixtures/projects/sources.json": "8a41e5c8196581289496bb662c01c588e6a478437369bfb7b5c306d9ce818fd9",
+    "fixtures/tokenizer/closure-cases.json": "7bd9e4a298fadbf799d47341fddb56fcd5c588f1363f6ebe0731a98ee87c0be9",
+    "fixtures/tokenizer/closure-reference.json": "8115e7f157ab8d6b09969fc6593549fce383fccc0af3063ce37e5f6e0c187ba2"
+  },
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test --workspace --locked",
+    "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked",
+    "cargo build --workspace --locked",
+    "comb-xtask parity --suite tokenizer-closures",
+    "comb-xtask parity --suite tokenizer-types",
+    "comb-xtask parity --suite tokenizer-constructs",
+    "comb-xtask parity --suite tokenizer-iteration",
+    "comb-xtask parity --suite tokenizer-operators",
+    "comb-xtask parity --suite tokenizer-loading",
+    "comb-xtask parity --suite tokenizer-casts",
+    "comb-xtask parity --suite tokenizer-construction",
+    "comb-xtask parity --suite tokenizer-expressions",
+    "comb-xtask parity --suite tokenizer-conditionals",
+    "comb-xtask parity --suite tokenizer-signatures",
+    "comb-xtask parity --suite tokenizer-members",
+    "comb-xtask parity --suite tokenizer-arrays",
+    "comb-xtask parity --suite tokenizer-classes",
+    "comb-xtask parity --suite tokenizer-docblocks",
+    "comb-xtask parity --suite tokenizer-namespaces",
+    "comb-xtask parity --suite tokenizer-functions",
+    "comb-xtask parity --suite tokenizer-flat",
+    "comb-xtask parity --suite line-endings-engine",
+    "comb-xtask parity --suite native-cli",
+    "comb-xtask parity --suite line-endings-batch",
+    "comb-xtask parity --suite project-probes",
+    "comb-xtask inventory --check",
+    "comb-xtask coverage --check",
+    "comb-xtask status --review",
+    "comb-xtask status --check",
+    "comb-xtask parity --suite all (BLOCKED)"
+  ],
+  "stale_project_metadata_regression": {
+    "log": ".artifacts/closure-initial/stale-project-metadata.log",
+    "log_sha256": "70b939b66724f38fa6628c8071448f85fafe31740fd1e8ea4ec6591244fcf6f6",
+    "exit_code": 101,
+    "observed_summary_count": 2,
+    "reviewed_receipt_count": 3,
+    "final_workspace_tests": "passed"
+  }
+}

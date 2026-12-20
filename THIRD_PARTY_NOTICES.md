@@ -37,6 +37,8 @@ Empty/isset/unset identities and parenthesis owners follow the pinned PHP/base
 tokenizers under these BSD notices; native analysis never evaluates their operands.
 Flat compound-type operator retokenization and callable/contextual atoms follow
 pinned PHP.php type detection under these BSD notices; type names never resolve.
+Ordinary closure mapped retokenization and condition-code cleanup follow pinned
+PHP.php processAdditional under the same BSD notices; closures never execute.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned

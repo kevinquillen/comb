@@ -63,12 +63,11 @@ hex. They include the unchanged first upstream LineEndings fixture at tab widths
 zero and four, nested function scopes, nested calls, argument lists and comments.
 The source fixture path/hash is checked against the pinned checkout.
 
-The new `comb_tokenizer::phpcs::mapped::tokenize` API returns scalar tokens plus
+The `comb_tokenizer::phpcs::mapped::tokenize` API returns scalar tokens plus
 ordered relationships, level and enclosing conditions. It shares byte splitting
-with the flat adapter, whose admission rules remain unchanged. Named functions
-currently require empty parameter lists; other scope kinds, parameters, return
-types, anonymous functions, annotations, incomplete delimiters and PHP/HTML inside
-scopes remain unsupported. Depth and cumulative map-entry bounds return explicit
+with the flat adapter. This original function profile covers empty parameter lists;
+later declaration, type and closure profiles extend the shared adapter. Annotations,
+incomplete delimiters and PHP/HTML transitions inside scopes remain unsupported. Depth and cumulative map-entry bounds return explicit
 errors without partial tokens. Auxiliary state is retained by the oracle but is
 not compared natively. This does not complete M2 or the full tokenizer gate.
 
@@ -112,8 +111,9 @@ sources in both command modes, 32 comparisons and 417 reference tokens. Named
 class/trait headers, inheritance, simple methods and nested scope conditions are
 covered, alongside modifiers, comments, namespace-relative bases and tab positions.
 
-Properties/constants, trait composition, anonymous classes, interfaces/enums,
-keyword method names and general method signatures remain explicit errors.
+Later member/signature/type profiles add bounded properties/constants and ordinary
+methods. Trait composition, anonymous classes, interfaces/enums, contextual keyword
+names and unported declaration forms remain explicit errors.
 The flat API is unchanged. Existing mapping limits and no-partial-output behavior
 apply to class scopes too. No auxiliary-state, complete PHP/PHPUnit or ecosystem
 parity is implied. See [ADR 0070](../../docs/adr/0070-named-class-trait-token-maps.md).
@@ -129,7 +129,7 @@ nested arrays, access/dereferencing, keys, literals, comments and existing scope
 Mapped tokens retain optional original lexical names/codes for stage differences.
 
 Later cast/operator profiles extend admitted expressions and references.
-Destructuring, unpacking, compound types and unported keyword contexts remain
+Destructuring, unpacking, DNF types and unported keyword contexts remain
 explicit errors. Separate member/signature profiles cover bounded declarations. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
 without partial output. The flat API is unchanged. No auxiliary-state or complete
 PHP/PHPUnit parity is implied. See [ADR 0071](../../docs/adr/0071-array-expression-token-maps.md).
@@ -158,8 +158,9 @@ The distinct nullable-marker field orders in parameters/properties versus return
 are preserved. Mago remains the raw lexer.
 
 Later type profiles admit flat compound/contextual/literal/callable types.
-DNF types, references, variadics, promotion, anonymous
-functions and semicolon methods remain explicit gaps. Stray colon/question syntax
+Later closure profiles admit ordinary anonymous/static functions. DNF types,
+references, variadics, promotion, capture/arrow forms and semicolon methods remain
+explicit gaps. Stray colon/question syntax
 is rejected; no general ternary/label support is implied. Historical profiles above
 retain their original fixture scopes; newer member/signature support is additive.
 See [ADR 0073](../../docs/adr/0073-ordinary-function-signatures.md).
@@ -258,3 +259,12 @@ qualified names and trivia/CRLF/tabs preserve lexical operator identities and
 mapped type identities/order. Expression operators retain their original identities.
 DNF, mixed/nullable compounds, reference/variadic declarations, typed constants and
 broader defaults remain explicit gaps. Type names never resolve. See ADR0082.
+
+Closure cases bind actual lexical/mapped fields in closure-cases.json and
+closure-reference.json:24 sources/708 tokens,48 comparisons across PHPCS/PHPCBF via
+`parity --suite tokenizer-closures`. Ordinary anonymous/static closures retain
+lexical T_FUNCTION310 and mapped T_CLOSURE, including containing-condition values
+and field order. Named/nested/function-call/array controls, admitted signatures,
+class bodies, conditions/iteration, namespace/imports and trivia/CRLF/tabs are covered.
+Captures, reference/variadic signatures, arrows, anonymous classes and broader
+defaults stay explicit gaps. No closure/source executes. See ADR0083.
