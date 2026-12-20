@@ -26,7 +26,9 @@ example's deliberately mismatched line ending. PHP and Docker are not required.
 Only `Generic.Files.LineEndings` and the tested flat PHP token subset are
 implemented, including bounded named functions with empty parameter lists and
 simple calls with their token maps, unbracketed namespaces, ungrouped imports
-and qualified names, plus closed annotation-free docblocks. Whole bundled standards,
+and qualified names, closed annotation-free docblocks and bounded named class/trait
+scopes with simple methods. Mago supplies the raw tokens; Comb adapts PHPCS metadata.
+Whole bundled standards,
 general syntax, fixing, annotations,
 directories, stdin, other reports, overrides, filters and alternate processing
 settings fail explicitly. Do not infer full PHPCS compatibility from this preview.
@@ -107,7 +109,7 @@ exercise the real CLI with the single LineEndings rule. Run `cargo xtask project
 `cargo xtask parity --suite project-probes`.
 The baseline has one matching silence-file control and seven explicit syntax
 rejections. Namespace/import and docblock work now advances the probes to
-declarations, control flow, global and require_once syntax. These gaps guide the
+class members/arrays, control flow, global and require_once syntax. These gaps guide the
 next tokenizer work; see the
 [project probe scope and inputs](fixtures/projects/README.md).
 
@@ -136,6 +138,7 @@ cargo xtask parity --suite native-cli
 cargo xtask parity --suite tokenizer-functions
 cargo xtask parity --suite tokenizer-namespaces
 cargo xtask parity --suite tokenizer-docblocks
+cargo xtask parity --suite tokenizer-classes
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle
