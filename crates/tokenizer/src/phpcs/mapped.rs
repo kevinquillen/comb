@@ -105,6 +105,8 @@ pub struct MappedToken<'source> {
 /// Braced foreach has ordinary value/key/reference targets and verified owner/scope
 /// maps. Break/continue retain token identities; no iteration or control flow runs.
 /// Unbraced/alternate iteration and dynamic/destructured targets remain unsupported.
+/// Parenthesized empty/isset/unset retain owners and nesting without adding scopes
+/// or evaluating operands. Empty argument lists and unported name/default contexts fail.
 /// No PHP or source execution occurs.
 ///
 /// ```
@@ -149,7 +151,7 @@ pub fn tokenize<'source>(
                 }
                 next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
-            "T_ARRAY" | "T_IF" | "T_ELSEIF" | "T_FOREACH" => {
+            "T_ARRAY" | "T_IF" | "T_ELSEIF" | "T_FOREACH" | "T_EMPTY" | "T_ISSET" | "T_UNSET" => {
                 next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
             _ => continue,

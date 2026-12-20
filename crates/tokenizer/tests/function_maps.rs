@@ -153,6 +153,15 @@ fn iteration_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare empty/isset/unset owners and nesting without evaluating operands or bindings.
+#[test]
+fn construct_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/construct-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/construct-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -751,6 +760,48 @@ fn iteration_boundaries_fail_closed() {
             "foreach ($a as $b) {".repeat(depth),
             "}".repeat(depth)
         );
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
+    }
+}
+
+/// Reject missing/empty construct arguments, unported names/defaults and excess nesting.
+#[test]
+fn construct_boundaries_fail_closed() {
+    for source in [
+        "<?php empty();",
+        "<?php isset();",
+        "<?php unset();",
+        "<?php empty /* none */ ( /* none */ );",
+        "<?php empty $a;",
+        "<?php isset $a;",
+        "<?php unset $a;",
+        "<?php empty($a;",
+        "<?php isset(($a];",
+        "<?php Foo::isset();",
+        "<?php $o->empty();",
+        "<?php function unset() {}",
+        "<?php function f($x = empty($a)) {}",
+        "<?php empty(fn() => 1);",
+        "<?php eval($a);",
+        "<?php exit($a);",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php empty($a);".as_slice(),
+        b"<?php isset($a);",
+        b"<?php unset($a);",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+    for (depth, accepted) in [(64, true), (65, false)] {
+        let source = format!("<?php {}$a{};", "empty(".repeat(depth), ")".repeat(depth));
         assert_eq!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
             accepted

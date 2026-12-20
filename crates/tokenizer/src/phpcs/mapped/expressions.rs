@@ -1,7 +1,7 @@
-//! Bounded globals, loading, construction and scope-resolution admission; source never executes.
-use super::{Error, MappedToken, next, unsupported};
+//! Bounded construct/expression admission over token maps; source never executes.
+use super::{Error, MappedToken, closer, next, unsupported};
 
-/// Require bounded globals/loading operands, named constructors and ordinary static access.
+/// Require nonempty construct/loading operands, bounded globals and ordinary class access.
 /// Ordinary names, self/parent/static and variable classes support ordinary names
 /// or variable members. Dynamic braces and contextual keyword names fail closed.
 pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
@@ -11,6 +11,12 @@ pub(super) fn validate(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
             || matches!(token.scalar.name, "T_WHITESPACE" | "T_COMMENT")
         {
             continue;
+        }
+        if matches!(token.scalar.name, "T_EMPTY" | "T_ISSET" | "T_UNSET") {
+            let open = next(tokens, index + 1).ok_or_else(|| unsupported(token))?;
+            if next(tokens, open + 1) == Some(closer(token)?) {
+                return Err(unsupported(token));
+            }
         }
         if token.scalar.name == "T_GLOBAL" {
             validate_global(tokens, index)?;
