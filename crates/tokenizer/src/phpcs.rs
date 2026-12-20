@@ -1,4 +1,5 @@
 //! Explicitly limited PHPCS adaptation for flat source without mapping contexts.
+mod comment;
 pub mod mapped;
 use std::{borrow::Cow, ops::Range};
 
@@ -9,6 +10,19 @@ pub enum Code {
     Native(u16),
     /// PHPCS 4.0.4 token code, including the PHPCS_T_ prefix.
     Custom(&'static str),
+}
+
+/// PHPCS indexes joining the tokens of one closed docblock.
+///
+/// These fields already exist in lexical output, before positional and scope maps.
+#[derive(Debug)]
+pub struct Comment {
+    /// Index of the opening marker in the complete token stream.
+    pub opener: usize,
+    /// Index of the closing marker in the complete token stream.
+    pub closer: usize,
+    /// Ordered tag indexes, present only on the opening marker, including empty lists.
+    pub tags: Option<Vec<usize>>,
 }
 
 /// A source token with PHPCS identity and scalar positions, before general maps.
@@ -32,6 +46,8 @@ pub struct Token<'source> {
     pub length: usize,
     /// Whether PHP's code key precedes its type key in lexical output.
     pub code_first: bool,
+    /// Lexical docblock relationships; docblock fields begin with content/code/type.
+    pub comment: Option<Comment>,
 }
 
 /// An unsupported adaptation context or a raw lexer failure.
@@ -112,6 +128,7 @@ fn tokenize_inner<'source>(
     let mut tokens = Vec::new();
     let mut cursor = 0;
     let mut previous = "";
+    let mut docblock_budget = 100_000;
     for (index, token) in raw.tokens().iter().enumerate() {
         if token.span.end <= cursor {
             continue;
@@ -121,6 +138,19 @@ fn tokenize_inner<'source>(
         let content = &source[start..end];
         if content.is_empty() {
             return Err(Error::Unsupported { byte: start });
+        }
+        if mapping
+            && matches!(
+                token.kind,
+                RawKind::DocBlockComment | RawKind::MultiLineComment
+            )
+            && content.starts_with(b"/**")
+            && content != b"/**/"
+        {
+            let count = comment::append(&mut tokens, source, start..end, eol, docblock_budget)?;
+            docblock_budget -= count;
+            cursor = end;
+            continue;
         }
         let (name, code) = match token.kind {
             RawKind::OpenTag | RawKind::ShortOpenTag => ("T_OPEN_TAG", Code::Native(394)),
@@ -145,7 +175,7 @@ fn tokenize_inner<'source>(
                 ("T_CONSTANT_ENCAPSED_STRING", Code::Native(269))
             }
             RawKind::SingleLineComment | RawKind::HashComment | RawKind::MultiLineComment
-                if !content.starts_with(b"/**")
+                if (!content.starts_with(b"/**") || (mapping && content == b"/**/"))
                     && !content
                         .windows(6)
                         .any(|b| b.eq_ignore_ascii_case(b"phpcs:")) =>
@@ -245,6 +275,7 @@ fn tokenize_inner<'source>(
                             | RawKind::SingleLineComment
                             | RawKind::HashComment
                             | RawKind::MultiLineComment
+                            | RawKind::DocBlockComment
                     )
                 })
                 .is_some_and(|token| token.kind == RawKind::LeftParenthesis);
@@ -303,6 +334,7 @@ fn append<'source>(
         column: 0,
         length: 0,
         code_first,
+        comment: None,
     });
 }
 

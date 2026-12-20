@@ -66,6 +66,7 @@ pub struct MappedToken<'source> {
 /// flat adapter continues to reject mapping contexts. Supports named functions
 /// with empty parameter lists, their curly scopes and simple nested calls/method
 /// calls, unbracketed namespaces, ungrouped imports and qualified names.
+/// Closed docblocks retain lexical splits and comment indexes, including inside maps.
 /// Bracketed namespaces, grouped imports, trait/closure uses and other scope kinds,
 /// parameters, return types, anonymous functions,
 /// incomplete delimiter pairs and PHP/HTML transitions inside scopes fail closed.
@@ -84,7 +85,9 @@ pub struct MappedToken<'source> {
 /// Returns positioned unsupported-context errors or raw lexical/settings failures.
 /// Active parenthesis and curly stacks admit 64 entries each. Nested-parenthesis
 /// and condition snapshots share a 100,000-entry bound; exceeding either bound
-/// returns a positioned unsupported-context error. No partial stream escapes.
+/// returns a positioned unsupported-context error. Docblock expansion admits at most
+/// 100,000 pieces across the input. Unclosed comments and PHPCS instructions fail
+/// explicitly. No partial stream escapes.
 pub fn tokenize<'source>(
     source: &'source [u8],
     eol: &[u8],
@@ -270,7 +273,10 @@ fn put(token: &mut MappedToken<'_>, value: Relationship) {
 
 /// Skip the supported subset of upstream EMPTY_TOKENS without inspecting source text.
 fn next(tokens: &[MappedToken<'_>], start: usize) -> Option<usize> {
-    (start..tokens.len()).find(|i| !matches!(tokens[*i].scalar.name, "T_WHITESPACE" | "T_COMMENT"))
+    (start..tokens.len()).find(|i| {
+        !matches!(tokens[*i].scalar.name, "T_WHITESPACE" | "T_COMMENT")
+            && tokens[*i].scalar.comment.is_none()
+    })
 }
 
 /// Retrieve a completed parenthesis pair; absent and null values stay distinct in storage.
