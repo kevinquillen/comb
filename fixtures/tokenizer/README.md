@@ -133,3 +133,16 @@ keyword names remain explicit errors. Class member/signature admission is not
 expanded. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
 without partial output. The flat API is unchanged. No auxiliary-state or complete
 PHP/PHPUnit parity is implied. See [ADR 0071](../../docs/adr/0071-array-expression-token-maps.md).
+
+
+## PHPCS member declarations
+
+`cargo xtask parity --suite tokenizer-members` compares complete lexical/mapped
+fields for sixteen sources in both command modes: 32 comparisons, 518 reference
+tokens. Simple properties, modifiers, single types, untyped constants and literal/
+array defaults reuse existing class/trait maps over unchanged Mago lexing.
+
+Hooks/promotion, nullable/compound types, typed/global constants, trait composition
+and general signatures remain explicit errors. Defaults never execute; calls and
+variables are outside the admitted default profile. The flat API and existing
+bounds remain unchanged. See [ADR 0072](../../docs/adr/0072-bounded-member-declarations.md).
