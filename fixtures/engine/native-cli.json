@@ -158,6 +158,14 @@
         "<?php\nfunction f($x): int { return (int) (float) $x; }\n$a = [(binary) $v, (array) $v, (bool) $v];\n(void) $a;\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "loading-path-expressions",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f() { global $path, $value; return require __DIR__ . '/file.php'; }\ninclude_once $path;\n"
+      ],
+      "exit_code": 1
     }
   ]
 }

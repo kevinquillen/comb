@@ -305,6 +305,14 @@ pub fn run_casts(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Casts)
 }
 
+/// Compare global/loading/path token fields without reading included files or constants.
+/// # Errors
+/// Returns pin/capture/admission errors or exact field mismatches. Dynamic globals,
+/// contextual keyword names and broader defaults remain explicit gaps.
+pub fn run_loading(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Loading)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -321,10 +329,12 @@ enum Profile {
     Expressions,
     Construction,
     Casts,
+    Loading,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let loading = profile == Profile::Loading;
     let casts = profile == Profile::Casts;
     let construction = profile == Profile::Construction;
     let expressions = profile == Profile::Expressions;
@@ -346,7 +356,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if casts {
+    let suite_bytes = fs::read(root.join(if loading {
+        "fixtures/tokenizer/loading-cases.json"
+    } else if casts {
         "fixtures/tokenizer/cast-cases.json"
     } else if construction {
         "fixtures/tokenizer/construction-cases.json"
@@ -410,7 +422,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if casts {
+        if loading {
+            "tokenizer-loading"
+        } else if casts {
             "tokenizer-casts"
         } else if construction {
             "tokenizer-construction"
@@ -549,7 +563,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if casts {
+            if loading {
+                "PHPCS globals/loading adaptation"
+            } else if casts {
                 "PHPCS cast adaptation"
             } else if construction {
                 "PHPCS construction/throw adaptation"
@@ -675,6 +691,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/loading-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/loading-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/cast-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/cast-reference.json").as_slice(),
