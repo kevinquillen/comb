@@ -776,7 +776,7 @@ mod tests {
         (d, root, resource)
     }
 
-    /// Keep the source pins and observed gap receipts tied to the same reviewed bytes.
+    /// Bind source pins, observed receipts and summary counts/blockers to the reviewed bytes.
     #[test]
     fn reviewed_manifest_and_reference_are_bound() {
         let bytes = include_bytes!("../../../fixtures/projects/sources.json");
@@ -793,6 +793,38 @@ mod tests {
             .flat_map(|p| p.files.iter().map(move |f| (&p.id, id(f).unwrap())))
             .collect::<Vec<_>>();
         assert_eq!(files.len(), reference.files.len());
+        let compatibility: Value =
+            serde_json::from_slice(include_bytes!("../../../compatibility/manifest.json")).unwrap();
+        let summary = &compatibility["project_source_probes"];
+        let mut compared = 0usize;
+        let mut blockers = BTreeMap::<String, usize>::new();
+        for receipt in &reference.files {
+            match &receipt.native {
+                Native::Compared => compared += 1,
+                Native::Rejected { context, .. } => {
+                    *blockers.entry(context.clone()).or_default() += 1
+                }
+            }
+        }
+        assert_eq!(summary["source_files"], json!(files.len()));
+        assert_eq!(summary["projects"], json!(manifest.projects.len()));
+        assert_eq!(
+            summary["source_bytes"],
+            json!(
+                manifest
+                    .projects
+                    .iter()
+                    .flat_map(|p| &p.files)
+                    .map(|f| f.bytes)
+                    .sum::<u64>()
+            )
+        );
+        assert_eq!(summary["native_report_comparisons"], json!(compared));
+        assert_eq!(
+            summary["explicit_native_rejections"],
+            json!(files.len() - compared)
+        );
+        assert_eq!(summary["first_blockers"], json!(blockers));
         for ((project, id), receipt) in files.iter().zip(&reference.files) {
             assert_eq!(*project, &receipt.project);
             assert_eq!(*id, receipt.id);

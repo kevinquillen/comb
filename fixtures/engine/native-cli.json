@@ -198,6 +198,14 @@
         "<?php\nfunction f(string|int|float|null $value): int|float { return 1; }\nclass C { public A|B $x; function g(A&B $x): static { return new static; } }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "ordinary-closures",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\n$f = static function(array|null $items = null): array { return $items ?? []; };\narray_map(function($x) { return $x + 1; }, [1, 2]);\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
