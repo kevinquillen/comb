@@ -102,3 +102,18 @@ cases remain explicit errors. Expansion is capped at 100000 docblock pieces per
 input. Inline HTML is not promoted to a PHP comment; the flat API is unchanged.
 This is scoped field comparison, not full Comment/PHPUnit or auxiliary-state parity.
 See [ADR 0069](../../docs/adr/0069-closed-docblock-tokenization.md).
+
+
+## PHPCS class and trait adaptation
+
+Mago supplies raw PHP tokens. `cargo xtask parity --suite tokenizer-classes`
+checks their PHPCS adaptation: all ordered lexical/mapped fields for sixteen
+sources in both command modes, 32 comparisons and 417 reference tokens. Named
+class/trait headers, inheritance, simple methods and nested scope conditions are
+covered, alongside modifiers, comments, namespace-relative bases and tab positions.
+
+Properties/constants, trait composition, anonymous classes, interfaces/enums,
+keyword method names and general method signatures remain explicit errors.
+The flat API is unchanged. Existing mapping limits and no-partial-output behavior
+apply to class scopes too. No auxiliary-state, complete PHP/PHPUnit or ecosystem
+parity is implied. See [ADR 0070](../../docs/adr/0070-named-class-trait-token-maps.md).
