@@ -38,10 +38,10 @@ The ruleset deliberately requests CRLF while preserving the original LF source
 bytes. The actual PHPCS CLI reports one fixable finding per file, confirming that
 the selected rule ran. Individual native reports are compared byte for byte with
 only the source cache prefix normalized. Seven files currently return exit 16 and
-no JSON: the first blockers are Function, Instanceof, Foreach, QuestionQuestionEqual,
-Ampersand and two Pipe entries. Loading/global adaptation advances Drupal entry
-from RequireOnce to its anonymous Function and WordPress scripts from Global
-to Instanceof. These
+no JSON: the first blockers are Function, Empty, Question, Pipe and three Foreach entries.
+Operator adaptation advances WordPress scripts, Symfony strings and both Laravel
+files to their next raw lexical blockers. Earlier unported declaration maps can
+still reject after raw lexical admission completes. These
 are recorded coverage gaps and are excluded from passing report comparisons.
 The matching input is a tiny WordPress silence-file control, not application code.
 
@@ -57,4 +57,4 @@ classified as expected gaps. Raw-kind counts belong to the pinned Mago lexer;
 they do not establish PHPCS token metadata parity or identify every later blocker.
 No benchmark, framework parity, complete tokenizer or M1/M2 completion is claimed.
 See ADR 0067 for the initial baseline, ADR 0068 for namespace/import progress,
-ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members, ADR 0073 for ordinary signatures, ADR 0074 for braced conditionals ADR 0075 for expressions/static access and ADR 0076 for named construction/throw and ADR 0077 for casts and ADR 0078 for globals/loading.
+ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members, ADR 0073 for ordinary signatures, ADR 0074 for braced conditionals ADR 0075 for expressions/static access and ADR 0076 for named construction/throw and ADR 0077 for casts and ADR 0078 for globals/loading and ADR 0079 for ordinary operators.
