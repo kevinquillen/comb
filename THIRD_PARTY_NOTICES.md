@@ -39,6 +39,8 @@ Flat compound-type operator retokenization and callable/contextual atoms follow
 pinned PHP.php type detection under these BSD notices; type names never resolve.
 Ordinary closure mapped retokenization and condition-code cleanup follow pinned
 PHP.php processAdditional under the same BSD notices; closures never execute.
+Ellipsis identities for variadics, unpacking and first-class callables follow pinned
+PHP.php/Tokens.php under these BSD notices; arguments/callables never execute.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned
