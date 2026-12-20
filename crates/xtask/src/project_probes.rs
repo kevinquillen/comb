@@ -914,7 +914,7 @@ mod tests {
         for (source, context) in [
             ("<?php\n\n/** phpcs:ignore */\necho 1;", "docblock"),
             ("<?php\n\ninterface Example {}", "Interface"),
-            ("<?php\n\nif (1) {}", "If"),
+            ("<?php\n\nwhile (1) {}", "While"),
         ] {
             let (native, count, kinds) = inspect(&config, source.as_bytes()).unwrap();
             assert!(matches!(native,Native::Rejected{byte:7,context:ref name,..} if name==context));
