@@ -150,6 +150,14 @@
         "<?php\nclass C { function f($x) { return $x ?? throw new \\RuntimeException('missing'); } function g() { return new static(); } }\n$x = new C;\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "cast-expressions",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f($x): int { return (int) (float) $x; }\n$a = [(binary) $v, (array) $v, (bool) $v];\n(void) $a;\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
