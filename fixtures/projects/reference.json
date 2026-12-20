@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1597,
-        "raw_kind": "Foreach",
-        "context": "Foreach"
+        "byte": 2749,
+        "raw_kind": "Unset",
+        "context": "Unset"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "1cbf341e771d7f10cff24966053857bc405afed1b83a7ee3c9f3da8947044c55"
+      "native_stderr_sha256": "19a80773b812bddeaa8aa3a7730bfca6a2c0103e4be54c5fd54c4fb1a331413b"
     },
     {
       "project": "symfony",
@@ -401,12 +401,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1281,
-        "raw_kind": "Foreach",
-        "context": "Foreach"
+        "byte": 2161,
+        "raw_kind": "Unset",
+        "context": "Unset"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "c9e2f033255a57dc3159d51fad3b9a2cae537ee64681df315ba4aa002913fda9"
+      "native_stderr_sha256": "2e2ea42283b4808bd380d2def58d5b61efbfe40c3233715fe2b1946009c2d1b8"
     },
     {
       "project": "laravel",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 970,
-        "raw_kind": "Foreach",
-        "context": "Foreach"
+        "byte": 1343,
+        "raw_kind": "Isset",
+        "context": "Isset"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "139e6bbe3a83eeb2f1832576df3b157de412c160b0f2aa23fa7cb0f384301719"
+      "native_stderr_sha256": "7d79025e60ee32684255abfb26c5d8ea7ce543e4f8154604045c2f02c40a7407"
     }
   ]
 }
