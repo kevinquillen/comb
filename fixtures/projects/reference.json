@@ -190,12 +190,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 2558,
-        "raw_kind": "Empty",
-        "context": "Empty"
+        "byte": 14929,
+        "raw_kind": "DoubleQuote",
+        "context": "DoubleQuote"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "f7a2be083f7d964f751dfa5cb40f7d3e0eae87d7bb63a2a2bd1d6b559768f995"
+      "native_stderr_sha256": "5cf87960547c8dea214e90e91ac6bb9be72b42a34d1b124e75baff96b59a05e4"
     },
     {
       "project": "symfony",
@@ -283,12 +283,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 2749,
-        "raw_kind": "Unset",
-        "context": "Unset"
+        "byte": 5877,
+        "raw_kind": "Try",
+        "context": "Try"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "19a80773b812bddeaa8aa3a7730bfca6a2c0103e4be54c5fd54c4fb1a331413b"
+      "native_stderr_sha256": "73d5352b1d12391c579551405dfd0483bf9cb71cb9f27c38662b207de047ee13"
     },
     {
       "project": "symfony",
@@ -401,12 +401,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 2161,
-        "raw_kind": "Unset",
-        "context": "Unset"
+        "byte": 2780,
+        "raw_kind": "Match",
+        "context": "Match"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "2e2ea42283b4808bd380d2def58d5b61efbfe40c3233715fe2b1946009c2d1b8"
+      "native_stderr_sha256": "d1ee67da91c7e4f6a392d61194b500f1351160758ac4844ac291c8fc9e479781"
     },
     {
       "project": "laravel",
@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 1343,
-        "raw_kind": "Isset",
-        "context": "Isset"
+        "byte": 2183,
+        "raw_kind": "DotDotDot",
+        "context": "DotDotDot"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "7d79025e60ee32684255abfb26c5d8ea7ce543e4f8154604045c2f02c40a7407"
+      "native_stderr_sha256": "5c2a96bcabb0790b1d185968b1129a5032be0e2c55ac2bce33801165dae7cb88"
     }
   ]
 }
