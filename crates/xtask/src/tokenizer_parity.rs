@@ -321,6 +321,14 @@ pub fn run_operators(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Operators)
 }
 
+/// Compare braced foreach owners/scopes and body control tokens without iterating.
+/// # Errors
+/// Returns pin/capture/admission errors or exact field mismatches. Unbraced/alternate
+/// iteration and destructured/dynamic targets remain explicit gaps.
+pub fn run_iteration(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Iteration)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -339,10 +347,12 @@ enum Profile {
     Casts,
     Loading,
     Operators,
+    Iteration,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let iteration = profile == Profile::Iteration;
     let operators = profile == Profile::Operators;
     let loading = profile == Profile::Loading;
     let casts = profile == Profile::Casts;
@@ -366,7 +376,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if operators {
+    let suite_bytes = fs::read(root.join(if iteration {
+        "fixtures/tokenizer/iteration-cases.json"
+    } else if operators {
         "fixtures/tokenizer/operator-cases.json"
     } else if loading {
         "fixtures/tokenizer/loading-cases.json"
@@ -434,7 +446,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if operators {
+        if iteration {
+            "tokenizer-iteration"
+        } else if operators {
             "tokenizer-operators"
         } else if loading {
             "tokenizer-loading"
@@ -577,7 +591,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if operators {
+            if iteration {
+                "PHPCS braced foreach adaptation"
+            } else if operators {
                 "PHPCS ordinary operator adaptation"
             } else if loading {
                 "PHPCS globals/loading adaptation"
@@ -707,6 +723,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/iteration-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/iteration-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/operator-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/operator-reference.json").as_slice(),

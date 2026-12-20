@@ -124,6 +124,8 @@ jobs:
         run: cargo xtask parity --suite tokenizer-signatures
       - name: Compare PHPCS braced conditional adaptation
         run: cargo xtask parity --suite tokenizer-conditionals
+      - name: Compare PHPCS braced foreach adaptation
+        run: cargo xtask parity --suite tokenizer-iteration
       - name: Compare PHPCS ordinary operator adaptation
         run: cargo xtask parity --suite tokenizer-operators
       - name: Compare PHPCS globals and loading token adaptation
