@@ -190,6 +190,14 @@
         "<?php\nfunction f($items) { foreach ($items as $key => $value) { if (!empty($value) && isset($items[$key])) { unset($items[$key]); } } return $items; }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "flat-compound-types",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f(string|int|float|null $value): int|float { return 1; }\nclass C { public A|B $x; function g(A&B $x): static { return new static; } }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
