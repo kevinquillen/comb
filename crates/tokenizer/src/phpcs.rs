@@ -403,6 +403,9 @@ fn tokenize_inner<'source>(
             RawKind::Continue if mapping && !name_context(previous) => {
                 ("T_CONTINUE", Code::Native(308))
             }
+            RawKind::Empty if mapping && !name_context(previous) => ("T_EMPTY", Code::Native(334)),
+            RawKind::Isset if mapping && !name_context(previous) => ("T_ISSET", Code::Native(333)),
+            RawKind::Unset if mapping && !name_context(previous) => ("T_UNSET", Code::Native(332)),
             RawKind::New if mapping => ("T_NEW", Code::Native(284)),
             RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
