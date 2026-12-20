@@ -86,6 +86,14 @@
         "<?php namespace App; use function Vendor\\run as go; function f() { go(); }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "docblock-maps",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\n/**\n * @file Example.\n */\nnamespace App;\nfunction f() { /** @var int $a */ echo 1; }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
