@@ -86,3 +86,19 @@ Grouped imports, bracketed namespaces, trait/closure uses and fully qualified
 special keywords remain explicit errors. The flat API keeps its original scope.
 This gate does not compare auxiliary tokenizer state or complete PHP grammar.
 See [ADR 0068](../../docs/adr/0068-unbracketed-namespace-import-tokens.md).
+
+
+## Closed docblocks
+
+`cargo xtask parity --suite tokenizer-docblocks` compares every lexical/mapped
+field for sixteen sources in both tokenizer modes: 32 comparisons. Compact
+references retain 362 tokens, including the unchanged upstream single-line
+comment fixture. Each docblock piece preserves content/code/type field order,
+comment opener/closer indexes, and tag-list presence/order before positions/maps.
+Source bytes, expanded tabs, CRLF/CR/LF, tags and existing scope contexts are checked.
+
+Annotations, unfinished docblocks and non-lossless upstream bare-@ tag-search
+cases remain explicit errors. Expansion is capped at 100000 docblock pieces per
+input. Inline HTML is not promoted to a PHP comment; the flat API is unchanged.
+This is scoped field comparison, not full Comment/PHPUnit or auxiliary-state parity.
+See [ADR 0069](../../docs/adr/0069-closed-docblock-tokenization.md).

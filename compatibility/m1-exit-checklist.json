@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Unbracketed namespace/ungrouped import fields now have 24 exact comparisons. Five pinned files advance to later blockers; sample still has one report match and seven explicit rejections (four docblocks, two If, one Trait). Docblock tokenization next; M1/M2 acceptance remains open"
+    "active_work": "Closed docblocks now have 32 exact comparisons. Four pinned files advance to later syntax; sample still has one report match and seven explicit rejections (two Class, two If, Global, RequireOnce and Trait). Declaration/control-flow/signature dependencies next; M1/M2 acceptance remains open"
   }
 }
