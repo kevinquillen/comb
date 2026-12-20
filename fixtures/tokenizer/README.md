@@ -228,3 +228,13 @@ comments/case and CRLF/tabs. Ampersand retains code/type/content field order.
 Malformed logical-assignment text preserves separate PHP tokens; syntax validation
 is not implied. Compound/reference declarations, destructuring/unpacking, pipe
 expressions, operator defaults and contextual names remain explicit gaps. See ADR0079.
+
+Iteration cases bind actual lexical/mapped fields in iteration-cases.json and
+iteration-reference.json:19 sources/566 tokens,38 comparisons across PHPCS/PHPCBF
+via `parity --suite tokenizer-iteration`. Braced foreach retains parenthesis owners,
+scopes, conditions and levels for ordinary variable/key/reference-value targets.
+Nested loops/conditions, array/call sources, break/continue, comments/docblocks and
+CRLF/tabs are covered. Unbraced/alternate forms, destructuring/dynamic targets,
+reference keys, other loop kinds and malformed headers remain explicit gaps.
+Depth64 passes and depth65 rejects atomically. No iteration/binding executes.
+See ADR0080.

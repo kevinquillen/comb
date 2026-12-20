@@ -31,6 +31,8 @@ Global/loading/magic-constant/concatenation identities follow pinned PHP.php and
 Tokens.php under these BSD notices. Native analysis never resolves included files.
 Ordinary operator/expression-reference identities follow pinned PHP.php scalar
 standardisation and ampersand retokenization under the same BSD notices.
+Braced foreach scope/parenthesis/condition maps and break/continue identities follow
+the pinned PHP/base tokenizers under these BSD notices; iteration never executes.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned
