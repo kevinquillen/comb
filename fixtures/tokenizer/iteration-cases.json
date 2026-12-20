@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Braced foreach with ordinary variable/key/reference targets and break/continue token fields over unchanged Mago; no iteration executes; unbraced/alternate/destructuring/dynamic targets remain explicit gaps",
+  "cases": [
+    {
+      "id": "value",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320246974656d29207b206563686f20246974656d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "key-value",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320246b6579203d3e202476616c756529207b206563686f20246b65793b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "reference-value",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320262476616c756529207b202476616c7565202b3d20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "key-reference",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320246b6579203d3e20262476616c756529207b202476616c75652b2b3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "literal-source",
+      "source_hex": "3c3f70687020666f726561636820285b312c20325d206173202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "call-source",
+      "source_hex": "3c3f70687020666f726561636820286974656d73285b315d29206173202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "member-source",
+      "source_hex": "3c3f70687020666f72656163682028246f2d3e6974656d732829206173202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "empty-body",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320246974656d29207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested",
+      "source_hex": "3c3f70687020666f7265616368202824726f77732061732024726f7729207b20666f7265616368202824726f7720617320246b6579203d3e202476616c756529207b206563686f202476616c75653b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "break-continue",
+      "source_hex": "3c3f70687020666f72656163682028246974656d7320617320246974656d29207b2069662028246974656d29207b20636f6e74696e75653b207d20656c7365207b20627265616b3b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "levels",
+      "source_hex": "3c3f70687020666f7265616368202824726f77732061732024726f7729207b20666f7265616368202824726f77206173202476616c756529207b20696620282476616c756529207b20627265616b20323b207d20636f6e74696e756520313b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "function",
+      "source_hex": "3c3f7068702066756e6374696f6e206628246974656d7329207b20666f72656163682028246974656d7320617320246974656d29207b206563686f20246974656d3b207d2072657475726e205b5d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "method",
+      "source_hex": "3c3f70687020636c6173732043207b2066756e6374696f6e206628246974656d7329207b20666f72656163682028246974656d7320617320246974656d29207b206563686f20246974656d3b207d207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f70687020666f72656163682028202f2a20736f75726365202a2f20246974656d73202f2a206265666f7265202a2f206173202f2a2076616c7565202a2f20246974656d2029202f2a20626f6479202a2f207b206563686f20246974656d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a09666f72656163682028246974656d7320617320246974656d29207b0d0a09096563686f20246974656d3b0d0a097d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "scoped-docblocks",
+      "source_hex": "3c3f706870202f2a2a204076617220617272617920246974656d73202a2f20666f72656163682028246974656d7320617320246974656d29207b202f2a2a204076617220696e7420246974656d202a2f206563686f20246974656d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "parenthesized-source",
+      "source_hex": "3c3f70687020666f72656163682028282461203f3f20246229206173202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "coalesce-source",
+      "source_hex": "3c3f70687020666f726561636820282461203f3f205b5d206173202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-array-source",
+      "source_hex": "3c3f70687020666f726561636820286172726179282761272c202762272920617320246b6579203d3e202476616c756529207b206563686f202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}
