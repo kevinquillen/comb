@@ -4,6 +4,7 @@
 //! parenthesis-nesting, scope and level maps. The original Squiz/PHPCSStandards
 //! copyright and BSD-3-Clause terms are retained in THIRD_PARTY_NOTICES.md and
 //! compatibility/oracle/PHPCS-LICENSE.txt.
+mod members;
 use super::{Code, Error, Token};
 
 /// One optional PHPCS relationship field, retained in assignment order.
@@ -74,7 +75,9 @@ pub struct MappedToken<'source> {
 /// Long/short array expressions and dereferencing retain distinct lexical/mapped
 /// identities and exact square/parenthesis relationships. Destructuring, unpacking,
 /// references, array type contexts and unported expressions fail explicitly.
-/// Properties, trait composition, anonymous classes and general signatures fail closed.
+/// Properties with one simple type and untyped constants admit bounded literal
+/// defaults. Hooks, promotion, compound types, trait composition, anonymous classes
+/// and general signatures fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
 /// Bracketed namespaces, grouped imports, trait/closure uses and other scope kinds,
@@ -308,7 +311,7 @@ pub fn tokenize<'source>(
             conditions.push((owner, codes[owner]));
         }
     }
-    class_members(&tokens)?;
+    members::validate(&tokens)?;
     arrays(&mut tokens)?;
     Ok(tokens)
 }
@@ -478,77 +481,6 @@ fn scope(token: &MappedToken<'_>, opening: bool) -> Result<usize, Error> {
             _ => None,
         })
         .ok_or_else(|| unsupported(token))
-}
-
-/// Restrict class bodies and modifier contexts to verified simple methods.
-/// Properties, trait composition/adaptations, abstract method semicolons, keyword
-/// method names and other unported declaration forms remain positioned errors.
-fn class_members(tokens: &[MappedToken<'_>]) -> Result<(), Error> {
-    for (owner, token) in tokens.iter().enumerate() {
-        if matches!(token.scalar.name, "T_CLASS" | "T_TRAIT") {
-            let end = scope(token, false)?;
-            let mut cursor = next(tokens, scope(token, true)? + 1).unwrap_or(end);
-            while cursor < end {
-                while modifier(tokens[cursor].scalar.name) {
-                    cursor =
-                        next(tokens, cursor + 1).ok_or_else(|| unsupported(&tokens[cursor]))?;
-                }
-                if tokens[cursor].scalar.name != "T_FUNCTION" {
-                    return Err(unsupported(&tokens[cursor]));
-                }
-                if tokens[cursor].conditions.last().map(|(i, _)| *i) != Some(owner) {
-                    return Err(unsupported(&tokens[cursor]));
-                }
-                cursor = next(tokens, scope(&tokens[cursor], false)? + 1).unwrap_or(end);
-            }
-        }
-    }
-    let mut cursor = 0;
-    while let Some(start) = next(tokens, cursor) {
-        if !modifier(tokens[start].scalar.name) {
-            cursor = start + 1;
-            continue;
-        }
-        let mut target = next(tokens, start + 1).ok_or_else(|| unsupported(&tokens[start]))?;
-        while modifier(tokens[target].scalar.name) {
-            target = next(tokens, target + 1).ok_or_else(|| unsupported(&tokens[start]))?;
-        }
-        for token in tokens[start..target]
-            .iter()
-            .filter(|token| modifier(token.scalar.name))
-        {
-            let allowed = match tokens[target].scalar.name {
-                "T_CLASS" => matches!(token.scalar.name, "T_FINAL" | "T_ABSTRACT" | "T_READONLY"),
-                "T_FUNCTION" => {
-                    token.scalar.name != "T_READONLY"
-                        && token
-                            .conditions
-                            .last()
-                            .is_some_and(|(_, code)| matches!(code, Code::Native(336 | 337)))
-                }
-                _ => false,
-            };
-            if !allowed {
-                return Err(unsupported(token));
-            }
-        }
-        cursor = target + 1;
-    }
-    Ok(())
-}
-
-/// Identify admitted class/method modifiers, before validating their declaration context.
-fn modifier(name: &str) -> bool {
-    matches!(
-        name,
-        "T_PUBLIC"
-            | "T_PROTECTED"
-            | "T_PRIVATE"
-            | "T_STATIC"
-            | "T_FINAL"
-            | "T_ABSTRACT"
-            | "T_READONLY"
-    )
 }
 
 /// Translate PHP.php's reverse additional pass for admitted square-bracket contexts.

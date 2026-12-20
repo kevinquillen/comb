@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "PHPCS bounded property/class-constant declarations with single simple types and admitted literal defaults; no hooks/promotion/compound types/general signatures or auxiliary-state parity",
+  "cases": [
+    {
+      "id": "untyped-property",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c6963202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "scalar-properties",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b2070726f74656374656420696e742024636f756e74203d20313b207072697661746520737472696e6720246e616d65203d202778273b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "array-property",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b2070726f74656374656420617272617920246974656d73203d205b5d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "static-array",
+      "source_hex": "3c3f706870207472616974204578616d706c65207b2070726f7465637465642073746174696320246974656d73203d205b277827203d3e20617272617928312c2074727565295d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "readonly-property",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c696320726561646f6e6c7920696e74202476616c75653b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiple-properties",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c696320696e74202461203d20312c202462203d20323b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "qualified-type",
+      "source_hex": "3c3f706870206e616d657370616365204170703b20636c617373204578616d706c65207b207075626c6963205c56656e646f725c5468696e6720246974656d3b2070726f746563746564206e616d6573706163655c5468696e6720246f746865723b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "constant",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b20636f6e7374204e414d45203d20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiple-constants",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b20636f6e7374204649525354203d20312c205345434f4e44203d20323b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "constant-modifiers",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c69632066696e616c20636f6e7374204e414d45203d202778273b2070726f74656374656420636f6e7374204954454d53203d205b312c20325d3b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "defaults",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c6963202461203d20747275652c202462203d2066616c73652c202463203d206e756c6c3b2070726f74656374656420246e616d65203d2056414c55453b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "methods-and-members",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207072697661746520617272617920246974656d73203d205b5d3b207075626c69632066756e6374696f6e20662829207b206563686f20313b207d20636f6e7374204e414d45203d20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f706870202f2a2a204066696c6520546573742e202a2f20636c617373204578616d706c65207b202f2a2a2040766172206172726179202a2f2070726f746563746564202f2a2074797065202a2f206172726179202f2a206e616d65202a2f20246974656d73203d205b2f2a206974656d202a2f20315d3b202f2a2a204076617220696e74202a2f20636f6e7374204e414d45203d20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a636c617373204578616d706c650d0a7b0d0a097075626c696320617272617920246974656d73203d205b0d0a0909312c20322c0d0a095d3b0d0a7d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "unicode",
+      "source_hex": "3c3f70687020636c61737320436166c3a9207b207075626c696320737472696e6720246e6f6d203d2027c39c626572273b20636f6e7374204e4f4d203d2027436166c3a9273b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "trait-members",
+      "source_hex": "3c3f7068702074726169742048656c706572207b2070726976617465202476616c7565203d20313b2070726f74656374656420636f6e7374204e414d45203d20323b2066756e6374696f6e20662829207b206563686f20313b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}
