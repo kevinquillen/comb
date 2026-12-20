@@ -80,9 +80,9 @@ pub struct MappedToken<'source> {
 /// Long/short array expressions and dereferencing retain distinct lexical/mapped
 /// identities and exact square/parenthesis relationships. Destructuring, unpacking,
 /// and unported expressions fail explicitly.
-/// Parameters/properties and return types admit one ordinary or nullable type,
+/// Parameters/properties and return types admit ordinary, nullable and flat compound types,
 /// with bounded literal defaults and return statements. Untyped constants are supported.
-/// Hooks, promotion, compound/reference/variadic types, trait composition and anonymous
+/// Hooks, promotion, DNF/reference/variadic declarations, trait composition and anonymous
 /// functions/classes fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
@@ -101,12 +101,15 @@ pub struct MappedToken<'source> {
 /// concatenation retain token fields. Includes and constants are never resolved.
 /// Ordinary assignment/bitwise/shift/logical/inc-dec and instanceof operators retain
 /// identities; expression references in assignments/arrays do not create bindings.
-/// Compound/reference signatures and operator defaults remain unsupported.
+/// DNF/reference signatures and operator defaults remain unsupported.
 /// Braced foreach has ordinary value/key/reference targets and verified owner/scope
 /// maps. Break/continue retain token identities; no iteration or control flow runs.
 /// Unbraced/alternate iteration and dynamic/destructured targets remain unsupported.
 /// Parenthesized empty/isset/unset retain owners and nesting without adding scopes
 /// or evaluating operands. Empty argument lists and unported name/default contexts fail.
+/// Flat unions/intersections and tested literal/contextual/callable atoms retain
+/// separate lexical/mapped identities; type names are never resolved.
+/// Nullable compounds, mixed operator families and DNF remain explicit gaps.
 /// No PHP or source execution occurs.
 ///
 /// ```
@@ -329,10 +332,13 @@ pub fn tokenize<'source>(
     }
     members::validate(&tokens, &mut type_markers)?;
     for (index, token) in tokens.iter().enumerate() {
-        if matches!(token.scalar.name, "T_COLON" | "T_NULLABLE") && !type_markers[index] {
+        if matches!(token.scalar.name, "T_COLON" | "T_NULLABLE" | "T_CALLABLE")
+            && !type_markers[index]
+        {
             return Err(unsupported(token));
         }
     }
+    types::retokenize(&mut tokens, &type_markers);
     expressions::validate(&tokens)?;
     arrays(&mut tokens)?;
     Ok(tokens)

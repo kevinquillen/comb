@@ -1,9 +1,9 @@
-//! Ordinary named parameter lists and simple return types, without source execution.
+//! Ordinary named parameter lists and bounded return types, without source execution.
 use super::{Error, MappedToken, Relationship, closer, members, next, types, unsupported};
 
 /// Validate a named signature and locate the following curly body.
-/// Single/nullable types, ordinary variables, admitted defaults and trailing commas
-/// are supported. References, variadics, promotion, compound types and semicolon
+/// Ordinary/nullable/flat compound types, variables, admitted defaults and trailing commas
+/// are supported. References, variadics, promotion, DNF types and semicolon
 /// methods remain errors. Relationship indexes are established before this pass.
 pub(super) fn body(
     tokens: &[MappedToken<'_>],

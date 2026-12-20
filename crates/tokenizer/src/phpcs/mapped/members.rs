@@ -1,7 +1,7 @@
 //! Bounded member declarations within already mapped class/trait scopes.
-use super::{Code, Error, MappedToken, Relationship, class_name, next, scope, unsupported};
+use super::{Code, Error, MappedToken, Relationship, next, scope, unsupported};
 
-/// Admit simple methods, single-type properties and untyped constants in class bodies.
+/// Admit ordinary methods, bounded typed properties and untyped constants in class bodies.
 /// Modifiers are accepted only in the verified declaration context; defaults reuse
 /// the admitted literal/array token profile. No source or initializer executes.
 pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Result<(), Error> {
@@ -60,7 +60,7 @@ pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Resu
                 if start == target {
                     return Err(unsupported(&tokens[target]));
                 }
-                if class_name(&tokens[cursor]) || tokens[cursor].scalar.name == "T_NULLABLE" {
+                if tokens[cursor].scalar.name != "T_VARIABLE" {
                     cursor = super::types::end(tokens, cursor, markers)?;
                 }
             }
@@ -93,7 +93,8 @@ pub(super) fn validate(tokens: &[MappedToken<'_>], markers: &mut [bool]) -> Resu
             || (tokens[start].scalar.name == "T_STATIC"
                 && (next(tokens, start + 1)
                     .is_some_and(|n| tokens[n].scalar.name == "T_DOUBLE_COLON")
-                    || super::expressions::constructed_static(tokens, start)))
+                    || super::expressions::constructed_static(tokens, start)
+                    || markers[start]))
         {
             cursor = start + 1;
             continue;
