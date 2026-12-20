@@ -108,6 +108,15 @@ fn expression_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare named construction and throw fields, including contextual class names, with PHP.
+#[test]
+fn construction_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/construction-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/construction-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -551,6 +560,33 @@ fn expression_boundaries_reject_unported_forms() {
         b"<?php $x = 1 * 2;",
         b"<?php $a ?? null;",
     ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+}
+
+/// Reject anonymous/dynamic constructors, unsupported keyword names and declaration defaults.
+#[test]
+fn construction_boundaries_fail_closed() {
+    for source in [
+        "<?php new;",
+        "<?php new",
+        "<?php new class {};",
+        "<?php new readonly class {};",
+        "<?php new $class();",
+        "<?php new (factory())();",
+        "<?php new Foo::CLASS;",
+        "<?php new true;",
+        "<?php new null;",
+        "<?php new public;",
+        "<?php function f($x = new C()) {}",
+        "<?php class C { public $x = new C(); }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [b"<?php new C();".as_slice(), b"<?php throw $e;"] {
         assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
     }
 }

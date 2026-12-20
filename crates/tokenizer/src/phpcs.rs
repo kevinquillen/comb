@@ -154,6 +154,24 @@ fn tokenize_inner<'source>(
             cursor = end;
             continue;
         }
+        if mapping
+            && previous == "T_NEW"
+            && !matches!(
+                token.kind,
+                RawKind::Whitespace
+                    | RawKind::SingleLineComment
+                    | RawKind::HashComment
+                    | RawKind::MultiLineComment
+                    | RawKind::Identifier
+                    | RawKind::QualifiedIdentifier
+                    | RawKind::FullyQualifiedIdentifier
+                    | RawKind::Self_
+                    | RawKind::Parent
+                    | RawKind::Static
+            )
+        {
+            return Err(Error::Unsupported { byte: start });
+        }
         let (name, code) = match token.kind {
             RawKind::OpenTag | RawKind::ShortOpenTag => ("T_OPEN_TAG", Code::Native(394)),
             RawKind::EchoTag => ("T_OPEN_TAG_WITH_ECHO", Code::Native(395)),
@@ -281,6 +299,8 @@ fn tokenize_inner<'source>(
             RawKind::GreaterThanEqual if mapping => ("T_IS_GREATER_OR_EQUAL", Code::Native(375)),
             RawKind::Colon if mapping => ("T_COLON", Code::Custom("PHPCS_T_COLON")),
             RawKind::Question if mapping => ("T_NULLABLE", Code::Custom("PHPCS_T_NULLABLE")),
+            RawKind::New if mapping => ("T_NEW", Code::Native(284)),
+            RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
             RawKind::Const if mapping => ("T_CONST", Code::Native(312)),
             RawKind::LeftBracket if mapping => (
@@ -362,6 +382,7 @@ fn tokenize_inner<'source>(
                     | "T_IMPLEMENTS"
                     | "T_CONST"
                     | "T_DOUBLE_COLON"
+                    | "T_NEW"
             )
             || raw.tokens()[index + 1..]
                 .iter()
