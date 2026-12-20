@@ -182,6 +182,14 @@
         "<?php\nfunction f($items) { foreach ($items as $key => &$value) { if ($value) { continue; } $value += 1; } return []; }\nforeach ([1, 2] as $item) { echo $item; }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "language-constructs",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f($items) { foreach ($items as $key => $value) { if (!empty($value) && isset($items[$key])) { unset($items[$key]); } } return $items; }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
