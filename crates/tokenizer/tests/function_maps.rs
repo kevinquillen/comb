@@ -54,6 +54,15 @@ fn docblocks_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare named class/trait identities and nested scope conditions with actual PHPCS.
+#[test]
+fn class_and_trait_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/class-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/class-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -161,7 +170,7 @@ fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
         "<?php foo(",
         "<?php )",
         "<?php { echo 1; }",
-        "<?php class Example {}",
+        "<?php interface Example {}",
         "<?php if ($x) {}",
         "<?php function f() { ?> text <?php }",
         "<?php /** phpcs:ignore Generic.Files.LineEndings */ foo();",
@@ -219,7 +228,7 @@ fn namespace_and_import_boundaries_reject_unported_contexts() {
         "<?php namespace App; /** phpcs:ignore */ foo();",
         "<?php \\true;",
         "<?php \\exit();",
-        "<?php namespace App; class Example {}",
+        "<?php namespace App; interface Example {}",
         "<?php foo(use Example;)",
         "<?php foo(namespace Example;)",
     ] {
@@ -272,4 +281,61 @@ fn docblock_admission_requires_a_php_comment_token() {
     assert_eq!(tokens[0].scalar.name, "T_INLINE_HTML");
     assert!(tokens[0].scalar.comment.is_none());
     assert_eq!(tokens[0].scalar.content.as_ref(), b"/** text */");
+}
+
+/// Unported class members, malformed headers and modifier contexts fail without partial maps.
+#[test]
+fn class_and_trait_boundaries_reject_unported_contexts() {
+    for source in [
+        "<?php class {}",
+        "<?php class Example",
+        "<?php class Example {",
+        "<?php trait {}",
+        "<?php class Example extends {}",
+        "<?php class Example implements {}",
+        "<?php class Example extends First, Second {}",
+        "<?php trait Example extends Base {}",
+        "<?php class Example implements First, {}",
+        "<?php class Example { public $x; }",
+        "<?php class Example { static $x = 1; }",
+        "<?php class Example { use SomeTrait; }",
+        "<?php class Example { abstract public function f(); }",
+        "<?php class Example { function f($x) {} }",
+        "<?php class Example { function f(): int {} }",
+        "<?php new class {};",
+        "<?php interface Example {}",
+        "<?php enum Example {}",
+        "<?php static();",
+        "<?php public function f() {}",
+        "<?php public class Example {}",
+        "<?php readonly function f() {}",
+        "<?php class Example { readonly function f() {} }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php class Example {}".as_slice(),
+        b"<?php trait Example {}",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+}
+
+/// The existing active-scope bound applies equally to class and function nesting.
+#[test]
+fn mixed_class_function_nesting_respects_mapping_limits() {
+    for (count, accepted) in [(31, true), (32, false)] {
+        let source = format!(
+            "<?php {}function f() {{}}{}",
+            "function f(){class C{".repeat(count),
+            "}}".repeat(count)
+        );
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
+    }
 }

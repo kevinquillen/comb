@@ -913,7 +913,7 @@ mod tests {
         .unwrap();
         for (source, context) in [
             ("<?php\n\n/** phpcs:ignore */\necho 1;", "docblock"),
-            ("<?php\n\nclass Example {}", "Class"),
+            ("<?php\n\ninterface Example {}", "Interface"),
             ("<?php\n\nif (1) {}", "If"),
         ] {
             let (native, count, kinds) = inspect(&config, source.as_bytes()).unwrap();

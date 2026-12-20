@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Named class/trait declarations, inheritance headers, simple empty-parameter methods and exact scope conditions over Mago lexical tokens; no properties/composition/anonymous/general signatures or auxiliary-state parity",
+  "cases": [
+    {
+      "id": "empty-class",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "empty-trait",
+      "source_hex": "3c3f706870207472616974204578616d706c65207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "class-method",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b2066756e6374696f6e20662829207b206563686f20313b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "trait-method",
+      "source_hex": "3c3f706870207472616974204578616d706c65207b207075626c69632066756e6374696f6e20662829207b20666f6f28293b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "method-modifiers",
+      "source_hex": "3c3f7068702066696e616c20636c617373204578616d706c65207b2070726f746563746564207374617469632066756e6374696f6e20662829207b7d20707269766174652066756e6374696f6e20672829207b7d207075626c69632066696e616c2066756e6374696f6e20682829207b7d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "abstract-class",
+      "source_hex": "3c3f70687020616273747261637420636c617373204578616d706c65207b207075626c69632066756e6374696f6e20662829207b7d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "readonly-class",
+      "source_hex": "3c3f70687020726561646f6e6c7920636c617373204578616d706c65207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "extends",
+      "source_hex": "3c3f70687020636c617373204578616d706c6520657874656e64732042617365207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "implements",
+      "source_hex": "3c3f70687020636c617373204578616d706c6520696d706c656d656e74732046697273742c2056656e646f725c5365636f6e64207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "relative-inheritance",
+      "source_hex": "3c3f70687020636c617373204578616d706c6520657874656e6473206e616d6573706163655c4261736520696d706c656d656e7473205c56656e646f725c46697273742c206e616d6573706163655c5365636f6e64207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "namespaced-class",
+      "source_hex": "3c3f706870206e616d657370616365204170703b207573652056656e646f725c426173653b20636c617373204578616d706c6520657874656e64732042617365207b2066756e6374696f6e20662829207b20666f6f28293b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-declaration",
+      "source_hex": "3c3f7068702066756e6374696f6e206f757465722829207b20636c617373204578616d706c65207b2066756e6374696f6e20662829207b20666f6f28293b207d207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f706870202f2a2a204066696c6520546573742e202a2f20636c617373202f2a206e616d65202a2f204578616d706c65202f2a2062617365202a2f20657874656e6473202f2a206e6f7465202a2f2042617365207b202f2a2a204072657475726e20766f6964202a2f207075626c69632066756e6374696f6e202f2a2a206e616d65202a2f2066282f2a2a20656d707479202a2f29207b7d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a636c617373204578616d706c650d0a7b0d0a097075626c69632066756e6374696f6e206628290d0a097b0d0a09096563686f20313b0d0a097d0d0a7d0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "multiple-declarations",
+      "source_hex": "3c3f70687020636c617373204669727374207b7d207472616974205365636f6e64207b2066756e6374696f6e20662829207b7d207d20636c617373205468697264207b7d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "unicode",
+      "source_hex": "3c3f70687020636c61737320436166c3a920657874656e647320c39c626572207b2066756e6374696f6e20676fc3bb7465722829207b7d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}

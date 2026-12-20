@@ -97,7 +97,7 @@ fn unsupported_mapping_contexts_remain_explicit() {
     for source in [
         b"<?php function f($x) {}".as_slice(),
         b"<?php function () {}",
-        b"<?php class Example {}",
+        b"<?php interface Example {}",
         b"<?php foo(",
     ] {
         assert!(matches!(
