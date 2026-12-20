@@ -134,6 +134,14 @@
         "<?php\nfunction f(?array $x = null): int { if ($x === null) { return 1; } elseif ($x[0] > 1) { return 2; } else { return 3; } }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "expression-declarations",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nclass C { function f($n) { return static::run($n) ?? ($n * 2); } }\n$x = Foo::VALUE + 2 ** 3;\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
