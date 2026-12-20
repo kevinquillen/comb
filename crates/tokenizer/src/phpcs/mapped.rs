@@ -94,6 +94,8 @@ pub struct MappedToken<'source> {
 /// preserve PHPCS identities, including self/parent/static and ::class contexts.
 /// Named construction and throw expressions preserve token identities and call maps;
 /// constructors never execute. Anonymous/dynamic construction remains unsupported.
+/// Current and legacy cast tokens retain their original bytes, including tabs.
+/// Mago-only cast whitespace and binary-prefixed strings remain explicit gaps.
 /// No PHP or source execution occurs.
 ///
 /// ```

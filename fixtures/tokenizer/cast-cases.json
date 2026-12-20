@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Pinned PHP8.5 current and legacy cast token identities over unchanged Mago; newline/interletter whitespace and binary string prefixes remain explicit gaps",
+  "cases": [
+    {
+      "id": "int",
+      "source_hex": "3c3f706870202478203d2028696e7429202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "integer",
+      "source_hex": "3c3f706870202478203d2028696e746567657229202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "bool",
+      "source_hex": "3c3f706870202478203d2028626f6f6c29202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "boolean",
+      "source_hex": "3c3f706870202478203d2028626f6f6c65616e29202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "float",
+      "source_hex": "3c3f706870202478203d2028666c6f617429202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "double",
+      "source_hex": "3c3f706870202478203d2028646f75626c6529202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "string",
+      "source_hex": "3c3f706870202478203d2028737472696e6729202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "binary",
+      "source_hex": "3c3f706870202478203d202862696e61727929202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "array",
+      "source_hex": "3c3f706870202478203d2028617272617929202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "object",
+      "source_hex": "3c3f706870202478203d20286f626a65637429202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "void",
+      "source_hex": "3c3f706870202478203d2028766f696429202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "upper-spaced",
+      "source_hex": "3c3f706870202478203d20282020496e546547655220292024763b202479203d202820424f4f4c20292024763b20247a203d20282042494e41525920292024763b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "tabbed",
+      "source_hex": "3c3f7068700d0a092478203d202809766f696409292024763b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "chain",
+      "source_hex": "3c3f706870202478203d2028696e74292028666c6f6174292024763b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-array",
+      "source_hex": "3c3f706870202478203d205b28696e74292024612c2028737472696e67292024625d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "function",
+      "source_hex": "3c3f7068702066756e6374696f6e206628246e293a20696e74207b2072657475726e2028696e74292028246e202a2032293b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "condition",
+      "source_hex": "3c3f706870206966202828626f6f6c29202476616c756529207b206563686f20313b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "constant-parentheses",
+      "source_hex": "3c3f706870202478203d20284e4f545f415f5459504543415354293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comment-parentheses",
+      "source_hex": "3c3f706870202478203d2028202f2a20636f6d6d656e74202a2f2076616c756520293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "real",
+      "source_hex": "3c3f706870202478203d20287265616c29202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "unset",
+      "source_hex": "3c3f706870202478203d2028756e73657429202476616c75653b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}
