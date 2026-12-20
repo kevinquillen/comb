@@ -126,6 +126,14 @@
         "<?php\nclass Example { public ?array $items = null; function f(?array $items = null): array { return []; } }\nfunction f(int $n = 1): int { return $n; }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "conditional-declarations",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nfunction f(?array $x = null): int { if ($x === null) { return 1; } elseif ($x[0] > 1) { return 2; } else { return 3; } }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
