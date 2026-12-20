@@ -362,6 +362,40 @@ fn tokenize_inner<'source>(
                 ("T_NS_C", Code::Native(354))
             }
             RawKind::Dot if mapping => ("T_STRING_CONCAT", Code::Custom("PHPCS_T_STRING_CONCAT")),
+            RawKind::Instanceof if mapping && !name_context(previous) => {
+                ("T_INSTANCEOF", Code::Native(283))
+            }
+            RawKind::QuestionQuestionEqual if mapping => ("T_COALESCE_EQUAL", Code::Native(367)),
+            RawKind::PlusEqual if mapping => ("T_PLUS_EQUAL", Code::Native(356)),
+            RawKind::MinusEqual if mapping => ("T_MINUS_EQUAL", Code::Native(357)),
+            RawKind::AsteriskEqual if mapping => ("T_MUL_EQUAL", Code::Native(358)),
+            RawKind::SlashEqual if mapping => ("T_DIV_EQUAL", Code::Native(359)),
+            RawKind::PercentEqual if mapping => ("T_MOD_EQUAL", Code::Native(361)),
+            RawKind::AsteriskAsteriskEqual if mapping => ("T_POW_EQUAL", Code::Native(407)),
+            RawKind::DotEqual if mapping => ("T_CONCAT_EQUAL", Code::Native(360)),
+            RawKind::AmpersandEqual if mapping => ("T_AND_EQUAL", Code::Native(362)),
+            RawKind::PipeEqual if mapping => ("T_OR_EQUAL", Code::Native(363)),
+            RawKind::CaretEqual if mapping => ("T_XOR_EQUAL", Code::Native(364)),
+            RawKind::LeftShiftEqual if mapping => ("T_SL_EQUAL", Code::Native(365)),
+            RawKind::RightShiftEqual if mapping => ("T_SR_EQUAL", Code::Native(366)),
+            RawKind::LeftShift if mapping => ("T_SL", Code::Native(377)),
+            RawKind::RightShift if mapping => ("T_SR", Code::Native(378)),
+            RawKind::LessThanEqualGreaterThan if mapping => ("T_SPACESHIP", Code::Native(376)),
+            RawKind::PlusPlus if mapping => ("T_INC", Code::Native(379)),
+            RawKind::MinusMinus if mapping => ("T_DEC", Code::Native(380)),
+            RawKind::And if mapping && !name_context(previous) => {
+                ("T_LOGICAL_AND", Code::Native(279))
+            }
+            RawKind::Or if mapping && !name_context(previous) => {
+                ("T_LOGICAL_OR", Code::Native(277))
+            }
+            RawKind::Xor if mapping && !name_context(previous) => {
+                ("T_LOGICAL_XOR", Code::Native(278))
+            }
+            RawKind::Ampersand if mapping => ("T_BITWISE_AND", Code::Custom("PHPCS_T_BITWISE_AND")),
+            RawKind::Pipe if mapping => ("T_BITWISE_OR", Code::Custom("PHPCS_T_BITWISE_OR")),
+            RawKind::Caret if mapping => ("T_BITWISE_XOR", Code::Custom("PHPCS_T_BITWISE_XOR")),
+            RawKind::Tilde if mapping => ("T_BITWISE_NOT", Code::Custom("PHPCS_T_BITWISE_NOT")),
             RawKind::New if mapping => ("T_NEW", Code::Native(284)),
             RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
@@ -461,7 +495,7 @@ fn tokenize_inner<'source>(
                 })
                 .is_some_and(|token| token.kind == RawKind::LeftParenthesis);
         let content_first = name == "T_NULLABLE" && previous != "T_COLON";
-        let code_first = matches!(name, "T_NULLABLE" | "T_BINARY_CAST")
+        let code_first = matches!(name, "T_NULLABLE" | "T_BINARY_CAST" | "T_BITWISE_AND")
             || (!matches!(code, Code::Custom(_)) && !has_eol && preserved_identifier);
         if !matches!(name, "T_WHITESPACE" | "T_COMMENT") {
             previous = name;

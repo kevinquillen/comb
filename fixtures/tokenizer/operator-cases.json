@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "Ordinary instanceof/assignment/bitwise/shift/logical/inc-dec token fields and bounded expression references; compound/reference signatures and operator defaults remain explicit gaps",
+  "cases": [
+    {
+      "id": "instanceof",
+      "source_hex": "3c3f706870202478203d202476616c756520696e7374616e63656f6620466f6f3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "qualified-instanceof",
+      "source_hex": "3c3f706870202478203d202476616c756520696e7374616e63656f66205c4170705c466f6f3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "contextual-instanceof",
+      "source_hex": "3c3f70687020636c6173732043207b2066756e6374696f6e206628247829207b2072657475726e20247820696e7374616e63656f662073656c663b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "variable-instanceof",
+      "source_hex": "3c3f706870202478203d202476616c756520696e7374616e63656f662024636c6173733b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "coalesce-assignment",
+      "source_hex": "3c3f706870202461203f3f3d20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "arithmetic-assignment",
+      "source_hex": "3c3f706870202461202b3d20313b202461202d3d20323b202461202a3d20333b202461202f3d20343b20246120253d20353b202461202a2a3d20363b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "concat-assignment",
+      "source_hex": "3c3f706870202461202e3d202778273b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "bitwise-assignment",
+      "source_hex": "3c3f70687020246120263d20313b202461207c3d20323b202461205e3d20333b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "shift-assignment",
+      "source_hex": "3c3f706870202461203c3c3d20313b202461203e3e3d20323b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "bitwise",
+      "source_hex": "3c3f706870202478203d2024612026202462207c202463205e207e24643b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "shift",
+      "source_hex": "3c3f706870202478203d202461203c3c2032203e3e20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "spaceship",
+      "source_hex": "3c3f706870202478203d202461203c3d3e2024623b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "keyword-logical",
+      "source_hex": "3c3f706870202478203d20246120616e64202462206f7220246320786f722024643b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "increment-decrement",
+      "source_hex": "3c3f7068702024612b2b3b202b2b24623b2024632d2d3b202d2d24643b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "reference-assignment",
+      "source_hex": "3c3f706870202461203d262024623b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "short-array-references",
+      "source_hex": "3c3f706870202461203d205b2624622c20276b657927203d3e202624635d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-array-references",
+      "source_hex": "3c3f706870202461203d20617272617928262462293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "array-operators",
+      "source_hex": "3c3f706870202461203d205b31207c20322c20246220262024635d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "conditional",
+      "source_hex": "3c3f7068702066756e6374696f6e206628246129207b2069662028246120696e7374616e63656f6620466f6f29207b202461203f3f3d206e657720466f6f28293b207d2072657475726e2024613b207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "comments",
+      "source_hex": "3c3f706870202478203d202461202f2a206c656674202a2f2026202f2a207269676874202a2f2024623b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a092461203f3f3d202462203c3c20323b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "upper-logical",
+      "source_hex": "3c3f706870202478203d20246120414e44202462204f5220246320584f522024643b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "split-logical-assignment",
+      "source_hex": "3c3f7068702024612026263d2024623b202463207c7c3d2024643b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}
