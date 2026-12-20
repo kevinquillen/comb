@@ -36,8 +36,9 @@ shift/logical/inc-dec/instanceof operators, expression references and bounded
 braced foreach with ordinary variable/key/reference targets and break/continue,
 and parenthesized empty/isset/unset constructs. Tested literal/contextual/callable
 type atoms retain their PHPCS identities. Ordinary anonymous/static closures retain
-separate lexical/mapped identities and scopes; captures, arrows and DNF/reference/
-variadic declarations remain gaps.
+separate lexical/mapped identities and scopes. Final variadic parameters, call/array
+unpacking and first-class callable forms retain their token fields; captures, arrows,
+DNF/reference declarations and broader defaults remain gaps.
 Mago supplies the raw tokens; Comb adapts PHPCS metadata.
 Whole bundled standards,
 general syntax, fixing, annotations,
@@ -164,6 +165,7 @@ cargo xtask parity --suite tokenizer-iteration
 cargo xtask parity --suite tokenizer-constructs
 cargo xtask parity --suite tokenizer-types
 cargo xtask parity --suite tokenizer-closures
+cargo xtask parity --suite tokenizer-ellipsis
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

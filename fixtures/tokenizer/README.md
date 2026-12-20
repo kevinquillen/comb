@@ -129,7 +129,8 @@ nested arrays, access/dereferencing, keys, literals, comments and existing scope
 Mapped tokens retain optional original lexical names/codes for stage differences.
 
 Later cast/operator profiles extend admitted expressions and references.
-Destructuring, unpacking, DNF types and unported keyword contexts remain
+Later ellipsis profiles add expression unpacking. Destructuring, DNF types and
+unported keyword contexts remain
 explicit errors. Separate member/signature profiles cover bounded declarations. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
 without partial output. The flat API is unchanged. No auxiliary-state or complete
 PHP/PHPUnit parity is implied. See [ADR 0071](../../docs/adr/0071-array-expression-token-maps.md).
@@ -159,7 +160,7 @@ are preserved. Mago remains the raw lexer.
 
 Later type profiles admit flat compound/contextual/literal/callable types.
 Later closure profiles admit ordinary anonymous/static functions. DNF types,
-references, variadics, promotion, capture/arrow forms and semicolon methods remain
+references, promotion, capture/arrow forms and semicolon methods remain
 explicit gaps. Stray colon/question syntax
 is rejected; no general ternary/label support is implied. Historical profiles above
 retain their original fixture scopes; newer member/signature support is additive.
@@ -257,7 +258,7 @@ type-reference.json:26 sources/644 tokens,52 comparisons across PHPCS/PHPCBF via
 contextual/callable atoms, properties/parameters/returns, nullable controls, defaults,
 qualified names and trivia/CRLF/tabs preserve lexical operator identities and
 mapped type identities/order. Expression operators retain their original identities.
-DNF, mixed/nullable compounds, reference/variadic declarations, typed constants and
+DNF, mixed/nullable compounds, reference declarations, typed constants and
 broader defaults remain explicit gaps. Type names never resolve. See ADR0082.
 
 Closure cases bind actual lexical/mapped fields in closure-cases.json and
@@ -266,5 +267,14 @@ closure-reference.json:24 sources/708 tokens,48 comparisons across PHPCS/PHPCBF 
 lexical T_FUNCTION310 and mapped T_CLOSURE, including containing-condition values
 and field order. Named/nested/function-call/array controls, admitted signatures,
 class bodies, conditions/iteration, namespace/imports and trivia/CRLF/tabs are covered.
-Captures, reference/variadic signatures, arrows, anonymous classes and broader
+Captures, reference signatures, arrows, anonymous classes and broader
 defaults stay explicit gaps. No closure/source executes. See ADR0083.
+
+Ellipsis cases bind actual lexical/mapped fields in ellipsis-cases.json and
+ellipsis-reference.json:26 sources/525 tokens,52 comparisons across PHPCS/PHPCBF
+via `parity --suite tokenizer-ellipsis`. Final variadic parameters, call/array
+unpacking and first-class callable forms retain T_ELLIPSIS404 fields. Cases cover
+admitted type families, methods/closures, trailing commas, argument/array nesting,
+comments/CRLF/tabs and a numeric-dot control. References/captures, DNF, non-final/
+defaulted variadics, unsupported positions and broader defaults fail explicitly.
+Nothing is expanded, invoked or created at runtime. See ADR0084.

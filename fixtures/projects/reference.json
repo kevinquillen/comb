@@ -456,13 +456,10 @@
         "fixable": 1
       },
       "native": {
-        "status": "rejected",
-        "byte": 2183,
-        "raw_kind": "DotDotDot",
-        "context": "DotDotDot"
+        "status": "compared"
       },
-      "native_exit_code": 16,
-      "native_stderr_sha256": "5c2a96bcabb0790b1d185968b1129a5032be0e2c55ac2bce33801165dae7cb88"
+      "native_exit_code": 1,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }
