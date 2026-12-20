@@ -239,6 +239,15 @@ pub fn run_docblocks(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Docblocks)
 }
 
+/// Compare PHPCS class/trait token adaptation and bounded nested scope fields.
+///
+/// # Errors
+/// Returns pin, capture, admission or exact ordered field mismatch errors.
+/// Mago still performs raw lexing; general class members and auxiliary state remain open.
+pub fn run_classes(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Classes)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -247,10 +256,12 @@ enum Profile {
     Functions,
     Namespaces,
     Docblocks,
+    Classes,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let classes = profile == Profile::Classes;
     let docblocks = profile == Profile::Docblocks;
     let functions = profile == Profile::Functions;
     let flat = profile == Profile::Flat;
@@ -264,7 +275,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if docblocks {
+    let suite_bytes = fs::read(root.join(if classes {
+        "fixtures/tokenizer/class-cases.json"
+    } else if docblocks {
         "fixtures/tokenizer/docblock-cases.json"
     } else if namespaces {
         "fixtures/tokenizer/namespace-cases.json"
@@ -312,7 +325,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if docblocks {
+        if classes {
+            "tokenizer-classes"
+        } else if docblocks {
             "tokenizer-docblocks"
         } else if namespaces {
             "tokenizer-namespaces"
@@ -435,7 +450,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if docblocks {
+            if classes {
+                "PHPCS class/trait adaptation"
+            } else if docblocks {
                 "Docblock"
             } else if namespaces {
                 "Namespace/import"
@@ -540,6 +557,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/class-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/class-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/docblock-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/docblock-reference.json").as_slice(),
