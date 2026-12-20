@@ -162,6 +162,15 @@ fn construct_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare flat compound/contextual type fields while retaining original lexical operators.
+#[test]
+fn type_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/type-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/type-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -270,9 +279,9 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
 #[test]
 fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
     for source in [
-        "<?php function f(int|string $x) {}",
+        "<?php function f((A&B)|C $x) {}",
         "<?php function () {}",
-        "<?php function f() : int|string {}",
+        "<?php function f() : (A&B)|C {}",
         "<?php function f();",
         "<?php function f() {",
         "<?php foo(",
@@ -404,12 +413,12 @@ fn class_and_trait_boundaries_reject_unported_contexts() {
         "<?php class Example extends First, Second {}",
         "<?php trait Example extends Base {}",
         "<?php class Example implements First, {}",
-        "<?php class Example { public int|string $x; }",
+        "<?php class Example { public (A&B)|C $x; }",
         "<?php class Example { public int $x { get; } }",
         "<?php class Example { use SomeTrait; }",
         "<?php class Example { abstract public function f(); }",
         "<?php class Example { function f(&$x) {} }",
-        "<?php class Example { function f(): int|string {} }",
+        "<?php class Example { function f(): (A&B)|C {} }",
         "<?php new class {};",
         "<?php interface Example {}",
         "<?php enum Example {}",
@@ -459,8 +468,8 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php [$a,$b] = $value;",
         "<?php list($a) = $value;",
         "<?php $a = [...$b];",
-        "<?php function f(array|string $a) {}",
-        "<?php class Example { public array|string $a; }",
+        "<?php function f((A&B)|C $a) {}",
+        "<?php class Example { public (A&B)|C $a; }",
         "<?php $o->array();",
         "<?php $o->true();",
         "<?php $o->null();",
@@ -497,7 +506,7 @@ fn array_bracket_depth_is_bounded() {
 #[test]
 fn member_boundaries_reject_unported_forms() {
     for source in [
-        "<?php class C { public int|string $x; }",
+        "<?php class C { public (A&B)|C $x; }",
         "<?php class C { public ?int|string $x; }",
         "<?php class C { public int $x { get; } }",
         "<?php class C { const int X = 1; }",
@@ -525,8 +534,8 @@ fn member_boundaries_reject_unported_forms() {
 #[test]
 fn signature_boundaries_reject_unported_forms() {
     for source in [
-        "<?php function f(int|string $x) {}",
-        "<?php function f(A&B $x) {}",
+        "<?php function f((A&B)|C $x) {}",
+        "<?php function f(A&B|C $x) {}",
         "<?php function f(&$x) {}",
         "<?php function f(...$x) {}",
         "<?php function &f() {}",
@@ -536,8 +545,8 @@ fn signature_boundaries_reject_unported_forms() {
         "<?php function f($x = ) {}",
         "<?php function f($x = foo()) {}",
         "<?php function f(): {}",
-        "<?php function f(): int|string {}",
-        "<?php function f(): static {}",
+        "<?php function f(): (A&B)|C {}",
+        "<?php function f(): ?A|B {}",
         "<?php function f(): int;",
         "<?php function f() { return $x ? 1 : 2; }",
         "<?php label: echo 1;",
@@ -585,7 +594,7 @@ fn expression_boundaries_reject_unported_forms() {
         "<?php Foo::1;",
         "<?php (foo())::run();",
         "<?php Foo::;",
-        "<?php function f(): self {}",
+        "<?php function f(): (A&B)|C {}",
         "<?php function f($x = 1 + 2) {}",
         "<?php class C { const X = Foo::VALUE; }",
         "<?php class C { public $x = -1; }",
@@ -690,16 +699,16 @@ fn loading_boundaries_fail_closed() {
     }
 }
 
-/// Keep type/ref signatures, pipe expressions, operator defaults and keyword names explicit.
+/// Keep DNF/ref signatures, pipe expressions, operator defaults and keyword names explicit.
 #[test]
 fn operator_boundaries_fail_closed() {
     for source in [
-        "<?php function f(A|B $x) {}",
-        "<?php function f(A&B $x) {}",
+        "<?php function f((A&B)|C $x) {}",
+        "<?php function f(A&B|C $x) {}",
         "<?php function &f() {}",
         "<?php function f(&$x) {}",
-        "<?php class C { public A|B $x; }",
-        "<?php function f(): A|B {}",
+        "<?php class C { public (A&B)|C $x; }",
+        "<?php function f(): (A&B)|C {}",
         "<?php function f($x = 1 | 2) {}",
         "<?php class C { const X = 1 << 2; }",
         "<?php $x |> f();",
@@ -807,4 +816,34 @@ fn construct_boundaries_fail_closed() {
             accepted
         );
     }
+}
+
+/// Reject DNF, ambiguous reference declarations, mixed operators and incomplete type lists.
+#[test]
+fn type_boundaries_fail_closed() {
+    for source in [
+        "<?php function f((A&B)|C $x) {}",
+        "<?php class C { public (A&B)|D $x; }",
+        "<?php function f(A|B&C $x) {}",
+        "<?php function f(?A|B $x) {}",
+        "<?php function f(A| $x) {}",
+        "<?php function f(A& $x) {}",
+        "<?php function f(|A $x) {}",
+        "<?php function f(A||B $x) {}",
+        "<?php function f(A|B &$x) {}",
+        "<?php function f(A|B ...$x) {}",
+        "<?php function &f(): A|B {}",
+        "<?php class C { const A|B X = 1; }",
+        "<?php function f(): A| {}",
+        "<?php function f(): (A&B)|C {}",
+        "<?php callable();",
+        "<?php Foo::callable();",
+        "<?php function callable() {}",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php function f(A|B $x) {}", b"\n", 0).is_err());
 }
