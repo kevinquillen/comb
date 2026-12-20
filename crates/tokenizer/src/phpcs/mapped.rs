@@ -78,7 +78,7 @@ pub struct MappedToken<'source> {
 /// with ordinary parameter lists, including verified class/method modifiers.
 /// Long/short array expressions and dereferencing retain distinct lexical/mapped
 /// identities and exact square/parenthesis relationships. Destructuring, unpacking,
-/// references and unported expressions fail explicitly.
+/// and unported expressions fail explicitly.
 /// Parameters/properties and return types admit one ordinary or nullable type,
 /// with bounded literal defaults and return statements. Untyped constants are supported.
 /// Hooks, promotion, compound/reference/variadic types, trait composition and anonymous
@@ -98,6 +98,9 @@ pub struct MappedToken<'source> {
 /// Mago-only cast whitespace and binary-prefixed strings remain explicit gaps.
 /// Simple global-variable lists, include/require operands, magic constants and
 /// concatenation retain token fields. Includes and constants are never resolved.
+/// Ordinary assignment/bitwise/shift/logical/inc-dec and instanceof operators retain
+/// identities; expression references in assignments/arrays do not create bindings.
+/// Compound/reference signatures and operator defaults remain unsupported.
 /// No PHP or source execution occurs.
 ///
 /// ```

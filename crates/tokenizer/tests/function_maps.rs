@@ -135,6 +135,15 @@ fn loading_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare ordinary operator and expression-reference fields against actual PHPCS.
+#[test]
+fn operator_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/operator-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/operator-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -432,8 +441,6 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php [$a,$b] = $value;",
         "<?php list($a) = $value;",
         "<?php $a = [...$b];",
-        "<?php $a = [&$b];",
-        "<?php $a = [1 | 2];",
         "<?php function f(array|string $a) {}",
         "<?php class Example { public array|string $a; }",
         "<?php $o->array();",
@@ -560,9 +567,6 @@ fn expression_boundaries_reject_unported_forms() {
         "<?php Foo::1;",
         "<?php (foo())::run();",
         "<?php Foo::;",
-        "<?php $a ??= 1;",
-        "<?php $a += 1;",
-        "<?php $a | $b;",
         "<?php function f(): self {}",
         "<?php function f($x = 1 + 2) {}",
         "<?php class C { const X = Foo::VALUE; }",
@@ -651,7 +655,6 @@ fn loading_boundaries_fail_closed() {
         "<?php function __FILE__() {}",
         "<?php function f($x = __DIR__) {}",
         "<?php class C { public $x = 'a' . 'b'; }",
-        "<?php $x .= 'a';",
         "<?php __PROPERTY__;",
     ] {
         assert!(
@@ -664,6 +667,39 @@ fn loading_boundaries_fail_closed() {
         b"<?php require 'file';",
         b"<?php __DIR__;",
         b"<?php 'a' . 'b';",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+}
+
+/// Keep type/ref signatures, pipe expressions, operator defaults and keyword names explicit.
+#[test]
+fn operator_boundaries_fail_closed() {
+    for source in [
+        "<?php function f(A|B $x) {}",
+        "<?php function f(A&B $x) {}",
+        "<?php function &f() {}",
+        "<?php function f(&$x) {}",
+        "<?php class C { public A|B $x; }",
+        "<?php function f(): A|B {}",
+        "<?php function f($x = 1 | 2) {}",
+        "<?php class C { const X = 1 << 2; }",
+        "<?php $x |> f();",
+        "<?php Foo::and;",
+        "<?php $o->instanceof();",
+        "<?php function and() {}",
+        "<?php [$a] = $b;",
+        "<?php $a = [...$b];",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php $a ??= 1;".as_slice(),
+        b"<?php $a & $b;",
+        b"<?php $x instanceof A;",
     ] {
         assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
     }
