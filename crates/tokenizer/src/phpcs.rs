@@ -224,7 +224,7 @@ fn tokenize_inner<'source>(
             }
             RawKind::Namespace if mapping => ("T_NAMESPACE", Code::Native(342)),
             RawKind::Use if mapping => ("T_USE", Code::Native(318)),
-            RawKind::As if mapping => ("T_AS", Code::Native(301)),
+            RawKind::As if mapping && !name_context(previous) => ("T_AS", Code::Native(301)),
             RawKind::Function | RawKind::Const if mapping && previous == "T_USE" => {
                 ("T_STRING", Code::Native(262))
             }
@@ -396,6 +396,13 @@ fn tokenize_inner<'source>(
             RawKind::Pipe if mapping => ("T_BITWISE_OR", Code::Custom("PHPCS_T_BITWISE_OR")),
             RawKind::Caret if mapping => ("T_BITWISE_XOR", Code::Custom("PHPCS_T_BITWISE_XOR")),
             RawKind::Tilde if mapping => ("T_BITWISE_NOT", Code::Custom("PHPCS_T_BITWISE_NOT")),
+            RawKind::Foreach if mapping && !name_context(previous) => {
+                ("T_FOREACH", Code::Native(297))
+            }
+            RawKind::Break if mapping && !name_context(previous) => ("T_BREAK", Code::Native(307)),
+            RawKind::Continue if mapping && !name_context(previous) => {
+                ("T_CONTINUE", Code::Native(308))
+            }
             RawKind::New if mapping => ("T_NEW", Code::Native(284)),
             RawKind::Throw if mapping => ("T_THROW", Code::Native(317)),
             RawKind::Return if mapping => ("T_RETURN", Code::Native(313)),
@@ -638,7 +645,7 @@ fn cast_identity(
     Ok((name, code))
 }
 
-/// Keep newly admitted boolean/null literals out of unported contextual keyword names.
+/// Keep admitted keywords out of unported contextual name positions.
 fn name_context(previous: &str) -> bool {
     matches!(
         previous,

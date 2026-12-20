@@ -144,6 +144,15 @@ fn operator_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare braced foreach owners/scopes, reference targets and body control tokens with PHP.
+#[test]
+fn iteration_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/iteration-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/iteration-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -702,5 +711,49 @@ fn operator_boundaries_fail_closed() {
         b"<?php $x instanceof A;",
     ] {
         assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+}
+
+/// Reject non-braced iteration, dynamic/destructured targets and malformed headers.
+#[test]
+fn iteration_boundaries_fail_closed() {
+    for source in [
+        "<?php foreach ($a as $b) echo $b;",
+        "<?php foreach ($a as $b): echo $b; endforeach;",
+        "<?php foreach ($a as [$b]) {}",
+        "<?php foreach ($a as list($b)) {}",
+        "<?php foreach ($a as $o->p) {}",
+        "<?php foreach ($a as $b[0]) {}",
+        "<?php foreach ($a as $$b) {}",
+        "<?php foreach ($a as &$k => $v) {}",
+        "<?php foreach ($a $b) {}",
+        "<?php foreach (as $b) {}",
+        "<?php foreach ($a as) {}",
+        "<?php foreach ($a as $b, $c) {}",
+        "<?php foreach ($a as $b as $c) {}",
+        "<?php foreach ($a as $b) {",
+        "<?php foreach ($a as $b {}",
+        "<?php $o->as();",
+        "<?php Foo::foreach();",
+        "<?php function continue() {}",
+        "<?php for (;;) {}",
+        "<?php while ($a) {}",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php foreach ($a as $b) {}", b"\n", 0).is_err());
+    for (depth, accepted) in [(64, true), (65, false)] {
+        let source = format!(
+            "<?php {}{}",
+            "foreach ($a as $b) {".repeat(depth),
+            "}".repeat(depth)
+        );
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
     }
 }

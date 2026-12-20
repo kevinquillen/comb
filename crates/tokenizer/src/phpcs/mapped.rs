@@ -6,6 +6,7 @@
 //! compatibility/oracle/PHPCS-LICENSE.txt.
 mod conditionals;
 mod expressions;
+mod iteration;
 mod members;
 mod signatures;
 mod types;
@@ -101,6 +102,9 @@ pub struct MappedToken<'source> {
 /// Ordinary assignment/bitwise/shift/logical/inc-dec and instanceof operators retain
 /// identities; expression references in assignments/arrays do not create bindings.
 /// Compound/reference signatures and operator defaults remain unsupported.
+/// Braced foreach has ordinary value/key/reference targets and verified owner/scope
+/// maps. Break/continue retain token identities; no iteration or control flow runs.
+/// Unbraced/alternate iteration and dynamic/destructured targets remain unsupported.
 /// No PHP or source execution occurs.
 ///
 /// ```
@@ -145,7 +149,7 @@ pub fn tokenize<'source>(
                 }
                 next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
-            "T_ARRAY" | "T_IF" | "T_ELSEIF" => {
+            "T_ARRAY" | "T_IF" | "T_ELSEIF" | "T_FOREACH" => {
                 next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?
             }
             _ => continue,
@@ -265,6 +269,7 @@ pub fn tokenize<'source>(
             "T_FUNCTION" => signatures::body(&tokens, i, &mut type_markers)?,
             "T_CLASS" | "T_TRAIT" => class_body(&tokens, i)?,
             "T_IF" | "T_ELSEIF" => conditionals::body(&tokens, i)?,
+            "T_FOREACH" => iteration::body(&tokens, i)?,
             "T_ELSE" => next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?,
             _ => continue,
         };
