@@ -289,6 +289,14 @@ pub fn run_expressions(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Expressions)
 }
 
+/// Compare named construction and throw fields without executing source or constructors.
+/// Anonymous/dynamic constructors and broader declaration defaults remain unsupported.
+/// # Errors
+/// Returns pin/capture/admission errors or exact token field mismatches.
+pub fn run_construction(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Construction)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -303,10 +311,12 @@ enum Profile {
     Signatures,
     Conditionals,
     Expressions,
+    Construction,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let construction = profile == Profile::Construction;
     let expressions = profile == Profile::Expressions;
     let conditionals = profile == Profile::Conditionals;
     let signatures = profile == Profile::Signatures;
@@ -326,7 +336,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if expressions {
+    let suite_bytes = fs::read(root.join(if construction {
+        "fixtures/tokenizer/construction-cases.json"
+    } else if expressions {
         "fixtures/tokenizer/expression-cases.json"
     } else if conditionals {
         "fixtures/tokenizer/conditional-cases.json"
@@ -386,7 +398,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if expressions {
+        if construction {
+            "tokenizer-construction"
+        } else if expressions {
             "tokenizer-expressions"
         } else if conditionals {
             "tokenizer-conditionals"
@@ -521,7 +535,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if expressions {
+            if construction {
+                "PHPCS construction/throw adaptation"
+            } else if expressions {
                 "PHPCS expression adaptation"
             } else if conditionals {
                 "PHPCS conditional adaptation"
@@ -643,6 +659,11 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/construction-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/construction-reference.json")
+                    .as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/expression-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/expression-reference.json").as_slice(),

@@ -142,6 +142,14 @@
         "<?php\nclass C { function f($n) { return static::run($n) ?? ($n * 2); } }\n$x = Foo::VALUE + 2 ** 3;\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "construction-throw",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nclass C { function f($x) { return $x ?? throw new \\RuntimeException('missing'); } function g() { return new static(); } }\n$x = new C;\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
