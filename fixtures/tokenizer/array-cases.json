@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "bbdc3d0532623e21838b7041a4364383a8126f96",
+  "scope": "PHPCS long/short array expressions and dereferencing over unchanged Mago tokens; separate lexical/mapped identities, bracket and parenthesis fields; no destructuring/member/signature or auxiliary-state parity",
+  "cases": [
+    {
+      "id": "short-empty",
+      "source_hex": "3c3f706870202461203d205b5d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "short-values",
+      "source_hex": "3c3f706870202461203d205b312c20322c202778275d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-empty",
+      "source_hex": "3c3f706870202461203d20617272617928293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-keyed",
+      "source_hex": "3c3f706870202461203d204172726179202f2a206e6f7465202a2f202831203d3e2031302c20276b657927203d3e202776616c756527293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-short",
+      "source_hex": "3c3f706870202461203d205b312c205b322c20335d2c205b5d5d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "nested-mixed",
+      "source_hex": "3c3f706870202461203d206172726179285b315d2c2061727261792832203d3e205b335d29293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "variable-access",
+      "source_hex": "3c3f706870206563686f2024615b305d5b276b6579275d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "append",
+      "source_hex": "3c3f7068702024615b5d203d20313b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "call-access",
+      "source_hex": "3c3f706870206563686f20666f6f28295b305d3b2024712d3e666f6f28295b315d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "property-access",
+      "source_hex": "3c3f706870206563686f2024712d3e70726f70657274795b305d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "string-access",
+      "source_hex": "3c3f706870206563686f2027504850275b315d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "constant-access",
+      "source_hex": "3c3f706870206563686f2056414c55455b305d3b2056656e646f725c56414c55455b315d3b205c56414c55455b325d3b206e616d6573706163655c56414c55455b335d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "short-literal-access",
+      "source_hex": "3c3f706870206563686f205b312c20325d202f2a206e6f7465202a2f205b305d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "long-literal-access",
+      "source_hex": "3c3f706870206563686f20617272617928312c2032295b305d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "in-call",
+      "source_hex": "3c3f70687020666f6f285b315d2c20617272617928322c205b335d29293b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "in-method",
+      "source_hex": "3c3f70687020636c617373204578616d706c65207b207075626c69632066756e6374696f6e20662829207b202461203d205b315d3b206563686f2024615b305d3b207d207d0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "doc-comments",
+      "source_hex": "3c3f706870202461203d205b2f2a2a204076617220696e74202478202a2f20312c202f2a206b6579202a2f20277827203d3e2061727261792832295d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "crlf-tabs",
+      "source_hex": "3c3f7068700d0a2461203d205b0d0a09276b657927203d3e205b312c20325d2c0d0a5d3b0d0a666f6f2824615b305d293b0d0a",
+      "eol_hex": "0d0a",
+      "tab_width": 4,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "booleans-null",
+      "source_hex": "3c3f706870202461203d205b747275652c2046414c53452c204e756c6c2c206172726179286e756c6c203d3e2066616c7365295d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    },
+    {
+      "id": "parenthesized",
+      "source_hex": "3c3f706870206563686f20285b312c20325d295b305d3b0a",
+      "eol_hex": "0a",
+      "tab_width": 0,
+      "expected_status": "tokens",
+      "expected_types": []
+    }
+  ]
+}

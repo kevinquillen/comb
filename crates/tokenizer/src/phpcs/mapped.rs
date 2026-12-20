@@ -18,9 +18,9 @@ pub enum Relationship {
     ParenthesisOwner(usize),
     /// Ordered surrounding opening/closing parenthesis index pairs.
     NestedParenthesis(Vec<(usize, usize)>),
-    /// Token index of the opening curly bracket.
+    /// Token index of the opening curly or square bracket.
     BracketOpener(usize),
-    /// Token index of the closing curly bracket.
+    /// Token index of the closing curly or square bracket.
     BracketCloser(usize),
     /// Token index of the scope's declaring function, class or trait.
     ScopeCondition(usize),
@@ -50,8 +50,11 @@ impl Relationship {
 /// The scalar token retains original-byte spans and display content separately.
 #[derive(Debug)]
 pub struct MappedToken<'source> {
-    /// Shared lexical identity, bytes and scalar positions.
+    /// Adapted identity, original-byte spans and mapped scalar positions.
     pub scalar: Token<'source>,
+    /// Original lexical identity when the mapped PHPCS pass retokenizes this token.
+    /// None means lexical and mapped names/codes are identical; bytes and order stay exact.
+    pub lexical_identity: Option<(&'static str, Code)>,
     /// Additional fields in upstream assignment order, before level/conditions.
     pub relationships: Vec<Relationship>,
     /// Number of active scopes at this token, excluding its own opening/closing boundary.
@@ -68,6 +71,9 @@ pub struct MappedToken<'source> {
 /// calls, unbracketed namespaces, ungrouped imports and qualified names.
 /// Named class/trait declarations support inheritance headers and simple methods
 /// with empty parameter lists, including verified class/method modifiers.
+/// Long/short array expressions and dereferencing retain distinct lexical/mapped
+/// identities and exact square/parenthesis relationships. Destructuring, unpacking,
+/// references, array type contexts and unported expressions fail explicitly.
 /// Properties, trait composition, anonymous classes and general signatures fail closed.
 /// Mago performs raw lexing; these maps adapt its tokens to the PHPCS contract.
 /// Closed docblocks retain lexical splits and comment indexes, including inside maps.
@@ -87,7 +93,7 @@ pub struct MappedToken<'source> {
 ///
 /// # Errors
 /// Returns positioned unsupported-context errors or raw lexical/settings failures.
-/// Active parenthesis and curly stacks admit 64 entries each. Nested-parenthesis
+/// Active parenthesis, curly and square stacks admit 64 entries each. Nested-parenthesis
 /// and condition snapshots share a 100,000-entry bound; exceeding either bound
 /// returns a positioned unsupported-context error. Docblock expansion admits at most
 /// 100,000 pieces across the input. Unclosed comments and PHPCS instructions fail
@@ -102,6 +108,7 @@ pub fn tokenize<'source>(
         .into_iter()
         .map(|scalar| MappedToken {
             scalar,
+            lexical_identity: None,
             relationships: vec![],
             level: 0,
             conditions: vec![],
@@ -110,14 +117,17 @@ pub fn tokenize<'source>(
     declarations(&tokens)?;
     let mut owners = vec![None; tokens.len()];
     for i in 0..tokens.len() {
-        if tokens[i].scalar.name != "T_FUNCTION" {
-            continue;
-        }
-        let name = next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?;
-        if tokens[name].scalar.name != "T_STRING" {
-            return Err(unsupported(&tokens[i]));
-        }
-        let open = next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?;
+        let open = match tokens[i].scalar.name {
+            "T_FUNCTION" => {
+                let name = next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?;
+                if tokens[name].scalar.name != "T_STRING" {
+                    return Err(unsupported(&tokens[i]));
+                }
+                next(&tokens, name + 1).ok_or_else(|| unsupported(&tokens[i]))?
+            }
+            "T_ARRAY" => next(&tokens, i + 1).ok_or_else(|| unsupported(&tokens[i]))?,
+            _ => continue,
+        };
         if tokens[open].scalar.name != "T_OPEN_PARENTHESIS" {
             return Err(unsupported(&tokens[i]));
         }
@@ -130,8 +140,27 @@ pub fn tokenize<'source>(
     }
     let mut parentheses = Vec::new();
     let mut braces = Vec::new();
+    let mut squares = Vec::new();
+    let mut delimiters = Vec::new();
     for i in 0..tokens.len() {
-        match tokens[i].scalar.name {
+        let name = tokens[i].scalar.name;
+        match name {
+            "T_OPEN_PARENTHESIS" | "T_OPEN_CURLY_BRACKET" | "T_OPEN_SQUARE_BRACKET" => {
+                delimiters.push(name)
+            }
+            "T_CLOSE_PARENTHESIS" | "T_CLOSE_CURLY_BRACKET" | "T_CLOSE_SQUARE_BRACKET" => {
+                let expected = match name {
+                    "T_CLOSE_PARENTHESIS" => "T_OPEN_PARENTHESIS",
+                    "T_CLOSE_CURLY_BRACKET" => "T_OPEN_CURLY_BRACKET",
+                    _ => "T_OPEN_SQUARE_BRACKET",
+                };
+                if delimiters.pop() != Some(expected) {
+                    return Err(unsupported(&tokens[i]));
+                }
+            }
+            _ => (),
+        }
+        match name {
             "T_OPEN_PARENTHESIS" => {
                 if parentheses.len() >= 64 {
                     return Err(unsupported(&tokens[i]));
@@ -149,6 +178,19 @@ pub fn tokenize<'source>(
                 put(&mut tokens[i], ParenthesisCloser(Some(i)));
                 put(&mut tokens[open], ParenthesisCloser(Some(i)));
             }
+            "T_OPEN_SQUARE_BRACKET" => {
+                if squares.len() >= 64 {
+                    return Err(unsupported(&tokens[i]));
+                }
+                squares.push(i);
+            }
+            "T_CLOSE_SQUARE_BRACKET" => {
+                let open = squares.pop().ok_or_else(|| unsupported(&tokens[i]))?;
+                put(&mut tokens[i], BracketOpener(open));
+                put(&mut tokens[i], BracketCloser(i));
+                put(&mut tokens[open], BracketOpener(open));
+                put(&mut tokens[open], BracketCloser(i));
+            }
             "T_OPEN_CURLY_BRACKET" => {
                 if braces.len() >= 64 {
                     return Err(unsupported(&tokens[i]));
@@ -165,7 +207,7 @@ pub fn tokenize<'source>(
             _ => (),
         }
     }
-    if let Some(&open) = parentheses.first().or(braces.first()) {
+    if let Some(&open) = parentheses.first().or(braces.first()).or(squares.first()) {
         return Err(unsupported(&tokens[open]));
     }
     let mut nesting = Vec::new();
@@ -267,6 +309,7 @@ pub fn tokenize<'source>(
         }
     }
     class_members(&tokens)?;
+    arrays(&mut tokens)?;
     Ok(tokens)
 }
 
@@ -506,4 +549,64 @@ fn modifier(name: &str) -> bool {
             | "T_ABSTRACT"
             | "T_READONLY"
     )
+}
+
+/// Translate PHP.php's reverse additional pass for admitted square-bracket contexts.
+/// Earlier lexical identities remain available separately. The reverse order matters
+/// for dereferencing short-array literals whose closers have not been retokenized yet.
+fn arrays(tokens: &mut [MappedToken<'_>]) -> Result<(), Error> {
+    for i in (0..tokens.len()).rev() {
+        if tokens[i].scalar.name != "T_OPEN_SQUARE_BRACKET" {
+            continue;
+        }
+        let prior = (0..i).rev().find(|n| {
+            !matches!(tokens[*n].scalar.name, "T_WHITESPACE" | "T_COMMENT")
+                && tokens[*n].scalar.comment.is_none()
+        });
+        let short = prior.is_some_and(|n| {
+            let token = &tokens[n];
+            token
+                .relationships
+                .iter()
+                .any(|r| matches!(r, Relationship::ScopeOpener(_)))
+                || !matches!(
+                    token.scalar.name,
+                    "T_STRING"
+                        | "T_NAME_QUALIFIED"
+                        | "T_NAME_FULLY_QUALIFIED"
+                        | "T_NAME_RELATIVE"
+                        | "T_CLOSE_SQUARE_BRACKET"
+                        | "T_CLOSE_CURLY_BRACKET"
+                        | "T_CLOSE_PARENTHESIS"
+                        | "T_VARIABLE"
+                        | "T_OBJECT_OPERATOR"
+                        | "T_CONSTANT_ENCAPSED_STRING"
+                )
+        });
+        if !short {
+            continue;
+        }
+        let end = tokens[i]
+            .relationships
+            .iter()
+            .find_map(|r| match r {
+                Relationship::BracketCloser(n) => Some(*n),
+                _ => None,
+            })
+            .ok_or_else(|| unsupported(&tokens[i]))?;
+        if next(tokens, end + 1).is_some_and(|n| tokens[n].scalar.name == "T_EQUAL") {
+            return Err(unsupported(&tokens[i]));
+        }
+        for (index, name, code) in [
+            (i, "T_OPEN_SHORT_ARRAY", "PHPCS_T_OPEN_SHORT_ARRAY"),
+            (end, "T_CLOSE_SHORT_ARRAY", "PHPCS_T_CLOSE_SHORT_ARRAY"),
+        ] {
+            let token = &mut tokens[index];
+            let scalar = &mut token.scalar;
+            token.lexical_identity = Some((scalar.name, scalar.code));
+            scalar.name = name;
+            scalar.code = Code::Custom(code);
+        }
+    }
+    Ok(())
 }

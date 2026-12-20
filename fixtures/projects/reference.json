@@ -463,12 +463,12 @@
       },
       "native": {
         "status": "rejected",
-        "byte": 257,
-        "raw_kind": "LeftBracket",
-        "context": "LeftBracket"
+        "byte": 529,
+        "raw_kind": "ColonColon",
+        "context": "ColonColon"
       },
       "native_exit_code": 16,
-      "native_stderr_sha256": "2eda35a98e0a6af52ea3f7e6910961c904189b1343b3ec6a6589d6ae9a9787c0"
+      "native_stderr_sha256": "0510e43f5694976dc0e1f9a17a4f3c073f3b502bd4a3b8f3119a341c52add77d"
     }
   ]
 }

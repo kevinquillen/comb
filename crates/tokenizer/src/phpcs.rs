@@ -227,6 +227,42 @@ fn tokenize_inner<'source>(
                 }
                 ("T_NAME_FULLY_QUALIFIED", Code::Native(263))
             }
+            RawKind::Array if mapping => {
+                let next = raw.tokens()[index + 1..].iter().find(|token| {
+                    !matches!(
+                        token.kind,
+                        RawKind::Whitespace
+                            | RawKind::SingleLineComment
+                            | RawKind::HashComment
+                            | RawKind::MultiLineComment
+                            | RawKind::DocBlockComment
+                    )
+                });
+                if next.is_none_or(|token| token.kind != RawKind::LeftParenthesis)
+                    || matches!(previous, "T_FUNCTION" | "T_OBJECT_OPERATOR")
+                {
+                    return Err(Error::Unsupported { byte: start });
+                }
+                ("T_ARRAY", Code::Native(344))
+            }
+            RawKind::LeftBracket if mapping => (
+                "T_OPEN_SQUARE_BRACKET",
+                Code::Custom("PHPCS_T_OPEN_SQUARE_BRACKET"),
+            ),
+            RawKind::RightBracket if mapping => (
+                "T_CLOSE_SQUARE_BRACKET",
+                Code::Custom("PHPCS_T_CLOSE_SQUARE_BRACKET"),
+            ),
+            RawKind::EqualGreaterThan if mapping => ("T_DOUBLE_ARROW", Code::Native(391)),
+            RawKind::True if mapping && !name_context(previous) => {
+                ("T_TRUE", Code::Custom("PHPCS_T_TRUE"))
+            }
+            RawKind::False if mapping && !name_context(previous) => {
+                ("T_FALSE", Code::Custom("PHPCS_T_FALSE"))
+            }
+            RawKind::Null if mapping && !name_context(previous) => {
+                ("T_NULL", Code::Custom("PHPCS_T_NULL"))
+            }
             RawKind::Class if mapping => ("T_CLASS", Code::Native(336)),
             RawKind::Trait if mapping => ("T_TRAIT", Code::Native(337)),
             RawKind::Extends if mapping => ("T_EXTENDS", Code::Native(340)),
@@ -378,4 +414,20 @@ fn expand_tabs(content: &[u8], column: usize, width: usize) -> (Option<Vec<u8>>,
         total += length(segment);
     }
     (Some(result), total)
+}
+
+/// Keep newly admitted boolean/null literals out of unported contextual keyword names.
+fn name_context(previous: &str) -> bool {
+    matches!(
+        previous,
+        "T_FUNCTION"
+            | "T_OBJECT_OPERATOR"
+            | "T_NAMESPACE"
+            | "T_USE"
+            | "T_CLASS"
+            | "T_TRAIT"
+            | "T_EXTENDS"
+            | "T_IMPLEMENTS"
+            | "T_AS"
+    )
 }

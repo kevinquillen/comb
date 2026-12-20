@@ -63,6 +63,15 @@ fn class_and_trait_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare lexical/mapped array identities and complete delimiter relationships with PHPCS.
+#[test]
+fn array_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/array-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/array-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -87,17 +96,22 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
         let mut original = Vec::new();
         for (i, token) in tokens.iter().enumerate() {
             let t = &token.scalar;
-            let code = match t.code {
-                Code::Native(n) => json!(n),
-                Code::Custom(s) => json!(s),
-            };
             let hex = |v: &[u8]| v.iter().map(|b| format!("{b:02x}")).collect::<String>();
-            let identity = |content: &[u8]| {
+            let identity = |content: &[u8], lexical: bool| {
+                let (name, code) = if lexical {
+                    token.lexical_identity.unwrap_or((t.name, t.code))
+                } else {
+                    (t.name, t.code)
+                };
+                let code = match code {
+                    Code::Native(n) => json!(n),
+                    Code::Custom(s) => json!(s),
+                };
                 let mut fields = Vec::new();
                 if let Some(comment) = &t.comment {
                     fields.push(json!(["content", hex(content)]));
                     fields.push(json!(["code", code]));
-                    fields.push(json!(["type", t.name]));
+                    fields.push(json!(["type", name]));
                     fields.push(json!(["comment_opener", comment.opener]));
                     if let Some(tags) = &comment.tags {
                         fields.push(json!(["comment_tags", tags]));
@@ -107,7 +121,7 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
                     if t.code_first {
                         fields.push(json!(["code", code]));
                     }
-                    fields.push(json!(["type", t.name]));
+                    fields.push(json!(["type", name]));
                     if !t.code_first {
                         fields.push(json!(["code", code]));
                     }
@@ -119,9 +133,9 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
                 i,
                 t.span.start,
                 t.span.end,
-                identity(&source[t.span.clone()])
+                identity(&source[t.span.clone()], true)
             ]));
-            let mut fields = identity(&t.content);
+            let mut fields = identity(&t.content, false);
             fields.push(json!(["line", t.line]));
             fields.push(json!(["column", t.column]));
             if let Some(value) = t.orig_content {
@@ -333,6 +347,53 @@ fn mixed_class_function_nesting_respects_mapping_limits() {
             "function f(){class C{".repeat(count),
             "}}".repeat(count)
         );
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
+    }
+}
+
+/// Unported array contexts and malformed/mixed delimiter pairs fail atomically.
+#[test]
+fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
+    for source in [
+        "<?php $a = [1;",
+        "<?php $a = array(1;",
+        "<?php $a = [(1]);",
+        "<?php $a = array([1)];",
+        "<?php [$a,$b] = $value;",
+        "<?php list($a) = $value;",
+        "<?php $a = [...$b];",
+        "<?php $a = [&$b];",
+        "<?php $a = [-1];",
+        "<?php function f(array $a) {}",
+        "<?php class Example { public array $a; }",
+        "<?php $o->array();",
+        "<?php $o->true();",
+        "<?php $o->null();",
+        "<?php function false() {}",
+        "<?php $a{0};",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    for source in [
+        b"<?php $a = [];".as_slice(),
+        b"<?php array();",
+        b"<?php echo true;",
+    ] {
+        assert!(comb_tokenizer::phpcs::tokenize(source, b"\n", 0).is_err());
+    }
+}
+
+/// Square-bracket expansion shares the established active-depth limit.
+#[test]
+fn array_bracket_depth_is_bounded() {
+    for (depth, accepted) in [(64, true), (65, false)] {
+        let source = format!("<?php $a = {}1{};", "[".repeat(depth), "]".repeat(depth));
         assert_eq!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
             accepted
