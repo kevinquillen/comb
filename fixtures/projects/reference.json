@@ -100,13 +100,10 @@
         "fixable": 1
       },
       "native": {
-        "status": "rejected",
-        "byte": 3084,
-        "raw_kind": "Pipe",
-        "context": "Pipe"
+        "status": "compared"
       },
-      "native_exit_code": 16,
-      "native_stderr_sha256": "7862ef9fd9f7845effe7e8b09ec751f22064a5b2abadeac33acdde7da57bfae0"
+      "native_exit_code": 1,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "project": "wordpress",

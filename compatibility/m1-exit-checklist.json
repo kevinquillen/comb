@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Empty/isset/unset adds 40 exact PHPCS comparisons; four probes advance. One control report matches/seven files explicitly reject (Function, DoubleQuote, Question, Pipe, Try, Match, DotDotDot). Compound declarations next, then closures/ternaries and remaining observed gaps; M1/M2 remain incomplete."
+    "active_work": "Flat compound types add 52 exact PHPCS comparisons. Drupal Bytes now matches the complete LineEndings report alongside the WordPress control; six explicit gaps remain (Function, DoubleQuote, Question, Try, Match, DotDotDot). Closures/ternaries and remaining observed gaps next; M1/M2 remain incomplete."
   }
 }

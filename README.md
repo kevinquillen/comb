@@ -23,18 +23,19 @@ This preview accepts explicit PHP/inc files, quiet JSON output and default check
 settings. Local XML includes, property precedence and XML file defaults use the
 shared planner. Duplicate physical files are checked once. It exits 1 for the
 example's deliberately mismatched line ending. PHP and Docker are not required.
-Only `Generic.Files.LineEndings` and the tested flat PHP token subset are
+Only `Generic.Files.LineEndings` and bounded PHP token profiles are
 implemented, including bounded named functions with empty parameter lists and
 simple calls with their token maps, unbracketed namespaces, ungrouped imports
 and qualified names, closed annotation-free docblocks and bounded named class/trait
 scopes with simple methods, long/short array expressions and access, and bounded
-properties/untyped class constants and ordinary named signatures with simple or
-nullable types and admitted defaults/returns, braced if/elseif/else maps, and
+properties/untyped class constants and ordinary named signatures with simple,
+nullable or flat union/intersection types and admitted defaults/returns, braced if/elseif/else maps, and
 bounded arithmetic/coalescing/static access, named construction, throw expressions, current/legacy casts, simple globals and include/require
 expressions with magic constants and concatenation, ordinary assignment/bitwise/
 shift/logical/inc-dec/instanceof operators, expression references and bounded
 braced foreach with ordinary variable/key/reference targets and break/continue,
-and parenthesized empty/isset/unset constructs.
+and parenthesized empty/isset/unset constructs. Tested literal/contextual/callable
+type atoms retain their PHPCS identities; DNF/reference/variadic declarations remain gaps.
 Mago supplies the raw tokens; Comb adapts PHPCS metadata.
 Whole bundled standards,
 general syntax, fixing, annotations,
@@ -159,6 +160,7 @@ cargo xtask parity --suite tokenizer-loading
 cargo xtask parity --suite tokenizer-operators
 cargo xtask parity --suite tokenizer-iteration
 cargo xtask parity --suite tokenizer-constructs
+cargo xtask parity --suite tokenizer-types
 ```
 
 Setup downloads the pinned upstream release and Bashunit, builds the oracle

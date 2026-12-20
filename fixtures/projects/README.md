@@ -21,10 +21,10 @@ The selected source files total 47716 bytes. No full project checkout is needed.
 
 | Project | Release | Selected files | Native result |
 | --- | --- | --- | --- |
-| Drupal | 12.0.0 | index.php, Component/Utility/Bytes.php | Require-once and float-cast rejections |
-| WordPress | 7.0.0 | wp-content/index.php, functions.wp-scripts.php | Silence-file control matches; scripts file rejects global syntax |
-| Symfony | v8.2.0 | HttpFoundation/ParameterBag.php, String/Resources/functions.php | Throw and new-expression rejections |
-| Laravel | v13.0.0 | Collections/helpers.php, Macroable/Traits/Macroable.php | Two new-expression rejections |
+| Drupal | 12.0.0 | index.php, Component/Utility/Bytes.php | Bytes report matches; entry rejects anonymous closure |
+| WordPress | 7.0.0 | wp-content/index.php, functions.wp-scripts.php | Silence-file control matches; scripts rejects interpolation |
+| Symfony | v8.2.0 | HttpFoundation/ParameterBag.php, String/Resources/functions.php | ParameterBag rejects try; string functions reject ternary |
+| Laravel | v13.0.0 | Collections/helpers.php, Macroable/Traits/Macroable.php | Helpers rejects match; Macroable rejects variadic syntax |
 
 The full repository paths, immutable commits, tag objects and per-file digests are
 in sources.json. Drupal and WordPress declare GPL-2.0-or-later; Symfony and Laravel
@@ -37,13 +37,15 @@ PHP on PATH; the oracle runs separately in the pinned read-only container.
 The ruleset deliberately requests CRLF while preserving the original LF source
 bytes. The actual PHPCS CLI reports one fixable finding per file, confirming that
 the selected rule ran. Individual native reports are compared byte for byte with
-only the source cache prefix normalized. Seven files currently return exit 16 and
-no JSON: the first blockers are Function, DoubleQuote, Question, Pipe, Try, Match and DotDotDot.
-Empty/isset/unset advances WordPress scripts, Symfony ParameterBag and both
-Laravel files to their next raw blockers. Earlier unported declaration maps can
-still reject after raw lexical admission completes. These
+only the source cache prefix normalized. Drupal Bytes and the tiny WordPress
+silence-file control match their complete LineEndings reports. Six files return
+exit 16 and no JSON: the first blockers are Function, DoubleQuote, Question, Try,
+Match and DotDotDot. Flat compound types advance Bytes from Pipe to a matching
+report. Earlier unported declaration maps can still reject after raw lexical
+admission completes. These
 are recorded coverage gaps and are excluded from passing report comparisons.
-The matching input is a tiny WordPress silence-file control, not application code.
+These are individual-file comparisons under one rule; complete project and
+framework-standard acceptance remains open.
 
 A batch places the completed control before unsupported sources and requires
 exit 16 with no partial JSON. The PHP oracle also processes that complete file
@@ -57,4 +59,4 @@ classified as expected gaps. Raw-kind counts belong to the pinned Mago lexer;
 they do not establish PHPCS token metadata parity or identify every later blocker.
 No benchmark, framework parity, complete tokenizer or M1/M2 completion is claimed.
 See ADR 0067 for the initial baseline, ADR 0068 for namespace/import progress,
-ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members, ADR 0073 for ordinary signatures, ADR 0074 for braced conditionals ADR 0075 for expressions/static access and ADR 0076 for named construction/throw and ADR 0077 for casts and ADR 0078 for globals/loading and ADR 0079 for ordinary operators and ADR 0080 for braced foreach and ADR 0081 for empty/isset/unset.
+ADR 0069 for docblocks, ADR 0070 for class/trait adaptation, ADR 0071 for arrays, ADR 0072 for members, ADR 0073 for ordinary signatures, ADR 0074 for braced conditionals ADR 0075 for expressions/static access and ADR 0076 for named construction/throw and ADR 0077 for casts and ADR 0078 for globals/loading and ADR 0079 for ordinary operators and ADR 0080 for braced foreach and ADR 0081 for empty/isset/unset and ADR 0082 for flat compound types.
