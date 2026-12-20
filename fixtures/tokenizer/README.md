@@ -117,3 +117,19 @@ keyword method names and general method signatures remain explicit errors.
 The flat API is unchanged. Existing mapping limits and no-partial-output behavior
 apply to class scopes too. No auxiliary-state, complete PHP/PHPUnit or ecosystem
 parity is implied. See [ADR 0070](../../docs/adr/0070-named-class-trait-token-maps.md).
+
+
+## PHPCS array adaptation
+
+`cargo xtask parity --suite tokenizer-arrays` compares complete ordered lexical
+and mapped fields for twenty sources in both command modes: 40 comparisons and
+410 reference tokens. Mago remains the raw lexer. Long-array parenthesis owners,
+square links and PHPCS's reverse short-array classification are checked with
+nested arrays, access/dereferencing, keys, literals, comments and existing scopes.
+Mapped tokens retain optional original lexical names/codes for stage differences.
+
+Destructuring, unpacking/references, casts/types, unported operators and contextual
+keyword names remain explicit errors. Class member/signature admission is not
+expanded. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
+without partial output. The flat API is unchanged. No auxiliary-state or complete
+PHP/PHPUnit parity is implied. See [ADR 0071](../../docs/adr/0071-array-expression-token-maps.md).
