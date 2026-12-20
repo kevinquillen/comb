@@ -146,3 +146,19 @@ Hooks/promotion, nullable/compound types, typed/global constants, trait composit
 and general signatures remain explicit errors. Defaults never execute; calls and
 variables are outside the admitted default profile. The flat API and existing
 bounds remain unchanged. See [ADR 0072](../../docs/adr/0072-bounded-member-declarations.md).
+
+
+## PHPCS ordinary signatures
+
+`cargo xtask parity --suite tokenizer-signatures` compares all lexical/mapped
+fields for eighteen sources in both modes: 36 comparisons and 520 reference tokens.
+Ordinary parameters, simple/nullable types, admitted defaults and return types/
+statements reuse existing maps. Nullable properties share the type profile.
+The distinct nullable-marker field orders in parameters/properties versus returns
+are preserved. Mago remains the raw lexer.
+
+Compound/contextual/literal types, references, variadics, promotion, anonymous
+functions and semicolon methods remain explicit gaps. Stray colon/question syntax
+is rejected; no general ternary/label support is implied. Historical profiles above
+retain their original fixture scopes; newer member/signature support is additive.
+See [ADR 0073](../../docs/adr/0073-ordinary-function-signatures.md).

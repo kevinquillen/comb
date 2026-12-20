@@ -15668,7 +15668,7 @@
         }
       ],
       "parent": "PHP_CodeSniffer\\Tokenizers\\Tokenizer",
-      "reason": "Bounded PHPCS adaptation over unchanged Mago lexical tokens, including member profile: 32 additional exact comparisons. Complete grammar/member/signature/auxiliary-state and annotation acceptance remains open; see docs/adr/0072-bounded-member-declarations.md.",
+      "reason": "Bounded PHPCS adaptation over unchanged Mago lexical tokens, including signature profile: 36 additional exact comparisons. Complete grammar/member/signature/auxiliary-state and annotation acceptance remains open; see docs/adr/0073-ordinary-function-signatures.md.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -15900,7 +15900,43 @@
         "tokenizer-members/phpcbf/comments",
         "tokenizer-members/phpcbf/crlf-tabs",
         "tokenizer-members/phpcbf/unicode",
-        "tokenizer-members/phpcbf/trait-members"
+        "tokenizer-members/phpcbf/trait-members",
+        "tokenizer-signatures/phpcs/untyped-parameter",
+        "tokenizer-signatures/phpcs/multiple-parameters",
+        "tokenizer-signatures/phpcs/simple-types",
+        "tokenizer-signatures/phpcs/array-type",
+        "tokenizer-signatures/phpcs/scalar-defaults",
+        "tokenizer-signatures/phpcs/array-defaults",
+        "tokenizer-signatures/phpcs/return-type",
+        "tokenizer-signatures/phpcs/array-return",
+        "tokenizer-signatures/phpcs/nullable-parameter",
+        "tokenizer-signatures/phpcs/nullable-return",
+        "tokenizer-signatures/phpcs/qualified-types",
+        "tokenizer-signatures/phpcs/method-signature",
+        "tokenizer-signatures/phpcs/nullable-property",
+        "tokenizer-signatures/phpcs/nested-signatures",
+        "tokenizer-signatures/phpcs/comments",
+        "tokenizer-signatures/phpcs/crlf-tabs",
+        "tokenizer-signatures/phpcs/void-return",
+        "tokenizer-signatures/phpcs/return-call",
+        "tokenizer-signatures/phpcbf/untyped-parameter",
+        "tokenizer-signatures/phpcbf/multiple-parameters",
+        "tokenizer-signatures/phpcbf/simple-types",
+        "tokenizer-signatures/phpcbf/array-type",
+        "tokenizer-signatures/phpcbf/scalar-defaults",
+        "tokenizer-signatures/phpcbf/array-defaults",
+        "tokenizer-signatures/phpcbf/return-type",
+        "tokenizer-signatures/phpcbf/array-return",
+        "tokenizer-signatures/phpcbf/nullable-parameter",
+        "tokenizer-signatures/phpcbf/nullable-return",
+        "tokenizer-signatures/phpcbf/qualified-types",
+        "tokenizer-signatures/phpcbf/method-signature",
+        "tokenizer-signatures/phpcbf/nullable-property",
+        "tokenizer-signatures/phpcbf/nested-signatures",
+        "tokenizer-signatures/phpcbf/comments",
+        "tokenizer-signatures/phpcbf/crlf-tabs",
+        "tokenizer-signatures/phpcbf/void-return",
+        "tokenizer-signatures/phpcbf/return-call"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/PHP.php"
@@ -15995,7 +16031,7 @@
         }
       ],
       "parent": null,
-      "reason": "Bounded PHPCS adaptation over unchanged Mago lexical tokens, including member profile: 32 additional exact comparisons. Complete grammar/member/signature/auxiliary-state and annotation acceptance remains open; see docs/adr/0072-bounded-member-declarations.md.",
+      "reason": "Bounded PHPCS adaptation over unchanged Mago lexical tokens, including signature profile: 36 additional exact comparisons. Complete grammar/member/signature/auxiliary-state and annotation acceptance remains open; see docs/adr/0073-ordinary-function-signatures.md.",
       "status": "partial",
       "test_ids": [
         "tokenizer-flat/phpcs/empty",
@@ -16171,7 +16207,43 @@
         "tokenizer-members/phpcbf/comments",
         "tokenizer-members/phpcbf/crlf-tabs",
         "tokenizer-members/phpcbf/unicode",
-        "tokenizer-members/phpcbf/trait-members"
+        "tokenizer-members/phpcbf/trait-members",
+        "tokenizer-signatures/phpcs/untyped-parameter",
+        "tokenizer-signatures/phpcs/multiple-parameters",
+        "tokenizer-signatures/phpcs/simple-types",
+        "tokenizer-signatures/phpcs/array-type",
+        "tokenizer-signatures/phpcs/scalar-defaults",
+        "tokenizer-signatures/phpcs/array-defaults",
+        "tokenizer-signatures/phpcs/return-type",
+        "tokenizer-signatures/phpcs/array-return",
+        "tokenizer-signatures/phpcs/nullable-parameter",
+        "tokenizer-signatures/phpcs/nullable-return",
+        "tokenizer-signatures/phpcs/qualified-types",
+        "tokenizer-signatures/phpcs/method-signature",
+        "tokenizer-signatures/phpcs/nullable-property",
+        "tokenizer-signatures/phpcs/nested-signatures",
+        "tokenizer-signatures/phpcs/comments",
+        "tokenizer-signatures/phpcs/crlf-tabs",
+        "tokenizer-signatures/phpcs/void-return",
+        "tokenizer-signatures/phpcs/return-call",
+        "tokenizer-signatures/phpcbf/untyped-parameter",
+        "tokenizer-signatures/phpcbf/multiple-parameters",
+        "tokenizer-signatures/phpcbf/simple-types",
+        "tokenizer-signatures/phpcbf/array-type",
+        "tokenizer-signatures/phpcbf/scalar-defaults",
+        "tokenizer-signatures/phpcbf/array-defaults",
+        "tokenizer-signatures/phpcbf/return-type",
+        "tokenizer-signatures/phpcbf/array-return",
+        "tokenizer-signatures/phpcbf/nullable-parameter",
+        "tokenizer-signatures/phpcbf/nullable-return",
+        "tokenizer-signatures/phpcbf/qualified-types",
+        "tokenizer-signatures/phpcbf/method-signature",
+        "tokenizer-signatures/phpcbf/nullable-property",
+        "tokenizer-signatures/phpcbf/nested-signatures",
+        "tokenizer-signatures/phpcbf/comments",
+        "tokenizer-signatures/phpcbf/crlf-tabs",
+        "tokenizer-signatures/phpcbf/void-return",
+        "tokenizer-signatures/phpcbf/return-call"
       ],
       "upstream_fixtures": [],
       "upstream_source": "src/Tokenizers/Tokenizer.php"
@@ -32281,9 +32353,9 @@
     ],
     "fixtures": "fixtures/engine/native-cli.json",
     "reference": "fixtures/engine/native-cli-reference.json",
-    "evidence": "compatibility/baselines/php-member-maps.json",
-    "decision": "docs/adr/0072-bounded-member-declarations.md",
-    "native_comparisons": 14,
+    "evidence": "compatibility/baselines/php-signature-maps.json",
+    "decision": "docs/adr/0073-ordinary-function-signatures.md",
+    "native_comparisons": 15,
     "mismatches": 0,
     "local_command": "cargo run --bin phpcs -- -q --report=json --standard=fixtures/engine/line-endings-ruleset.xml fixtures/engine/example.php",
     "limits": [
@@ -32311,8 +32383,8 @@
     "native_comparisons": 18,
     "oracle_tokens_in_compact_reference": 207,
     "limits": [
-      "Named functions with empty parameter lists and simple nested calls/method calls only",
-      "Flat API admission unchanged; general grammar/other scopes/parameters/types/annotations/incomplete delimiters/PHP-HTML inside scopes remain unsupported",
+      "This retained function/call fixture profile covers empty parameter lists; ordinary signatures are tracked in m2_signature_token_maps",
+      "Flat API admission unchanged; newer bounded scopes/member/signature additions are tracked separately; full grammar, annotations and PHP-HTML inside scopes remain open",
       "No auxiliary tokenizer state comparison or full tokenizer acceptance",
       "64 active parenthesis/curly entries; 100000 nested-parenthesis/condition snapshot entries",
       "No PHP/Docker invocation in native execution, no source mutation or performance claim; M1/M2 remain incomplete"
@@ -32327,18 +32399,16 @@
     "sources": "fixtures/projects/sources.json",
     "reference": "fixtures/projects/reference.json",
     "decision": "docs/adr/0067-pinned-project-source-probes.md",
-    "evidence": "compatibility/baselines/php-member-maps.json",
+    "evidence": "compatibility/baselines/php-signature-maps.json",
     "source_files": 8,
     "source_bytes": 47716,
     "projects": 4,
     "native_report_comparisons": 1,
     "explicit_native_rejections": 7,
     "first_blockers": {
-      "Colon": 1,
       "ColonColon": 1,
       "Global": 1,
-      "If": 2,
-      "Question": 1,
+      "If": 4,
       "RequireOnce": 1
     },
     "commands": [
@@ -32374,7 +32444,7 @@
     "auxiliary_state_compared": false,
     "limits": [
       "Unbracketed top-level namespaces and ungrouped class/function/constant imports only; aliases, comma lists and qualified names supported",
-      "Grouped imports, bracketed namespaces, trait/closure uses, fully qualified special keywords, docblocks and other unported grammar fail explicitly",
+      "Grouped imports, bracketed namespaces, trait/closure uses and fully qualified special keywords remain gaps; closed docblocks are tracked in m2_docblock_tokens",
       "Flat API admission unchanged; existing map depth/snapshot bounds and no-partial-output guarantees retained",
       "No PHP/application execution, source mutation, dependency/pin change, benchmark or milestone completion claim"
     ]
@@ -32419,8 +32489,8 @@
     "oracle_tokens_in_compact_reference": 417,
     "auxiliary_state_compared": false,
     "limits": [
-      "Named classes/traits, inheritance headers and simple empty-parameter methods only; ordinary identifier names and verified modifier contexts",
-      "Properties/constants, trait composition/adaptations, anonymous classes, interfaces/enums, keyword method names and general signatures remain explicit errors",
+      "This retained scope profile covers named classes/traits and empty-parameter methods; later member/signature profiles add bounded declarations/types",
+      "Bounded properties/constants and ordinary signatures are tracked separately; composition/adaptations, anonymous classes, interfaces/enums, keyword method names and full signatures remain open",
       "Flat admission unchanged; existing mapping/comment resource bounds and no-partial-output guarantees retained",
       "Mago remains the raw lexer; no PHP/project execution, pin/dependency changes, benchmark or milestone completion claim"
     ]
@@ -32443,7 +32513,7 @@
     "auxiliary_state_compared": false,
     "limits": [
       "Long/short array expressions and admitted dereferencing contexts; separate original lexical and mapped identities, exact parenthesis/square links",
-      "Destructuring, unpacking/references, casts/types, unported operators and contextual keyword names remain explicit errors; members/signatures not admitted",
+      "Array-expression fixtures exclude typed declarations; bounded member/signature types are tracked separately. Destructuring, unpacking/references, casts, unported operators and contextual keyword names remain gaps",
       "Flat admission unchanged; 64 active square/curly/parenthesis entries, existing snapshot/comment bounds and no-partial-output guards",
       "Mago remains unchanged; no PHP/project execution, pin/dependency changes, benchmark or milestone completion claim"
     ]
@@ -32457,6 +32527,22 @@
     "decision": "docs/adr/0072-bounded-member-declarations.md",
     "native_comparisons": 32,
     "oracle_tokens_in_compact_reference": 518,
+    "auxiliary_state_compared": false,
+    "limits": [
+      "Only the documented admitted profile; other contexts fail explicitly",
+      "Flat admission, existing resource bounds and no-partial-output guarantees retained",
+      "M1/M2, complete grammar/auxiliary/rule/PHPUnit/fixing/ecosystem gates remain open; no benchmark claim"
+    ]
+  },
+  "m2_signature_token_maps": {
+    "status": "partial",
+    "scope": "PHPCS ordinary named signatures with single/nullable types, admitted defaults and return statements; nullable properties share type admission; no compound/ref/variadic/promotion/anonymous or auxiliary-state parity",
+    "fixtures": "fixtures/tokenizer/signature-cases.json",
+    "reference": "fixtures/tokenizer/signature-reference.json",
+    "evidence": "compatibility/baselines/php-signature-maps.json",
+    "decision": "docs/adr/0073-ordinary-function-signatures.md",
+    "native_comparisons": 36,
+    "oracle_tokens_in_compact_reference": 520,
     "auxiliary_state_compared": false,
     "limits": [
       "Only the documented admitted profile; other contexts fail explicitly",
