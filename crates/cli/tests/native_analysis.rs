@@ -121,7 +121,7 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
     .unwrap();
     fs::write(
         root.join("good.php"),
-        "<?php\n/** @file Supported input. */\necho 1;\n",
+        "<?php\n/** @file Supported input. */\n$a = [1]; echo $a[0];\n",
     )
     .unwrap();
     fs::write(root.join("bad.php"), "<?php interface Example {}\n").unwrap();
@@ -136,6 +136,8 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
     )
     .unwrap();
     fs::write(root.join("doc-unclosed.php"), "<?php /** Unclosed").unwrap();
+    fs::write(root.join("array-unclosed.php"), "<?php $a = [1;").unwrap();
+    fs::write(root.join("array-destructure.php"), "<?php [$a] = $value;").unwrap();
     for extra in [
         vec!["--cache"],
         vec!["--parallel=2"],
@@ -146,6 +148,8 @@ fn unsupported_profiles_fail_closed_without_partial_reports_or_extensions() {
         vec!["annotation.php"],
         vec!["doc-annotation.php"],
         vec!["doc-unclosed.php"],
+        vec!["array-unclosed.php"],
+        vec!["array-destructure.php"],
         vec!["."],
     ] {
         let output = Command::new(&bin)
