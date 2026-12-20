@@ -35,6 +35,8 @@ Braced foreach scope/parenthesis/condition maps and break/continue identities fo
 the pinned PHP/base tokenizers under these BSD notices; iteration never executes.
 Empty/isset/unset identities and parenthesis owners follow the pinned PHP/base
 tokenizers under these BSD notices; native analysis never evaluates their operands.
+Flat compound-type operator retokenization and callable/contextual atoms follow
+pinned PHP.php type detection under these BSD notices; type names never resolve.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned

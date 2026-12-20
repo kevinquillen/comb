@@ -157,7 +157,8 @@ statements reuse existing maps. Nullable properties share the type profile.
 The distinct nullable-marker field orders in parameters/properties versus returns
 are preserved. Mago remains the raw lexer.
 
-Compound/contextual/literal types, references, variadics, promotion, anonymous
+Later type profiles admit flat compound/contextual/literal/callable types.
+DNF types, references, variadics, promotion, anonymous
 functions and semicolon methods remain explicit gaps. Stray colon/question syntax
 is rejected; no general ternary/label support is implied. Historical profiles above
 retain their original fixture scopes; newer member/signature support is additive.
@@ -248,3 +249,12 @@ braced conditions/iteration, trivia/case/CRLF/tabs, qualified-name controls and
 legacy (unset) casts. No operand or binding is evaluated/removed. Missing/empty
 arguments, unsupported names/defaults and other constructs fail explicitly; depth64
 passes and depth65 rejects atomically. See ADR0081.
+
+Type cases bind actual lexical/mapped fields in type-cases.json and
+type-reference.json:26 sources/644 tokens,52 comparisons across PHPCS/PHPCBF via
+`parity --suite tokenizer-types`. Flat unions/intersections, tested literal/
+contextual/callable atoms, properties/parameters/returns, nullable controls, defaults,
+qualified names and trivia/CRLF/tabs preserve lexical operator identities and
+mapped type identities/order. Expression operators retain their original identities.
+DNF, mixed/nullable compounds, reference/variadic declarations, typed constants and
+broader defaults remain explicit gaps. Type names never resolve. See ADR0082.
