@@ -348,9 +348,17 @@ pub fn run_types(root: &Path, oracle_only: bool) -> Result<()> {
 /// Compare ordinary closure identities/scopes and condition codes without execution.
 /// # Errors
 /// Returns pin/capture/admission errors or exact field mismatches. Captures,
-/// reference/variadic signatures, arrow functions and anonymous classes remain gaps.
+/// reference signatures, arrow functions and anonymous classes remain gaps.
 pub fn run_closures(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Closures)
+}
+
+/// Compare variadic/unpacking/first-class-callable token fields without execution.
+/// # Errors
+/// Returns pin/capture/admission errors or exact field mismatches. Reference
+/// signatures, variadic defaults/non-final parameters and broader defaults remain gaps.
+pub fn run_ellipsis(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Ellipsis)
 }
 
 /// Select a reviewed fixture scope without changing the shared capture contract.
@@ -375,10 +383,12 @@ enum Profile {
     Constructs,
     Types,
     Closures,
+    Ellipsis,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let ellipsis = profile == Profile::Ellipsis;
     let closures = profile == Profile::Closures;
     let types = profile == Profile::Types;
     let constructs = profile == Profile::Constructs;
@@ -406,7 +416,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if closures {
+    let suite_bytes = fs::read(root.join(if ellipsis {
+        "fixtures/tokenizer/ellipsis-cases.json"
+    } else if closures {
         "fixtures/tokenizer/closure-cases.json"
     } else if types {
         "fixtures/tokenizer/type-cases.json"
@@ -482,7 +494,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if closures {
+        if ellipsis {
+            "tokenizer-ellipsis"
+        } else if closures {
             "tokenizer-closures"
         } else if types {
             "tokenizer-types"
@@ -633,7 +647,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if closures {
+            if ellipsis {
+                "PHPCS ellipsis adaptation"
+            } else if closures {
                 "PHPCS ordinary closure adaptation"
             } else if types {
                 "PHPCS flat compound type adaptation"
@@ -771,6 +787,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/ellipsis-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/ellipsis-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/closure-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/closure-reference.json").as_slice(),
