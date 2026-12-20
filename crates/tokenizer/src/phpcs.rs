@@ -238,13 +238,16 @@ fn tokenize_inner<'source>(
                             | RawKind::DocBlockComment
                     )
                 });
-                if next.is_none_or(|token| token.kind != RawKind::LeftParenthesis)
-                    || matches!(previous, "T_FUNCTION" | "T_OBJECT_OPERATOR")
-                {
+                if matches!(previous, "T_FUNCTION" | "T_OBJECT_OPERATOR" | "T_CONST") {
                     return Err(Error::Unsupported { byte: start });
                 }
-                ("T_ARRAY", Code::Native(344))
+                if next.is_some_and(|token| token.kind == RawKind::LeftParenthesis) {
+                    ("T_ARRAY", Code::Native(344))
+                } else {
+                    ("T_STRING", Code::Native(262))
+                }
             }
+            RawKind::Const if mapping => ("T_CONST", Code::Native(312)),
             RawKind::LeftBracket if mapping => (
                 "T_OPEN_SQUARE_BRACKET",
                 Code::Custom("PHPCS_T_OPEN_SQUARE_BRACKET"),
@@ -319,6 +322,7 @@ fn tokenize_inner<'source>(
                     | "T_TRAIT"
                     | "T_EXTENDS"
                     | "T_IMPLEMENTS"
+                    | "T_CONST"
             )
             || raw.tokens()[index + 1..]
                 .iter()

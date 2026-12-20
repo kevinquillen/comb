@@ -72,6 +72,15 @@ fn array_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare admitted property/constant types and defaults with actual PHPCS fields.
+#[test]
+fn member_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/member-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/member-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -310,8 +319,8 @@ fn class_and_trait_boundaries_reject_unported_contexts() {
         "<?php class Example extends First, Second {}",
         "<?php trait Example extends Base {}",
         "<?php class Example implements First, {}",
-        "<?php class Example { public $x; }",
-        "<?php class Example { static $x = 1; }",
+        "<?php class Example { public int|string $x; }",
+        "<?php class Example { public int $x { get; } }",
         "<?php class Example { use SomeTrait; }",
         "<?php class Example { abstract public function f(); }",
         "<?php class Example { function f($x) {} }",
@@ -368,7 +377,7 @@ fn array_boundaries_reject_unported_contexts_and_incomplete_pairs() {
         "<?php $a = [&$b];",
         "<?php $a = [-1];",
         "<?php function f(array $a) {}",
-        "<?php class Example { public array $a; }",
+        "<?php class Example { public array|string $a; }",
         "<?php $o->array();",
         "<?php $o->true();",
         "<?php $o->null();",
@@ -397,6 +406,34 @@ fn array_bracket_depth_is_bounded() {
         assert_eq!(
             mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
             accepted
+        );
+    }
+}
+
+/// More complex member syntax and unsupported initializer execution contexts fail closed.
+#[test]
+fn member_boundaries_reject_unported_forms() {
+    for source in [
+        "<?php class C { public int|string $x; }",
+        "<?php class C { public ?int $x; }",
+        "<?php class C { public int $x { get; } }",
+        "<?php class C { const int X = 1; }",
+        "<?php class C { const X; }",
+        "<?php class C { const X = ; }",
+        "<?php class C { public $x = ; }",
+        "<?php class C { public $x = foo(); }",
+        "<?php class C { public $x = $other; }",
+        "<?php class C { final $x; }",
+        "<?php class C { static const X = 1; }",
+        "<?php class C { function __construct(public $x) {} }",
+        "<?php const X = 1;",
+        "<?php class C { $x = 1; }",
+        "<?php class C { use Helper; }",
+        "<?php class C { public int $x,; }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
         );
     }
 }
