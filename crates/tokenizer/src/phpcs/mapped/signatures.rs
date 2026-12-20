@@ -1,7 +1,7 @@
-//! Ordinary named parameter lists and bounded return types, without source execution.
+//! Ordinary function/closure parameter lists and bounded returns, without execution.
 use super::{Error, MappedToken, Relationship, closer, members, next, types, unsupported};
 
-/// Validate a named signature and locate the following curly body.
+/// Validate an admitted function/closure signature and locate its following curly body.
 /// Ordinary/nullable/flat compound types, variables, admitted defaults and trailing commas
 /// are supported. References, variadics, promotion, DNF types and semicolon
 /// methods remain errors. Relationship indexes are established before this pass.

@@ -171,6 +171,15 @@ fn type_maps_match_pinned_upstream_fields() {
     );
 }
 
+/// Compare ordinary closures with distinct lexical/mapped identities and condition codes.
+#[test]
+fn closure_maps_match_pinned_upstream_fields() {
+    compare_fields(
+        include_bytes!("../../../fixtures/tokenizer/closure-cases.json"),
+        include_bytes!("../../../fixtures/tokenizer/closure-reference.json"),
+    );
+}
+
 /// Check ordered lexical/mapped values and source reconstruction for one reviewed suite.
 fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
     let suite: Value = serde_json::from_slice(suite_bytes).unwrap();
@@ -280,7 +289,7 @@ fn compare_fields(suite_bytes: &[u8], reference_bytes: &[u8]) {
 fn unsupported_mapping_grammar_and_incomplete_pairs_are_errors() {
     for source in [
         "<?php function f((A&B)|C $x) {}",
-        "<?php function () {}",
+        "<?php function () use ($x) {}",
         "<?php function f() : (A&B)|C {}",
         "<?php function f();",
         "<?php function f() {",
@@ -846,4 +855,44 @@ fn type_boundaries_fail_closed() {
         );
     }
     assert!(comb_tokenizer::phpcs::tokenize(b"<?php function f(A|B $x) {}", b"\n", 0).is_err());
+}
+
+/// Retain explicit rejection for captures, ref/variadic/arrow forms and malformed closures.
+#[test]
+fn closure_boundaries_fail_closed() {
+    for source in [
+        "<?php $f = function() use ($x) {};",
+        "<?php $f = function() use (&$x) {};",
+        "<?php $f = function &() {};",
+        "<?php $f = function(&$x) {};",
+        "<?php $f = function(...$x) {};",
+        "<?php $f = fn($x) => $x;",
+        "<?php $f = function(): (A&B)|C {};",
+        "<?php $f = function();",
+        "<?php $f = function() {",
+        "<?php $f = function($x {};",
+        "<?php $o->function() {};",
+        "<?php $o->static function() {};",
+        "<?php Foo::function() {};",
+        "<?php class C { public function() {} }",
+        "<?php function f($x = function() {}) {}",
+        "<?php class C { public $x = function() {}; }",
+    ] {
+        assert!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_err(),
+            "{source}"
+        );
+    }
+    assert!(comb_tokenizer::phpcs::tokenize(b"<?php $f = function() {};", b"\n", 0).is_err());
+    for (depth, accepted) in [(64, true), (65, false)] {
+        let source = format!(
+            "<?php {}{}",
+            "$f = function() {".repeat(depth),
+            "};".repeat(depth)
+        );
+        assert_eq!(
+            mapped::tokenize(source.as_bytes(), b"\n", 0).is_ok(),
+            accepted
+        );
+    }
 }
