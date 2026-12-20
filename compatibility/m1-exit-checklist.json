@@ -340,6 +340,6 @@
       "Laravel"
     ],
     "ecosystem_parity_owner": "M9",
-    "active_work": "Globals/loading adds 38 exact PHPCS comparisons; Drupal entry advances to Function and WordPress scripts to Instanceof. The sample retains one report match/seven explicit gaps (Function, Instanceof, Foreach, QuestionQuestionEqual, Ampersand, two Pipe). Operators/types/closures/control next; M1/M2 remain incomplete."
+    "active_work": "Ordinary operators add 46 exact PHPCS comparisons; four probes advance. One control report matches/seven files explicitly reject (Function, Empty, Question, Pipe, three Foreach). Compound/reference types, braced iteration, closures and language/ternary gaps remain; M1/M2 remain incomplete."
   }
 }

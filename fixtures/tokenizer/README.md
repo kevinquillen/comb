@@ -128,9 +128,9 @@ square links and PHPCS's reverse short-array classification are checked with
 nested arrays, access/dereferencing, keys, literals, comments and existing scopes.
 Mapped tokens retain optional original lexical names/codes for stage differences.
 
-Destructuring, unpacking/references, casts/types, unported operators and contextual
-keyword names remain explicit errors. Class member/signature admission is not
-expanded. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
+Later cast/operator profiles extend admitted expressions and references.
+Destructuring, unpacking, compound types and unported keyword contexts remain
+explicit errors. Separate member/signature profiles cover bounded declarations. Square nesting is bounded to 64 entries; mixed/missing delimiters fail
 without partial output. The flat API is unchanged. No auxiliary-state or complete
 PHP/PHPUnit parity is implied. See [ADR 0071](../../docs/adr/0071-array-expression-token-maps.md).
 
@@ -219,3 +219,12 @@ lists/trivia, include/require forms, parenthesized/nested path operands, magic
 constants/case, concatenation, named scopes/conditions and CRLF/tabs. No included
 file is read or magic constant resolved. Dynamic globals, empty operands, broader
 defaults/contextual names and __PROPERTY__ remain explicit gaps. See ADR 0078.
+
+Operator cases bind actual lexical/mapped fields in operator-cases.json and
+operator-reference.json:23 sources/439 tokens,46 comparisons across PHPCS/PHPCBF
+via `parity --suite tokenizer-operators`. They cover ordinary operator families,
+instanceof, reference assignments/long-short arrays, named scopes/conditions,
+comments/case and CRLF/tabs. Ampersand retains code/type/content field order.
+Malformed logical-assignment text preserves separate PHP tokens; syntax validation
+is not implied. Compound/reference declarations, destructuring/unpacking, pipe
+expressions, operator defaults and contextual names remain explicit gaps. See ADR0079.

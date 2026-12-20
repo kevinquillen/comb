@@ -29,6 +29,8 @@ Current/legacy cast identities and cast tab handling follow PHP.php and the base
 Tokenizer TOKENS_WITH_TABS list under the same BSD notices; casts never execute.
 Global/loading/magic-constant/concatenation identities follow pinned PHP.php and
 Tokens.php under these BSD notices. Native analysis never resolves included files.
+Ordinary operator/expression-reference identities follow pinned PHP.php scalar
+standardisation and ampersand retokenization under the same BSD notices.
 Closed docblock splitting in `crates/tokenizer/src/phpcs/comment.rs` translates
 Comment.php tokenizeString/processLine/collectWhitespace under the same BSD terms.
 The unchanged SingleLineDocBlockTest.inc source is retained as hex with its pinned
