@@ -92,6 +92,8 @@ pub struct MappedToken<'source> {
 /// Unbraced/alternate forms, separate else-if spelling and other control structures
 /// remain explicit gaps. Admitted arithmetic/coalescing and ordinary static access
 /// preserve PHPCS identities, including self/parent/static and ::class contexts.
+/// Named construction and throw expressions preserve token identities and call maps;
+/// constructors never execute. Anonymous/dynamic construction remains unsupported.
 /// No PHP or source execution occurs.
 ///
 /// ```
