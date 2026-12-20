@@ -102,6 +102,14 @@
         "<?php\nnamespace App;\n/** @file Example. */\nfinal class Example extends Base implements First {\n    public function f() { echo 1; }\n}\ntrait Helper { protected function g() {} }\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "array-expressions",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\n$a = ['x' => array(1, true, null), 'y' => [2]];\nfunction f() { foo([1], array(2)); }\necho $a['x'][0];\n"
+      ],
+      "exit_code": 1
     }
   ]
 }
