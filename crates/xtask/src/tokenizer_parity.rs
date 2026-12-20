@@ -257,6 +257,14 @@ pub fn run_arrays(root: &Path, oracle_only: bool) -> Result<()> {
     run_inner(root, oracle_only, Profile::Arrays)
 }
 
+/// Compare admitted PHPCS member declaration fields over unchanged Mago lexing.
+/// # Errors
+/// Returns pin, capture, admission or exact field mismatches; compound types,
+/// hooks/promotion and complete member/signature acceptance remain outside this gate.
+pub fn run_members(root: &Path, oracle_only: bool) -> Result<()> {
+    run_inner(root, oracle_only, Profile::Members)
+}
+
 /// Select a reviewed fixture scope without changing the shared capture contract.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Profile {
@@ -267,10 +275,12 @@ enum Profile {
     Docblocks,
     Classes,
     Arrays,
+    Members,
 }
 
 /// Capture shared pinned APIs and optionally compare every supported token field.
 fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
+    let members = profile == Profile::Members;
     let arrays = profile == Profile::Arrays;
     let classes = profile == Profile::Classes;
     let docblocks = profile == Profile::Docblocks;
@@ -286,7 +296,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
             "tokenizer oracle currently requires Linux Docker".into(),
         ));
     }
-    let suite_bytes = fs::read(root.join(if arrays {
+    let suite_bytes = fs::read(root.join(if members {
+        "fixtures/tokenizer/member-cases.json"
+    } else if arrays {
         "fixtures/tokenizer/array-cases.json"
     } else if classes {
         "fixtures/tokenizer/class-cases.json"
@@ -338,7 +350,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     }
     let directory = oracle::artifacts(
         root,
-        if arrays {
+        if members {
+            "tokenizer-members"
+        } else if arrays {
             "tokenizer-arrays"
         } else if classes {
             "tokenizer-classes"
@@ -465,7 +479,9 @@ fn run_inner(root: &Path, oracle_only: bool, profile: Profile) -> Result<()> {
     if !oracle_only {
         println!(
             "{} tokenizer: {} comparisons, {} mismatches; artifacts: {}",
-            if arrays {
+            if members {
+                "PHPCS member adaptation"
+            } else if arrays {
                 "PHPCS array adaptation"
             } else if classes {
                 "PHPCS class/trait adaptation"
@@ -575,6 +591,10 @@ mod tests {
     #[test]
     fn function_reference_matches_reviewed_input_identity() {
         for (bytes, reference_bytes) in [
+            (
+                include_bytes!("../../../fixtures/tokenizer/member-cases.json").as_slice(),
+                include_bytes!("../../../fixtures/tokenizer/member-reference.json").as_slice(),
+            ),
             (
                 include_bytes!("../../../fixtures/tokenizer/array-cases.json").as_slice(),
                 include_bytes!("../../../fixtures/tokenizer/array-reference.json").as_slice(),

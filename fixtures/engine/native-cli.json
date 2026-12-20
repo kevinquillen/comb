@@ -110,6 +110,14 @@
         "<?php\n$a = ['x' => array(1, true, null), 'y' => [2]];\nfunction f() { foo([1], array(2)); }\necho $a['x'][0];\n"
       ],
       "exit_code": 1
+    },
+    {
+      "id": "member-declarations",
+      "eol": "\\r\\n",
+      "sources": [
+        "<?php\nclass Example { public array $items = [1, true]; protected const NAME = 'x'; function f() { echo 1; } }\n"
+      ],
+      "exit_code": 1
     }
   ]
 }

@@ -118,6 +118,8 @@ jobs:
         run: cargo xtask parity --suite tokenizer-classes
       - name: Compare PHPCS array token adaptation
         run: cargo xtask parity --suite tokenizer-arrays
+      - name: Compare PHPCS member token adaptation
+        run: cargo xtask parity --suite tokenizer-members
       - name: Compare first native rule and file/report pipeline
         run: cargo xtask parity --suite line-endings-engine
       - name: Compare native ordered multi-file reports
